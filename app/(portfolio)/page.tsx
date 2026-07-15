@@ -17,7 +17,7 @@ export default function Home() {
           description="完全オリジナルIPのゲーム公式情報ハブ。"
         />
         <WorkThumbnail
-          href="/dlc"
+          href="/game/dlc/twilight-corridor"
           label="作品2"
           title="DLC配信 LP"
           description="作品1に関連したDLCのランディングページ。"
