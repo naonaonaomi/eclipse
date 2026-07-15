@@ -1,57 +1,34 @@
-// NEWS（お知らせ）データ
-export type NewsCategory = "アップデート" | "イベント" | "メンテナンス";
+// NEWS の骨格。訳文は lib/game/content/*.ts の news[slug] にある
+export type NewsCategory = "update" | "event" | "maintenance";
 
-export type NewsPost = {
+export type NewsEntry = {
   slug: string;
-  title: string;
   category: NewsCategory;
   publishedAt: string; // YYYY-MM-DD
-  summary: string;
-  body: string[];
 };
 
-const newsPosts: NewsPost[] = [
-  {
-    slug: "version-1-2-update",
-    title: "Version 1.2 アップデート配信のお知らせ",
-    category: "アップデート",
-    publishedAt: "2026-07-10",
-    summary: "新エリア「黄昏の回廊」と新スキルツリーを追加しました。",
-    body: [
-      "ここに本文を書きます。",
-      "ここに本文を書きます。",
-    ],
-  },
-  {
-    slug: "summer-event-2026",
-    title: "夏季限定イベント「灼陽祭」開催",
-    category: "イベント",
-    publishedAt: "2026-07-01",
-    summary: "期間限定クエストと報酬が登場します。",
-    body: ["ここに本文を書きます。"],
-  },
+const newsEntries: NewsEntry[] = [
+  { slug: "version-1-2-update", category: "update", publishedAt: "2026-07-10" },
+  { slug: "summer-event-2026", category: "event", publishedAt: "2026-07-01" },
   {
     slug: "maintenance-2026-06-24",
-    title: "定期メンテナンス実施のお知らせ",
-    category: "メンテナンス",
+    category: "maintenance",
     publishedAt: "2026-06-24",
-    summary: "サーバー安定化のためメンテナンスを実施します。",
-    body: ["ここに本文を書きます。"],
   },
 ];
 
 // 新しい順。limit を渡すとトップ用に件数を絞れる
-export function getNewsList(limit?: number): NewsPost[] {
-  const sorted = [...newsPosts].sort((a, b) =>
+export function getNewsList(limit?: number): NewsEntry[] {
+  const sorted = [...newsEntries].sort((a, b) =>
     b.publishedAt.localeCompare(a.publishedAt),
   );
   return limit ? sorted.slice(0, limit) : sorted;
 }
 
-export function getNewsPost(slug: string): NewsPost | undefined {
-  return newsPosts.find((post) => post.slug === slug);
+export function getNewsEntry(slug: string): NewsEntry | undefined {
+  return newsEntries.find((entry) => entry.slug === slug);
 }
 
 export function getNewsSlugs(): string[] {
-  return newsPosts.map((post) => post.slug);
+  return newsEntries.map((entry) => entry.slug);
 }

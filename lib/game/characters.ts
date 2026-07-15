@@ -1,61 +1,25 @@
-// CHARACTERS（登場人物）データ
-export type Character = {
+// CHARACTERS の骨格。訳文は lib/game/content/*.ts の characters[id] にある
+export type CharacterEntry = {
   id: string;
-  name: string;
+  // ラテン表記。どの言語でも共通で使うロゴ的な文字
   reading: string;
-  role: string;
-  catchphrase: string;
-  description: string[];
-  cv: string;
 };
 
-const characters: Character[] = [
-  {
-    id: "reid",
-    name: "レイド",
-    reading: "REID",
-    role: "主人公",
-    catchphrase: "この蝕は、俺が終わらせる。",
-    description: ["ここに紹介文を書きます。", "ここに紹介文を書きます。"],
-    cv: "CV. ここに名前",
-  },
-  {
-    id: "selia",
-    name: "セリア",
-    reading: "SELIA",
-    role: "導き手",
-    catchphrase: "夜が明けるまで、そばにいます。",
-    description: ["ここに紹介文を書きます。"],
-    cv: "CV. ここに名前",
-  },
-  {
-    id: "garland",
-    name: "ガーランド",
-    reading: "GARLAND",
-    role: "傭兵",
-    catchphrase: "報酬分は働くさ。",
-    description: ["ここに紹介文を書きます。"],
-    cv: "CV. ここに名前",
-  },
-  {
-    id: "noire",
-    name: "ノワール",
-    reading: "NOIRE",
-    role: "謎の少女",
-    catchphrase: "……あなたも、蝕まれているのね。",
-    description: ["ここに紹介文を書きます。"],
-    cv: "CV. ここに名前",
-  },
+const characterEntries: CharacterEntry[] = [
+  { id: "reid", reading: "REID" },
+  { id: "selia", reading: "SELIA" },
+  { id: "garland", reading: "GARLAND" },
+  { id: "noire", reading: "NOIRE" },
 ];
 
-export function getCharacters(): Character[] {
-  return characters;
+export function getCharacters(): CharacterEntry[] {
+  return characterEntries;
 }
 
-export function getCharacter(id: string): Character | undefined {
-  return characters.find((character) => character.id === id);
+export function getCharacterEntry(id: string): CharacterEntry | undefined {
+  return characterEntries.find((entry) => entry.id === id);
 }
 
 export function getCharacterIds(): string[] {
-  return characters.map((character) => character.id);
+  return characterEntries.map((entry) => entry.id);
 }

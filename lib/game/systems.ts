@@ -1,32 +1,16 @@
-// SYSTEM（ゲームシステム）データ
-export type GameSystem = {
+// SYSTEM の骨格。訳文は lib/game/content/*.ts の systems[id] にある
+export type SystemEntry = {
   id: string;
+  // 見出しに使うラテン表記。どの言語でも共通
   title: string;
-  heading: string;
-  description: string[];
 };
 
-const systems: GameSystem[] = [
-  {
-    id: "battle",
-    title: "BATTLE",
-    heading: "バトル",
-    description: ["ここに説明を書きます。", "ここに説明を書きます。"],
-  },
-  {
-    id: "growth",
-    title: "GROWTH",
-    heading: "育成",
-    description: ["ここに説明を書きます。"],
-  },
-  {
-    id: "explore",
-    title: "EXPLORE",
-    heading: "探索",
-    description: ["ここに説明を書きます。"],
-  },
+const systemEntries: SystemEntry[] = [
+  { id: "battle", title: "BATTLE" },
+  { id: "growth", title: "GROWTH" },
+  { id: "explore", title: "EXPLORE" },
 ];
 
-export function getSystems(): GameSystem[] {
-  return systems;
+export function getSystems(): SystemEntry[] {
+  return systemEntries;
 }

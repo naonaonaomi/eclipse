@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "top": "TOP",
+    "news": "NEWS",
+    "dlc": "DLC一覧",
+    "story": "STORY",
+    "characters": "CHARACTERS",
+    "system": "SYSTEM",
+    "movie": "MOVIE",
+    "products": "PRODUCTS"
+  },
+  "common": {
+    "more": "more →",
+    "language": "LANGUAGE",
+    "backToPortfolio": "← ポートフォリオへ戻る",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
+  },
+  "hero": {
+    "series": "ECLIPSE SERIES",
+    "subtitle": "―― 蝕まれし世界の果てに",
+    "updateBadge": "最新アップデート Version {version} 配信中",
+    "buyNow": "BUY NOW",
+    "watchPv": "最新PVを見る"
+  },
+  "sections": {
+    "dlc": { "title": "DLC", "caption": "追加コンテンツ" },
+    "news": { "title": "NEWS", "caption": "お知らせ" },
+    "system": { "title": "SYSTEM", "caption": "ゲームシステム" },
+    "movie": { "title": "MOVIE", "caption": "ムービー・ギャラリー" },
+    "story": { "title": "STORY", "caption": "ストーリー" },
+    "characters": { "title": "CHARACTERS", "caption": "キャラクター" },
+    "products": { "title": "PRODUCTS", "caption": "商品情報" },
+    "support": { "title": "SUPPORT", "caption": "サポート" }
+  },
+  "news": {
+    "categories": {
+      "update": "アップデート",
+      "event": "イベント",
+      "maintenance": "メンテナンス"
+    },
+    "backToList": "← お知らせ一覧へ"
+  },
+  "dlc": {
+    "listCaption": "追加コンテンツ一覧",
+    "releasedOn": "{date} 配信",
+    "viewLp": "特設ページを見る →",
+    "featuresTitle": "FEATURES",
+    "buyNow": "今すぐ購入",
+    "backToList": "← DLC一覧へ"
+  },
+  "characters": {
+    "backToList": "← キャラクター一覧へ"
+  },
+  "story": {
+    "keywordsTitle": "KEYWORDS"
+  },
+  "products": {
+    "recommended": "おすすめ",
+    "viewDetails": "詳しく見る",
+    "buy": "購入する",
+    "disclaimer": "※ 架空の商品情報です。購入ボタンは動作しません。"
+  },
+  "support": {
+    "faqTitle": "FAQ",
+    "specsTitle": "動作環境",
+    "specsMinimum": "必要環境",
+    "specsRecommended": "推奨環境",
+    "seriesTitle": "SERIES"
+  },
+  "footer": {
+    "disclaimer": "これはポートフォリオ用に制作した架空のゲーム作品です。"
+  }
+}

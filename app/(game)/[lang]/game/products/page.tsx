@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import PageHeading from "@/components/game/PageHeading";
+import { getGameContent } from "@/lib/game/content";
+import { getProducts } from "@/lib/game/products";
+import { gameSite } from "@/lib/game/site";
+import { isLocale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+
+export async function generateMetadata(
+  props: PageProps<"/[lang]/game/products">,
+): Promise<Metadata> {
+  const { lang } = await props.params;
+  if (!isLocale(lang)) return {};
+
+  const dict = await getDictionary(lang);
+  return { title: `${dict.sections.products.title} | ${gameSite.title}` };
+}
+
+// /[lang]/game/products：商品情報
+export default async function ProductsPage(
+  props: PageProps<"/[lang]/game/products">,
+) {
+  const { lang } = await props.params;
+
+  if (!isLocale(lang)) notFound();
+
+  const [dict, content] = await Promise.all([
+    getDictionary(lang),
+    getGameContent(lang),
+  ]);
+  const entries = getProducts();
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 py-20">
+      <PageHeading
+        title={dict.sections.products.title}
+        caption={dict.sections.products.caption}
+      />
+
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {entries.map((entry) => {
+          const product = content.products[entry.id];
+
+          return (
+            <article
+              key={entry.id}
+              className={`flex flex-col border p-8 ${
+                entry.recommended ? "border-zinc-400" : "border-zinc-800"
+              }`}
+            >
+              {entry.recommended && (
+                <span className="w-fit bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950">
+                  {dict.products.recommended}
+                </span>
+              )}
+              <h2 className="mt-4 text-xl font-bold text-zinc-100">
+                {product.edition}
+              </h2>
+              <p className="mt-2 text-2xl font-bold text-zinc-100">
+                {product.price}
+              </p>
+              <p className="mt-4 text-sm text-zinc-500">{product.summary}</p>
+
+              <ul className="mt-6 space-y-2 text-sm text-zinc-400">
+                {product.contents.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="text-zinc-600">-</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                className="mt-8 bg-zinc-50 py-3 text-sm font-bold tracking-[0.2em] text-zinc-950 transition-colors hover:bg-zinc-300"
+              >
+                {dict.products.buy}
+              </button>
+            </article>
+          );
+        })}
+      </div>
+
+      <p className="mt-12 text-xs text-zinc-600">{dict.products.disclaimer}</p>
+    </div>
+  );
+}

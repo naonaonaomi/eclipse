@@ -1,22 +1,31 @@
 import Link from "next/link";
-import { gameNavGroups } from "@/lib/game/navigation";
+import { buildNavGroups } from "@/lib/game/navigation";
 import { gameSite } from "@/lib/game/site";
+import type { Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/types";
 
 // フッターB：架空ゲーム世界（ロゴ＋ハンバーガーメニューと同じリンクを並べる）
-export default function GameFooter() {
+type Props = {
+  locale: Locale;
+  dict: Dictionary;
+};
+
+export default function GameFooter({ locale, dict }: Props) {
+  const navGroups = buildNavGroups(locale, dict);
+
   return (
     <footer className="border-t border-zinc-800 bg-zinc-950 text-zinc-400">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex flex-col gap-10 sm:flex-row sm:justify-between">
           <Link
-            href="/game"
+            href={`/${locale}/game`}
             className="text-lg font-bold tracking-[0.2em] text-zinc-100"
           >
             {gameSite.title}
           </Link>
 
           <div className="flex flex-wrap gap-x-16 gap-y-8">
-            {gameNavGroups.map((group, index) => (
+            {navGroups.map((group, index) => (
               <ul key={index} className="flex flex-col gap-3 text-sm">
                 {group.map((link) => (
                   <li key={link.href}>
@@ -35,7 +44,7 @@ export default function GameFooter() {
 
         <div className="mt-14 border-t border-zinc-800 pt-6 text-xs">
           <p>{gameSite.copyright}</p>
-          <p className="mt-1">{gameSite.disclaimer}</p>
+          <p className="mt-1">{dict.footer.disclaimer}</p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "top": "TOP",
+    "news": "NEWS",
+    "dlc": "DLC LIST",
+    "story": "STORY",
+    "characters": "CHARACTERS",
+    "system": "SYSTEM",
+    "movie": "MOVIE",
+    "products": "PRODUCTS"
+  },
+  "common": {
+    "more": "more →",
+    "language": "LANGUAGE",
+    "backToPortfolio": "← Back to portfolio",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "series": "ECLIPSE SERIES",
+    "subtitle": "―― At the End of a Devoured World",
+    "updateBadge": "Version {version} now available",
+    "buyNow": "BUY NOW",
+    "watchPv": "Watch the latest trailer"
+  },
+  "sections": {
+    "dlc": { "title": "DLC", "caption": "Additional content" },
+    "news": { "title": "NEWS", "caption": "Latest updates" },
+    "system": { "title": "SYSTEM", "caption": "Game systems" },
+    "movie": { "title": "MOVIE", "caption": "Trailers & gallery" },
+    "story": { "title": "STORY", "caption": "The story so far" },
+    "characters": { "title": "CHARACTERS", "caption": "Meet the cast" },
+    "products": { "title": "PRODUCTS", "caption": "Editions" },
+    "support": { "title": "SUPPORT", "caption": "Help & specs" }
+  },
+  "news": {
+    "categories": {
+      "update": "Update",
+      "event": "Event",
+      "maintenance": "Maintenance"
+    },
+    "backToList": "← Back to news"
+  },
+  "dlc": {
+    "listCaption": "All additional content",
+    "releasedOn": "Released {date}",
+    "viewLp": "View the special page →",
+    "featuresTitle": "FEATURES",
+    "buyNow": "Buy now",
+    "backToList": "← Back to DLC list"
+  },
+  "characters": {
+    "backToList": "← Back to characters"
+  },
+  "story": {
+    "keywordsTitle": "KEYWORDS"
+  },
+  "products": {
+    "recommended": "Recommended",
+    "viewDetails": "View details",
+    "buy": "Buy",
+    "disclaimer": "* Fictional product information. The purchase buttons do not work."
+  },
+  "support": {
+    "faqTitle": "FAQ",
+    "specsTitle": "System requirements",
+    "specsMinimum": "Minimum",
+    "specsRecommended": "Recommended",
+    "seriesTitle": "SERIES"
+  },
+  "footer": {
+    "disclaimer": "A fictional game created for a portfolio."
+  }
+}

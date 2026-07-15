@@ -1,6 +1,9 @@
 import WorkThumbnail from "@/components/portfolio/WorkThumbnail";
+import { defaultLocale } from "@/lib/i18n/config";
+import { localePath } from "@/lib/i18n/routing";
 
-// TOP：架空サイト＆LPのサムネを横並び表示
+// TOP：架空サイト＆LPのサムネを横並び表示。
+// ポートフォリオ側は日本語のみなので、作品へは既定ロケールのURLで送る
 export default function Home() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
@@ -11,13 +14,13 @@ export default function Home() {
 
       <div className="mt-10 flex flex-col gap-6 sm:flex-row">
         <WorkThumbnail
-          href="/game"
+          href={localePath(defaultLocale, "/game")}
           label="作品1"
           title="架空ゲーム公式サイト"
           description="完全オリジナルIPのゲーム公式情報ハブ。"
         />
         <WorkThumbnail
-          href="/game/dlc/twilight-corridor"
+          href={localePath(defaultLocale, "/game/dlc/twilight-corridor")}
           label="作品2"
           title="DLC配信 LP"
           description="作品1に関連したDLCのランディングページ。"
