@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { gameSite } from "@/lib/constants/eclipse-site";
-import type { Locale } from "@/lib/i18n/config";
-import { localePath } from "@/lib/i18n/routing";
-import type { Dictionary } from "@/lib/i18n/types";
+import { localePath, type Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 import HeroHeader from "./HeroHeader";
 import styles from "./Hero.module.css";
 export default function Hero({ locale, dict }: {

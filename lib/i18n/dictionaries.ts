@@ -1,50 +1,36 @@
+import "server-only";
+
 import type { BaseLocale, Locale } from "./config";
 import { localeMeta } from "./config";
-import { deepMerge, type DeepPartial } from "./merge";
-import type { Dictionary } from "./types";
 
-// 土台の訳文。戻り値を Dictionary に縛っているので、
-// JSON にキーが足りなければここで型エラーになる
-const bases: Record<BaseLocale, () => Promise<Dictionary>> = {
-  ja: async () => {
-    const [common, hero] = await Promise.all([
-      import("./dictionaries/common/ja.json").then((m) => m.default),
-      import("./dictionaries/eclipse/home/hero/ja.json").then((m) => m.default),
-    ]);
-    return { common, hero };
-  },
-  en: async () => {
-    const [common, hero] = await Promise.all([
-      import("./dictionaries/common/en.json").then((m) => m.default),
-      import("./dictionaries/eclipse/home/hero/en.json").then((m) => m.default),
-    ]);
-    return { common, hero };
-  },
+import type { CommonMessages } from "./dictionaries/common/ja";
+import type { HeroMessages } from "./dictionaries/eclipse/home/hero/ja";
+
+export type Dictionary = {
+  common: CommonMessages;
+  hero: HeroMessages;
 };
 
-// 土台との差分だけを持つロケール。en-GB を足すときはここに1行足して
-// 各機能フォルダの en-GB.json に違う文言だけ書き、対応するキーにまとめる
-const overrides: Partial<
-  Record<Locale, () => Promise<DeepPartial<Dictionary>>>
-> = {
-  // "en-GB": async () => ({
-  //   common: await import("./dictionaries/common/en-GB.json").then((m) => m.default),
-  // }),
-};
-
+// 指定された言語の辞書を読み込んで返す（en-US は英語の辞書を使う）
 export async function getDictionary(locale: Locale): Promise<Dictionary> {
-  const base = await bases[localeMeta[locale].base]();
-  const override = await overrides[locale]?.();
 
-  return override ? deepMerge(base, override) : base;
-}
+  // 日本語・英語それぞれの翻訳ファイルを読み込む処理を登録する
+  const bases: Record<BaseLocale, () => Promise<Dictionary>> = {
+    ja: async () => {
+      const [common, hero] = await Promise.all([
+        import("./dictionaries/common/ja").then((m) => m.default),
+        import("./dictionaries/eclipse/home/hero/ja").then((m) => m.default),
+      ]);
+      return { common, hero };
+    },
+    en: async () => {
+      const [common, hero] = await Promise.all([
+        import("./dictionaries/common/en").then((m) => m.default),
+        import("./dictionaries/eclipse/home/hero/en").then((m) => m.default),
+      ]);
+      return { common, hero };
+    },
+  };
 
-// "{version} 配信中" のような文言に値を差し込む
-export function interpolate(
-  template: string,
-  values: Record<string, string>,
-): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? values[key] : match,
-  );
+  return bases[localeMeta[locale].base]();
 }

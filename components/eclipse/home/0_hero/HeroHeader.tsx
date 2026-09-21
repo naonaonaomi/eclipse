@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
-import { localePath } from "@/lib/i18n/routing";
-import type { Dictionary } from "@/lib/i18n/types";
+import { locales, localeMeta, localePath, type Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
 export default function HeroHeader({ locale, dict }: {
     locale: Locale;

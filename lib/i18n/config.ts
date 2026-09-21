@@ -1,10 +1,10 @@
-// 多言語対応の設定。言語を追加するときは、下の手順に従って設定・辞書・読み込み処理を更新する。
+// URLの言語・地域（locale）と辞書の言語（base）を分け、地域間で訳文を共有する。
+// 例：en-US のURLでは、base が en なので各機能の en.ts を読む。
 //
-// 【対応予定の全16ロケール】※ 下の localeMeta にある2つが対応済み
-//   言語切替UIにはこの順で並べる想定。base が同じものは訳文ファイルを共有する。
+// 対応予定の全16ロケール。現在は ja・en-US のみ有効。
+// 将来の言語切替UIは下表の順を予定。現在の表示順は locales に従う。
 //
 //   locale     label                 short    base      dir   状態
-//   ---------- --------------------- -------- --------- ----- --------
 //   en-US      English (US)          EN-US    en        ltr   対応済み
 //   en-GB      English (UK)          EN-UK    en        ltr   未
 //   en-Asia    English (Asia)        EN-AS    en        ltr   未
@@ -19,53 +19,43 @@
 //   zh-Hant    繁體中文               繁       zh-Hant   ltr   未
 //   zh-Hans    简体中文               简       zh-Hans   ltr   未
 //   ko         한국어                 KO       ko        ltr   未
-//   ar         العربية                AR       ar        rtl   未 ← 唯一のRTL
+//   ar         العربية                AR       ar        rtl   未
 //   ja         日本語                 JA       ja        ltr   対応済み
 //
-//   16ロケールに対して base は12種類（en を4ロケールで、es を2ロケールで共有）。
-//   つまり訳文ファイルは16セットではなく12セットで足りる。
+// base は12種類。英語4ロケールとスペイン語2ロケールは、それぞれ同じ辞書を使う。
+// 地域別の差分読み込みは未実装。訳し分けが必要になった時点で追加する。
 //
-// 【言語の増やし方】
-//   1. 上の表の base がまだ無ければ baseLocales に足し、
-//      lib/i18n/dictionaries/common/<base>.json と
-//      lib/i18n/dictionaries/eclipse/home/hero/<base>.json を作る。
-//      dictionaries.ts の bases に読み込み処理を追加する。
-//   2. locales に URL 用のロケールを足す
-//   3. localeMeta に上の表の行をそのまま書く
-//   base を共有するロケール（en-GB など）は訳文を全文コピーせず、
-//   違う部分だけ override で重ねる（lib/i18n/dictionaries.ts 参照）
-//   差分ファイルも各機能フォルダに <locale>.json として置く。
+// 言語を追加する手順
+// 1. 新しい base は baseLocales に追加し、各機能に <base>.ts を作る。
+//    現在の配置先は dictionaries/common/ と dictionaries/eclipse/home/hero/。
+//    各 ja.ts の型を import type し、satisfies で項目を検査する。
+//    dictionaries.ts の bases に読み込みを追加する。既存 base の共有時はこの手順を省く。
+// 2. locales にURL用コード、localeMeta に label・short・base・dir を追加する。
+// 3. ビルドと、言語切替・リンク・表示を確認する。
 //
-// 【辞書の分け方】
-//   共通文言は dictionaries/common/、専用文言は dictionaries/<サイト>/<機能>/ に置く。
-//   フォルダ名には表示順の番号を付けず、小さな部品ごとには分割しない。
-//   機能を追加したら dictionaries.ts の読み込み処理と types.ts の Dictionary 型も更新する。
-//   同じ機能の各言語ファイルは同じキー構成にする。
+// 辞書は共通文言を common/、専用文言をサイト・機能別に置き、フォルダに順番の番号は付けない。
+// 文言追加時は各言語の辞書を更新する。機能追加時は dictionaries.ts の型と読み込みも更新する。
+// ja.ts に as const を付けると訳文の型が日本語の値に固定されるため、付けない。
 //
-//   ar を入れるときは dir: "rtl" になる。レイアウトは論理プロパティ
-//   （ms-/me-/ps-/pe-/text-start）で組んであるので自動で反転するが、
-//   実機での目視確認はまだ一度もしていない。
+// ar は唯一のRTL（右から左）。<html dir> だけではHEROの left/right 指定は反転しない。
+// 追加時に配置を調整し、表示を確認する。現在は未検証。
 
-// URL に出るロケール。/ja/eclipse, /en-US/eclipse のように使う
+// 配列の順番が言語切替UIの表示順になる。
 export const locales = ["ja", "en-US"] as const;
 export type Locale = (typeof locales)[number];
 
+// ブラウザの言語に対応するロケールがない場合も、この言語へ誘導する。
 export const defaultLocale: Locale = "ja";
 
-// 訳文ファイルの実体。ロケールより粒度が粗い（en-US と en-GB は同じ "en" を土台にする）
+// URLの地域が異なっても、同じ base の辞書は共有する。
 export const baseLocales = ["ja", "en"] as const;
 export type BaseLocale = (typeof baseLocales)[number];
 
 export type LocaleMeta = {
-  // 言語切替UIに出す表記。その言語の話者が読める綴りにする
-  label: string;
-  // ヘッダーバーに出す短縮表記。label だと "Português do Brasil" のように
-  // 長すぎて狭い画面で収まらないため別に持つ。
-  // 英語圏4種は EN だけだと見分けが付かないので EN-US / EN-UK のように書く
-  short: string;
-  base: BaseLocale;
-  // ar を追加したら "rtl"。<html dir> に入る
-  dir: "ltr" | "rtl";
+  label: string;      // 言語選択の表示名
+  short: string;      // ヘッダー用の短縮名
+  base: BaseLocale;   // 共有する辞書の言語
+  dir: "ltr" | "rtl"; // ltr は左から右、rtl は右から左
 };
 
 export const localeMeta: Record<Locale, LocaleMeta> = {
@@ -75,4 +65,9 @@ export const localeMeta: Record<Locale, LocaleMeta> = {
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
+}
+
+// path は / で始まる言語コードなしの内部パスを渡す。外部URLやページ内アンカーには使わない。
+export function localePath(locale: Locale, path: string): string {
+  return `/${locale}${path}`;
 }

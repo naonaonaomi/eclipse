@@ -1,11 +1,27 @@
-# コードの書き方
+# Project Rules
 
-- JSX は要素の階層が分かるように改行・インデントする。
-- 属性が多いタグは、属性ごとに改行する。
-- 色は globals.css の white・black・lime・purple を使用する。
-- 同じ色を表す別名の変数を増やさない。
+## Structure and Data
 
-# ファイル構成・データ
+- Use `app` for page composition, `components` for UI, and `lib` for data and shared logic.
+- Keep display data in one place. Reference language-independent constants from `lib/constants` and translations from `lib/i18n/dictionaries`.
 
-- ファイルの役割を分ける。`app` はページの組み立て、`components` は表示部品、`lib` はデータや共通処理を置く。
-- 表示データを重複管理しない。言語に依存しない共通定数は `lib/constants`、翻訳する文言は `lib/i18n/dictionaries` で管理し、各画面から参照する。
+## Code and Colors
+
+- Use line breaks and indentation to show JSX hierarchy. Put each attribute on its own line when a tag has many attributes.
+- Use `white`, `black`, `lime`, and `purple` from `app/globals.css`. Do not add aliases for the same color.
+
+## Comments
+
+- Write in the language of the request. Briefly explain what each major type, data definition, or function does, using plain language a beginner can understand. Prefer one line; use up to three when needed.
+- For single-line comments in Japanese, omit the final Japanese full stop (`。`). This rule does not apply to other languages.
+- Use `//` in JS/TS, `{/* ... */}` in JSX, and `/* ... */` in CSS. Do not use JSDoc.
+- Describe the role of the code, not its syntax line by line. Add reasons or pitfalls only when needed. Do not recount history or rejected alternatives, copy design specs, or use references that lack standalone meaning.
+- No dividers, emoji, bold, or other decoration. Put any necessary Figma link once at the top of the file.
+
+Use these formats for comments that identify roles:
+
+- **Component headers:** Describe the component's role in one line at the top, above `"use client"`.
+- **JSX blocks:** Add a short name only, such as `{/* News list */}`, to meaningful blocks, not every element.
+- **Member notes:** For types, enums, inline parameter object types, and object constants with one member per line, comment only where needed, at the end of the line. Align `//` within each block. Shorten long notes instead of wrapping them.
+
+The locale list and language-addition instructions at the top of `lib/i18n/config.ts` are exempt from the comment line limit.

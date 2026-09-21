@@ -1,6 +1,5 @@
 import WorkThumbnail from "@/components/portfolio/WorkThumbnail";
-import { defaultLocale } from "@/lib/i18n/config";
-import { localePath } from "@/lib/i18n/routing";
+import { defaultLocale, localePath } from "@/lib/i18n/config";
 
 // TOP：架空サイト＆LPのサムネを横並び表示。
 // ポートフォリオ側は日本語のみなので、作品へは既定ロケールのURLで送る
