@@ -1,0 +1,988 @@
+@charset "UTF-8";
+
+.hero {
+  --ink: #141722;
+  --lime: #caff00;
+  --purple: #8434ff;
+  --white: #f8f8fa;
+  color-scheme: dark;
+  font-family: Arial, "Noto Sans JP", sans-serif
+}
+
+.hero,
+.hero * {
+  box-sizing: border-box
+}
+
+
+:where(.hero) button,
+:where(.hero) a {
+  -webkit-tap-highlight-color: transparent
+}
+
+:where(.hero) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer
+}
+
+:where(.hero) a {
+  color: inherit;
+  text-decoration: none
+}
+
+:where(.hero) button:focus-visible,
+:where(.hero) a:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 6px
+}
+
+:where(.hero) button {
+  transition: filter .2s, color .2s
+}
+
+:where(.hero) button:hover {
+  filter: brightness(1.15)
+}
+
+.hero {
+  width: 100%;
+  min-height: 56.3136vw;
+  position: relative;
+  overflow: hidden;
+  background: #dce3f0;
+  color: var(--ink);
+  isolation: isolate
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -3
+}
+
+.header {
+  position: absolute;
+  top: 1.8vw;
+  left: 2.8vw;
+  right: 1.9vw;
+  display: flex;
+  align-items: center;
+  gap: 5.8vw;
+  height: 3.2vw;
+  z-index: 5
+}
+
+.brand {
+  width: 15.2vw;
+  display: block;
+  flex: none;
+  text-align: center
+}
+
+.brand>span {
+  font-size: 1.78vw;
+  font-weight: 800;
+  letter-spacing: .21vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap
+}
+
+.brand small {
+  display: block;
+  font-size: .47vw;
+  letter-spacing: .57vw;
+  margin: .32vw 0 0 .4vw;
+  white-space: nowrap
+}
+
+.star {
+  display: inline-block;
+  background: currentColor;
+  clip-path: polygon(50% 0, 56% 40%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 40%);
+  width: 2.05vw;
+  height: 3.3vw;
+  margin: -1vw .15vw;
+  flex: none
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 3.15vw;
+  white-space: nowrap
+}
+
+.desktop-nav button,
+.desktop-nav a {
+  font-size: .8vw;
+  font-weight: 700;
+  padding: .7vw .15vw;
+  position: relative
+}
+
+.desktop-nav .active:after {
+  position: absolute;
+  content: "";
+  height: 2px;
+  background: var(--lime);
+  bottom: .1vw;
+  left: -.4vw;
+  right: -.4vw
+}
+
+.utilities {
+  margin-left: auto;
+  display: flex;
+  gap: 2.1vw;
+  align-items: center;
+  color: var(--white)
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: .7vw;
+  font-size: .8vw;
+  font-weight: 600;
+  padding: 0
+}
+
+.globe {
+  font-size: 1.8vw;
+  font-weight: 400
+}
+
+.chevron {
+  width: .4vw;
+  height: .4vw;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+  transform: rotate(45deg);
+  margin-left: .2vw
+}
+
+.menu-toggle {
+  width: 2.2vw;
+  height: 1.5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0
+}
+
+.menu-toggle i {
+  height: 1px;
+  background: currentColor;
+  width: 100%
+}
+
+.intro {
+  position: absolute;
+  top: 8.25vw;
+  left: 3.35vw;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif
+}
+
+.intro h1 {
+  font-size: 2.38vw;
+  line-height: 1.45;
+  letter-spacing: .56vw;
+  font-weight: 500;
+  margin: 0
+}
+
+.intro p {
+  font-size: 1.16vw;
+  letter-spacing: .28vw;
+  margin: .8vw 0 0
+}
+
+.micro {
+  font-size: .46vw;
+  letter-spacing: .23vw;
+  line-height: 1.85;
+  font-weight: 600;
+  position: absolute
+}
+
+.micro span {
+  display: block;
+  width: 2.6vw;
+  height: 1px;
+  background: currentColor;
+  margin-top: .8vw
+}
+
+.left-micro {
+  left: 3.4vw;
+  top: 18.7vw
+}
+
+.right-micro {
+  right: 3.1vw;
+  top: 5.5vw;
+  color: white;
+  font-size: .49vw;
+  line-height: 2.35
+}
+
+.right-micro span {
+  margin-top: 1.2vw;
+  width: 2.9vw
+}
+
+.main-logo {
+  position: absolute;
+  left: 13.05vw;
+  top: 21.45vw;
+  width: 39.8vw;
+  text-align: center
+}
+
+.main-logo>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  font-size: 5.4vw;
+  letter-spacing: .3vw;
+  font-weight: 700;
+  line-height: 1.2
+}
+
+.main-logo .star {
+  width: 5.6vw;
+  height: 8.6vw;
+  margin: -1vw .7vw
+}
+
+.subtitle {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.36vw;
+  letter-spacing: .39vw;
+  white-space: nowrap;
+  margin: .65vw 0 0 3.2vw
+}
+
+.purple-wedge {
+  position: absolute;
+  left: 0;
+  top: 25.1vw;
+  width: 6.3vw;
+  height: 7.1vw;
+  background: var(--purple);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  z-index: -1
+}
+
+.update-backdrop {
+  position: absolute;
+  inset: 32.05vw 0 0;
+  background: linear-gradient(125deg, #161923, #191c25 70%, #171b24);
+  clip-path: polygon(0 0, 35.2% 0, 63.2% 100%, 0 100%);
+  z-index: -1
+}
+
+.panel-shadow {
+  position: absolute;
+  inset: 33.35vw 0 0;
+  background: #151822c9;
+  clip-path: polygon(0 0, 41.9% 0, 65.5% 100%, 0 100%);
+  z-index: -2
+}
+
+.update {
+  position: absolute;
+  left: 5.1vw;
+  top: 33.7vw;
+  color: var(--white)
+}
+
+.update:before {
+  content: "";
+  position: absolute;
+  left: -2.8vw;
+  top: -.15vw;
+  width: 1.9vw;
+  height: 3.2vw;
+  background: var(--purple);
+  clip-path: polygon(0 0, 28% 0, 100% 75%, 100% 100%)
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--lime);
+  letter-spacing: .23em;
+  font-size: 1vw
+}
+
+.update h2 {
+  margin: .12vw 0 0;
+  font-size: 4.25vw;
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -.14vw;
+  white-space: nowrap
+}
+
+.update h2 strong {
+  color: var(--lime);
+  font-size: 5.65vw;
+  letter-spacing: -.25vw;
+  font-weight: 700
+}
+
+.update h2>span {
+  font-size: 2.38vw;
+  letter-spacing: .05vw;
+  margin-left: .45vw
+}
+
+.update-copy {
+  font-family: "Yu Mincho", serif;
+  font-size: 1.2vw;
+  letter-spacing: .3vw;
+  margin: .1vw 0 0
+}
+
+.buy-button {
+  position: absolute;
+  left: 2.75vw;
+  top: 42.08vw;
+  width: 22vw;
+  height: 4.6vw;
+  background: var(--lime);
+  color: #0a1100;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5vw;
+  padding-left: 2.4vw
+}
+
+.buy-button>span:first-child {
+  font-size: 1.45vw;
+  font-weight: 700;
+  letter-spacing: .3vw
+}
+
+.buy-button small {
+  display: block;
+  font-size: .61vw;
+  letter-spacing: .15vw;
+  margin-top: .25vw
+}
+
+.arrow {
+  font-size: 2vw;
+  font-weight: 300
+}
+
+.buy-button:hover {
+  background: #e2ff6d
+}
+
+.trailer {
+  position: absolute;
+  left: 26.1vw;
+  top: 40.4vw;
+  width: 22.5vw;
+  height: 6.45vw;
+  border: 1px solid #e1e4ff;
+  background: linear-gradient(#171b2840, #171b2860), url('/eclipse/hero/hero-background.png') 48% 65%/cover;
+  color: white;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 1.15vw;
+  padding: 1.55vw
+}
+
+.trailer>span:last-child {
+  font-size: .8vw;
+  letter-spacing: .2vw
+}
+
+.trailer small {
+  display: block;
+  font-size: .59vw;
+  letter-spacing: .1vw;
+  margin-top: .3vw
+}
+
+.play {
+  display: block;
+  border: 1px solid white;
+  border-radius: 50%;
+  width: 3.05vw;
+  height: 3.05vw;
+  flex: none;
+  position: relative
+}
+
+.play:after {
+  content: "";
+  position: absolute;
+  left: 1.03vw;
+  top: .65vw;
+  border-left: 1.2vw solid white;
+  border-top: .8vw solid transparent;
+  border-bottom: .8vw solid transparent
+}
+
+.platforms {
+  position: absolute;
+  left: 2.7vw;
+  top: 48.3vw;
+  width: 43.4vw;
+  height: 3.3vw;
+  background-image: url('/eclipse/hero/reference.png');
+  background-size: 100vw auto;
+  background-position: -2.7vw -48.3vw
+}
+
+.news {
+  position: absolute;
+  left: 67.55vw;
+  right: 2.5vw;
+  top: 43.25vw;
+  min-height: 8.95vw;
+  color: white;
+  border-left: 1px solid #8a8b92;
+  padding-left: 1.5vw
+}
+
+.news-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.1vw
+}
+
+.news-heading h2 {
+  font-size: .9vw;
+  letter-spacing: .15vw;
+  font-weight: 400;
+  margin: 0
+}
+
+.news-heading>span {
+  height: 1px;
+  width: 3vw;
+  background: #d7d8e0
+}
+
+.news-heading a {
+  margin-left: auto;
+  font-size: .85vw;
+  letter-spacing: .1vw;
+  padding: 0
+}
+
+.news-heading a span {
+  font-size: 1.4vw;
+  margin-left: .5vw
+}
+
+.news ul {
+  margin: .4vw 0 0 4vw;
+  padding: .9vw 0 0;
+  list-style: none;
+  border-top: 1px solid #8a8b92
+}
+
+.news li {
+  margin: 0 0 .8vw -3.4vw
+}
+
+.news li a {
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+  font-size: .73vw;
+  text-align: left;
+  padding: 0;
+  white-space: nowrap;
+  letter-spacing: .02vw
+}
+
+.news time {
+  font-family: Arial, sans-serif;
+  letter-spacing: 0;
+  flex: none
+}
+
+.news b {
+  background: var(--lime);
+  color: #161923;
+  font-size: .6vw;
+  padding: .2vw .45vw;
+  font-weight: 500;
+  margin-left: -1.2vw
+}
+
+.slide-count {
+  position: absolute;
+  left: 2.95vw;
+  bottom: 2.2vw;
+  color: white;
+  display: flex;
+  gap: 1vw;
+  align-items: center;
+  font-size: .65vw;
+  letter-spacing: .2vw
+}
+
+.slide-count span {
+  width: 5.6vw;
+  height: 1px;
+  background: #a1a3a8
+}
+
+.corner-mark {
+  position: absolute;
+  right: 2vw;
+  bottom: .5vw;
+  width: 10vw;
+  height: 3.6vw;
+  border-top: 1px solid #92949c;
+  border-right: 1px solid var(--lime);
+  transform: skew(-34deg);
+  background: #15182270
+}
+
+.corner-mark small {
+  display: block;
+  transform: skew(34deg);
+  font-size: .43vw;
+  text-align: center;
+  line-height: 1.8;
+  letter-spacing: .14vw;
+  color: white;
+  margin: .65vw 0 0
+}
+
+.corner-mark i {
+  position: absolute;
+  width: 1.65vw;
+  height: 1.5vw;
+  right: .5vw;
+  top: -1.5vw;
+  background: var(--lime);
+  box-shadow: -1.8vw .5vw 0 -.3vw #7033be
+}
+
+.menu {
+  position: absolute;
+  right: 1.8vw;
+  top: 6vw;
+  z-index: 10;
+  width: 270px;
+  background: #131722f5;
+  color: white;
+  padding: 30px;
+  border-top: 2px solid var(--lime)
+}
+
+.menu:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px
+}
+
+.menu button,
+.menu a {
+  text-align: left;
+  letter-spacing: .15em;
+  font-size: 14px
+}
+
+.menu button:hover {
+  color: var(--lime)
+}
+
+@media(min-width:1900px) {
+  .hero {
+    min-height: max(100vh, 56.3136vw)
+  }
+
+
+}
+
+@media(max-width:760px) {
+  .hero {
+    min-height: 1080px;
+    height: auto
+  }
+
+  .scene {
+    height: 670px;
+
+  }
+
+  .scene:after {
+    content: "";
+    position: absolute;
+    inset: 430px 0 0;
+    background: linear-gradient(transparent, #171b25)
+  }
+
+  .header {
+    top: 24px;
+    left: 22px;
+    right: 22px;
+    height: 36px
+  }
+
+  .brand {
+    width: 170px
+  }
+
+  .brand>span {
+    font-size: 20px;
+    letter-spacing: 2px
+  }
+
+  .brand .star {
+    width: 24px;
+    height: 38px;
+    margin: -10px 1px
+  }
+
+  .brand small {
+    font-size: 6px;
+    letter-spacing: 5.5px;
+    margin-top: 4px
+  }
+
+  .desktop-nav {
+    display: none
+  }
+
+  .utilities {
+    gap: 20px
+  }
+
+  .language {
+    font-size: 12px;
+    gap: 8px
+  }
+
+  .globe {
+    font-size: 23px
+  }
+
+  .chevron {
+    width: 5px;
+    height: 5px
+  }
+
+  .menu-toggle {
+    width: 26px;
+    height: 18px
+  }
+
+  .intro {
+    left: 24px;
+    top: 108px;
+    max-width: 95%
+  }
+
+  .intro h1 {
+    font-size: 25px;
+    letter-spacing: 4px;
+    line-height: 1.55
+  }
+
+  .intro p {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 12px
+  }
+
+  .left-micro {
+    top: 235px;
+    left: 25px;
+    font-size: 6px;
+    letter-spacing: 2px
+  }
+
+  .micro span {
+    width: 30px;
+    margin-top: 10px
+  }
+
+  .right-micro {
+    display: none
+  }
+
+  .main-logo {
+    left: 24px;
+    top: 340px;
+    width: calc(100% - 48px);
+    color: #111621;
+    text-shadow: 0 1px 15px white
+  }
+
+  .main-logo>div {
+    font-size: 11vw;
+    letter-spacing: 0
+  }
+
+  .main-logo .star {
+    width: 12vw;
+    height: 18vw;
+    margin: -12px 3px
+  }
+
+  .subtitle {
+    font-size: 2.7vw;
+    letter-spacing: .6vw;
+    margin: 10px 0 0
+  }
+
+  .purple-wedge {
+    top: 463px;
+    width: 42px;
+    height: 60px
+  }
+
+  .update-backdrop {
+    inset: 500px 0 0;
+    clip-path: polygon(0 0, 75% 0, 100% 85px, 100% 100%, 0 100%);
+    background: #171b25
+  }
+
+  .panel-shadow {
+    inset: 514px 0 0;
+    clip-path: polygon(0 0, 86% 0, 100% 60px, 100% 100%, 0 100%)
+  }
+
+  .update {
+    left: 35px;
+    top: 531px
+  }
+
+  .update:before {
+    left: -20px;
+    top: 0;
+    width: 15px;
+    height: 31px
+  }
+
+  .eyebrow {
+    font-size: 11px
+  }
+
+  .update h2 {
+    font-size: 37px;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-top: 4px
+  }
+
+  .update h2 strong {
+    font-size: 53px;
+    letter-spacing: -3px
+  }
+
+  .update h2>span {
+    font-size: 23px;
+    margin-left: 5px;
+    letter-spacing: 1px
+  }
+
+  .update-copy {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 3px
+  }
+
+  .buy-button {
+    left: 24px;
+    top: 662px;
+    width: calc(100% - 48px);
+    height: 64px;
+    gap: 40px;
+    padding-left: 25px
+  }
+
+  .buy-button>span:first-child {
+    font-size: 23px;
+    letter-spacing: 5px
+  }
+
+  .buy-button small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 4px
+  }
+
+  .arrow {
+    font-size: 32px
+  }
+
+  .trailer {
+    left: 24px;
+    top: 746px;
+    width: calc(100% - 48px);
+    height: 84px;
+    gap: 20px;
+    padding: 18px
+  }
+
+  .trailer>span:last-child {
+    font-size: 12px;
+    letter-spacing: 3px
+  }
+
+  .trailer small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 6px
+  }
+
+  .play {
+    width: 44px;
+    height: 44px
+  }
+
+  .play:after {
+    left: 16px;
+    top: 11px;
+    border-left-width: 16px;
+    border-top-width: 10px;
+    border-bottom-width: 10px
+  }
+
+  .platforms {
+    left: 24px;
+    top: 851px;
+    width: calc(100% - 48px);
+    height: 24px;
+    background-size: calc((100vw - 48px)*2.304) auto;
+    background-position: calc((100vw - 48px)*-.0622) calc((100vw - 48px)*-1.1129)
+  }
+
+  .news {
+    left: 24px;
+    right: 24px;
+    top: 903px;
+    border-left: 0;
+    border-top: 1px solid #505361;
+    padding: 20px 0 0;
+    min-height: 0
+  }
+
+  .news-heading {
+    gap: 14px
+  }
+
+  .news-heading h2 {
+    font-size: 13px;
+    letter-spacing: 3px
+  }
+
+  .news-heading>span {
+    width: 35px
+  }
+
+  .news-heading a {
+    font-size: 11px;
+    letter-spacing: 2px
+  }
+
+  .news-heading a span {
+    font-size: 20px;
+    margin-left: 10px
+  }
+
+  .news ul {
+    margin: 10px 0 0;
+    padding: 12px 0 0
+  }
+
+  .news li {
+    margin: 0 0 13px
+  }
+
+  .news li a {
+    font-size: 10px;
+    gap: 12px;
+    letter-spacing: 0;
+    white-space: normal
+  }
+
+  .news b {
+    font-size: 8px;
+    padding: 2px 4px;
+    margin-left: 0
+  }
+
+  .slide-count,
+  .corner-mark {
+    display: none
+  }
+
+  .menu {
+    top: 78px;
+    right: 20px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .hero * {
+    transition: none !important
+  }
+}
+
+@media(min-width:761px) {
+  .scene:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #ffffffee 0%, #ffffffbb 22%, transparent 53%)
+  }
+
+  .hero:after {
+    content: "";
+    position: absolute;
+    right: 20.35vw;
+    top: 0;
+    width: 4.9vw;
+    height: 7.5vw;
+    background: var(--lime);
+    clip-path: polygon(0 0, 54% 0, 100% 45%, 100% 100%);
+    z-index: -1
+  }
+}
+
+/* Keep the sample's typography independent of Tailwind's preflight. */
+.hero { line-height: normal; }
+:where(.hero) button { padding: 2px 6px; }
+.hero .menu-toggle, .hero .language { padding: 0; }
+.hero small { font-size: smaller; }
+.hero .brand small { font-size: .47vw; }
+.hero .buy-button small { font-size: .61vw; }
+.hero .trailer small { font-size: .59vw; }
+.hero .corner-mark small { font-size: .43vw; }
+.sceneImage { object-fit: cover; object-position: center; }
+.menu a:hover { color: var(--lime); }
+:where(.hero) a { transition: filter .2s, color .2s; }
+:where(.hero) a:hover { filter: brightness(1.15); }
+@media(max-width:760px) {
+  .sceneImage { object-position: 61% top; }
+  .hero .brand small { font-size: 6px; }
+  .hero .buy-button small { font-size: 10px; }
+  .hero .trailer small { font-size: 9px; }
+}
+
+.menuLanguages { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid #555a69; padding-top: 20px; }
+.menuLanguages a { font-size: 12px; letter-spacing: 0; }

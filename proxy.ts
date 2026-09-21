@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, localeMeta, locales } from "@/lib/i18n/config";
 
-// ロケールの付いていない /game/... へのアクセスを /ja/game/... などへ寄せる。
+// ロケールの付いていない /eclipse/... へのアクセスを /ja/eclipse/... などへ寄せる。
 // ポートフォリオ入口(/)は日本語のみなので対象外
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -50,5 +50,6 @@ function pickLocale(acceptLanguage: string | null) {
 }
 
 export const config = {
-  matcher: ["/game", "/game/:path*"],
+  // public/eclipse 配下の画像などはロケールのリダイレクト対象外。
+  matcher: ["/eclipse", "/eclipse/((?!.*\\.).*)"],
 };

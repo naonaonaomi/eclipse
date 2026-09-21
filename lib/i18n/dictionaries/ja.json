@@ -18,20 +18,53 @@
   },
   "hero": {
     "series": "ECLIPSE SERIES",
-    "subtitle": "―― 蝕まれし世界の果てに",
+    "subtitle": "GHOST AWAKENING",
     "updateBadge": "最新アップデート Version {version} 配信中",
     "buyNow": "BUY NOW",
-    "watchPv": "最新PVを見る"
+    "watchPv": "最新PVを見る",
+    "taglineFirst": "境界は、",
+    "taglineSecond": "まだ終わっていない。",
+    "taglineDescription": "人か、機械か。それとも、Ghostか。",
+    "available": "配信中",
+    "updateCopy": "新たな真実が、動き出す。",
+    "buyCaption": "今すぐ購入する",
+    "newsUpdate": "Ver.1.2 アップデート配信のお知らせ",
+    "newsDlc": "DLC「BORDERLESS」配信決定",
+    "newsMaintenance": "メンテナンス実施のお知らせ"
   },
   "sections": {
-    "dlc": { "title": "DLC", "caption": "追加コンテンツ" },
-    "news": { "title": "NEWS", "caption": "お知らせ" },
-    "system": { "title": "SYSTEM", "caption": "ゲームシステム" },
-    "movie": { "title": "MOVIE", "caption": "ムービー・ギャラリー" },
-    "story": { "title": "STORY", "caption": "ストーリー" },
-    "characters": { "title": "CHARACTERS", "caption": "キャラクター" },
-    "products": { "title": "PRODUCTS", "caption": "商品情報" },
-    "support": { "title": "SUPPORT", "caption": "サポート" }
+    "dlc": {
+      "title": "DLC",
+      "caption": "追加コンテンツ"
+    },
+    "news": {
+      "title": "NEWS",
+      "caption": "お知らせ"
+    },
+    "system": {
+      "title": "SYSTEM",
+      "caption": "ゲームシステム"
+    },
+    "movie": {
+      "title": "MOVIE",
+      "caption": "ムービー・ギャラリー"
+    },
+    "story": {
+      "title": "STORY",
+      "caption": "ストーリー"
+    },
+    "characters": {
+      "title": "CHARACTERS",
+      "caption": "キャラクター"
+    },
+    "products": {
+      "title": "PRODUCTS",
+      "caption": "商品情報"
+    },
+    "support": {
+      "title": "SUPPORT",
+      "caption": "サポート"
+    }
   },
   "news": {
     "categories": {

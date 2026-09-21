@@ -27,7 +27,7 @@
 //
 // 【言語の増やし方】
 //   1. 上の表の base がまだ無ければ baseLocales に足し、
-//      lib/i18n/dictionaries/<base>.json と lib/game/content/<base>.ts を作る
+//      lib/i18n/dictionaries/<base>.json と lib/eclipse/content/<base>.ts を作る
 //   2. locales に URL 用のロケールを足す
 //   3. localeMeta に上の表の行をそのまま書く
 //   base を共有するロケール（en-GB など）は訳文を全文コピーせず、
@@ -37,7 +37,7 @@
 //   （ms-/me-/ps-/pe-/text-start）で組んであるので自動で反転するが、
 //   実機での目視確認はまだ一度もしていない。
 
-// URL に出るロケール。/ja/game, /en-US/game のように使う
+// URL に出るロケール。/ja/eclipse, /en-US/eclipse のように使う
 export const locales = ["ja", "en-US"] as const;
 export type Locale = (typeof locales)[number];
 

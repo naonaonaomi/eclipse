@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
-import GameHeader from "@/components/game/Header";
-import GameFooter from "@/components/game/Footer";
-import { buildNavGroups } from "@/lib/game/navigation";
-import { gameSite } from "@/lib/game/site";
+import GameHeader from "@/components/eclipse/Header";
+import GameFooter from "@/components/eclipse/Footer";
+import { buildNavGroups } from "@/lib/eclipse/navigation";
+import { gameSite } from "@/lib/eclipse/site";
 import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import "../../globals.css";

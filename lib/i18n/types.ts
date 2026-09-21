@@ -26,6 +26,15 @@ export type Dictionary = {
     updateBadge: string;
     buyNow: string;
     watchPv: string;
+    taglineFirst: string;
+    taglineSecond: string;
+    taglineDescription: string;
+    available: string;
+    updateCopy: string;
+    buyCaption: string;
+    newsUpdate: string;
+    newsDlc: string;
+    newsMaintenance: string;
   };
   sections: {
     dlc: SectionLabel;

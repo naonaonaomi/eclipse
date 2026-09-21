@@ -18,20 +18,53 @@
   },
   "hero": {
     "series": "ECLIPSE SERIES",
-    "subtitle": "―― At the End of a Devoured World",
+    "subtitle": "GHOST AWAKENING",
     "updateBadge": "Version {version} now available",
     "buyNow": "BUY NOW",
-    "watchPv": "Watch the latest trailer"
+    "watchPv": "Watch the latest trailer",
+    "taglineFirst": "The boundary",
+    "taglineSecond": "is not the end.",
+    "taglineDescription": "Human, machine, or Ghost?",
+    "available": "OUT NOW",
+    "updateCopy": "A new truth awakens.",
+    "buyCaption": "Get the game",
+    "newsUpdate": "Ver.1.2 update now available",
+    "newsDlc": "BORDERLESS DLC announced",
+    "newsMaintenance": "Scheduled maintenance notice"
   },
   "sections": {
-    "dlc": { "title": "DLC", "caption": "Additional content" },
-    "news": { "title": "NEWS", "caption": "Latest updates" },
-    "system": { "title": "SYSTEM", "caption": "Game systems" },
-    "movie": { "title": "MOVIE", "caption": "Trailers & gallery" },
-    "story": { "title": "STORY", "caption": "The story so far" },
-    "characters": { "title": "CHARACTERS", "caption": "Meet the cast" },
-    "products": { "title": "PRODUCTS", "caption": "Editions" },
-    "support": { "title": "SUPPORT", "caption": "Help & specs" }
+    "dlc": {
+      "title": "DLC",
+      "caption": "Additional content"
+    },
+    "news": {
+      "title": "NEWS",
+      "caption": "Latest updates"
+    },
+    "system": {
+      "title": "SYSTEM",
+      "caption": "Game systems"
+    },
+    "movie": {
+      "title": "MOVIE",
+      "caption": "Trailers & gallery"
+    },
+    "story": {
+      "title": "STORY",
+      "caption": "The story so far"
+    },
+    "characters": {
+      "title": "CHARACTERS",
+      "caption": "Meet the cast"
+    },
+    "products": {
+      "title": "PRODUCTS",
+      "caption": "Editions"
+    },
+    "support": {
+      "title": "SUPPORT",
+      "caption": "Help & specs"
+    }
   },
   "news": {
     "categories": {

@@ -1,50 +1,43 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   ECLIPSE カラーパレット（docs/ブリーフ.md「デザインコンセプト」）
-   Primary : Sky Blue    未来への希望
-   Secondary: White      Ghostの純粋さ
-   Accent  : Cyan        デジタル表現
-   Dark    : Deep Navy   SF感を支える色
-   Gray    : Metal Gray  義体・機械
-
-   Deep Navy → Metal Gray → White は地続きなので、青みを帯びた
-   ニュートラル1本（ink-50 〜 ink-950）にまとめている。
-   ink-950 が Deep Navy、ink-400〜600 が Metal Gray、ink-50 が White。
-   ------------------------------------------------------------------ */
+/* White and lime main palette with purple accents. */
 @theme {
-  /* Primary: Sky Blue */
-  --color-primary-200: #bfe0ff;
-  --color-primary-300: #8ecbff;
-  --color-primary-400: #57adff;
-  --color-primary-500: #2b90f0;
-  --color-primary-600: #1a6fc4;
-  --color-primary-700: #12558f;
+  --color-white: #ffffff;
+  --color-black: #252736;
 
-  /* Accent: Cyan */
-  --color-accent-200: #c2f8ff;
-  --color-accent-300: #8df4ff;
-  --color-accent-400: #3fe0f5;
-  --color-accent-500: #16bcd4;
-  --color-accent-600: #0b8ba1;
+  /* Main color: Lime */
+  --color-primary-200: #eeffc2;
+  --color-primary-300: #ddff85;
+  --color-primary-400: #c6ff33;
+  --color-primary-500: #c6ff33;
+  --color-primary-600: #b6e936;
+  --color-primary-700: #252736;
 
-  /* White(Ghost) → Metal Gray → Deep Navy */
-  --color-ink-50: #f4f9ff;
-  --color-ink-100: #e5eefa;
-  --color-ink-200: #c9daed;
-  --color-ink-300: #a6bdd7;
-  --color-ink-400: #7d96b5;
-  --color-ink-500: #5c7690;
-  --color-ink-600: #45596f;
-  --color-ink-700: #2f4157;
-  --color-ink-800: #1c2b40;
-  --color-ink-900: #101d2f;
-  --color-ink-950: #060e1c;
+  /* Accent: Purple */
+  --color-accent-200: #f0e8fd;
+  --color-accent-300: #dfcefb;
+  --color-accent-400: #7f3cee;
+  --color-accent-500: #7f3cee;
+  --color-accent-600: #7f3cee;
+
+  /* White to specified black */
+  --color-ink-50: #ffffff;
+  --color-ink-100: #f6f6f7;
+  --color-ink-200: #e0e1e3;
+  --color-ink-300: #c9c9cd;
+  --color-ink-400: #92939a;
+  --color-ink-500: #666873;
+  --color-ink-600: #51525e;
+  --color-ink-700: #3b3d4a;
+  --color-ink-800: #252736;
+  --color-ink-900: #252736;
+  --color-ink-950: #252736;
 }
 
 :root {
-  --background: #f4f9ff;
-  --foreground: #101d2f;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #252736;
 }
 
 @theme inline {
@@ -54,15 +47,18 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #060e1c;
-    --foreground: #e5eefa;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--color-primary-500);
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 4px;
 }
