@@ -1,9 +1,9 @@
 // ゲームサイトの翻訳対象コンテンツの型。
-// slug や公開日といった言語非依存の情報は lib/eclipse/*.ts 側が持ち、
+// slug や公開日といった言語非依存の情報は lib/eclipse/<機能>/data.ts 側が持ち、
 // ここには「訳す必要がある文字列」だけを置く。
 //
-// Record のキーは lib/eclipse/*.ts の slug / id と対応する。
-// 訳し漏れがあれば型エラーになる。
+// Record のキーは lib/eclipse/<機能>/data.ts の slug / id と対応させる。
+// 各項目の必須フィールドは型で検査するが、slug / id の過不足は別途確認する。
 
 export type GameContent = {
   news: Record<string, NewsContent>;

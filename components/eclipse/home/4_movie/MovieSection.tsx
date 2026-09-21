@@ -1,7 +1,7 @@
 import MovieCard from "@/components/eclipse/movie/MovieCard";
 import SectionHeading from "@/components/eclipse/SectionHeading";
 import type { GameContent } from "@/lib/eclipse/content/types";
-import { getMovies } from "@/lib/eclipse/movies";
+import { getMovies } from "@/lib/eclipse/movie/data";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routing";
 import type { Dictionary } from "@/lib/i18n/types";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { NewsContent } from "@/lib/eclipse/content/types";
-import type { NewsEntry } from "@/lib/eclipse/news";
+import type { NewsEntry } from "@/lib/eclipse/news/data";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routing";
 

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CharacterCard from "@/components/eclipse/characters/CharacterCard";
 import PageHeading from "@/components/eclipse/PageHeading";
-import { getCharacters } from "@/lib/eclipse/characters";
+import { getCharacters } from "@/lib/eclipse/characters/data";
 import { getGameContent } from "@/lib/eclipse/content";
-import { gameSite } from "@/lib/eclipse/site";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 

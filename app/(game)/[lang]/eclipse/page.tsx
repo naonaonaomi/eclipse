@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getGameContent } from "@/lib/eclipse/content";
-import { gameSite } from "@/lib/eclipse/site";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import CharactersSection from "@/components/eclipse/home/6_characters/CharactersSection";

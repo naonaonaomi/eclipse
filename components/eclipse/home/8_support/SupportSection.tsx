@@ -1,6 +1,6 @@
 import SectionHeading from "@/components/eclipse/SectionHeading";
 import type { GameContent } from "@/lib/eclipse/content/types";
-import { faqIds, seriesEntries, specs } from "@/lib/eclipse/support";
+import { faqIds, seriesEntries, specs } from "@/lib/eclipse/support/data";
 import type { Dictionary } from "@/lib/i18n/types";
 
 // SUPPORT：FAQ・動作環境・過去シリーズへのリンク（more先のページは持たない）

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { NavLink } from "@/lib/eclipse/navigation";
-import { gameSite } from "@/lib/eclipse/site";
+import type { NavLink } from "@/lib/eclipse/shared/navigation";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 
 // ヘッダーB：架空ゲーム世界（公式サイト＆DLC LPで共有）

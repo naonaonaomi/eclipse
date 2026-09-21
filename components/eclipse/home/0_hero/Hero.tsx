@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { gameSite } from "@/lib/eclipse/site";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routing";
 import type { Dictionary } from "@/lib/i18n/types";

@@ -1,5 +1,5 @@
 import type { MovieContent } from "@/lib/eclipse/content/types";
-import type { MovieEntry } from "@/lib/eclipse/movies";
+import type { MovieEntry } from "@/lib/eclipse/movie/data";
 
 // トップのMOVIEセクションと /eclipse/movie のギャラリーで共用
 type Props = {

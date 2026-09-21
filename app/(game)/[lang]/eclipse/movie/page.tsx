@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import MovieCard from "@/components/eclipse/movie/MovieCard";
 import PageHeading from "@/components/eclipse/PageHeading";
 import { getGameContent } from "@/lib/eclipse/content";
-import { getMovies } from "@/lib/eclipse/movies";
-import { gameSite } from "@/lib/eclipse/site";
+import { getMovies } from "@/lib/eclipse/movie/data";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 

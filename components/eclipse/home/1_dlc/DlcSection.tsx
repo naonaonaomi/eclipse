@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SectionHeading from "@/components/eclipse/SectionHeading";
 import type { GameContent } from "@/lib/eclipse/content/types";
-import { getLatestDlc } from "@/lib/eclipse/dlc";
+import { getLatestDlc } from "@/lib/eclipse/dlc/data";
 import type { Locale } from "@/lib/i18n/config";
 import { interpolate } from "@/lib/i18n/dictionaries";
 import { localePath } from "@/lib/i18n/routing";
@@ -31,7 +31,7 @@ export default function DlcSection({ locale, dict, content }: Props) {
         href={localePath(locale, `/eclipse/dlc/${entry.slug}`)}
         className="group mt-10 grid gap-8 border border-ink-200 transition-colors hover:border-primary-400 md:grid-cols-2"
       >
-        {/* KVプレースホルダ（public/game/dlc/ の画像に差し替え） */}
+        {/* KVプレースホルダ（public/eclipse/dlc/ の画像に差し替え） */}
         <div className="flex aspect-video items-center justify-center bg-ink-100 text-sm text-ink-500">
           DLC KEY VISUAL
         </div>

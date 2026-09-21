@@ -1,7 +1,7 @@
 import NewsCard from "@/components/eclipse/news/NewsCard";
 import SectionHeading from "@/components/eclipse/SectionHeading";
 import type { GameContent } from "@/lib/eclipse/content/types";
-import { getNewsList } from "@/lib/eclipse/news";
+import { getNewsList } from "@/lib/eclipse/news/data";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routing";
 import type { Dictionary } from "@/lib/i18n/types";

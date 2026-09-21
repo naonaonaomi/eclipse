@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageHeading from "@/components/eclipse/PageHeading";
 import { getGameContent } from "@/lib/eclipse/content";
-import { gameSite } from "@/lib/eclipse/site";
-import { getSystems } from "@/lib/eclipse/systems";
+import { gameSite } from "@/lib/eclipse/shared/site";
+import { getSystems } from "@/lib/eclipse/system/data";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 

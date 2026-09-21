@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import NewsCard from "@/components/eclipse/news/NewsCard";
 import PageHeading from "@/components/eclipse/PageHeading";
 import { getGameContent } from "@/lib/eclipse/content";
-import { getNewsList } from "@/lib/eclipse/news";
-import { gameSite } from "@/lib/eclipse/site";
+import { getNewsList } from "@/lib/eclipse/news/data";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 

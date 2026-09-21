@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { buildNavGroups } from "@/lib/eclipse/navigation";
-import { gameSite } from "@/lib/eclipse/site";
+import { buildNavGroups } from "@/lib/eclipse/shared/navigation";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
 

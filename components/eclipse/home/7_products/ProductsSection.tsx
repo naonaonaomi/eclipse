@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SectionHeading from "@/components/eclipse/SectionHeading";
 import type { GameContent } from "@/lib/eclipse/content/types";
-import { getProducts } from "@/lib/eclipse/products";
+import { getProducts } from "@/lib/eclipse/products/data";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routing";
 import type { Dictionary } from "@/lib/i18n/types";

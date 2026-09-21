@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCharacterEntry, getCharacterIds } from "@/lib/eclipse/characters";
+import { getCharacterEntry, getCharacterIds } from "@/lib/eclipse/characters/data";
 import { getGameContent } from "@/lib/eclipse/content";
-import { gameSite } from "@/lib/eclipse/site";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localePath } from "@/lib/i18n/routing";
@@ -51,7 +51,7 @@ export default async function CharacterPage(
   return (
     <div className="mx-auto max-w-5xl px-6 py-20">
       <div className="grid gap-12 md:grid-cols-2">
-        {/* 立ち絵プレースホルダ（public/game/characters/ の画像に差し替え） */}
+        {/* 立ち絵プレースホルダ（public/eclipse/characters/ の画像に差し替え） */}
         <div className="flex aspect-3/4 items-center justify-center bg-ink-100 text-sm text-ink-500">
           {entry.reading}
         </div>

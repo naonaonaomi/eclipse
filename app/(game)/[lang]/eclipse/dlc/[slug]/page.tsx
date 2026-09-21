@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGameContent } from "@/lib/eclipse/content";
-import { getDlcEntry, getDlcSlugs } from "@/lib/eclipse/dlc";
-import { gameSite } from "@/lib/eclipse/site";
+import { getDlcEntry, getDlcSlugs } from "@/lib/eclipse/dlc/data";
+import { gameSite } from "@/lib/eclipse/shared/site";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary, interpolate } from "@/lib/i18n/dictionaries";
 import { localePath } from "@/lib/i18n/routing";
@@ -90,7 +90,7 @@ export default async function DlcLandingPage(
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {dlc.features.map((feature) => (
             <article key={feature.title} className="border border-ink-200">
-              {/* スクショプレースホルダ（public/game/dlc/ の画像に差し替え） */}
+              {/* スクショプレースホルダ（public/eclipse/dlc/ の画像に差し替え） */}
               <div className="flex aspect-video items-center justify-center bg-ink-100 text-sm text-ink-500">
                 SCREENSHOT
               </div>

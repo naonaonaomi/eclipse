@@ -1,6 +1,6 @@
 import CharacterCard from "@/components/eclipse/characters/CharacterCard";
 import SectionHeading from "@/components/eclipse/SectionHeading";
-import { getCharacters } from "@/lib/eclipse/characters";
+import { getCharacters } from "@/lib/eclipse/characters/data";
 import type { GameContent } from "@/lib/eclipse/content/types";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routing";
