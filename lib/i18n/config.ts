@@ -1,4 +1,4 @@
-// 多言語対応の設定。言語を追加するときに触るのは基本このファイルだけ。
+// 多言語対応の設定。言語を追加するときは、下の手順に従って設定・辞書・読み込み処理を更新する。
 //
 // 【対応予定の全16ロケール】※ 下の localeMeta にある2つが対応済み
 //   言語切替UIにはこの順で並べる想定。base が同じものは訳文ファイルを共有する。
@@ -27,11 +27,20 @@
 //
 // 【言語の増やし方】
 //   1. 上の表の base がまだ無ければ baseLocales に足し、
-//      lib/i18n/dictionaries/<base>.json と lib/eclipse/content/<base>.ts を作る
+//      lib/i18n/dictionaries/common/<base>.json と
+//      lib/i18n/dictionaries/eclipse/home/hero/<base>.json を作る。
+//      dictionaries.ts の bases に読み込み処理を追加する。
 //   2. locales に URL 用のロケールを足す
 //   3. localeMeta に上の表の行をそのまま書く
 //   base を共有するロケール（en-GB など）は訳文を全文コピーせず、
 //   違う部分だけ override で重ねる（lib/i18n/dictionaries.ts 参照）
+//   差分ファイルも各機能フォルダに <locale>.json として置く。
+//
+// 【辞書の分け方】
+//   共通文言は dictionaries/common/、専用文言は dictionaries/<サイト>/<機能>/ に置く。
+//   フォルダ名には表示順の番号を付けず、小さな部品ごとには分割しない。
+//   機能を追加したら dictionaries.ts の読み込み処理と types.ts の Dictionary 型も更新する。
+//   同じ機能の各言語ファイルは同じキー構成にする。
 //
 //   ar を入れるときは dir: "rtl" になる。レイアウトは論理プロパティ
 //   （ms-/me-/ps-/pe-/text-start）で組んであるので自動で反転するが、

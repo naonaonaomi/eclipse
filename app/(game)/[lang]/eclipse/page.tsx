@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getGameContent } from "@/lib/eclipse/content";
-import { gameSite } from "@/lib/eclipse/shared/site";
+import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import CharactersSection from "@/components/eclipse/home/6_characters/CharactersSection";
-import DlcSection from "@/components/eclipse/home/1_dlc/DlcSection";
 import Hero from "@/components/eclipse/home/0_hero/Hero";
-import MovieSection from "@/components/eclipse/home/4_movie/MovieSection";
-import NewsSection from "@/components/eclipse/home/2_news/NewsSection";
-import ProductsSection from "@/components/eclipse/home/7_products/ProductsSection";
-import StorySection from "@/components/eclipse/home/5_story/StorySection";
-import SupportSection from "@/components/eclipse/home/8_support/SupportSection";
-import SystemSection from "@/components/eclipse/home/3_system/SystemSection";
 
 export async function generateMetadata(
   props: PageProps<"/[lang]/eclipse">,
@@ -33,22 +24,11 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
 
   if (!isLocale(lang)) notFound();
 
-  const [dict, content] = await Promise.all([
-    getDictionary(lang),
-    getGameContent(lang),
-  ]);
+  const dict = await getDictionary(lang);
 
   return (
     <div className="bg-white">
       <Hero locale={lang} dict={dict} />
-      <DlcSection locale={lang} dict={dict} content={content} />
-      <NewsSection locale={lang} dict={dict} content={content} />
-      <SystemSection locale={lang} dict={dict} content={content} />
-      <MovieSection locale={lang} dict={dict} content={content} />
-      <StorySection locale={lang} dict={dict} content={content} />
-      <CharactersSection locale={lang} dict={dict} content={content} />
-      <ProductsSection locale={lang} dict={dict} content={content} />
-      <SupportSection dict={dict} content={content} />
     </div>
   );
 }

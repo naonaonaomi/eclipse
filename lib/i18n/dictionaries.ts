@@ -6,16 +6,30 @@ import type { Dictionary } from "./types";
 // 土台の訳文。戻り値を Dictionary に縛っているので、
 // JSON にキーが足りなければここで型エラーになる
 const bases: Record<BaseLocale, () => Promise<Dictionary>> = {
-  ja: () => import("./dictionaries/ja.json").then((m) => m.default),
-  en: () => import("./dictionaries/en.json").then((m) => m.default),
+  ja: async () => {
+    const [common, hero] = await Promise.all([
+      import("./dictionaries/common/ja.json").then((m) => m.default),
+      import("./dictionaries/eclipse/home/hero/ja.json").then((m) => m.default),
+    ]);
+    return { common, hero };
+  },
+  en: async () => {
+    const [common, hero] = await Promise.all([
+      import("./dictionaries/common/en.json").then((m) => m.default),
+      import("./dictionaries/eclipse/home/hero/en.json").then((m) => m.default),
+    ]);
+    return { common, hero };
+  },
 };
 
 // 土台との差分だけを持つロケール。en-GB を足すときはここに1行足して
-// dictionaries/en-GB.json に違う文言だけ書く
+// 各機能フォルダの en-GB.json に違う文言だけ書き、対応するキーにまとめる
 const overrides: Partial<
   Record<Locale, () => Promise<DeepPartial<Dictionary>>>
 > = {
-  // "en-GB": () => import("./dictionaries/en-GB.json").then((m) => m.default),
+  // "en-GB": async () => ({
+  //   common: await import("./dictionaries/common/en-GB.json").then((m) => m.default),
+  // }),
 };
 
 export async function getDictionary(locale: Locale): Promise<Dictionary> {

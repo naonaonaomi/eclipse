@@ -1,9 +1,11 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# コードの書き方
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+- JSX は要素の階層が分かるように改行・インデントする。
+- 属性が多いタグは、属性ごとに改行する。
+- 色は globals.css の white・black・lime・purple を使用する。
+- 同じ色を表す別名の変数を増やさない。
 
-# 多言語対応
+# ファイル構成・データ
 
-対応予定の全16ロケールの一覧と、言語を追加する手順は `lib/i18n/config.ts` の冒頭コメントにある。多言語まわりを触る前に必ず読むこと。ここには要約を書かず、config.ts を唯一の情報源とする。
+- ファイルの役割を分ける。`app` はページの組み立て、`components` は表示部品、`lib` はデータや共通処理を置く。
+- 表示データを重複管理しない。言語に依存しない共通定数は `lib/constants`、翻訳する文言は `lib/i18n/dictionaries` で管理し、各画面から参照する。
