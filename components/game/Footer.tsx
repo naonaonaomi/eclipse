@@ -14,12 +14,12 @@ export default function GameFooter({ locale, dict }: Props) {
   const navGroups = buildNavGroups(locale, dict);
 
   return (
-    <footer className="border-t border-zinc-800 bg-zinc-950 text-zinc-400">
+    <footer className="border-t border-primary-500/20 bg-ink-50 text-ink-600">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex flex-col gap-10 sm:flex-row sm:justify-between">
           <Link
             href={`/${locale}/game`}
-            className="text-lg font-bold tracking-[0.2em] text-zinc-100"
+            className="text-lg font-bold tracking-[0.2em] text-ink-900"
           >
             {gameSite.title}
           </Link>
@@ -31,7 +31,7 @@ export default function GameFooter({ locale, dict }: Props) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="transition-colors hover:text-zinc-100"
+                      className="transition-colors hover:text-primary-600"
                     >
                       {link.label}
                     </Link>
@@ -42,7 +42,7 @@ export default function GameFooter({ locale, dict }: Props) {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-zinc-800 pt-6 text-xs">
+        <div className="mt-14 border-t border-ink-200 pt-6 text-xs">
           <p>{gameSite.copyright}</p>
           <p className="mt-1">{dict.footer.disclaimer}</p>
         </div>

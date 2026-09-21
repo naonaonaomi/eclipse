@@ -29,23 +29,23 @@ export default function DlcSection({ locale, dict, content }: Props) {
 
       <Link
         href={localePath(locale, `/game/dlc/${entry.slug}`)}
-        className="group mt-10 grid gap-8 border border-zinc-800 transition-colors hover:border-zinc-600 md:grid-cols-2"
+        className="group mt-10 grid gap-8 border border-ink-200 transition-colors hover:border-primary-400 md:grid-cols-2"
       >
         {/* KVプレースホルダ（public/game/dlc/ の画像に差し替え） */}
-        <div className="flex aspect-video items-center justify-center bg-zinc-900 text-sm text-zinc-600">
+        <div className="flex aspect-video items-center justify-center bg-ink-100 text-sm text-ink-500">
           DLC KEY VISUAL
         </div>
 
         <div className="flex flex-col justify-center p-8">
-          <p className="text-xs tracking-[0.3em] text-zinc-500">
+          <p className="text-xs tracking-[0.3em] text-ink-500">
             {interpolate(dict.dlc.releasedOn, {
               date: entry.releaseDate.replace(/-/g, "."),
             })}
           </p>
-          <h3 className="mt-3 text-3xl font-bold text-zinc-100">{dlc.title}</h3>
-          <p className="mt-3 text-zinc-400">{dlc.catchphrase}</p>
-          <p className="mt-6 text-sm text-zinc-500">{dlc.summary}</p>
-          <span className="mt-8 text-sm text-zinc-300 transition-colors group-hover:text-white">
+          <h3 className="mt-3 text-3xl font-bold text-ink-900">{dlc.title}</h3>
+          <p className="mt-3 text-ink-600">{dlc.catchphrase}</p>
+          <p className="mt-6 text-sm text-ink-500">{dlc.summary}</p>
+          <span className="mt-8 text-sm text-ink-700 transition-colors group-hover:text-primary-600">
             {dict.dlc.viewLp}
           </span>
         </div>

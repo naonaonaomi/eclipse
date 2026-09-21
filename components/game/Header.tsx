@@ -61,11 +61,11 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
   };
 
   return (
-    <header className="sticky top-0 z-50 text-zinc-100">
+    <header className="sticky top-0 z-50 text-ink-900">
       {/* バー本体。backdrop-blur はこの内側だけに付ける。
           header 側に付けると fixed の基準がヘッダーの箱になり、
           オーバーレイが画面全体を覆えなくなる */}
-      <div className="relative z-50 bg-zinc-950/90 backdrop-blur">
+      <div className="relative z-50 bg-ink-50/90 backdrop-blur">
         {/* 言語パネルはこのコンテナの右端に合わせる。ボタン基準にすると
             狭い画面でパネルが画面外へはみ出す */}
         <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
@@ -82,7 +82,7 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
               onClick={() => toggle("language")}
               aria-expanded={languageOpen}
               aria-controls="language-menu"
-              className="flex items-center gap-2 border border-zinc-700 px-3 py-2 text-xs tracking-[0.2em] whitespace-nowrap text-zinc-300 transition-colors hover:border-zinc-400 hover:text-zinc-100"
+              className="flex items-center gap-2 border border-ink-300 px-3 py-2 text-xs tracking-[0.2em] whitespace-nowrap text-ink-700 transition-colors hover:border-primary-400 hover:text-primary-600"
             >
               <span className="sm:hidden">{localeMeta[locale].short}</span>
               <span className="hidden sm:inline">
@@ -124,9 +124,9 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
           <div
             id="language-menu"
             hidden={!languageOpen}
-            className="absolute end-6 top-full z-50 mt-3 w-[min(100%-3rem,26rem)] border border-zinc-800 bg-zinc-950 p-5"
+            className="absolute end-6 top-full z-50 mt-3 w-[min(100%-3rem,26rem)] border border-ink-200 bg-ink-50 p-5"
           >
-            <p className="text-xs tracking-[0.3em] text-zinc-500">
+            <p className="text-xs tracking-[0.3em] text-ink-500">
               {labels.language}
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
@@ -137,8 +137,8 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
                     lang={target}
                     onClick={() => setPanel(null)}
                     aria-current={target === locale ? "true" : undefined}
-                    className={`text-sm transition-colors hover:text-zinc-100 ${
-                      target === locale ? "text-zinc-100" : "text-zinc-500"
+                    className={`text-sm transition-colors hover:text-primary-600 ${
+                      target === locale ? "text-ink-900" : "text-ink-500"
                     }`}
                   >
                     {localeMeta[target].label}
@@ -166,7 +166,7 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
       <div
         id="game-menu"
         hidden={!menuOpen}
-        className="fixed inset-0 z-40 bg-zinc-950 pt-24"
+        className="fixed inset-0 z-40 bg-ink-50 pt-24"
       >
         {/* リンクを踏んだら閉じる。個々のLinkではなく親で受ける */}
         <nav
@@ -175,7 +175,7 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
         >
           <Link
             href={`/${locale}/game`}
-            className="text-2xl font-bold tracking-[0.2em] text-zinc-100"
+            className="text-2xl font-bold tracking-[0.2em] text-ink-900"
           >
             {labels.top}
           </Link>
@@ -186,7 +186,7 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-2xl font-bold tracking-[0.2em] text-zinc-300 transition-colors hover:text-zinc-100"
+                    className="text-2xl font-bold tracking-[0.2em] text-ink-700 transition-colors hover:text-ink-900"
                   >
                     {link.label}
                   </Link>
@@ -197,7 +197,7 @@ export default function GameHeader({ locale, navGroups, labels }: Props) {
 
           <Link
             href="/"
-            className="mt-auto text-sm text-zinc-500 transition-colors hover:text-zinc-300"
+            className="mt-auto text-sm text-ink-500 transition-colors hover:text-ink-700"
           >
             {labels.backToPortfolio}
           </Link>

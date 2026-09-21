@@ -39,7 +39,7 @@ export default async function GameSite(props: PageProps<"/[lang]/game">) {
   ]);
 
   return (
-    <div className="bg-zinc-950">
+    <div className="bg-ink-50">
       <Hero locale={lang} dict={dict} />
       <DlcSection locale={lang} dict={dict} content={content} />
       <NewsSection locale={lang} dict={dict} content={content} />

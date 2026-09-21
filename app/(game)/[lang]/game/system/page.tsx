@@ -46,7 +46,7 @@ export default async function SystemPage(
           >
             {/* スクショプレースホルダ。奇数番目は画像を逆側に置いて交互配置にする */}
             <div
-              className={`flex aspect-video items-center justify-center bg-zinc-900 text-sm text-zinc-600 ${
+              className={`flex aspect-video items-center justify-center bg-ink-100 text-sm text-ink-500 ${
                 index % 2 === 1 ? "md:order-2" : ""
               }`}
             >
@@ -54,13 +54,13 @@ export default async function SystemPage(
             </div>
 
             <div>
-              <p className="text-xs tracking-[0.3em] text-zinc-500">
+              <p className="text-xs tracking-[0.3em] text-ink-500">
                 {system.title}
               </p>
-              <h2 className="mt-3 text-3xl font-bold text-zinc-100">
+              <h2 className="mt-3 text-3xl font-bold text-ink-900">
                 {content.systems[system.id].heading}
               </h2>
-              <div className="mt-6 space-y-4 leading-loose text-zinc-400">
+              <div className="mt-6 space-y-4 leading-loose text-ink-600">
                 {content.systems[system.id].description.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}

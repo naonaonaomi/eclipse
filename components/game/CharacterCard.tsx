@@ -15,15 +15,15 @@ export default function CharacterCard({ locale, entry, content }: Props) {
   return (
     <Link
       href={localePath(locale, `/game/characters/${entry.id}`)}
-      className="group flex flex-col overflow-hidden border border-zinc-800 transition-colors hover:border-zinc-600"
+      className="group flex flex-col overflow-hidden border border-ink-200 transition-colors hover:border-primary-400"
     >
       {/* 立ち絵プレースホルダ（public/game/characters/ の画像に差し替え） */}
-      <div className="flex aspect-3/4 items-center justify-center bg-zinc-900 text-sm text-zinc-600">
+      <div className="flex aspect-3/4 items-center justify-center bg-ink-100 text-sm text-ink-500">
         {entry.reading}
       </div>
       <div className="p-4">
-        <p className="text-xs tracking-[0.2em] text-zinc-500">{content.role}</p>
-        <p className="mt-1 text-lg font-bold text-zinc-100">{content.name}</p>
+        <p className="text-xs tracking-[0.2em] text-accent-600">{content.role}</p>
+        <p className="mt-1 text-lg font-bold text-ink-900">{content.name}</p>
       </div>
     </Link>
   );

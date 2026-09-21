@@ -51,19 +51,19 @@ export default async function NewsPostPage(
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
       <div className="flex items-center gap-4">
-        <time dateTime={entry.publishedAt} className="text-sm text-zinc-500">
+        <time dateTime={entry.publishedAt} className="text-sm text-ink-500">
           {entry.publishedAt.replace(/-/g, ".")}
         </time>
-        <span className="border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
+        <span className="border border-ink-300 px-3 py-1 text-xs text-ink-600">
           {dict.news.categories[entry.category]}
         </span>
       </div>
 
-      <h1 className="mt-6 text-3xl font-bold leading-relaxed text-zinc-100">
+      <h1 className="mt-6 text-3xl font-bold leading-relaxed text-ink-900">
         {post.title}
       </h1>
 
-      <div className="mt-12 space-y-6 leading-loose text-zinc-400">
+      <div className="mt-12 space-y-6 leading-loose text-ink-600">
         {post.body.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
@@ -71,7 +71,7 @@ export default async function NewsPostPage(
 
       <Link
         href={localePath(lang, "/game/news")}
-        className="mt-16 inline-block border border-zinc-700 px-8 py-3 text-sm text-zinc-300 transition-colors hover:border-zinc-400"
+        className="mt-16 inline-block border border-ink-300 px-8 py-3 text-sm text-ink-700 transition-colors hover:border-primary-400"
       >
         {dict.news.backToList}
       </Link>

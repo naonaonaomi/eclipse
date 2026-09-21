@@ -17,7 +17,7 @@ export default function ProductsSection({ locale, dict, content }: Props) {
   const entries = getProducts();
 
   return (
-    <section className="bg-zinc-900">
+    <section className="bg-ink-100">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <SectionHeading
           title={dict.sections.products.title}
@@ -34,26 +34,26 @@ export default function ProductsSection({ locale, dict, content }: Props) {
               <article
                 key={entry.id}
                 className={`flex flex-col border p-8 ${
-                  entry.recommended ? "border-zinc-400" : "border-zinc-800"
+                  entry.recommended ? "border-primary-500" : "border-ink-200"
                 }`}
               >
                 {entry.recommended && (
-                  <span className="w-fit bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950">
+                  <span className="w-fit bg-accent-300 px-3 py-1 text-xs font-bold text-ink-950">
                     {dict.products.recommended}
                   </span>
                 )}
-                <h3 className="mt-4 text-xl font-bold text-zinc-100">
+                <h3 className="mt-4 text-xl font-bold text-ink-900">
                   {product.edition}
                 </h3>
-                <p className="mt-2 text-2xl font-bold text-zinc-100">
+                <p className="mt-2 text-2xl font-bold text-ink-900">
                   {product.price}
                 </p>
-                <p className="mt-4 text-sm text-zinc-500">{product.summary}</p>
+                <p className="mt-4 text-sm text-ink-500">{product.summary}</p>
 
-                <ul className="mt-6 space-y-2 text-sm text-zinc-400">
+                <ul className="mt-6 space-y-2 text-sm text-ink-600">
                   {product.contents.map((item) => (
                     <li key={item} className="flex gap-2">
-                      <span className="text-zinc-600">-</span>
+                      <span className="text-ink-500">-</span>
                       {item}
                     </li>
                   ))}
@@ -61,7 +61,7 @@ export default function ProductsSection({ locale, dict, content }: Props) {
 
                 <Link
                   href={localePath(locale, "/game/products")}
-                  className="mt-8 border border-zinc-600 py-3 text-center text-sm font-bold tracking-[0.2em] text-zinc-100 transition-colors hover:border-zinc-300"
+                  className="mt-8 border border-ink-400 py-3 text-center text-sm font-bold tracking-[0.2em] text-ink-900 transition-colors hover:border-primary-500"
                 >
                   {dict.products.viewDetails}
                 </Link>

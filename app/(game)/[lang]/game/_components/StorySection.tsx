@@ -15,7 +15,7 @@ export default function StorySection({ locale, dict, content }: Props) {
   const { story } = content;
 
   return (
-    <section className="relative overflow-hidden bg-zinc-900">
+    <section className="relative overflow-hidden bg-ink-100">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <SectionHeading
           title={dict.sections.story.title}
@@ -25,11 +25,11 @@ export default function StorySection({ locale, dict, content }: Props) {
         />
 
         <div className="mt-12 max-w-2xl">
-          <p className="text-2xl font-bold leading-relaxed tracking-wide text-zinc-100 sm:text-3xl">
+          <p className="text-2xl font-bold leading-relaxed tracking-wide text-ink-900 sm:text-3xl">
             {story.catchphrase}
           </p>
 
-          <div className="mt-8 space-y-4 leading-loose text-zinc-400">
+          <div className="mt-8 space-y-4 leading-loose text-ink-600">
             {story.intro.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}

@@ -12,16 +12,16 @@ export default function WorkThumbnail({ href, label, title, description }: Props
   return (
     <Link
       href={href}
-      className="group flex flex-1 flex-col overflow-hidden rounded-xl border border-zinc-200 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+      className="group flex flex-1 flex-col overflow-hidden rounded-xl border border-ink-200 transition-colors hover:border-primary-400/60 dark:border-ink-800 dark:hover:border-primary-400/60"
     >
       {/* サムネ画像プレースホルダ（後で画像に差し替え） */}
-      <div className="flex aspect-video items-center justify-center bg-zinc-100 text-zinc-400 dark:bg-zinc-900">
+      <div className="flex aspect-video items-center justify-center bg-ink-100 text-ink-400 dark:bg-ink-900">
         thumbnail
       </div>
       <div className="p-5">
-        <span className="text-xs text-zinc-500">{label}</span>
+        <span className="text-xs text-ink-500">{label}</span>
         <h2 className="mt-1 text-lg font-semibold">{title}</h2>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+        <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">{description}</p>
       </div>
     </Link>
   );

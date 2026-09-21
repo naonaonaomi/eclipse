@@ -26,16 +26,16 @@ export default function SystemSection({ locale, dict, content }: Props) {
 
       <div className="mt-10 grid gap-6 sm:grid-cols-3">
         {systems.map((system) => (
-          <article key={system.id} className="border border-zinc-800">
+          <article key={system.id} className="border border-ink-200">
             {/* スクショプレースホルダ（public/game/system/ の画像に差し替え） */}
-            <div className="flex aspect-video items-center justify-center bg-zinc-900 text-sm text-zinc-600">
+            <div className="flex aspect-video items-center justify-center bg-ink-100 text-sm text-ink-500">
               {system.title}
             </div>
             <div className="p-6">
-              <h3 className="text-xl font-bold text-zinc-100">
+              <h3 className="text-xl font-bold text-ink-900">
                 {content.systems[system.id].heading}
               </h3>
-              <p className="mt-3 text-sm text-zinc-400">
+              <p className="mt-3 text-sm text-ink-600">
                 {content.systems[system.id].description[0]}
               </p>
             </div>

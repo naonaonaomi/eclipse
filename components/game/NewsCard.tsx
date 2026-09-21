@@ -21,18 +21,18 @@ export default function NewsCard({
   return (
     <Link
       href={localePath(locale, `/game/news/${entry.slug}`)}
-      className="group flex flex-col gap-2 border-b border-zinc-800 py-5 transition-colors hover:border-zinc-600 sm:flex-row sm:items-center sm:gap-6"
+      className="group flex flex-col gap-2 border-b border-ink-200 py-5 transition-colors hover:border-primary-400 sm:flex-row sm:items-center sm:gap-6"
     >
       <time
         dateTime={entry.publishedAt}
-        className="shrink-0 text-sm text-zinc-500"
+        className="shrink-0 text-sm text-ink-500"
       >
         {entry.publishedAt.replace(/-/g, ".")}
       </time>
-      <span className="w-fit shrink-0 border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
+      <span className="w-fit shrink-0 border border-ink-300 px-3 py-1 text-xs text-ink-600">
         {categoryLabel}
       </span>
-      <span className="text-zinc-200 transition-colors group-hover:text-white">
+      <span className="text-ink-800 transition-colors group-hover:text-primary-600">
         {content.title}
       </span>
     </Link>

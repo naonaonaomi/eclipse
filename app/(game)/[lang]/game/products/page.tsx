@@ -46,26 +46,26 @@ export default async function ProductsPage(
             <article
               key={entry.id}
               className={`flex flex-col border p-8 ${
-                entry.recommended ? "border-zinc-400" : "border-zinc-800"
+                entry.recommended ? "border-primary-500" : "border-ink-200"
               }`}
             >
               {entry.recommended && (
-                <span className="w-fit bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950">
+                <span className="w-fit bg-accent-300 px-3 py-1 text-xs font-bold text-ink-950">
                   {dict.products.recommended}
                 </span>
               )}
-              <h2 className="mt-4 text-xl font-bold text-zinc-100">
+              <h2 className="mt-4 text-xl font-bold text-ink-900">
                 {product.edition}
               </h2>
-              <p className="mt-2 text-2xl font-bold text-zinc-100">
+              <p className="mt-2 text-2xl font-bold text-ink-900">
                 {product.price}
               </p>
-              <p className="mt-4 text-sm text-zinc-500">{product.summary}</p>
+              <p className="mt-4 text-sm text-ink-500">{product.summary}</p>
 
-              <ul className="mt-6 space-y-2 text-sm text-zinc-400">
+              <ul className="mt-6 space-y-2 text-sm text-ink-600">
                 {product.contents.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="text-zinc-600">-</span>
+                    <span className="text-ink-500">-</span>
                     {item}
                   </li>
                 ))}
@@ -73,7 +73,7 @@ export default async function ProductsPage(
 
               <button
                 type="button"
-                className="mt-8 bg-zinc-50 py-3 text-sm font-bold tracking-[0.2em] text-zinc-950 transition-colors hover:bg-zinc-300"
+                className="mt-8 bg-primary-500 py-3 text-sm font-bold tracking-[0.2em] text-ink-50 transition-colors hover:bg-primary-600"
               >
                 {dict.products.buy}
               </button>
@@ -82,7 +82,7 @@ export default async function ProductsPage(
         })}
       </div>
 
-      <p className="mt-12 text-xs text-zinc-600">{dict.products.disclaimer}</p>
+      <p className="mt-12 text-xs text-ink-500">{dict.products.disclaimer}</p>
     </div>
   );
 }

@@ -52,39 +52,39 @@ export default async function CharacterPage(
     <div className="mx-auto max-w-5xl px-6 py-20">
       <div className="grid gap-12 md:grid-cols-2">
         {/* 立ち絵プレースホルダ（public/game/characters/ の画像に差し替え） */}
-        <div className="flex aspect-3/4 items-center justify-center bg-zinc-900 text-sm text-zinc-600">
+        <div className="flex aspect-3/4 items-center justify-center bg-ink-100 text-sm text-ink-500">
           {entry.reading}
         </div>
 
         <div className="flex flex-col justify-center">
-          <p className="text-xs tracking-[0.3em] text-zinc-500">
+          <p className="text-xs tracking-[0.3em] text-ink-500">
             {character.role}
           </p>
-          <h1 className="mt-4 text-4xl font-bold text-zinc-100">
+          <h1 className="mt-4 text-4xl font-bold text-ink-900">
             {character.name}
           </h1>
-          <p className="mt-2 text-sm tracking-[0.2em] text-zinc-500">
+          <p className="mt-2 text-sm tracking-[0.2em] text-ink-500">
             {entry.reading}
           </p>
 
           {/* RTL でも内側に線が来るよう border-s / ps を使う */}
-          <p className="mt-8 border-s-2 border-zinc-700 ps-4 text-lg text-zinc-300">
+          <p className="mt-8 border-s-2 border-ink-300 ps-4 text-lg text-ink-700">
             {character.catchphrase}
           </p>
 
-          <div className="mt-8 space-y-4 leading-loose text-zinc-400">
+          <div className="mt-8 space-y-4 leading-loose text-ink-600">
             {character.description.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
 
-          <p className="mt-8 text-sm text-zinc-500">{character.cv}</p>
+          <p className="mt-8 text-sm text-ink-500">{character.cv}</p>
         </div>
       </div>
 
       <Link
         href={localePath(lang, "/game/characters")}
-        className="mt-16 inline-block border border-zinc-700 px-8 py-3 text-sm text-zinc-300 transition-colors hover:border-zinc-400"
+        className="mt-16 inline-block border border-ink-300 px-8 py-3 text-sm text-ink-700 transition-colors hover:border-primary-400"
       >
         {dict.characters.backToList}
       </Link>

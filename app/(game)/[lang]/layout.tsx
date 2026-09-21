@@ -46,7 +46,7 @@ export default async function GameLayout({
       dir={localeMeta[lang].dir}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col bg-ink-50 text-ink-900">
         <GameHeader
           locale={lang}
           navGroups={buildNavGroups(lang, dict)}

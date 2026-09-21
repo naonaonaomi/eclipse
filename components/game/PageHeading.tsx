@@ -6,11 +6,11 @@ type Props = {
 
 export default function PageHeading({ title, caption }: Props) {
   return (
-    <div className="border-b border-zinc-800 pb-6">
-      <h1 className="text-4xl font-bold tracking-[0.2em] text-zinc-100">
+    <div className="border-b border-primary-500/25 pb-6">
+      <h1 className="text-4xl font-bold tracking-[0.2em] text-ink-900">
         {title}
       </h1>
-      <p className="mt-3 text-sm text-zinc-500">{caption}</p>
+      <p className="mt-3 text-sm text-accent-600">{caption}</p>
     </div>
   );
 }
