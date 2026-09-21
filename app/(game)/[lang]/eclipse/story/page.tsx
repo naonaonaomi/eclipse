@@ -37,11 +37,11 @@ export default async function StoryPage(
         caption={dict.sections.story.caption}
       />
 
-      <p className="mt-16 text-2xl font-bold leading-relaxed tracking-wide text-ink-900 sm:text-3xl">
+      <p className="mt-16 text-2xl font-bold leading-relaxed tracking-wide text-black sm:text-3xl">
         {story.catchphrase}
       </p>
 
-      <div className="mt-10 space-y-6 leading-loose text-ink-600">
+      <div className="mt-10 space-y-6 leading-loose text-black">
         {[...story.intro, ...story.body].map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
@@ -49,14 +49,14 @@ export default async function StoryPage(
 
       {/* 世界観の補足 */}
       <section className="mt-24">
-        <h2 className="text-sm tracking-[0.3em] text-ink-500">
+        <h2 className="text-sm tracking-[0.3em] text-black">
           {dict.story.keywordsTitle}
         </h2>
         <dl className="mt-8 space-y-6">
           {story.terms.map((term) => (
-            <div key={term.term} className="border-b border-ink-200 pb-6">
-              <dt className="font-bold text-ink-800">{term.term}</dt>
-              <dd className="mt-2 text-sm text-ink-600">{term.description}</dd>
+            <div key={term.term} className="border-b border-black/20 pb-6">
+              <dt className="font-bold text-black">{term.term}</dt>
+              <dd className="mt-2 text-sm text-black">{term.description}</dd>
             </div>
           ))}
         </dl>

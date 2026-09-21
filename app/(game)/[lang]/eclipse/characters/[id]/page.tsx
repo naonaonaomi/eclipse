@@ -52,39 +52,39 @@ export default async function CharacterPage(
     <div className="mx-auto max-w-5xl px-6 py-20">
       <div className="grid gap-12 md:grid-cols-2">
         {/* 立ち絵プレースホルダ（public/eclipse/characters/ の画像に差し替え） */}
-        <div className="flex aspect-3/4 items-center justify-center bg-ink-100 text-sm text-ink-500">
+        <div className="flex aspect-3/4 items-center justify-center bg-black/4 text-sm text-black">
           {entry.reading}
         </div>
 
         <div className="flex flex-col justify-center">
-          <p className="text-xs tracking-[0.3em] text-ink-500">
+          <p className="text-xs tracking-[0.3em] text-black">
             {character.role}
           </p>
-          <h1 className="mt-4 text-4xl font-bold text-ink-900">
+          <h1 className="mt-4 text-4xl font-bold text-black">
             {character.name}
           </h1>
-          <p className="mt-2 text-sm tracking-[0.2em] text-ink-500">
+          <p className="mt-2 text-sm tracking-[0.2em] text-black">
             {entry.reading}
           </p>
 
           {/* RTL でも内側に線が来るよう border-s / ps を使う */}
-          <p className="mt-8 border-s-2 border-ink-300 ps-4 text-lg text-ink-700">
+          <p className="mt-8 border-s-2 border-black/20 ps-4 text-lg text-black">
             {character.catchphrase}
           </p>
 
-          <div className="mt-8 space-y-4 leading-loose text-ink-600">
+          <div className="mt-8 space-y-4 leading-loose text-black">
             {character.description.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
 
-          <p className="mt-8 text-sm text-ink-500">{character.cv}</p>
+          <p className="mt-8 text-sm text-black">{character.cv}</p>
         </div>
       </div>
 
       <Link
         href={localePath(lang, "/eclipse/characters")}
-        className="mt-16 inline-block border border-ink-300 px-8 py-3 text-sm text-ink-700 transition-colors hover:border-primary-400"
+        className="mt-16 inline-block border border-black/20 px-8 py-3 text-sm text-black transition-colors hover:border-lime"
       >
         {dict.characters.backToList}
       </Link>

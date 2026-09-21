@@ -21,18 +21,18 @@ export default function NewsCard({
   return (
     <Link
       href={localePath(locale, `/eclipse/news/${entry.slug}`)}
-      className="group flex flex-col gap-2 border-b border-ink-200 py-5 transition-colors hover:border-primary-400 sm:flex-row sm:items-center sm:gap-6"
+      className="group flex flex-col gap-2 border-b border-black/20 py-5 transition-colors hover:border-lime sm:flex-row sm:items-center sm:gap-6"
     >
       <time
         dateTime={entry.publishedAt}
-        className="shrink-0 text-sm text-ink-500"
+        className="shrink-0 text-sm text-black"
       >
         {entry.publishedAt.replace(/-/g, ".")}
       </time>
-      <span className="w-fit shrink-0 border border-ink-300 px-3 py-1 text-xs text-ink-600">
+      <span className="w-fit shrink-0 border border-black/20 px-3 py-1 text-xs text-black">
         {categoryLabel}
       </span>
-      <span className="text-ink-800 transition-colors group-hover:text-accent-600">
+      <span className="text-black transition-colors group-hover:text-purple">
         {content.title}
       </span>
     </Link>

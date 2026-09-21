@@ -15,15 +15,15 @@ export default function CharacterCard({ locale, entry, content }: Props) {
   return (
     <Link
       href={localePath(locale, `/eclipse/characters/${entry.id}`)}
-      className="group flex flex-col overflow-hidden border border-ink-200 transition-colors hover:border-primary-400"
+      className="group flex flex-col overflow-hidden border border-black/20 transition-colors hover:border-lime"
     >
       {/* 立ち絵プレースホルダ（public/eclipse/characters/ の画像に差し替え） */}
-      <div className="flex aspect-3/4 items-center justify-center bg-ink-100 text-sm text-ink-500">
+      <div className="flex aspect-3/4 items-center justify-center bg-black/4 text-sm text-black">
         {entry.reading}
       </div>
       <div className="p-4">
-        <p className="text-xs tracking-[0.2em] text-accent-600">{content.role}</p>
-        <p className="mt-1 text-lg font-bold text-ink-900">{content.name}</p>
+        <p className="text-xs tracking-[0.2em] text-purple">{content.role}</p>
+        <p className="mt-1 text-lg font-bold text-black">{content.name}</p>
       </div>
     </Link>
   );

@@ -15,18 +15,18 @@ export default function SectionHeading({
   moreLabel,
 }: Props) {
   return (
-    <div className="flex items-end justify-between border-b border-primary-500 pb-4">
+    <div className="flex items-end justify-between border-b border-lime pb-4">
       <h2 className="flex items-baseline gap-4">
-        <span className="text-3xl font-bold tracking-[0.2em] text-ink-900">
+        <span className="text-3xl font-bold tracking-[0.2em] text-black">
           {title}
         </span>
-        <span className="text-sm text-accent-600">{caption}</span>
+        <span className="text-sm text-purple">{caption}</span>
       </h2>
 
       {moreLink && (
         <Link
           href={moreLink}
-          className="shrink-0 text-sm text-ink-600 transition-colors hover:text-accent-600"
+          className="shrink-0 text-sm text-black transition-colors hover:text-purple"
         >
           {moreLabel}
         </Link>

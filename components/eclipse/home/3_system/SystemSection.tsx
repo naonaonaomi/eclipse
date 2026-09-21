@@ -26,16 +26,16 @@ export default function SystemSection({ locale, dict, content }: Props) {
 
       <div className="mt-10 grid gap-6 sm:grid-cols-3">
         {systems.map((system) => (
-          <article key={system.id} className="border border-ink-200">
+          <article key={system.id} className="border border-black/20">
             {/* スクショプレースホルダ（public/eclipse/system/ の画像に差し替え） */}
-            <div className="flex aspect-video items-center justify-center bg-ink-100 text-sm text-ink-500">
+            <div className="flex aspect-video items-center justify-center bg-black/4 text-sm text-black">
               {system.title}
             </div>
             <div className="p-6">
-              <h3 className="text-xl font-bold text-ink-900">
+              <h3 className="text-xl font-bold text-black">
                 {content.systems[system.id].heading}
               </h3>
-              <p className="mt-3 text-sm text-ink-600">
+              <p className="mt-3 text-sm text-black">
                 {content.systems[system.id].description[0]}
               </p>
             </div>

@@ -1,10 +1,6 @@
 @charset "UTF-8";
 
 .hero {
-  --ink: #141722;
-  --lime: #caff00;
-  --purple: #8434ff;
-  --white: #f8f8fa;
   color-scheme: dark;
   font-family: Arial, "Noto Sans JP", sans-serif
 }
@@ -35,7 +31,7 @@
 
 :where(.hero) button:focus-visible,
 :where(.hero) a:focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--color-lime);
   outline-offset: 6px
 }
 
@@ -52,8 +48,8 @@
   min-height: 56.3136vw;
   position: relative;
   overflow: hidden;
-  background: #dce3f0;
-  color: var(--ink);
+  background: var(--color-white);
+  color: var(--color-black);
   isolation: isolate
 }
 
@@ -129,7 +125,7 @@
   position: absolute;
   content: "";
   height: 2px;
-  background: var(--lime);
+  background: var(--color-lime);
   bottom: .1vw;
   left: -.4vw;
   right: -.4vw
@@ -140,7 +136,7 @@
   display: flex;
   gap: 2.1vw;
   align-items: center;
-  color: var(--white)
+  color: var(--color-white)
 }
 
 .language {
@@ -226,7 +222,7 @@
 .right-micro {
   right: 3.1vw;
   top: 5.5vw;
-  color: white;
+  color: var(--color-white);
   font-size: .49vw;
   line-height: 2.35
 }
@@ -276,7 +272,7 @@
   top: 25.1vw;
   width: 6.3vw;
   height: 7.1vw;
-  background: var(--purple);
+  background: var(--color-purple);
   clip-path: polygon(0 0, 100% 100%, 0 100%);
   z-index: -1
 }
@@ -284,7 +280,7 @@
 .update-backdrop {
   position: absolute;
   inset: 32.05vw 0 0;
-  background: linear-gradient(125deg, #161923, #191c25 70%, #171b24);
+  background: var(--color-black);
   clip-path: polygon(0 0, 35.2% 0, 63.2% 100%, 0 100%);
   z-index: -1
 }
@@ -292,7 +288,7 @@
 .panel-shadow {
   position: absolute;
   inset: 33.35vw 0 0;
-  background: #151822c9;
+  background: color-mix(in srgb, var(--color-black) 80%, transparent);
   clip-path: polygon(0 0, 41.9% 0, 65.5% 100%, 0 100%);
   z-index: -2
 }
@@ -301,7 +297,7 @@
   position: absolute;
   left: 5.1vw;
   top: 33.7vw;
-  color: var(--white)
+  color: var(--color-white)
 }
 
 .update:before {
@@ -311,13 +307,13 @@
   top: -.15vw;
   width: 1.9vw;
   height: 3.2vw;
-  background: var(--purple);
+  background: var(--color-purple);
   clip-path: polygon(0 0, 28% 0, 100% 75%, 100% 100%)
 }
 
 .eyebrow {
   margin: 0;
-  color: var(--lime);
+  color: var(--color-lime);
   letter-spacing: .23em;
   font-size: 1vw
 }
@@ -332,7 +328,7 @@
 }
 
 .update h2 strong {
-  color: var(--lime);
+  color: var(--color-lime);
   font-size: 5.65vw;
   letter-spacing: -.25vw;
   font-weight: 700
@@ -357,8 +353,8 @@
   top: 42.08vw;
   width: 22vw;
   height: 4.6vw;
-  background: var(--lime);
-  color: #0a1100;
+  background: var(--color-lime);
+  color: var(--color-black);
   clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
   display: flex;
   align-items: center;
@@ -386,7 +382,7 @@
 }
 
 .buy-button:hover {
-  background: #e2ff6d
+  background: var(--color-lime)
 }
 
 .trailer {
@@ -395,9 +391,9 @@
   top: 40.4vw;
   width: 22.5vw;
   height: 6.45vw;
-  border: 1px solid #e1e4ff;
-  background: linear-gradient(#171b2840, #171b2860), url('/eclipse/hero/hero-background.png') 48% 65%/cover;
-  color: white;
+  border: 1px solid var(--color-white);
+  background: linear-gradient(color-mix(in srgb, var(--color-black) 25%, transparent), color-mix(in srgb, var(--color-black) 40%, transparent)), url('/eclipse/hero/hero-background.png') 48% 65%/cover;
+  color: var(--color-white);
   display: flex;
   align-items: center;
   text-align: left;
@@ -419,7 +415,7 @@
 
 .play {
   display: block;
-  border: 1px solid white;
+  border: 1px solid var(--color-white);
   border-radius: 50%;
   width: 3.05vw;
   height: 3.05vw;
@@ -432,7 +428,7 @@
   position: absolute;
   left: 1.03vw;
   top: .65vw;
-  border-left: 1.2vw solid white;
+  border-left: 1.2vw solid var(--color-white);
   border-top: .8vw solid transparent;
   border-bottom: .8vw solid transparent
 }
@@ -454,8 +450,8 @@
   right: 2.5vw;
   top: 43.25vw;
   min-height: 8.95vw;
-  color: white;
-  border-left: 1px solid #8a8b92;
+  color: var(--color-white);
+  border-left: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
   padding-left: 1.5vw
 }
 
@@ -475,7 +471,7 @@
 .news-heading>span {
   height: 1px;
   width: 3vw;
-  background: #d7d8e0
+  background: var(--color-white)
 }
 
 .news-heading a {
@@ -494,7 +490,7 @@
   margin: .4vw 0 0 4vw;
   padding: .9vw 0 0;
   list-style: none;
-  border-top: 1px solid #8a8b92
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent)
 }
 
 .news li {
@@ -519,8 +515,8 @@
 }
 
 .news b {
-  background: var(--lime);
-  color: #161923;
+  background: var(--color-lime);
+  color: var(--color-black);
   font-size: .6vw;
   padding: .2vw .45vw;
   font-weight: 500;
@@ -531,7 +527,7 @@
   position: absolute;
   left: 2.95vw;
   bottom: 2.2vw;
-  color: white;
+  color: var(--color-white);
   display: flex;
   gap: 1vw;
   align-items: center;
@@ -542,7 +538,7 @@
 .slide-count span {
   width: 5.6vw;
   height: 1px;
-  background: #a1a3a8
+  background: color-mix(in srgb, var(--color-white) 50%, transparent)
 }
 
 .corner-mark {
@@ -551,10 +547,10 @@
   bottom: .5vw;
   width: 10vw;
   height: 3.6vw;
-  border-top: 1px solid #92949c;
-  border-right: 1px solid var(--lime);
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
+  border-right: 1px solid var(--color-lime);
   transform: skew(-34deg);
-  background: #15182270
+  background: color-mix(in srgb, var(--color-black) 40%, transparent)
 }
 
 .corner-mark small {
@@ -564,7 +560,7 @@
   text-align: center;
   line-height: 1.8;
   letter-spacing: .14vw;
-  color: white;
+  color: var(--color-white);
   margin: .65vw 0 0
 }
 
@@ -574,8 +570,8 @@
   height: 1.5vw;
   right: .5vw;
   top: -1.5vw;
-  background: var(--lime);
-  box-shadow: -1.8vw .5vw 0 -.3vw #7033be
+  background: var(--color-lime);
+  box-shadow: -1.8vw .5vw 0 -.3vw var(--color-purple)
 }
 
 .menu {
@@ -584,10 +580,10 @@
   top: 6vw;
   z-index: 10;
   width: 270px;
-  background: #131722f5;
-  color: white;
+  background: color-mix(in srgb, var(--color-black) 95%, transparent);
+  color: var(--color-white);
   padding: 30px;
-  border-top: 2px solid var(--lime)
+  border-top: 2px solid var(--color-lime)
 }
 
 .menu:not([hidden]) {
@@ -605,7 +601,7 @@
 }
 
 .menu button:hover {
-  color: var(--lime)
+  color: var(--color-lime)
 }
 
 @media(min-width:1900px) {
@@ -631,7 +627,7 @@
     content: "";
     position: absolute;
     inset: 430px 0 0;
-    background: linear-gradient(transparent, #171b25)
+    background: linear-gradient(transparent, var(--color-black))
   }
 
   .header {
@@ -727,8 +723,8 @@
     left: 24px;
     top: 340px;
     width: calc(100% - 48px);
-    color: #111621;
-    text-shadow: 0 1px 15px white
+    color: var(--color-black);
+    text-shadow: 0 1px 15px var(--color-white)
   }
 
   .main-logo>div {
@@ -757,7 +753,7 @@
   .update-backdrop {
     inset: 500px 0 0;
     clip-path: polygon(0 0, 75% 0, 100% 85px, 100% 100%, 0 100%);
-    background: #171b25
+    background: var(--color-black)
   }
 
   .panel-shadow {
@@ -876,7 +872,7 @@
     right: 24px;
     top: 903px;
     border-left: 0;
-    border-top: 1px solid #505361;
+    border-top: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
     padding: 20px 0 0;
     min-height: 0
   }
@@ -948,7 +944,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #ffffffee 0%, #ffffffbb 22%, transparent 53%)
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color-white) 95%, transparent) 0%, color-mix(in srgb, var(--color-white) 75%, transparent) 22%, transparent 53%)
   }
 
   .hero:after {
@@ -958,7 +954,7 @@
     top: 0;
     width: 4.9vw;
     height: 7.5vw;
-    background: var(--lime);
+    background: var(--color-lime);
     clip-path: polygon(0 0, 54% 0, 100% 45%, 100% 100%);
     z-index: -1
   }
@@ -974,7 +970,7 @@
 .hero .trailer small { font-size: .59vw; }
 .hero .corner-mark small { font-size: .43vw; }
 .sceneImage { object-fit: cover; object-position: center; }
-.menu a:hover { color: var(--lime); }
+.menu a:hover { color: var(--color-lime); }
 :where(.hero) a { transition: filter .2s, color .2s; }
 :where(.hero) a:hover { filter: brightness(1.15); }
 @media(max-width:760px) {
@@ -984,5 +980,5 @@
   .hero .trailer small { font-size: 9px; }
 }
 
-.menuLanguages { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid #555a69; padding-top: 20px; }
+.menuLanguages { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent); padding-top: 20px; }
 .menuLanguages a { font-size: 12px; letter-spacing: 0; }

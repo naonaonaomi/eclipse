@@ -29,23 +29,23 @@ export default function DlcSection({ locale, dict, content }: Props) {
 
       <Link
         href={localePath(locale, `/eclipse/dlc/${entry.slug}`)}
-        className="group mt-10 grid gap-8 border border-ink-200 transition-colors hover:border-primary-400 md:grid-cols-2"
+        className="group mt-10 grid gap-8 border border-black/20 transition-colors hover:border-lime md:grid-cols-2"
       >
         {/* KVプレースホルダ（public/eclipse/dlc/ の画像に差し替え） */}
-        <div className="flex aspect-video items-center justify-center bg-ink-100 text-sm text-ink-500">
+        <div className="flex aspect-video items-center justify-center bg-black/4 text-sm text-black">
           DLC KEY VISUAL
         </div>
 
         <div className="flex flex-col justify-center p-8">
-          <p className="text-xs tracking-[0.3em] text-ink-500">
+          <p className="text-xs tracking-[0.3em] text-black">
             {interpolate(dict.dlc.releasedOn, {
               date: entry.releaseDate.replace(/-/g, "."),
             })}
           </p>
-          <h3 className="mt-3 text-3xl font-bold text-ink-900">{dlc.title}</h3>
-          <p className="mt-3 text-ink-600">{dlc.catchphrase}</p>
-          <p className="mt-6 text-sm text-ink-500">{dlc.summary}</p>
-          <span className="mt-8 text-sm text-ink-700 transition-colors group-hover:text-accent-600">
+          <h3 className="mt-3 text-3xl font-bold text-black">{dlc.title}</h3>
+          <p className="mt-3 text-black">{dlc.catchphrase}</p>
+          <p className="mt-6 text-sm text-black">{dlc.summary}</p>
+          <span className="mt-8 text-sm text-black transition-colors group-hover:text-purple">
             {dict.dlc.viewLp}
           </span>
         </div>

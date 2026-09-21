@@ -46,26 +46,26 @@ export default async function ProductsPage(
             <article
               key={entry.id}
               className={`flex flex-col border p-8 ${
-                entry.recommended ? "border-primary-500" : "border-ink-200"
+                entry.recommended ? "border-lime" : "border-black/20"
               }`}
             >
               {entry.recommended && (
-                <span className="w-fit bg-primary-500 px-3 py-1 text-xs font-bold text-ink-950">
+                <span className="w-fit bg-lime px-3 py-1 text-xs font-bold text-black">
                   {dict.products.recommended}
                 </span>
               )}
-              <h2 className="mt-4 text-xl font-bold text-ink-900">
+              <h2 className="mt-4 text-xl font-bold text-black">
                 {product.edition}
               </h2>
-              <p className="mt-2 text-2xl font-bold text-ink-900">
+              <p className="mt-2 text-2xl font-bold text-black">
                 {product.price}
               </p>
-              <p className="mt-4 text-sm text-ink-500">{product.summary}</p>
+              <p className="mt-4 text-sm text-black">{product.summary}</p>
 
-              <ul className="mt-6 space-y-2 text-sm text-ink-600">
+              <ul className="mt-6 space-y-2 text-sm text-black">
                 {product.contents.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="text-ink-500">-</span>
+                    <span className="text-black">-</span>
                     {item}
                   </li>
                 ))}
@@ -73,7 +73,7 @@ export default async function ProductsPage(
 
               <button
                 type="button"
-                className="mt-8 bg-primary-500 py-3 text-sm font-bold tracking-[0.2em] text-ink-900 transition-colors hover:bg-primary-600"
+                className="mt-8 bg-lime py-3 text-sm font-bold tracking-[0.2em] text-black transition-colors hover:bg-lime"
               >
                 {dict.products.buy}
               </button>
@@ -82,7 +82,7 @@ export default async function ProductsPage(
         })}
       </div>
 
-      <p className="mt-12 text-xs text-ink-500">{dict.products.disclaimer}</p>
+      <p className="mt-12 text-xs text-black">{dict.products.disclaimer}</p>
     </div>
   );
 }

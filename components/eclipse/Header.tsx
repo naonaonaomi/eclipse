@@ -68,11 +68,11 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
   };
 
   return (
-    <header className="sticky top-0 z-50 text-ink-900">
+    <header className="sticky top-0 z-50 text-black">
       {/* バー本体。backdrop-blur はこの内側だけに付ける。
           header 側に付けると fixed の基準がヘッダーの箱になり、
           オーバーレイが画面全体を覆えなくなる */}
-      <div className="relative z-50 bg-ink-50/90 backdrop-blur">
+      <div className="relative z-50 bg-white/90 backdrop-blur">
         {/* 言語パネルはこのコンテナの右端に合わせる。ボタン基準にすると
             狭い画面でパネルが画面外へはみ出す */}
         <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
@@ -89,7 +89,7 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
               onClick={() => toggle("language")}
               aria-expanded={languageOpen}
               aria-controls="language-menu"
-              className="flex items-center gap-2 border border-ink-300 px-3 py-2 text-xs tracking-[0.2em] whitespace-nowrap text-ink-700 transition-colors hover:border-primary-400 hover:text-accent-600"
+              className="flex items-center gap-2 border border-black/20 px-3 py-2 text-xs tracking-[0.2em] whitespace-nowrap text-black transition-colors hover:border-lime hover:text-purple"
             >
               <span className="sm:hidden">{localeMeta[locale].short}</span>
               <span className="hidden sm:inline">
@@ -131,9 +131,9 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
           <div
             id="language-menu"
             hidden={!languageOpen}
-            className="absolute end-6 top-full z-50 mt-3 w-[min(100%-3rem,26rem)] border border-ink-200 bg-ink-50 p-5"
+            className="absolute end-6 top-full z-50 mt-3 w-[min(100%-3rem,26rem)] border border-black/20 bg-white p-5"
           >
-            <p className="text-xs tracking-[0.3em] text-ink-500">
+            <p className="text-xs tracking-[0.3em] text-black">
               {labels.language}
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
@@ -144,8 +144,8 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
                     lang={target}
                     onClick={() => setPanel(null)}
                     aria-current={target === locale ? "true" : undefined}
-                    className={`text-sm transition-colors hover:text-accent-600 ${
-                      target === locale ? "text-ink-900" : "text-ink-500"
+                    className={`text-sm transition-colors hover:text-purple ${
+                      target === locale ? "text-black" : "text-black"
                     }`}
                   >
                     {localeMeta[target].label}
@@ -173,7 +173,7 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
       <div
         id="game-menu"
         hidden={!menuOpen}
-        className="fixed inset-0 z-40 bg-ink-50 pt-24"
+        className="fixed inset-0 z-40 bg-white pt-24"
       >
         {/* リンクを踏んだら閉じる。個々のLinkではなく親で受ける */}
         <nav
@@ -182,7 +182,7 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
         >
           <Link
             href={`/${locale}/eclipse`}
-            className="text-2xl font-bold tracking-[0.2em] text-ink-900"
+            className="text-2xl font-bold tracking-[0.2em] text-black"
           >
             {labels.top}
           </Link>
@@ -193,7 +193,7 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-2xl font-bold tracking-[0.2em] text-ink-700 transition-colors hover:text-ink-900"
+                    className="text-2xl font-bold tracking-[0.2em] text-black transition-colors hover:text-black"
                   >
                     {link.label}
                   </Link>
@@ -204,7 +204,7 @@ function InteriorGameHeader({ locale, navGroups, labels }: Props) {
 
           <Link
             href="/"
-            className="mt-auto text-sm text-ink-500 transition-colors hover:text-ink-700"
+            className="mt-auto text-sm text-black transition-colors hover:text-black"
           >
             {labels.backToPortfolio}
           </Link>

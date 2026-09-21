@@ -1,64 +1,34 @@
 @import "tailwindcss";
 
-/* White and lime main palette with purple accents. */
+/* Shared palette: white, black, lime, and purple. */
 @theme {
   --color-white: #ffffff;
   --color-black: #252736;
-
-  /* Main color: Lime */
-  --color-primary-200: #eeffc2;
-  --color-primary-300: #ddff85;
-  --color-primary-400: #c6ff33;
-  --color-primary-500: #c6ff33;
-  --color-primary-600: #b6e936;
-  --color-primary-700: #252736;
-
-  /* Accent: Purple */
-  --color-accent-200: #f0e8fd;
-  --color-accent-300: #dfcefb;
-  --color-accent-400: #7f3cee;
-  --color-accent-500: #7f3cee;
-  --color-accent-600: #7f3cee;
-
-  /* White to specified black */
-  --color-ink-50: #ffffff;
-  --color-ink-100: #f6f6f7;
-  --color-ink-200: #e0e1e3;
-  --color-ink-300: #c9c9cd;
-  --color-ink-400: #92939a;
-  --color-ink-500: #666873;
-  --color-ink-600: #51525e;
-  --color-ink-700: #3b3d4a;
-  --color-ink-800: #252736;
-  --color-ink-900: #252736;
-  --color-ink-950: #252736;
+  --color-lime: #c6ff33;
+  --color-purple: #7f3cee;
 }
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #252736;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-white);
+  color: var(--color-black);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 ::selection {
-  background: var(--color-primary-500);
-  color: var(--color-ink-900);
+  background: var(--color-lime);
+  color: var(--color-black);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent-500);
+  outline: 2px solid var(--color-purple);
   outline-offset: 4px;
 }
