@@ -59,122 +59,14 @@
   z-index: -3
 }
 
-.header {
-  position: absolute;
-  top: 1.8vw;
-  left: 2.8vw;
-  right: 1.9vw;
-  display: flex;
-  align-items: center;
-  gap: 5.8vw;
-  height: 3.2vw;
-  z-index: 5
-}
-
-.brand {
-  width: 15.2vw;
-  display: block;
-  flex: none;
-  text-align: center
-}
-
-.brand>span {
-  font-size: 1.78vw;
-  font-weight: 800;
-  letter-spacing: .21vw;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  white-space: nowrap
-}
-
-.brand small {
-  display: block;
-  font-size: .47vw;
-  letter-spacing: .57vw;
-  margin: .32vw 0 0 .4vw;
-  white-space: nowrap
-}
-
 .star {
   display: inline-block;
   background: currentColor;
   clip-path: polygon(50% 0, 56% 40%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 40%);
-  width: 2.05vw;
-  height: 3.3vw;
-  margin: -1vw .15vw;
+  width: 1.75vw;
+  height: 2.8vw;
+  margin: -.85vw .13vw;
   flex: none
-}
-
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  gap: 3.15vw;
-  white-space: nowrap
-}
-
-.desktop-nav button,
-.desktop-nav a {
-  font-size: .8vw;
-  font-weight: 700;
-  padding: .7vw .15vw;
-  position: relative
-}
-
-.desktop-nav .active:after {
-  position: absolute;
-  content: "";
-  height: 2px;
-  background: var(--color-lime);
-  bottom: .1vw;
-  left: -.4vw;
-  right: -.4vw
-}
-
-.utilities {
-  margin-left: auto;
-  display: flex;
-  gap: 2.1vw;
-  align-items: center;
-  color: var(--color-white)
-}
-
-.language {
-  display: flex;
-  align-items: center;
-  gap: .7vw;
-  font-size: .8vw;
-  font-weight: 600;
-  padding: 0
-}
-
-.globe {
-  font-size: 1.8vw;
-  font-weight: 400
-}
-
-.chevron {
-  width: .4vw;
-  height: .4vw;
-  border-bottom: 1px solid;
-  border-right: 1px solid;
-  transform: rotate(45deg);
-  margin-left: .2vw
-}
-
-.menu-toggle {
-  width: 2.2vw;
-  height: 1.5vw;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0
-}
-
-.menu-toggle i {
-  height: 1px;
-  background: currentColor;
-  width: 100%
 }
 
 .intro {
@@ -439,9 +331,19 @@
   top: 48.3vw;
   width: 43.4vw;
   height: 3.3vw;
-  background-image: url('/eclipse/hero/reference.png');
-  background-size: 100vw auto;
-  background-position: -2.7vw -48.3vw
+  display: flex;
+  align-items: center;
+  gap: 2vw
+}
+
+.platform-logo-symbol {
+  width: auto;
+  height: 84%
+}
+
+.platform-logo-wide {
+  width: auto;
+  height: 58%
 }
 
 .news {
@@ -574,36 +476,6 @@
   box-shadow: -1.8vw .5vw 0 -.3vw var(--color-purple)
 }
 
-.menu {
-  position: absolute;
-  right: 1.8vw;
-  top: 6vw;
-  z-index: 10;
-  width: 270px;
-  background: color-mix(in srgb, var(--color-black) 95%, transparent);
-  color: var(--color-white);
-  padding: 30px;
-  border-top: 2px solid var(--color-lime)
-}
-
-.menu:not([hidden]) {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 20px
-}
-
-.menu button,
-.menu a {
-  text-align: left;
-  letter-spacing: .15em;
-  font-size: 14px
-}
-
-.menu button:hover {
-  color: var(--color-lime)
-}
-
 @media(min-width:1900px) {
   .hero {
     min-height: max(100vh, 56.3136vw)
@@ -628,61 +500,6 @@
     position: absolute;
     inset: 430px 0 0;
     background: linear-gradient(transparent, var(--color-black))
-  }
-
-  .header {
-    top: 24px;
-    left: 22px;
-    right: 22px;
-    height: 36px
-  }
-
-  .brand {
-    width: 170px
-  }
-
-  .brand>span {
-    font-size: 20px;
-    letter-spacing: 2px
-  }
-
-  .brand .star {
-    width: 24px;
-    height: 38px;
-    margin: -10px 1px
-  }
-
-  .brand small {
-    font-size: 6px;
-    letter-spacing: 5.5px;
-    margin-top: 4px
-  }
-
-  .desktop-nav {
-    display: none
-  }
-
-  .utilities {
-    gap: 20px
-  }
-
-  .language {
-    font-size: 12px;
-    gap: 8px
-  }
-
-  .globe {
-    font-size: 23px
-  }
-
-  .chevron {
-    width: 5px;
-    height: 5px
-  }
-
-  .menu-toggle {
-    width: 26px;
-    height: 18px
   }
 
   .intro {
@@ -863,8 +680,8 @@
     top: 851px;
     width: calc(100% - 48px);
     height: 24px;
-    background-size: calc((100vw - 48px)*2.304) auto;
-    background-position: calc((100vw - 48px)*-.0622) calc((100vw - 48px)*-1.1129)
+    justify-content: space-between;
+    gap: 0
   }
 
   .news {
@@ -927,10 +744,6 @@
     display: none
   }
 
-  .menu {
-    top: 78px;
-    right: 20px
-  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -963,22 +776,15 @@
 /* Keep the sample's typography independent of Tailwind's preflight. */
 .hero { line-height: normal; }
 :where(.hero) button { padding: 2px 6px; }
-.hero .menu-toggle, .hero .language { padding: 0; }
 .hero small { font-size: smaller; }
-.hero .brand small { font-size: .47vw; }
 .hero .buy-button small { font-size: .61vw; }
 .hero .trailer small { font-size: .59vw; }
 .hero .corner-mark small { font-size: .43vw; }
 .sceneImage { object-fit: cover; object-position: center; }
-.menu a:hover { color: var(--color-lime); }
 :where(.hero) a { transition: filter .2s, color .2s; }
 :where(.hero) a:hover { filter: brightness(1.15); }
 @media(max-width:760px) {
   .sceneImage { object-position: 61% top; }
-  .hero .brand small { font-size: 6px; }
   .hero .buy-button small { font-size: 10px; }
   .hero .trailer small { font-size: 9px; }
 }
-
-.menuLanguages { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent); padding-top: 20px; }
-.menuLanguages a { font-size: 12px; letter-spacing: 0; }

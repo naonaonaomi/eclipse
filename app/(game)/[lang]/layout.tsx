@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import Header from "@/components/eclipse/header/Header";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import "../../globals.css";
 
 const geistSans = Geist({
@@ -34,6 +36,8 @@ export default async function GameLayout({
 
   if (!isLocale(lang)) notFound();
 
+  const dict = await getDictionary(lang);
+
   return (
     <html
       lang={lang}
@@ -41,6 +45,7 @@ export default async function GameLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white text-black">
+        <Header locale={lang} dict={{ common: dict.common }} />
         <main className="flex-1">{children}</main>
       </body>
     </html>

@@ -1,9 +1,9 @@
+// ゲームの世界観と主要な導線を最初に伝えるHEROセクション
 import Image from "next/image";
 import Link from "next/link";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import HeroHeader from "./HeroHeader";
 import styles from "./Hero.module.css";
 export default function Hero({ locale, dict }: {
   locale: Locale;
@@ -21,8 +21,6 @@ export default function Hero({ locale, dict }: {
           className={styles.sceneImage}
         />
       </div>
-
-      <HeroHeader locale={locale} dict={{ common: dict.common }} />
 
       <section className={styles["intro"]} aria-labelledby="tagline">
         <h1 id="tagline">
@@ -102,11 +100,44 @@ export default function Hero({ locale, dict }: {
         </span>
       </Link>
 
-      <div
-        className={styles["platforms"]}
-        role="img"
-        aria-label="Nintendo Switch、Nintendo Switch 2、PlayStation 5、Xbox Series X|S、Steam"
-      ></div>
+      {/* 対応プラットフォーム */}
+      <div className={styles["platforms"]}>
+        <Image
+          src="/eclipse/platform-logos/Nintendo_Switch_white.svg"
+          alt="Nintendo Switch"
+          width={716}
+          height={765}
+          className={styles["platform-logo-symbol"]}
+        />
+        <Image
+          src="/eclipse/platform-logos/Nintendo_Switch2_white.svg"
+          alt="Nintendo Switch 2"
+          width={355}
+          height={317}
+          className={styles["platform-logo-symbol"]}
+        />
+        <Image
+          src="/eclipse/platform-logos/PlayStation_5_white.svg"
+          alt="PlayStation 5"
+          width={991}
+          height={216}
+          className={styles["platform-logo-wide"]}
+        />
+        <Image
+          src="/eclipse/platform-logos/Xbox_white.svg"
+          alt="Xbox Series X|S"
+          width={1483}
+          height={472}
+          className={styles["platform-logo-wide"]}
+        />
+        <Image
+          src="/eclipse/platform-logos/steam-white.svg"
+          alt="Steam"
+          width={255}
+          height={77}
+          className={styles["platform-logo-wide"]}
+        />
+      </div>
 
       <section className={styles["news"]} aria-labelledby="news-title">
         <div className={styles["news-heading"]}>
