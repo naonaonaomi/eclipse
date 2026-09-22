@@ -2,15 +2,53 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { gameSite } from "@/lib/constants/eclipse-site";
+import type { CSSProperties } from "react";
+import type { IconType } from "react-icons";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaTiktok,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
+import { MdOutlineKeyboardArrowRight, MdOutlineMail } from "react-icons/md";
+import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
+
+const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
+  X: FaXTwitter,
+  YouTube: FaYoutube,
+  Instagram: FaInstagram,
+  Facebook: FaFacebookF,
+  TikTok: FaTiktok,
+  Email: MdOutlineMail,
+};
+
+// 文字列を1文字ずつのspanに分ける。--i は表示を遅らせる順番で、offsetから通し番号にする
+function revealChars(text: string, offset: number) {
+  return Array.from(text).map((char, index) => (
+    <span
+      key={offset + index}
+      className={styles["cha"]}
+      style={{ "--i": offset + index } as CSSProperties}
+    >
+      {char}
+    </span>
+  ));
+}
+
 export default function Hero({ locale, dict }: {
   locale: Locale;
   dict: Dictionary;
 }) {
+  // Version表記は3つの区切りに分けて、先頭から順に1文字ずつ現れるようにする
+  const versionLabel = "Version ";
+  const numberStart = versionLabel.length;
+  const spaceStart = numberStart + gameSite.version.length;
+  const availableStart = spaceStart + 1;
+
   return (
     <section className={styles["hero"]} id="top">
       <div className={styles["scene"]} aria-hidden="true">
@@ -24,15 +62,50 @@ export default function Hero({ locale, dict }: {
         />
       </div>
 
-      <div
-        className={styles["micro"] + " " + styles["right-micro"]}
-        aria-hidden="true"
+      {/* 公式SNS */}
+      <nav
+        className="hidden
+          desktop:absolute desktop:top-[8vw] desktop:right-[2.4vw] desktop:flex desktop:flex-col desktop:items-center desktop:gap-[1vw] desktop:text-white"
+        aria-labelledby="follow-us"
       >
-        STILL<br />
-        HUMAN?<br />
-        STILL<br />
-        ALIVE?<span></span>
-      </div>
+        <span
+          className="text-[.5vw] font-semibold tracking-[.2vw] [writing-mode:vertical-rl]"
+          id="follow-us"
+        >
+          FOLLOW
+        </span>
+        <span className="h-[1.6vw] w-[1px] bg-white/50" aria-hidden="true"></span>
+        <ul className="flex list-none flex-col items-center gap-[.2vw]">
+          {socialLinks.map((item) => {
+            const Icon = socialIcons[item.label];
+            const external = item.href.startsWith("http");
+
+            return (
+              <li
+                key={item.label}
+                className="flex flex-col items-center"
+              >
+                {/* 外部SNSではないメール導線だけ、直前に区切りの横線を置く */}
+                {!external && (
+                  <span
+                    className="my-[.4vw] h-[1px] w-[1.2vw] flex-none bg-white/50"
+                    aria-hidden="true"
+                  ></span>
+                )}
+                <a
+                  className="flex h-[2vw] w-[2vw] items-center justify-center transition-colors duration-200 hover:text-lime"
+                  href={item.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                  aria-label={item.label}
+                >
+                  <Icon className="h-[1.15vw] w-[1.15vw] flex-none" aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
 
       {/* ロゴ */}
       <h1 className={styles["main-logo"]}>
@@ -126,9 +199,19 @@ export default function Hero({ locale, dict }: {
           <p className="m-0 mt-[1.54vw] text-[2.82vw] tracking-[.23em] text-lime desktop:mt-0 desktop:text-[.68vw]">
             LATEST UPDATE
           </p>
+          {/* 読み込み時に1文字ずつ現れる。読み上げ用に分割前の文字列も置く */}
           <h2 id="version">
-            Version <strong>{gameSite.version}</strong>{" "}
-            <span>{dict.hero.available}</span>
+            <span className="sr-only">
+              Version {gameSite.version} {dict.hero.available}
+            </span>
+            <span aria-hidden="true">
+              {revealChars(versionLabel, 0)}
+              <strong>{revealChars(gameSite.version, numberStart)}</strong>
+              {revealChars(" ", spaceStart)}
+              <span className={styles["available"]}>
+                {revealChars(dict.hero.available, availableStart)}
+              </span>
+            </span>
           </h2>
           <p className={styles["update-copy"]}>{dict.hero.updateCopy}</p>
         </section>

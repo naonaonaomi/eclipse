@@ -127,38 +127,6 @@
     flex: none;
   }
 
-  .micro {
-    @media(min-width:761px) {
-      font-size: .46vw;
-      letter-spacing: .23vw;
-      line-height: 1.85;
-      font-weight: 600;
-      position: absolute;
-    }
-  }
-
-  /* 右上の縦組みコピー。PCでだけ出す */
-  .right-micro {
-    display: none;
-
-    @media(min-width:761px) {
-      display: block;
-      right: 3.1vw;
-      top: 5.5vw;
-      color: var(--color-white);
-      font-size: .49vw;
-      line-height: 2.35;
-
-      span {
-        display: block;
-        height: 1px;
-        background: currentColor;
-        margin-top: 1.2vw;
-        width: 2.9vw;
-      }
-    }
-  }
-
   /* ロゴ */
   .main-logo {
     position: absolute;
@@ -350,7 +318,7 @@
         }
       }
 
-      & > span {
+      .available {
         font-size: 5.9vw;
         letter-spacing: 0.26vw;
         margin-left: 1.28vw;
@@ -361,6 +329,20 @@
           margin-left: .28vw;
         }
       }
+    }
+  }
+
+  /* Version表記の1文字。--i の順に遅れて現れる */
+  .cha {
+    display: inline-block;
+    transform-origin: bottom;
+    will-change: transform;
+    animation: version-reveal .75s cubic-bezier(.16, 1, .3, 1) both;
+    animation-delay: calc(var(--i) * .06s);
+
+    @media(prefers-reduced-motion:reduce) {
+      will-change: auto;
+      animation: none;
     }
   }
 
@@ -437,5 +419,22 @@
         box-shadow: -1.8vw .5vw 0 -.3vw var(--color-purple);
       }
     }
+  }
+}
+
+/* 縦に伸びた状態から本来の高さへ縮みながら現れる */
+@keyframes version-reveal {
+  0% {
+    opacity: 0;
+    transform: scaleY(2.6);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
   }
 }
