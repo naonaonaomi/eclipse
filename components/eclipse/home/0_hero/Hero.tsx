@@ -1,4 +1,5 @@
 // ゲームの世界観と主要な導線を最初に伝えるHEROセクション
+
 import Image from "next/image";
 import Link from "next/link";
 import { gameSite } from "@/lib/constants/eclipse-site";
@@ -94,7 +95,10 @@ export default function Hero({ locale, dict }: {
         </Link>
 
         {/* 対応プラットフォーム */}
-        <div className="absolute top-[388px] left-[24px] flex h-[24px] w-[calc(100%_-_48px)] items-center justify-between gap-0 desktop:top-[23.2vw] desktop:left-[2.7vw] desktop:h-[3.3vw] desktop:w-[43.4vw] desktop:justify-normal desktop:gap-[2vw]">
+        <div
+          className="absolute top-[388px] left-[24px] flex h-[24px] w-[calc(100%_-_48px)] items-center justify-between gap-0
+            desktop:top-[23.2vw] desktop:left-[2.7vw] desktop:h-[3.3vw] desktop:w-[43.4vw] desktop:justify-normal desktop:gap-[2vw]"
+        >
           <Image
             src="/eclipse/platform-logos/Nintendo_Switch_white.svg"
             alt="Nintendo Switch"

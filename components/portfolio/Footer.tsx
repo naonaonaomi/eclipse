@@ -1,4 +1,5 @@
 // フッターA：ポートフォリオ世界
+
 export default function PortfolioFooter() {
   return (
     <footer className="border-t border-black/20">

@@ -1,0 +1,4 @@
+{
+  "//": "px 基準のデザインに合わせて px 指定を使うため、rem 基準の正規クラスへの書き換え提案は出さない",
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore"
+}

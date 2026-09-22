@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
-/* CSS Modules 側の @media(min-width:761px) と同じ境界で使うPC用バリアント */
 @custom-variant desktop (@media (min-width: 761px));
 
 @theme {
+  /* ECLIPSE の見出し・本文で使う欧文優先のフォント */
+  --font-eclipse: Arial, "Noto Sans JP", sans-serif;
+
   --color-white: #ffffff;
   --color-black: #252736;
   --color-lime: #c6ff33;
