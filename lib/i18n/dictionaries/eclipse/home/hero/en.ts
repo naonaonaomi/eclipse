@@ -2,13 +2,9 @@ import type { HeroMessages } from "./ja";
 
 const messages = {
   subtitle: "GHOST AWAKENING",
-  watchPv: "Watch the latest trailer",
   available: "OUT NOW",
   updateCopy: "A new truth awakens.",
-  buyCaption: "Get the game",
-  newsUpdate: "Ver.1.2 update now available",
-  newsDlc: "BORDERLESS DLC announced",
-  newsMaintenance: "Scheduled maintenance notice"
+  buyNow: "BUY NOW"
 } satisfies HeroMessages;
 
 export default messages;

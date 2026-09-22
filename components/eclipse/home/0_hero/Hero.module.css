@@ -2,7 +2,7 @@
 
 .hero {
   width: 100%;
-  min-height: 1080px;
+  min-height: 276.92vw;
   height: auto;
   position: relative;
   overflow: hidden;
@@ -88,7 +88,7 @@
   .scene {
     position: absolute;
     inset: 0;
-    height: 670px;
+    height: 171.79vw;
     z-index: -3;
 
     @media(min-width:761px) {
@@ -98,7 +98,7 @@
     &:after {
       content: "";
       position: absolute;
-      inset: 430px 0 0;
+      inset: 110.26vw 0 0;
       background: linear-gradient(transparent, var(--color-black));
 
       @media(min-width:761px) {
@@ -162,9 +162,9 @@
   /* ロゴ */
   .main-logo {
     position: absolute;
-    left: 24px;
-    top: 240px;
-    width: calc(100% - 48px);
+    left: 6.15vw;
+    top: 61.54vw;
+    width: calc(100% - 12.31vw);
     margin: 0;
     text-align: center;
     color: var(--color-black);
@@ -172,7 +172,7 @@
 
     @media(min-width:761px) {
       left: 3.35vw;
-      top: calc(15.5vw - var(--shift));
+      top: calc(21.5vw - var(--shift));
       width: 39.8vw;
       text-shadow: none;
     }
@@ -196,7 +196,7 @@
     .star {
       width: 12vw;
       height: 18vw;
-      margin: -12px 3px;
+      margin: -3.08vw 0.77vw;
 
       @media(min-width:761px) {
         width: 5.6vw;
@@ -225,7 +225,7 @@
     font-size: 2.7vw;
     letter-spacing: .6vw;
     white-space: nowrap;
-    margin: 10px 0 0;
+    margin: 2.56vw 0 0;
 
     @media(min-width:761px) {
       font-size: 1.36vw;
@@ -234,430 +234,146 @@
     }
   }
 
-  /* 影・アップデート情報・購入導線・プラットフォームをまとめた1枚のパネル */
+  /* 影とアップデート情報をまとめた1枚のパネル */
   .panel {
     position: absolute;
-    inset: 463px 0 0;
+    inset: 118.72vw 0 0;
 
     @media(min-width:761px) {
-      top: calc(25.1vw - var(--shift));
+      top: calc(37.8vw - var(--shift));
     }
   }
 
+  /* パネルの左上の紫の三角形 */
   .purple-wedge {
     position: absolute;
     left: 0;
     top: 0;
-    width: 42px;
-    height: 60px;
+    width: 12.34vw;
+    height: 14.1vw;
     background: var(--color-purple);
     clip-path: polygon(0 0, 100% 100%, 0 100%);
     z-index: -1;
 
     @media(min-width:761px) {
-      width: 6.3vw;
-      height: 7.1vw;
+      top: -1.1vw;
+      bottom: 0;
+      width: 1.95vw;
+      height: auto;
+      clip-path: polygon(0 0, 100% 2.2vw, 100% 100%, 0 100%);
     }
   }
 
+  /* パネルの背景の影１ */
   .update-backdrop {
     position: absolute;
-    inset: 37px 0 0;
+    inset: 13.08vw 0 0;
     background: var(--color-black);
-    clip-path: polygon(0 0, 75% 0, 100% 85px, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 75% 0, 100% 21.79vw, 100% 100%, 0 100%);
     z-index: -1;
 
     @media(min-width:761px) {
-      inset: 6.95vw 0 0;
-      clip-path: polygon(0 0, 35.2% 0, 63.2% 100%, 0 100%);
+      inset: 1.1vw 0 0;
+      clip-path: polygon(0 0, 35.2% 0, 54.27% 100%, 0 100%);
     }
   }
 
+  /* パネルの背景の影２ */
   .panel-shadow {
     position: absolute;
-    inset: 51px 0 0;
-    background: color-mix(in srgb, var(--color-black) 80%, transparent);
-    clip-path: polygon(0 0, 86% 0, 100% 60px, 100% 100%, 0 100%);
+    inset: 16.67vw 0 0;
+    /* 上は半透明、下へ向かうほど不透明になり黒の面へ溶け込む */
+    background: linear-gradient(color-mix(in srgb, var(--color-black) 80%, transparent), var(--color-black));
+    clip-path: polygon(0 0, 86% 0, 100% 15.38vw, 100% 100%, 0 100%);
     z-index: -2;
 
     @media(min-width:761px) {
-      inset: 8.25vw 0 0;
-      clip-path: polygon(0 0, 41.9% 0, 65.5% 100%, 0 100%);
+      inset: 1.7vw 0 0;
+      clip-path: polygon(0 0, 40.72% 0, 59.15% 100%, 0 100%);
     }
   }
 
   /* 最新のアップデート情報 */
   .update {
     position: absolute;
-    left: 35px;
-    top: 68px;
+    left: 8.97vw;
+    top: 17.44vw;
     color: var(--color-white);
 
     @media(min-width:761px) {
-      left: 5.1vw;
-      top: 8.6vw;
+      left: 4.35vw;
+      top: 2vw;
     }
 
     &:before {
       content: "";
       position: absolute;
-      left: -20px;
+      left: -5.13vw;
       top: 0;
-      width: 15px;
-      height: 31px;
+      width: 3.85vw;
+      height: 7.95vw;
       background: var(--color-purple);
       clip-path: polygon(0 0, 28% 0, 100% 75%, 100% 100%);
 
       @media(min-width:761px) {
-        left: -2.8vw;
-        top: -.15vw;
-        width: 1.9vw;
-        height: 3.2vw;
+        left: -1.5vw;
+        top: -.08vw;
+        width: 1vw;
+        height: 1.7vw;
       }
     }
 
     h2 {
-      margin: 4px 0 0;
-      font-size: 37px;
+      margin: 1.03vw 0 0;
+      font-size: 9.49vw;
       line-height: 1.2;
       font-weight: 600;
-      letter-spacing: -1.5px;
+      letter-spacing: -0.38vw;
       white-space: nowrap;
 
       @media(min-width:761px) {
-        margin: .12vw 0 0;
-        font-size: 4.25vw;
+        margin: .08vw 0 0;
+        font-size: 2.5vw;
         line-height: 1.02;
-        letter-spacing: -.14vw;
+        letter-spacing: -.08vw;
       }
 
       strong {
         color: var(--color-lime);
-        font-size: 53px;
-        letter-spacing: -3px;
+        font-size: 13.59vw;
+        letter-spacing: -0.77vw;
         font-weight: 700;
 
         @media(min-width:761px) {
-          font-size: 5.65vw;
-          letter-spacing: -.25vw;
+          font-size: 3.35vw;
+          letter-spacing: -.15vw;
         }
       }
 
       & > span {
-        font-size: 23px;
-        letter-spacing: 1px;
-        margin-left: 5px;
+        font-size: 5.9vw;
+        letter-spacing: 0.26vw;
+        margin-left: 1.28vw;
 
         @media(min-width:761px) {
-          font-size: 2.38vw;
-          letter-spacing: .05vw;
-          margin-left: .45vw;
+          font-size: 1.45vw;
+          letter-spacing: .04vw;
+          margin-left: .28vw;
         }
       }
-    }
-  }
-
-  .eyebrow {
-    margin: 0;
-    color: var(--color-lime);
-    letter-spacing: .23em;
-    font-size: 11px;
-
-    @media(min-width:761px) {
-      font-size: 1vw;
     }
   }
 
   .update-copy {
     font-family: "Yu Mincho", serif;
-    font-size: 13px;
-    letter-spacing: 3px;
-    margin: 3px 0 0;
+    font-size: 3.33vw;
+    letter-spacing: 0.77vw;
+    margin: 0.77vw 0 0;
 
     @media(min-width:761px) {
-      font-size: 1.2vw;
-      letter-spacing: .3vw;
-      margin: .1vw 0 0;
-    }
-  }
-
-  /* 購入ボタン */
-  .buy-button {
-    position: absolute;
-    left: 24px;
-    top: 199px;
-    width: calc(100% - 48px);
-    height: 64px;
-    background: var(--color-lime);
-    color: var(--color-black);
-    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-    padding-left: 25px;
-
-    @media(min-width:761px) {
-      left: 2.75vw;
-      top: 16.98vw;
-      width: 22vw;
-      height: 4.6vw;
-      gap: 2.5vw;
-      padding-left: 2.4vw;
-    }
-
-    &:hover {
-      background: var(--color-lime);
-    }
-
-    & > span:first-child {
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: 5px;
-
-      @media(min-width:761px) {
-        font-size: 1.45vw;
-        letter-spacing: .3vw;
-      }
-    }
-
-    small {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-top: 4px;
-
-      @media(min-width:761px) {
-        font-size: .61vw;
-        letter-spacing: .15vw;
-        margin-top: .25vw;
-      }
-    }
-  }
-
-  .arrow {
-    font-size: 32px;
-    font-weight: 300;
-
-    @media(min-width:761px) {
-      font-size: 2vw;
-    }
-  }
-
-  /* トレイラーリンク */
-  .trailer {
-    position: absolute;
-    left: 24px;
-    top: 283px;
-    width: calc(100% - 48px);
-    height: 84px;
-    border: 1px solid var(--color-white);
-    background: linear-gradient(color-mix(in srgb, var(--color-black) 25%, transparent), color-mix(in srgb, var(--color-black) 40%, transparent)), url('/eclipse/hero/hero-background.png') 48% 65%/cover;
-    color: var(--color-white);
-    display: flex;
-    align-items: center;
-    text-align: left;
-    gap: 20px;
-    padding: 18px;
-
-    @media(min-width:761px) {
-      left: 26.1vw;
-      top: 15.3vw;
-      width: 22.5vw;
-      height: 6.45vw;
-      gap: 1.15vw;
-      padding: 1.55vw;
-    }
-
-    & > span:last-child {
-      font-size: 12px;
-      letter-spacing: 3px;
-
-      @media(min-width:761px) {
-        font-size: .8vw;
-        letter-spacing: .2vw;
-      }
-    }
-
-    small {
-      display: block;
-      font-size: 9px;
-      letter-spacing: 2px;
-      margin-top: 6px;
-
-      @media(min-width:761px) {
-        font-size: .59vw;
-        letter-spacing: .1vw;
-        margin-top: .3vw;
-      }
-    }
-  }
-
-  .play {
-    display: block;
-    border: 1px solid var(--color-white);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    flex: none;
-    position: relative;
-
-    @media(min-width:761px) {
-      width: 3.05vw;
-      height: 3.05vw;
-    }
-
-    &:after {
-      content: "";
-      position: absolute;
-      left: 16px;
-      top: 11px;
-      border-left: 16px solid var(--color-white);
-      border-top: 10px solid transparent;
-      border-bottom: 10px solid transparent;
-
-      @media(min-width:761px) {
-        left: 1.03vw;
-        top: .65vw;
-        border-left-width: 1.2vw;
-        border-top-width: .8vw;
-        border-bottom-width: .8vw;
-      }
-    }
-  }
-
-  /* 最新のニュース */
-  .news {
-    position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 903px;
-    min-height: 0;
-    color: var(--color-white);
-    border-top: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
-    padding: 20px 0 0;
-
-    @media(min-width:761px) {
-      left: 67.55vw;
-      right: 2.5vw;
-      top: calc(43.25vw - var(--shift));
-      min-height: 8.95vw;
-      border-top: 0;
-      border-left: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
-      padding: 0 0 0 1.5vw;
-    }
-
-    ul {
-      margin: 10px 0 0;
-      padding: 12px 0 0;
-      list-style: none;
-      border-top: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
-
-      @media(min-width:761px) {
-        margin: .4vw 0 0 4vw;
-        padding: .9vw 0 0;
-      }
-    }
-
-    li {
-      margin: 0 0 13px;
-
-      @media(min-width:761px) {
-        margin: 0 0 .8vw -3.4vw;
-      }
-
-      a {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        font-size: 10px;
-        text-align: left;
-        padding: 0;
-        white-space: normal;
-        letter-spacing: 0;
-
-        @media(min-width:761px) {
-          gap: 2vw;
-          font-size: .73vw;
-          white-space: nowrap;
-          letter-spacing: .02vw;
-        }
-      }
-    }
-
-    time {
-      font-family: Arial, sans-serif;
-      letter-spacing: 0;
-      flex: none;
-    }
-
-    b {
-      background: var(--color-lime);
-      color: var(--color-black);
-      font-size: 8px;
-      padding: 2px 4px;
-      font-weight: 500;
-      margin-left: 0;
-
-      @media(min-width:761px) {
-        font-size: .6vw;
-        padding: .2vw .45vw;
-        margin-left: -1.2vw;
-      }
-    }
-  }
-
-  .news-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    @media(min-width:761px) {
-      gap: 1.1vw;
-    }
-
-    h2 {
-      font-size: 13px;
-      letter-spacing: 3px;
-      font-weight: 400;
-      margin: 0;
-
-      @media(min-width:761px) {
-        font-size: .9vw;
-        letter-spacing: .15vw;
-      }
-    }
-
-    & > span {
-      height: 1px;
-      width: 35px;
-      background: var(--color-white);
-
-      @media(min-width:761px) {
-        width: 3vw;
-      }
-    }
-
-    a {
-      margin-left: auto;
-      font-size: 11px;
-      letter-spacing: 2px;
-      padding: 0;
-
-      @media(min-width:761px) {
-        font-size: .85vw;
-        letter-spacing: .1vw;
-      }
-
-      span {
-        font-size: 20px;
-        margin-left: 10px;
-
-        @media(min-width:761px) {
-          font-size: 1.4vw;
-          margin-left: .5vw;
-        }
-      }
+      font-size: .9vw;
+      letter-spacing: .23vw;
+      margin: .08vw 0 0;
     }
   }
 

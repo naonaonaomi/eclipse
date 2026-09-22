@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ドキュメントに書いたクラス名の例を拾わせないため、Markdownは走査対象から外す */
+@source not "../**/*.md";
+
 @custom-variant desktop (@media (min-width: 761px));
 
 @theme {
@@ -14,6 +17,17 @@
 
 :root {
   color-scheme: light;
+}
+
+/* ライム色に発光。clip-path を使う要素では影が切り取られるので親に付ける */
+@utility glow-lime {
+  filter: drop-shadow(0 0 .6vw color-mix(in srgb, var(--color-lime) 50%, transparent))
+    drop-shadow(0 0 1.8vw color-mix(in srgb, var(--color-lime) 20%, transparent));
+
+  @media(min-width:761px) {
+    filter: drop-shadow(0 0 .2vw color-mix(in srgb, var(--color-lime) 50%, transparent))
+      drop-shadow(0 0 .6vw color-mix(in srgb, var(--color-lime) 20%, transparent));
+  }
 }
 
 @theme inline {

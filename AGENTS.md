@@ -10,6 +10,12 @@
 - Use line breaks and indentation to show JSX hierarchy. Put each attribute on its own line when a tag has many attributes.
 - Use `white`, `black`, `lime`, and `purple` from `app/globals.css`. Do not add aliases for the same color.
 
+## Icons
+
+- Take every icon from `react-icons`. Do not inline an SVG or use a text glyph such as `⟶`.
+- Use `MdOutlineKeyboardArrowRight` for every right arrow, and the matching `MdOutlineKeyboardArrowDown`, `Left`, or `Up` for the other directions. Do not draw one with rotated borders.
+- Size an icon with `h-` and `w-`, not `text-`. Add `flex-none` when it sits beside text inside a flex container.
+
 ## CSS Modules
 
 - Nest every rule inside one parent class, and put that class on the component's outermost tag.
@@ -17,9 +23,15 @@
 
 ## Tailwind
 
-- Wrap a long `className` into two lines: base classes first, then `transition-`, states (`hover:`, `focus-visible:`, `motion-reduce:`, `aria-`) and breakpoints.
-- Use arbitrary px values (`h-[48px]`), not the rem-based canonical classes (`h-12`). Ignore the editor hint that suggests them.
+- Keep a `className` on one line. Wrap it into two lines only when the class list itself exceeds 120 characters: base classes first, then `transition-`, states (`hover:`, `focus-visible:`, `motion-reduce:`, `aria-`) and breakpoints. 
+- Use arbitrary values (`h-[16.4vw]`, `h-[48px]`), not the rem-based canonical classes (`h-12`). Ignore the editor hint that suggests them.
 - Never name a variable after a utility (`underline`, `grid`). Tailwind scans source text and would emit unused CSS.
+
+## Sizing
+
+- Express sizes, spacing, and font sizes as `vw` so they scale with the viewport width. Do not fix them in `px`.
+- Convert from the design mock with `px ÷ mock width × 100`. The mock is 390px wide for mobile and 1920px for desktop, so `24px` becomes `6.15vw` in the base rules and `1.25vw` inside the `min-width` block.
+- Keep `px` only where a value must not scale: hairline borders and outlines, and the 44px minimum tap target.
 
 ## Responsive Layout
 

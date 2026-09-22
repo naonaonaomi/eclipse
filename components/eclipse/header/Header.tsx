@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { HiBars3, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
+import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import LanguageModal from "./LanguageModal";
 import MenuModal from "./MenuModal";
 import { navigationItems } from "@/lib/constants/eclipse-site";
@@ -59,7 +60,7 @@ export default function Header({
       {/* 言語選択 */}
       <div className="pointer-events-auto relative flex-none">
         <button
-          className="flex min-h-[44px] min-w-[108px] cursor-pointer items-center gap-[9px] text-[12px] font-bold tracking-[.08em] text-black
+          className="flex min-h-[44px] min-w-[108px] cursor-pointer items-center gap-[9px] text-[clamp(14px,1vw,18px)] font-bold tracking-[.08em] text-black
             transition-[filter,color,background-color] duration-200 hover:text-purple focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none desktop:min-w-[112px]"
           type="button"
           onClick={() => {
@@ -75,10 +76,10 @@ export default function Header({
             aria-hidden="true"
           />
           <span>{localeMeta[locale].short}</span>
-          <span
-            className="-mt-[3px] ml-[2px] h-[6px] w-[6px] rotate-45 border-r border-b"
+          <MdOutlineKeyboardArrowDown
+            className="-ml-[2px] h-[18px] w-[18px] flex-none"
             aria-hidden="true"
-          ></span>
+          />
         </button>
 
         <LanguageModal
@@ -93,7 +94,7 @@ export default function Header({
       {/* デスクトップナビゲーション */}
       <nav
         className="hidden
-          desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:items-center desktop:justify-end desktop:gap-[clamp(16px,1.6vw,30px)] desktop:whitespace-nowrap"
+          desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:items-center desktop:justify-end desktop:whitespace-nowrap"
         aria-label="メインナビゲーション"
       >
         {navigationItems.map((item) => {
@@ -101,17 +102,15 @@ export default function Header({
           const active = pathname === href || (
             item.path !== "" && pathname.startsWith(`${href}/`)
           );
-
-          // 現在地の項目だけ下線を足す。変数名はTailwindのクラス名と重ならないものにする
-          const activeBar = active
-            ? " after:absolute after:-right-[4px] after:-left-[4px] after:bottom-[2px] after:h-[2px] after:bg-lime after:content-['']"
-            : "";
+          const itemState = active
+            ? " after:absolute after:right-[calc(var(--nav-pad)_-_4px)] after:left-[calc(var(--nav-pad)_-_4px)] after:bottom-[2px] after:h-[2px] after:bg-lime after:content-['']"
+            : " hover:border-lime";
 
           return (
             <Link
               key={item.label}
-              className={`relative inline-flex min-h-[44px] items-center px-[2px] text-[clamp(10px,.68vw,13px)] font-bold tracking-[.08em] text-white mix-blend-difference
-                transition-[filter,color,background-color] duration-200 hover:brightness-[1.15] focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none${activeBar}`}
+              className={`[--nav-pad:clamp(18px,1.6vw,26px)] relative inline-flex min-h-[44px] items-center border border-transparent px-[var(--nav-pad)] text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
+                transition-[background-color,border-color] duration-200 hover:bg-lime/15 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none${itemState}`}
               href={href}
               aria-current={active ? "page" : undefined}
             >
@@ -123,8 +122,8 @@ export default function Header({
 
       {/* モバイルメニュー */}
       <button
-        className="pointer-events-auto ml-auto flex h-[44px] w-[44px] cursor-pointer items-center justify-center p-[10px] text-white mix-blend-difference
-          transition-[filter,color,background-color] duration-200 hover:brightness-[1.15] focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none desktop:hidden"
+        className="pointer-events-auto ml-auto flex h-[44px] w-[44px] cursor-pointer items-center justify-center p-[10px] text-black
+          transition-[filter,color,background-color] duration-200 hover:text-purple focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none desktop:hidden"
         type="button"
         onClick={() => {
           setMenuOpen((open) => !open);
