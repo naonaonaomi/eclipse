@@ -3,9 +3,6 @@ import type { HeroMessages } from "./ja";
 const messages = {
   subtitle: "GHOST AWAKENING",
   watchPv: "Watch the latest trailer",
-  taglineFirst: "The boundary",
-  taglineSecond: "is not the end.",
-  taglineDescription: "Human, machine, or Ghost?",
   available: "OUT NOW",
   updateCopy: "A new truth awakens.",
   buyCaption: "Get the game",

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-/* Shared palette: white, black, lime, and purple. */
+/* CSS Modules 側の @media(min-width:761px) と同じ境界で使うPC用バリアント */
+@custom-variant desktop (@media (min-width: 761px));
+
 @theme {
   --color-white: #ffffff;
   --color-black: #252736;

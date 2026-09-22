@@ -22,24 +22,6 @@ export default function Hero({ locale, dict }: {
         />
       </div>
 
-      <section className={styles["intro"]} aria-labelledby="tagline">
-        <h1 id="tagline">
-          {dict.hero.taglineFirst}
-          <br />
-          {dict.hero.taglineSecond}
-        </h1>
-        <p>{dict.hero.taglineDescription}</p>
-      </section>
-
-      <div
-        className={styles["micro"] + " " + styles["left-micro"]}
-        aria-hidden="true"
-      >
-        HUMAN<br />
-        ANDROID<br />
-        GHOST<br />
-        AND YOU<span></span>
-      </div>
       <div
         className={styles["micro"] + " " + styles["right-micro"]}
         aria-hidden="true"
@@ -50,95 +32,108 @@ export default function Hero({ locale, dict }: {
         ALIVE?<span></span>
       </div>
 
-      <div
-        className={styles["main-logo"]}
-        role="img"
-        aria-label="ECLIPSE GHOST AWAKENING"
-      >
-        <div>
+      {/* ロゴ */}
+      <h1 className={styles["main-logo"]}>
+        <span className={styles["logo-label"]}>ECLIPSE GHOST AWAKENING</span>
+        <span
+          className={styles["logo-mark"]}
+          aria-hidden="true"
+        >
           E C L<span className={styles["star"]}></span>P S E
-        </div>
-        <span className={styles["subtitle"]}>
+        </span>
+        <span
+          className={styles["subtitle"]}
+          aria-hidden="true"
+        >
           G H O S T&nbsp; A W A K E N I N G
         </span>
+      </h1>
+
+      {/* アップデート情報と購入導線をまとめたパネル */}
+      <div className={styles["panel"]}>
+        {/* 背景の影 */}
+        <div className={styles["purple-wedge"]} aria-hidden="true"></div>
+        <div className={styles["panel-shadow"]} aria-hidden="true"></div>
+        <div className={styles["update-backdrop"]} aria-hidden="true"></div>
+
+        {/* 最新のアップデート情報 */}
+        <section className={styles["update"]} aria-labelledby="version">
+          <p className={styles["eyebrow"]}>LATEST UPDATE</p>
+          <h2 id="version">
+            Version <strong>{gameSite.version}</strong>{" "}
+            <span>{dict.hero.available}</span>
+          </h2>
+          <p className={styles["update-copy"]}>{dict.hero.updateCopy}</p>
+        </section>
+
+        {/* 購入ボタン */}
+        <Link
+          className={styles["buy-button"]}
+          href={localePath(locale, "/eclipse/products")}
+        >
+          <span>
+            BUY NOW
+            <small>{dict.hero.buyCaption}</small>
+          </span>
+          <span className={styles["arrow"]} aria-hidden="true">
+            ⟶
+          </span>
+        </Link>
+
+        {/* トレイラーリンク */}
+        <Link
+          className={styles["trailer"]}
+          href={localePath(locale, "/eclipse/movie")}
+          aria-label={dict.hero.watchPv}
+        >
+          <span className={styles["play"]} aria-hidden="true"></span>
+          <span>
+            GAME TRAILER
+            <small>WATCH NOW</small>
+          </span>
+        </Link>
+
+        {/* 対応プラットフォーム */}
+        <div className="absolute top-[388px] left-[24px] flex h-[24px] w-[calc(100%_-_48px)] items-center justify-between gap-0 desktop:top-[23.2vw] desktop:left-[2.7vw] desktop:h-[3.3vw] desktop:w-[43.4vw] desktop:justify-normal desktop:gap-[2vw]">
+          <Image
+            src="/eclipse/platform-logos/Nintendo_Switch_white.svg"
+            alt="Nintendo Switch"
+            width={716}
+            height={765}
+            className="h-[84%] w-auto"
+          />
+          <Image
+            src="/eclipse/platform-logos/Nintendo_Switch2_white.svg"
+            alt="Nintendo Switch 2"
+            width={355}
+            height={317}
+            className="h-[84%] w-auto"
+          />
+          <Image
+            src="/eclipse/platform-logos/PlayStation_5_white.svg"
+            alt="PlayStation 5"
+            width={991}
+            height={216}
+            className="h-[58%] w-auto"
+          />
+          <Image
+            src="/eclipse/platform-logos/Xbox_white.svg"
+            alt="Xbox Series X|S"
+            width={1483}
+            height={472}
+            className="h-[58%] w-auto"
+          />
+          <Image
+            src="/eclipse/platform-logos/steam-white.svg"
+            alt="Steam"
+            width={255}
+            height={77}
+            className="h-[58%] w-auto"
+          />
+        </div>
       </div>
 
-      <div className={styles["purple-wedge"]} aria-hidden="true"></div>
-      <div className={styles["panel-shadow"]} aria-hidden="true"></div>
-      <div className={styles["update-backdrop"]} aria-hidden="true"></div>
-
-      <section className={styles["update"]} aria-labelledby="version">
-        <p className={styles["eyebrow"]}>LATEST UPDATE</p>
-        <h2 id="version">
-          Version <strong>{gameSite.version}</strong>{" "}
-          <span>{dict.hero.available}</span>
-        </h2>
-        <p className={styles["update-copy"]}>{dict.hero.updateCopy}</p>
-      </section>
-
-      <Link
-        className={styles["buy-button"]}
-        href={localePath(locale, "/eclipse/products")}
-      >
-        <span>
-          BUY NOW
-          <small>{dict.hero.buyCaption}</small>
-        </span>
-        <span className={styles["arrow"]} aria-hidden="true">
-          ⟶
-        </span>
-      </Link>
-      <Link
-        className={styles["trailer"]}
-        href={localePath(locale, "/eclipse/movie")}
-        aria-label={dict.hero.watchPv}
-      >
-        <span className={styles["play"]} aria-hidden="true"></span>
-        <span>
-          GAME TRAILER
-          <small>WATCH NOW</small>
-        </span>
-      </Link>
-
-      {/* 対応プラットフォーム */}
-      <div className={styles["platforms"]}>
-        <Image
-          src="/eclipse/platform-logos/Nintendo_Switch_white.svg"
-          alt="Nintendo Switch"
-          width={716}
-          height={765}
-          className={styles["platform-logo-symbol"]}
-        />
-        <Image
-          src="/eclipse/platform-logos/Nintendo_Switch2_white.svg"
-          alt="Nintendo Switch 2"
-          width={355}
-          height={317}
-          className={styles["platform-logo-symbol"]}
-        />
-        <Image
-          src="/eclipse/platform-logos/PlayStation_5_white.svg"
-          alt="PlayStation 5"
-          width={991}
-          height={216}
-          className={styles["platform-logo-wide"]}
-        />
-        <Image
-          src="/eclipse/platform-logos/Xbox_white.svg"
-          alt="Xbox Series X|S"
-          width={1483}
-          height={472}
-          className={styles["platform-logo-wide"]}
-        />
-        <Image
-          src="/eclipse/platform-logos/steam-white.svg"
-          alt="Steam"
-          width={255}
-          height={77}
-          className={styles["platform-logo-wide"]}
-        />
-      </div>
-
+      {/* 最新のニュース */}
       <section className={styles["news"]} aria-labelledby="news-title">
         <div className={styles["news-heading"]}>
           <h2 id="news-title">NEWS</h2>
@@ -170,9 +165,12 @@ export default function Hero({ locale, dict }: {
         </ul>
       </section>
 
+      {/* キービジュアルのスライドカウント */}
       <div className={styles["slide-count"]} aria-label="キービジュアル 1 / 3">
         01<span></span>03
       </div>
+
+      {/* コーナーマーク */}
       <div className={styles["corner-mark"]} aria-hidden="true">
         <i></i>
         <small>

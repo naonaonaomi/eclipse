@@ -10,6 +10,17 @@
 - Use line breaks and indentation to show JSX hierarchy. Put each attribute on its own line when a tag has many attributes.
 - Use `white`, `black`, `lime`, and `purple` from `app/globals.css`. Do not add aliases for the same color.
 
+## CSS Modules
+
+- Nest every rule inside one parent class, and put that class on the component's outermost tag.
+- Use `&` when the selector attaches to the parent itself: `&:hover`, `&:after`, `& > span`. Keep low-specificity resets as `:where(&) a { ... }`.
+
+## Responsive Layout
+
+- Write mobile-first: mobile values in the base rules, desktop values in a `@media(min-width:761px)` block nested inside the rule it overrides (Tailwind: the `desktop:` variant).
+- Use `min-width` only. Never add `max-width`.
+- Desktop-only elements: `display: none` in the base rules, the rest inside the `min-width` block.
+
 ## Comments
 
 - Write in the language of the request. Briefly explain what each major type, data definition, or function does, using plain language a beginner can understand. Prefer one line; use up to three when needed.
