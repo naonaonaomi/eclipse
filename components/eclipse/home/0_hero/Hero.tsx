@@ -53,7 +53,7 @@ export default function Hero({ locale, dict }: {
     <section className={styles["hero"]} id="top">
       <div className={styles["scene"]} aria-hidden="true">
         <Image
-          src="/eclipse/hero/hero-background.png"
+          src="/eclipse/hero/hero.jpg"
           alt=""
           fill
           sizes="100vw"
