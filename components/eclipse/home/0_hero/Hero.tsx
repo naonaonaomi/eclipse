@@ -52,11 +52,13 @@ export default function Hero({ locale, dict }: {
   return (
     <section className={styles["hero"]} id="top">
       <div className={styles["scene"]} aria-hidden="true">
+        {/* スマホは縦長の枠を埋めるため画面幅の約3倍に広がる。sizesをその表示幅に合わせて解像度を確保する */}
         <Image
           src="/eclipse/hero/hero.jpg"
           alt=""
           fill
-          sizes="100vw"
+          sizes="(min-width: 761px) 100vw, 306vw"
+          quality={90}
           preload
           className={styles.sceneImage}
         />

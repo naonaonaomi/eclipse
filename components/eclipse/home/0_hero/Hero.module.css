@@ -102,15 +102,15 @@
       background: linear-gradient(transparent, var(--color-black));
 
       @media(min-width:761px) {
-        inset: 0;
-        background: linear-gradient(90deg, color-mix(in srgb, var(--color-white) 95%, transparent) 0%, color-mix(in srgb, var(--color-white) 75%, transparent) 22%, transparent 53%);
+        content: none;
       }
     }
   }
 
+  /* 横位置の%は、0%で画像の左端、100%で右端を画面に合わせる */
   .sceneImage {
     object-fit: cover;
-    object-position: 61% top;
+    object-position: 85% top;
 
     @media(min-width:761px) {
       object-position: center;
