@@ -252,7 +252,7 @@
     inset: 16.67vw 0 0;
     /* 上は半透明、下へ向かうほど不透明になり黒の面へ溶け込む */
     background: linear-gradient(color-mix(in srgb, var(--color-black) 80%, transparent), var(--color-black));
-    clip-path: polygon(0 0, 86% 0, 100% 15.38vw, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 86% 0, 100% 12.2vw, 100% 100%, 0 100%);
     z-index: -2;
 
     @media(min-width:761px) {

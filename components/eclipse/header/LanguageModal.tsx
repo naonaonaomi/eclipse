@@ -13,8 +13,8 @@ export default function LanguageModal({ locale, pathname, label, open, onSelect 
   return (
     <nav
       id="language-menu"
-      className="absolute top-[calc(100%+10px)] left-0 grid max-h-[calc(100dvh-76px)] w-[min(360px,calc(100vw-32px))] grid-cols-1 gap-px overflow-y-auto p-[8px]
-        border-t-2 border-t-lime bg-black/94 text-white shadow-[0_16px_48px_color-mix(in_srgb,var(--color-black)_35%,transparent)] desktop:max-h-[min(68vh,560px)] desktop:grid-cols-2"
+      className="absolute top-[calc(100%+10px)] left-0 grid max-h-[calc(100dvh-76px)] w-[min(360px,calc(100vw-32px))] grid-cols-2 gap-px overflow-y-auto p-[8px]
+        border-t-2 border-t-lime bg-black/94 text-white shadow-[0_16px_48px_color-mix(in_srgb,var(--color-black)_35%,transparent)] desktop:max-h-[min(68vh,560px)]"
       aria-label={label}
       hidden={!open}
     >

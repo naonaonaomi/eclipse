@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import {
   FaFacebookF,
@@ -25,6 +25,14 @@ const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
   TikTok: FaTiktok,
   Email: MdOutlineMail,
 };
+
+// 対応プラットフォームのロゴ。fileの後ろに white.svg か black.svg を付けて画像を選ぶ
+const platformLogos = [
+  { file: "Nintendo_Switch2_", alt: "Nintendo Switch 2", width: 355,  height: 317, size: "h-[84%]" },
+  { file: "PlayStation_5_",    alt: "PlayStation 5",     width: 991,  height: 216, size: "h-[58%]" },
+  { file: "Xbox_",             alt: "Xbox Series X|S",   width: 1537, height: 472, size: "h-[58%]" },
+  { file: "steam-",            alt: "Steam",             width: 255,  height: 77,  size: "h-[58%]" },
+];
 
 // 文字列を1文字ずつのspanに分ける。--i は表示を遅らせる順番で、offsetから通し番号にする
 function revealChars(text: string, offset: number) {
@@ -146,46 +154,29 @@ export default function Hero({ locale, dict }: {
           </Link>
         </div>
 
-        {/* 対応プラットフォーム */}
+        {/* 対応プラットフォーム。スマホは白、PCは黒のロゴを出す */}
         <div
-          className="flex h-[6.15vw] w-full items-center justify-between px-[5.15vw]
-            desktop:h-[2vw] desktop:w-auto desktop:shrink-0 desktop:justify-normal desktop:gap-[1.6vw] desktop:px-0"
+          className="flex h-[7.4vw] w-full items-center justify-between px-[5.15vw]
+            desktop:h-[2.4vw] desktop:w-auto desktop:shrink-0 desktop:justify-normal desktop:gap-[1.6vw] desktop:px-0"
         >
-          <Image
-            src="/eclipse/platform-logos/Nintendo_Switch_black.svg"
-            alt="Nintendo Switch"
-            width={716}
-            height={765}
-            className="h-[84%] w-auto"
-          />
-          <Image
-            src="/eclipse/platform-logos/Nintendo_Switch2_black.svg"
-            alt="Nintendo Switch 2"
-            width={355}
-            height={317}
-            className="h-[84%] w-auto"
-          />
-          <Image
-            src="/eclipse/platform-logos/PlayStation_5_black.svg"
-            alt="PlayStation 5"
-            width={991}
-            height={216}
-            className="h-[58%] w-auto"
-          />
-          <Image
-            src="/eclipse/platform-logos/Xbox_black.svg"
-            alt="Xbox Series X|S"
-            width={1537}
-            height={472}
-            className="h-[58%] w-auto"
-          />
-          <Image
-            src="/eclipse/platform-logos/steam-black.svg"
-            alt="Steam"
-            width={255}
-            height={77}
-            className="h-[58%] w-auto"
-          />
+          {platformLogos.map((logo) => (
+            <Fragment key={logo.alt}>
+              <Image
+                src={`/eclipse/platform-logos/${logo.file}white.svg`}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                className={`${logo.size} w-auto desktop:hidden`}
+              />
+              <Image
+                src={`/eclipse/platform-logos/${logo.file}black.svg`}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                className={`hidden ${logo.size} w-auto desktop:block`}
+              />
+            </Fragment>
+          ))}
         </div>
       </div>
 
