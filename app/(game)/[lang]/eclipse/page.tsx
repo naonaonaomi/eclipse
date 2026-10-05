@@ -4,6 +4,7 @@ import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import Hero from "@/components/eclipse/home/0_hero/Hero";
+import News from "@/components/eclipse/home/1_news/News";
 
 export async function generateMetadata(
   props: PageProps<"/[lang]/eclipse">,
@@ -29,6 +30,7 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
   return (
     <div className="bg-white">
       <Hero locale={lang} dict={dict} />
+      <News locale={lang} dict={dict} />
     </div>
   );
 }

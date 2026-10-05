@@ -1,0 +1,631 @@
+@charset "UTF-8";
+
+.carousel {
+  --inset: 5.64vw;       /* 先頭カードの左に空ける余白 */
+  --card-width: 86.67vw;
+  --gap: 3.85vw;
+  position: relative;
+  /* スクロール位置の計算が左から右を前提にしているため、右から左の言語でも向きを固定する */
+  direction: ltr;
+
+  @media(min-width:761px) {
+    --inset: 7.45vw;
+    --card-width: 20.57vw;
+    --gap: .89vw;
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    & * {
+      transition: none !important;
+    }
+  }
+
+  .viewport {
+    position: relative;
+  }
+
+  /* 横スクロールするカードの列。右の余白は、最後のカードも左端に合わせられる幅にする */
+  .track {
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    padding: 0 max(var(--inset), calc(100% - var(--inset) - var(--card-width))) 1.54vw var(--inset);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+
+    @media(min-width:761px) {
+      padding-bottom: .21vw;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* カード。角の切り欠きは shell の clip-path で作り、影は切り取られないよう親に付ける */
+  .card {
+    --accent: var(--color-lime);
+    --accent-hover: var(--color-lime-hover); /* ホバー時のアクセント色 */
+    position: relative;
+    display: flex;
+    flex: 0 0 var(--card-width);
+    min-height: 139.49vw;
+    filter: drop-shadow(1px 1px 1px color-mix(in srgb, var(--color-black) 25%, transparent));
+
+    @media(min-width:761px) {
+      min-height: 29.32vw;
+    }
+
+    &[data-accent="purple"] {
+      --accent: var(--color-purple);
+      --accent-hover: var(--color-purple);
+
+      .category {
+        color: var(--color-white);
+      }
+    }
+  }
+
+  .shell {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background: var(--color-black);
+    color: var(--color-white);
+    clip-path: polygon(0 0, calc(100% - 7.18vw) 0, 100% 6.92vw, 100% calc(100% - 13.33vw), calc(100% - 6.92vw) calc(100% - 11.03vw), calc(100% - 16.15vw) 100%, 7.18vw 100%, 2.05vw calc(100% - 5.13vw), 2.05vw 47%, 0 45%);
+
+    @media(min-width:761px) {
+      clip-path: polygon(0 0, calc(100% - 1.46vw) 0, 100% 1.41vw, 100% calc(100% - 2.71vw), calc(100% - 1.41vw) calc(100% - 2.24vw), calc(100% - 3.28vw) 100%, 1.46vw 100%, .42vw calc(100% - 1.04vw), .42vw 47%, 0 45%);
+    }
+
+    /* 内側の細い枠線 */
+    &:before {
+      content: "";
+      position: absolute;
+      inset: 1.79vw;
+      z-index: 2;
+      border: 1px solid color-mix(in srgb, var(--color-lime) 10%, transparent);
+      clip-path: polygon(0 0, 100% 0, 100% 34%, 98% 34%, 98% 98%, 0 98%);
+      pointer-events: none;
+
+      @media(min-width:761px) {
+        inset: .36vw;
+      }
+    }
+
+    /* 右上の角に沿うアクセント色の飾り */
+    &:after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 17.95vw;
+      height: 21.03vw;
+      background: var(--accent);
+      clip-path: polygon(0 0, 60% 0, 100% 32.9%, 100% 100%, 88.6% 91.5%, 88.6% 41.5%, 55.7% 11%, 12.9% 11%);
+      pointer-events: none;
+
+      @media(min-width:761px) {
+        width: 3.65vw;
+        height: 4.27vw;
+      }
+    }
+  }
+
+  /* カード上部のイラスト。下端はカードの地色へ溶け込ませる */
+  .art {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 395 / 277;
+    overflow: hidden;
+
+    img {
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 9.23vw;
+      background: linear-gradient(transparent, var(--color-black));
+
+      @media(min-width:761px) {
+        height: 1.88vw;
+      }
+    }
+  }
+
+  /* 日付のプレート。年と月日を2段で出す */
+  .date {
+    position: absolute;
+    left: 4.62vw;
+    top: 4.1vw;
+    z-index: 1;
+    width: 23.08vw;
+    height: 26.41vw;
+    padding: 1.28vw 1.28vw 2.31vw;
+    background: var(--color-black);
+    font-family: var(--font-eclipse-narrow), sans-serif;
+    line-height: 1.1;
+    letter-spacing: .77vw;
+
+    @media(min-width:761px) {
+      left: 1.15vw;
+      top: 1.04vw;
+      width: 4.69vw;
+      height: 5.36vw;
+      padding: .26vw .26vw .47vw;
+      letter-spacing: .16vw;
+    }
+
+    span {
+      display: block;
+      font-size: 7.44vw;
+      font-weight: 400;
+
+      @media(min-width:761px) {
+        font-size: 1.51vw;
+      }
+    }
+
+    strong {
+      display: block;
+      margin-top: .77vw;
+      font-size: 9.23vw;
+      font-weight: 700;
+      letter-spacing: .26vw;
+
+      @media(min-width:761px) {
+        margin-top: .16vw;
+        font-size: 1.88vw;
+        letter-spacing: .05vw;
+      }
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      left: 1.28vw;
+      bottom: 2.31vw;
+      width: 4.87vw;
+      height: 1px;
+      background: color-mix(in srgb, var(--color-white) 60%, transparent);
+
+      @media(min-width:761px) {
+        left: .26vw;
+        bottom: .47vw;
+        width: .99vw;
+      }
+    }
+  }
+
+  /* カテゴリ・タイトル・本文。下の余白は VIEW MORE の置き場所 */
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 64.1vw 5.9vw 19.49vw;
+
+    @media(min-width:761px) {
+      padding: 14.9vw 1.46vw 3.54vw 1.51vw;
+    }
+
+    h3 {
+      margin: 4.1vw 0 0;
+      font-family: var(--font-eclipse-narrow), "Noto Sans JP", sans-serif;
+      font-size: 5.38vw;
+      font-weight: 700;
+      line-height: 1.45;
+      /* 日本語は文節の切れ目で折り返す */
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+
+      @media(min-width:761px) {
+        margin: .94vw 0 0;
+        font-size: 1.25vw;
+        line-height: 1.34;
+      }
+
+      &:after {
+        content: "";
+        display: block;
+        width: 5.13vw;
+        height: 1px;
+        margin-top: 1.54vw;
+        background: color-mix(in srgb, var(--color-white) 25%, transparent);
+
+        @media(min-width:761px) {
+          width: 1.04vw;
+          margin-top: .31vw;
+        }
+      }
+    }
+
+    p {
+      margin: 2.82vw 0 0;
+      font-size: 3.85vw;
+      line-height: 1.75;
+      letter-spacing: .04vw;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+
+      @media(min-width:761px) {
+        margin: .57vw 0 0;
+        font-size: .83vw;
+        line-height: 1.56;
+        letter-spacing: .02vw;
+      }
+    }
+  }
+
+  .category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25.64vw;
+    height: 6.92vw;
+    background: var(--accent);
+    color: var(--color-black);
+    font-family: var(--font-eclipse-narrow), sans-serif;
+    font-size: 4.87vw;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .38vw;
+    clip-path: polygon(.51vw 0, 100% 0, 100% 100%, .77vw 100%, 0 calc(100% - 1.03vw), 0 1.03vw);
+
+    @media(min-width:761px) {
+      min-width: 5.73vw;
+      height: 1.46vw;
+      font-size: 1.09vw;
+      letter-spacing: .08vw;
+      clip-path: polygon(.1vw 0, 100% 0, 100% 100%, .16vw 100%, 0 calc(100% - .21vw), 0 .21vw);
+    }
+  }
+
+  /* 記事詳細へのリンク */
+  .view-more {
+    position: absolute;
+    left: 6.15vw;
+    right: 13.85vw;
+    bottom: 5.13vw;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 3.85vw;
+    height: 5.9vw;
+    font-family: var(--font-eclipse-narrow), sans-serif;
+    font-size: 3.33vw;
+    font-weight: 700;
+    letter-spacing: .77vw;
+    white-space: nowrap;
+    transition: color .2s;
+
+    @media(min-width:761px) {
+      left: 1.51vw;
+      right: 3.07vw;
+      bottom: .83vw;
+      gap: .94vw;
+      height: 1.2vw;
+      font-size: .73vw;
+      letter-spacing: .21vw;
+    }
+
+    /* 見た目の高さは変えずに、押せる範囲だけ44pxへ広げる */
+    &:before {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      height: 44px;
+      transform: translateY(-50%);
+    }
+
+    &:hover {
+      color: var(--accent-hover);
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-lime);
+    }
+
+    /* 矢印の軸になる横線。ホバーで伸びる */
+    .line {
+      position: relative;
+      flex: none;
+      width: 8.72vw;
+      height: 1px;
+      background: color-mix(in srgb, var(--color-white) 75%, transparent);
+      transition: width .2s, background .2s;
+
+      @media(min-width:761px) {
+        width: 1.77vw;
+      }
+    }
+
+    &:hover .line {
+      width: 10vw;
+      background: var(--accent-hover);
+
+      @media(min-width:761px) {
+        width: 3.8vw;
+      }
+    }
+
+    /* 右へ伸びる罫線と、その端の斜めの刻み */
+    .tail {
+      position: relative;
+      flex: 1;
+      height: 1px;
+      background: color-mix(in srgb, var(--color-white) 25%, transparent);
+
+      &:after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -.51vw;
+        width: 7.69vw;
+        height: 1.28vw;
+        background: repeating-linear-gradient(125deg, var(--accent) 0 1.03vw, transparent 1.03vw 1.79vw, color-mix(in srgb, var(--color-white) 70%, transparent) 1.79vw 2.82vw, transparent 2.82vw 3.59vw);
+        opacity: .8;
+
+        @media(min-width:761px) {
+          top: -.1vw;
+          width: 1.56vw;
+          height: .26vw;
+          background: repeating-linear-gradient(125deg, var(--accent) 0 .21vw, transparent .21vw .36vw, color-mix(in srgb, var(--color-white) 70%, transparent) .36vw .57vw, transparent .57vw .73vw);
+        }
+      }
+    }
+  }
+
+  /* カード右下の切り欠きに置く通し番号 */
+  .number {
+    position: absolute;
+    right: 2.05vw;
+    bottom: 1.28vw;
+    font-family: var(--font-eclipse-narrow), sans-serif;
+    font-size: 6.92vw;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-black);
+    pointer-events: none;
+
+    @media(min-width:761px) {
+      right: .42vw;
+      bottom: .26vw;
+      font-size: 1.41vw;
+    }
+  }
+
+  /* 前後へ送る丸い矢印ボタン。スマホはカードの下、PCはカードの左右に置く */
+  .arrow {
+    position: absolute;
+    bottom: -18.72vw;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 11.79vw;
+    height: 11.79vw;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid color-mix(in srgb, var(--color-black) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-white) 93%, transparent);
+    color: var(--color-black);
+    cursor: pointer;
+    transition: border-color .2s, background .2s, opacity .2s;
+
+    @media(min-width:761px) {
+      top: calc(50% - 2.29vw);
+      bottom: auto;
+      width: 4.01vw;
+      height: 4.01vw;
+      border-width: 2px;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-black);
+      background: var(--color-lime-hover);
+    }
+
+    &:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+  }
+
+  .previous {
+    left: 5.9vw;
+
+    @media(min-width:761px) {
+      left: 1.35vw;
+    }
+  }
+
+  .next {
+    right: 5.9vw;
+
+    @media(min-width:761px) {
+      right: 1.35vw;
+    }
+  }
+
+  .footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 24.62vw;
+    padding: 0 6.15vw;
+
+    @media(min-width:761px) {
+      height: 5.57vw;
+      padding: 0 1.93vw;
+    }
+  }
+
+  /* 今見ているカードの番号 */
+  .indicator {
+    position: absolute;
+    right: 6.67vw;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 2.31vw;
+    font-family: var(--font-eclipse-narrow), sans-serif;
+    font-size: 2.82vw;
+    letter-spacing: .77vw;
+
+    @media(min-width:761px) {
+      position: static;
+      gap: .99vw;
+      width: 20.78vw;
+      margin-top: .68vw;
+      font-size: .63vw;
+      letter-spacing: .16vw;
+    }
+
+    b {
+      padding-left: 1.28vw;
+      font-weight: 400;
+
+      @media(min-width:761px) {
+        padding-left: .26vw;
+      }
+    }
+
+    .slashes {
+      width: 7.18vw;
+      height: 2.05vw;
+      transform: skewX(-34deg);
+      background: repeating-linear-gradient(90deg, var(--color-black) 0 1.28vw, transparent 1.28vw 2.31vw);
+
+      @media(min-width:761px) {
+        width: 2.19vw;
+        height: .63vw;
+        background: repeating-linear-gradient(90deg, var(--color-black) 0 .36vw, transparent .36vw .68vw);
+      }
+    }
+
+    .indicator-rule {
+      display: none;
+
+      @media(min-width:761px) {
+        display: block;
+        flex: 1;
+        height: 1px;
+        background: color-mix(in srgb, var(--color-black) 35%, transparent);
+      }
+    }
+  }
+
+  /* カードの横スクロールと連動する独自のスクロールバー */
+  .scrollbar {
+    position: absolute;
+    left: 50%;
+    top: 4.1vw;
+    width: calc(100% - 44.62vw);
+    height: 13.59vw;
+    transform: translateX(-50%);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+
+    @media(min-width:761px) {
+      left: 50.5%;
+      top: 1.46vw;
+      width: 18.75vw;
+      height: 2.76vw;
+    }
+
+    &[data-dragging="true"],
+    &[data-dragging="true"] .thumb {
+      cursor: grabbing;
+    }
+
+    &:hover .thumb,
+    &:focus-visible .thumb {
+      background: var(--color-lime-hover);
+    }
+
+    &[aria-disabled="true"] {
+      opacity: .4;
+      cursor: default;
+
+      .thumb {
+        cursor: default;
+      }
+    }
+  }
+
+  .rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4.1vw;
+    height: 5.13vw;
+    border: 2px solid var(--color-black);
+    background: var(--color-white);
+    clip-path: polygon(0 0, calc(100% - 1.79vw) 0, 100% 1.54vw, 100% 100%, 1.79vw 100%, 0 calc(100% - 1.54vw));
+    pointer-events: none;
+
+    @media(min-width:761px) {
+      top: .83vw;
+      height: 1.04vw;
+      clip-path: polygon(0 0, calc(100% - .36vw) 0, 100% .31vw, 100% 100%, .36vw 100%, 0 calc(100% - .31vw));
+    }
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 1.79vw;
+      right: 1.79vw;
+      top: 1.28vw;
+      height: 1.28vw;
+      background: color-mix(in srgb, var(--color-lime) 45%, transparent);
+
+      @media(min-width:761px) {
+        left: .36vw;
+        right: .36vw;
+        top: .26vw;
+        height: .26vw;
+      }
+    }
+  }
+
+  /* つまみ。幅は見えている割合（--ratio）、位置は進み具合（--progress）で決まる */
+  .thumb {
+    --thumb-width: max(10.26vw, calc(var(--ratio) * 100%));
+    position: absolute;
+    left: calc(var(--progress) * (100% - var(--thumb-width)));
+    top: 3.08vw;
+    display: grid;
+    place-items: center;
+    width: var(--thumb-width);
+    height: 7.18vw;
+    border: 2px solid var(--color-black);
+    background: var(--color-lime);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-lime) 45%, var(--color-white));
+    clip-path: polygon(0 0, calc(100% - 1.79vw) 0, 100% 1.79vw, 100% 100%, 1.79vw 100%, 0 calc(100% - 1.79vw));
+    cursor: grab;
+
+    @media(min-width:761px) {
+      --thumb-width: max(2.08vw, calc(var(--ratio) * 100%));
+      top: .63vw;
+      height: 1.46vw;
+      clip-path: polygon(0 0, calc(100% - .36vw) 0, 100% .36vw, 100% 100%, .36vw 100%, 0 calc(100% - .36vw));
+    }
+  }
+
+  .grip {
+    width: 4.36vw;
+    height: 3.08vw;
+    background: repeating-linear-gradient(90deg, var(--color-black) 0 .51vw, transparent .51vw 1.54vw);
+    pointer-events: none;
+
+    @media(min-width:761px) {
+      width: .89vw;
+      height: .63vw;
+      background: repeating-linear-gradient(90deg, var(--color-black) 0 .1vw, transparent .1vw .31vw);
+    }
+  }
+}

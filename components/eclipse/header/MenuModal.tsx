@@ -22,7 +22,7 @@ export default function MenuModal({ locale, label, open, onSelect }: {
         <Link
           key={item.label}
           className="flex min-h-[48px] items-center px-[12px] py-[8px] text-[13px] font-bold tracking-[.14em]
-            transition-[filter,color,background-color] duration-200 hover:bg-lime hover:text-black hover:brightness-[1.15] focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none"
+            transition-[filter,color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none"
           href={localePath(locale, `/eclipse${item.path}`)}
           onClick={onSelect}
         >

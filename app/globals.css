@@ -12,6 +12,7 @@
   --color-white: #ffffff;
   --color-black: #252736;
   --color-lime: #c6ff33;
+  --color-lime-hover: #d4ff66;
   --color-purple: #7f3cee;
 }
 
@@ -19,20 +20,25 @@
   color-scheme: light;
 }
 
-/* ライム色に発光。clip-path を使う要素では影が切り取られるので親に付ける */
+/* ライム色に発光。ホバー中は光の色が lime-hover に変わる。clip-path を使う要素では影が切り取られるので親に付ける */
 @utility glow-lime {
-  filter: drop-shadow(0 0 .6vw color-mix(in srgb, var(--color-lime) 50%, transparent))
-    drop-shadow(0 0 1.8vw color-mix(in srgb, var(--color-lime) 20%, transparent));
+  --glow-color: var(--color-lime);
+  filter: drop-shadow(0 0 .6vw color-mix(in srgb, var(--glow-color) 50%, transparent))
+    drop-shadow(0 0 1.8vw color-mix(in srgb, var(--glow-color) 20%, transparent));
 
   @media(min-width:761px) {
-    filter: drop-shadow(0 0 .2vw color-mix(in srgb, var(--color-lime) 50%, transparent))
-      drop-shadow(0 0 .6vw color-mix(in srgb, var(--color-lime) 20%, transparent));
+    filter: drop-shadow(0 0 .2vw color-mix(in srgb, var(--glow-color) 50%, transparent))
+      drop-shadow(0 0 .6vw color-mix(in srgb, var(--glow-color) 20%, transparent));
+  }
+  &:hover {
+    --glow-color: var(--color-lime-hover);
   }
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-narrow: var(--font-eclipse-narrow);
 }
 
 body {

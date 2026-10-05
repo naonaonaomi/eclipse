@@ -46,7 +46,7 @@
   :where(&) button,
   :where(&) a {
     -webkit-tap-highlight-color: transparent;
-    transition: filter .2s, color .2s;
+    transition: color .2s;
   }
 
   :where(&) button {
@@ -67,11 +67,6 @@
   :where(&) a:focus-visible {
     outline: 2px solid var(--color-lime);
     outline-offset: 6px;
-  }
-
-  :where(&) button:hover,
-  :where(&) a:hover {
-    filter: brightness(1.15);
   }
 
   & small {

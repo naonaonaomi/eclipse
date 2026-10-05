@@ -12,6 +12,7 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { MdOutlineKeyboardArrowRight, MdOutlineMail } from "react-icons/md";
+import { newsItems } from "@/lib/constants/eclipse-news";
 import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -103,7 +104,7 @@ export default function Hero({ locale, dict }: {
                   ></span>
                 )}
                 <a
-                  className="flex h-[2vw] w-[2vw] items-center justify-center transition-colors duration-200 hover:text-lime"
+                  className="flex h-[2vw] w-[2vw] items-center justify-center transition-colors duration-200 hover:text-lime-hover"
                   href={item.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noreferrer" : undefined}
@@ -143,7 +144,7 @@ export default function Hero({ locale, dict }: {
         <div className="glow-lime flex flex-none">
           <Link
             className="relative flex h-[8.7vw] w-auto min-w-[58vw] shrink-0 items-center justify-center bg-lime px-[8vw] text-[3.1vw] font-bold tracking-[.8vw] text-black [clip-path:polygon(10%_0,100%_0,90%_100%,0_100%)]
-              hover:bg-lime desktop:h-[3vw] desktop:min-w-[16vw] desktop:px-[2.8vw] desktop:text-[1.1vw] desktop:tracking-[.23vw]"
+              hover:bg-lime-hover desktop:h-[3vw] desktop:min-w-[16vw] desktop:px-[2.8vw] desktop:text-[1.1vw] desktop:tracking-[.23vw]"
             href={localePath(locale, "/eclipse/products")}
           >
             {dict.hero.buyNow}
@@ -235,23 +236,23 @@ export default function Hero({ locale, dict }: {
           </Link>
         </div>
         <ul className="mt-[2.56vw] list-none border-t border-t-white/50 pt-[2.05vw] desktop:mt-[.4vw] desktop:pt-[.7vw]">
-          {dict.news.items.map((item) => (
+          {newsItems.slice(0, 3).map((item) => (
             <li
-              key={item.dateTime}
+              key={item.slug}
               className="-ml-[1.03vw] mb-[1.27vw] desktop:mb-[.4vw] desktop:ml-[.3vw]"
             >
               <Link
                 className="flex items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-[2.56vw] tracking-[0] whitespace-normal
-                  transition-[background-color,filter] duration-200 hover:bg-lime/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw] desktop:whitespace-nowrap"
-                href={localePath(locale, "/eclipse/news")}
+                  transition-[background-color,filter] duration-200 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw] desktop:whitespace-nowrap"
+                href={localePath(locale, `/eclipse/news/${item.slug}`)}
               >
                 <time
                   className="flex-none font-[Arial,sans-serif] tracking-[0]"
                   dateTime={item.dateTime}
                 >
-                  {item.date}
+                  {item.dateTime.replaceAll("-", ".")}
                 </time>
-                <span>{item.title}</span>
+                <span>{dict.news.items[item.slug].title}</span>
                 {item.isNew && (
                   <b className="bg-lime px-[1.03vw] py-[.51vw] text-[2.05vw] font-medium text-black desktop:-ml-[1.2vw] desktop:px-[.45vw] desktop:py-[.2vw] desktop:text-[.6vw]">
                     {dict.news.newLabel}

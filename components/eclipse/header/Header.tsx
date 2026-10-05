@@ -104,13 +104,13 @@ export default function Header({
           );
           const itemState = active
             ? " after:absolute after:right-[calc(var(--nav-pad)_-_4px)] after:left-[calc(var(--nav-pad)_-_4px)] after:bottom-[2px] after:h-[2px] after:bg-lime after:content-['']"
-            : " hover:border-lime";
+            : " hover:border-lime-hover";
 
           return (
             <Link
               key={item.label}
               className={`[--nav-pad:clamp(18px,1.6vw,26px)] relative inline-flex min-h-[44px] items-center border border-transparent px-[var(--nav-pad)] text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
-                transition-[background-color,border-color] duration-200 hover:bg-lime/15 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none${itemState}`}
+                transition-[background-color,border-color] duration-200 hover:bg-lime-hover/15 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none${itemState}`}
               href={href}
               aria-current={active ? "page" : undefined}
             >

@@ -22,7 +22,7 @@ export default function LanguageModal({ locale, pathname, label, open, onSelect 
         <Link
           key={target}
           className="flex min-h-[48px] items-center px-[12px] py-[8px] text-[12px] tracking-[.04em]
-            transition-[filter,color,background-color] duration-200 hover:bg-lime hover:text-black hover:brightness-[1.15] focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black"
+            transition-[filter,color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black"
           href={pathname.replace(/^\/[^/]+/, `/${target}`)}
           lang={target}
           aria-current={target === locale ? "page" : undefined}

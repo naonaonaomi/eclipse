@@ -13,7 +13,7 @@ export default function WorkThumbnail({ href, label, title, description }: Props
     <Link
       href={href}
       className="group flex flex-1 flex-col overflow-hidden rounded-xl border border-black/20
-        transition-colors hover:border-lime/60"
+        transition-colors hover:border-lime-hover/60"
     >
       {/* サムネ画像プレースホルダ（後で画像に差し替え） */}
       <div className="flex aspect-video items-center justify-center bg-lime text-black">
