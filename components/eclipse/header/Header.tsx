@@ -60,8 +60,8 @@ export default function Header({
       {/* 言語選択 */}
       <div className="pointer-events-auto relative flex-none">
         <button
-          className="flex min-h-[44px] min-w-[108px] cursor-pointer items-center gap-[9px] text-[clamp(14px,1vw,18px)] font-bold tracking-[.08em] text-black
-            transition-[filter,color,background-color] duration-200 hover:text-purple focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none desktop:min-w-[112px]"
+          className="flex min-h-[44px] min-w-[132px] cursor-pointer items-center gap-[9px] text-[18px] font-bold tracking-[.08em] text-black
+            transition-[filter,color,background-color] duration-200 hover:text-purple focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none desktop:min-w-[112px] desktop:text-[clamp(14px,1vw,18px)]"
           type="button"
           onClick={() => {
             setLanguageOpen((open) => !open);
@@ -72,12 +72,12 @@ export default function Header({
           aria-controls="language-menu"
         >
           <HiOutlineGlobeAlt
-            className="h-[20px] w-[20px] flex-none desktop:h-[22px] desktop:w-[22px]"
+            className="h-[26px] w-[26px] flex-none desktop:h-[22px] desktop:w-[22px]"
             aria-hidden="true"
           />
           <span>{localeMeta[locale].short}</span>
           <MdOutlineKeyboardArrowDown
-            className="-ml-[2px] h-[18px] w-[18px] flex-none"
+            className="-ml-[2px] h-[22px] w-[22px] flex-none desktop:h-[18px] desktop:w-[18px]"
             aria-hidden="true"
           />
         </button>
@@ -122,7 +122,7 @@ export default function Header({
 
       {/* モバイルメニュー */}
       <button
-        className="pointer-events-auto ml-auto flex h-[44px] w-[44px] cursor-pointer items-center justify-center p-[10px] text-black
+        className="pointer-events-auto ml-auto flex h-[48px] w-[48px] cursor-pointer items-center justify-center text-black
           transition-[filter,color,background-color] duration-200 hover:text-purple focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none desktop:hidden"
         type="button"
         onClick={() => {
@@ -134,9 +134,9 @@ export default function Header({
         aria-controls="mobile-menu"
       >
         {menuOpen ? (
-          <HiXMark className="h-[28px] w-[28px]" aria-hidden="true" />
+          <HiXMark className="h-[36px] w-[36px] flex-none" aria-hidden="true" />
         ) : (
-          <HiBars3 className="h-[28px] w-[28px]" aria-hidden="true" />
+          <HiBars3 className="h-[36px] w-[36px] flex-none" aria-hidden="true" />
         )}
       </button>
 
