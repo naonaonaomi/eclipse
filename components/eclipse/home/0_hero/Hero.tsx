@@ -128,7 +128,7 @@ export default function Hero({ locale, dict }: {
           E C L<span className={styles["star"]}></span>P S E
         </span>
         <span
-          className={styles["subtitle"]}
+          className={`${styles["subtitle"]} font-eclipse-serif`}
           aria-hidden="true"
         >
           G H O S T&nbsp; A W A K E N I N G
@@ -207,7 +207,7 @@ export default function Hero({ locale, dict }: {
               </span>
             </span>
           </h2>
-          <p className={styles["update-copy"]}>{dict.hero.updateCopy}</p>
+          <p className={`${styles["update-copy"]} font-eclipse-serif`}>{dict.hero.updateCopy}</p>
         </section>
       </div>
 
@@ -247,7 +247,7 @@ export default function Hero({ locale, dict }: {
                 href={localePath(locale, `/eclipse/news/${item.slug}`)}
               >
                 <time
-                  className="flex-none font-[Arial,sans-serif] tracking-[0]"
+                  className="flex-none tracking-[0]"
                   dateTime={item.dateTime}
                 >
                   {item.dateTime.replaceAll("-", ".")}

@@ -143,18 +143,17 @@
     left: 4.62vw;
     top: 4.1vw;
     z-index: 1;
-    width: 23.08vw;
+    width: 27.31vw;
     height: 26.41vw;
     padding: 1.28vw 1.28vw 2.31vw;
     background: var(--color-black);
-    font-family: var(--font-eclipse-narrow), sans-serif;
     line-height: 1.1;
     letter-spacing: .77vw;
 
     @media(min-width:761px) {
       left: 1.15vw;
       top: 1.04vw;
-      width: 4.69vw;
+      width: 5.54vw;
       height: 5.36vw;
       padding: .26vw .26vw .47vw;
       letter-spacing: .16vw;
@@ -213,7 +212,6 @@
 
     h3 {
       margin: 4.1vw 0 0;
-      font-family: var(--font-eclipse-narrow), "Noto Sans JP", sans-serif;
       font-size: 5.38vw;
       font-weight: 700;
       line-height: 1.45;
@@ -267,7 +265,6 @@
     height: 6.92vw;
     background: var(--accent);
     color: var(--color-black);
-    font-family: var(--font-eclipse-narrow), sans-serif;
     font-size: 4.87vw;
     font-weight: 700;
     line-height: 1;
@@ -294,7 +291,6 @@
     align-items: center;
     gap: 3.85vw;
     height: 5.9vw;
-    font-family: var(--font-eclipse-narrow), sans-serif;
     font-size: 3.33vw;
     font-weight: 700;
     letter-spacing: .77vw;
@@ -383,7 +379,6 @@
     position: absolute;
     right: 2.05vw;
     bottom: 1.28vw;
-    font-family: var(--font-eclipse-narrow), sans-serif;
     font-size: 6.92vw;
     font-weight: 700;
     line-height: 1;
@@ -471,7 +466,6 @@
     display: flex;
     align-items: center;
     gap: 2.31vw;
-    font-family: var(--font-eclipse-narrow), sans-serif;
     font-size: 2.82vw;
     letter-spacing: .77vw;
 

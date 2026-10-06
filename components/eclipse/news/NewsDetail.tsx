@@ -17,7 +17,7 @@ export default function NewsDetail({ locale, dict, item }: {
 
   return (
     // 上の余白は固定ヘッダーの高さ（72px）の分だけ多く取る
-    <div className="px-[4.62vw] pt-[calc(72px_+_6.15vw)] pb-[12.31vw] font-eclipse leading-[normal] desktop:px-0 desktop:pt-[calc(72px_+_1.25vw)] desktop:pb-[4.17vw]">
+    <div className="px-[4.62vw] pt-[calc(72px_+_6.15vw)] pb-[12.31vw] leading-[normal] desktop:px-0 desktop:pt-[calc(72px_+_1.25vw)] desktop:pb-[4.17vw]">
       <article className="mx-auto border border-white/30 bg-black text-white shadow-[0_6.15vw_25.64vw_color-mix(in_srgb,var(--color-black)_50%,transparent)] desktop:w-[35.42vw] desktop:shadow-[0_1.25vw_5.21vw_color-mix(in_srgb,var(--color-black)_50%,transparent)]">
         {/* 記事の画像 */}
         <div className="relative h-[34.87vw] overflow-hidden desktop:h-[13.54vw]">
@@ -34,11 +34,11 @@ export default function NewsDetail({ locale, dict, item }: {
         <div className="px-[5.64vw] py-[5.64vw] desktop:px-[1.67vw] desktop:pt-[1.46vw] desktop:pb-[1.77vw]">
           {/* カテゴリと日付 */}
           <div className="flex items-center gap-[5.13vw] desktop:gap-[1.04vw]">
-            <span className={`inline-flex h-[6.92vw] min-w-[25.64vw] items-center justify-center font-narrow text-[4.87vw] leading-none font-bold tracking-[.38vw] desktop:h-[1.46vw] desktop:min-w-[5.73vw] desktop:text-[1.09vw] desktop:tracking-[.08vw] ${badgeColor}`}>
+            <span className={`inline-flex h-[6.92vw] min-w-[25.64vw] items-center justify-center text-[4.87vw] leading-none font-bold tracking-[.38vw] desktop:h-[1.46vw] desktop:min-w-[5.73vw] desktop:text-[1.09vw] desktop:tracking-[.08vw] ${badgeColor}`}>
               {item.category}
             </span>
             <time
-              className="font-narrow text-[4.87vw] tracking-[.51vw] text-white/75 desktop:text-[.99vw] desktop:tracking-[.1vw]"
+              className="text-[4.87vw] tracking-[.51vw] text-white/75 desktop:text-[.99vw] desktop:tracking-[.1vw]"
               dateTime={item.dateTime}
             >
               {item.dateTime.replaceAll("-", ".")}

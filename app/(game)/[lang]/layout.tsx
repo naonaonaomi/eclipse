@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Arimo, Gelasio, Geist, Geist_Mono, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
 import { gameSite } from "@/lib/constants/eclipse-site";
@@ -18,18 +17,35 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// NEWSの見出しや日付に使う幅の狭い欧文フォント
-const eclipseNarrow = localFont({
-  src: [
-    { path: "../../fonts/narrow-regular.woff", weight: "400" },
-    { path: "../../fonts/narrow-bold.woff", weight: "700" },
-  ],
-  variable: "--font-eclipse-narrow",
+// サイト全体で使う欧文フォント
+const eclipseLatin = Arimo({
+  variable: "--font-eclipse-latin",
+  subsets: ["latin"],
   display: "swap",
 });
 
-// 対応ロケール分のページをビルド時に生成する。
-// config.ts の locales に足せば自動で増える
+// サイト全体で使う和文フォント
+const eclipseJp = Noto_Sans_JP({
+  variable: "--font-eclipse-jp",
+  display: "swap",
+  preload: false,
+});
+
+// サイト全体で使う欧文の明朝系フォント
+const eclipseSerifLatin = Gelasio({
+  variable: "--font-eclipse-serif-latin",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// サイト全体で使う和文の明朝体
+const eclipseSerifJp = Noto_Serif_JP({
+  variable: "--font-eclipse-serif-jp",
+  display: "swap",
+  preload: false,
+});
+
+// 対応ロケール分のページをビルド時に生成する
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -53,9 +69,9 @@ export default async function GameLayout({
     <html
       lang={lang}
       dir={localeMeta[lang].dir}
-      className={`${geistSans.variable} ${geistMono.variable} ${eclipseNarrow.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white text-black">
+      <body className="flex min-h-full flex-col bg-white font-eclipse text-black">
         <Header locale={lang} dict={{ common: dict.common }} />
         <main className="flex-1">{children}</main>
       </body>

@@ -9,7 +9,6 @@
   background: var(--color-white);
   color: var(--color-black);
   color-scheme: dark;
-  font-family: Arial, "Noto Sans JP", sans-serif;
   line-height: normal;
   isolation: isolate;
 
@@ -184,7 +183,6 @@
 
   .subtitle {
     display: block;
-    font-family: Georgia, serif;
     font-size: 2.7vw;
     letter-spacing: .6vw;
     white-space: nowrap;
@@ -342,7 +340,6 @@
   }
 
   .update-copy {
-    font-family: "Yu Mincho", serif;
     font-size: 3.33vw;
     letter-spacing: 0.77vw;
     margin: 0.77vw 0 0;

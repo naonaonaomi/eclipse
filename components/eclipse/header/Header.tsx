@@ -54,7 +54,7 @@ export default function Header({
   return (
     <header
       ref={headerRef}
-      className="pointer-events-none fixed top-[12px] right-[16px] left-[16px] z-[100] flex h-[48px] items-center gap-[clamp(24px,3vw,56px)] font-eclipse leading-[normal]
+      className="pointer-events-none fixed top-[12px] right-[16px] left-[16px] z-[100] flex h-[48px] items-center gap-[clamp(24px,3vw,56px)] leading-[normal]
         desktop:top-[clamp(12px,1.4vw,24px)] desktop:right-[clamp(16px,2.5vw,48px)] desktop:left-[clamp(16px,2.5vw,48px)]"
     >
       {/* 言語選択 */}
