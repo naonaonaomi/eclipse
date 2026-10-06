@@ -12,7 +12,7 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { MdOutlineKeyboardArrowRight, MdOutlineMail } from "react-icons/md";
-import { newsItems } from "@/lib/constants/eclipse-news";
+import { heroNewsCount, newsItems } from "@/lib/constants/eclipse-news";
 import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -236,7 +236,7 @@ export default function Hero({ locale, dict }: {
           </Link>
         </div>
         <ul className="mt-[2.56vw] list-none border-t border-t-white/50 pt-[2.05vw] desktop:mt-[.4vw] desktop:pt-[.7vw]">
-          {newsItems.slice(0, 3).map((item) => (
+          {newsItems.slice(0, heroNewsCount).map((item) => (
             <li
               key={item.slug}
               className="-ml-[1.03vw] mb-[1.27vw] desktop:mb-[.4vw] desktop:ml-[.3vw]"

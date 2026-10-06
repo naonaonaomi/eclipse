@@ -31,7 +31,8 @@ export default function News({ locale, dict }: {
         {/* NEWSの文字。before は後ろを斜めに走るライムの帯、after は右脇の細い斜線 */}
         <div
           className="relative h-[17.44vw] w-[42.05vw] flex-none
-            before:absolute before:inset-[1.03vw_0_0_12.82vw] before:bg-lime before:opacity-85 before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[24deg] after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))] desktop:h-[5.47vw] desktop:w-[13.13vw] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]"
+            before:absolute before:inset-[1.03vw_0_0_12.82vw] before:bg-lime before:opacity-85 before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] 
+            after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[24deg] after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))] desktop:h-[5.47vw] desktop:w-[13.13vw] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]"
         >
           <h2
             className="relative mt-[1.54vw] text-[12.82vw] leading-[1] font-bold tracking-[.38vw]
@@ -56,12 +57,6 @@ export default function News({ locale, dict }: {
             TO A CHANGING WORLD.
           </p>
         </div>
-        {/* 見出しの右へ伸びる細い罫線。PCでだけ出す */}
-        <div
-          className="hidden
-            desktop:absolute desktop:top-[1.46vw] desktop:left-[33.8%] desktop:block desktop:h-[1px] desktop:w-[31.5%] desktop:bg-black/35 desktop:before:absolute desktop:before:-top-[1px] desktop:before:left-[.42vw] desktop:before:h-[3px] desktop:before:w-[4.9vw] desktop:before:rotate-[.6deg] desktop:before:border-t desktop:before:border-t-black/65"
-          aria-hidden="true"
-        ></div>
       </header>
 
       <NewsCarousel locale={locale} dict={{ news: dict.news }} />

@@ -2,16 +2,20 @@
 
 .carousel {
   --inset: 5.64vw;       /* 先頭カードの左に空ける余白 */
-  --card-width: 86.67vw;
-  --gap: 3.85vw;
+  --card-width: 51.28vw;
+  --gap: 5.46vw;
+  --end: var(--inset);   /* 最後まで送ったとき、末尾のカードの右に残す余白 */
   position: relative;
   /* スクロール位置の計算が左から右を前提にしているため、右から左の言語でも向きを固定する */
   direction: ltr;
 
   @media(min-width:761px) {
     --inset: 7.45vw;
-    --card-width: 20.57vw;
-    --gap: .89vw;
+    --card-width: 15.68vw;
+    --gap: 1.67vw;
+    --visible: 5;        /* 画面に収まるカードの枚数 */
+    /* 末尾の --visible 枚がちょうど収まる位置で止める */
+    --end: calc(100% - var(--inset) - var(--visible) * var(--card-width) - (var(--visible) - 1) * var(--gap));
   }
 
   @media(prefers-reduced-motion:reduce) {
@@ -24,12 +28,12 @@
     position: relative;
   }
 
-  /* 横スクロールするカードの列。右の余白は、最後のカードも左端に合わせられる幅にする */
+  /* 横スクロールするカードの列 */
   .track {
     display: flex;
     gap: var(--gap);
     overflow-x: auto;
-    padding: 0 max(var(--inset), calc(100% - var(--inset) - var(--card-width))) 1.54vw var(--inset);
+    padding: 0 var(--end) 1.54vw var(--inset);
     scrollbar-width: none;
     overscroll-behavior-x: contain;
 
@@ -43,22 +47,26 @@
   }
 
   /* カード。角の切り欠きは shell の clip-path で作り、影は切り取られないよう親に付ける */
+  /* スマホの寸法は、PCの値をカード幅の比（51.28 ÷ 15.68）で拡大したもの。比率を保つため、片方を変えたらもう片方も合わせる */
   .card {
     --accent: var(--color-lime);
     --accent-hover: var(--color-lime-hover); /* ホバー時のアクセント色 */
+    --accent-line: color-mix(in srgb, var(--color-lime) 10%, transparent); /* 内側の細い枠線の色 */
     position: relative;
     display: flex;
     flex: 0 0 var(--card-width);
-    min-height: 139.49vw;
+    min-height: 71.56vw;
     filter: drop-shadow(1px 1px 1px color-mix(in srgb, var(--color-black) 25%, transparent));
 
     @media(min-width:761px) {
-      min-height: 29.32vw;
+      min-height: 21.88vw;
     }
 
     &[data-accent="purple"] {
       --accent: var(--color-purple);
       --accent-hover: var(--color-purple);
+      /* 紫は暗い地色に埋もれやすいので、ライムより濃くして同じくらいの見え方にする */
+      --accent-line: color-mix(in srgb, var(--color-purple) 30%, transparent);
 
       .category {
         color: var(--color-white);
@@ -72,42 +80,44 @@
     min-width: 0;
     background: var(--color-black);
     color: var(--color-white);
-    clip-path: polygon(0 0, calc(100% - 7.18vw) 0, 100% 6.92vw, 100% calc(100% - 13.33vw), calc(100% - 6.92vw) calc(100% - 11.03vw), calc(100% - 16.15vw) 100%, 7.18vw 100%, 2.05vw calc(100% - 5.13vw), 2.05vw 47%, 0 45%);
+    clip-path: polygon(0 0, calc(100% - 3.76vw) 0, 100% 3.56vw, 100% calc(100% - 2.71vw), calc(100% - 2.75vw) 100%, 3.76vw 100%, 1.01vw calc(100% - 2.71vw), 1.01vw 47%, 0 45%);
 
     @media(min-width:761px) {
-      clip-path: polygon(0 0, calc(100% - 1.46vw) 0, 100% 1.41vw, 100% calc(100% - 2.71vw), calc(100% - 1.41vw) calc(100% - 2.24vw), calc(100% - 3.28vw) 100%, 1.46vw 100%, .42vw calc(100% - 1.04vw), .42vw 47%, 0 45%);
+      clip-path: polygon(0 0, calc(100% - 1.15vw) 0, 100% 1.09vw, 100% calc(100% - .83vw), calc(100% - .84vw) 100%, 1.15vw 100%, .31vw calc(100% - .83vw), .31vw 47%, 0 45%);
     }
 
     /* 内側の細い枠線 */
     &:before {
       content: "";
       position: absolute;
-      inset: 1.79vw;
+      inset: 1.01vw;
       z-index: 2;
-      border: 1px solid color-mix(in srgb, var(--color-lime) 10%, transparent);
+      border: 1px solid var(--accent-line);
       clip-path: polygon(0 0, 100% 0, 100% 34%, 98% 34%, 98% 98%, 0 98%);
       pointer-events: none;
 
       @media(min-width:761px) {
-        inset: .36vw;
+        inset: .31vw;
       }
     }
 
-    /* 右上の角に沿うアクセント色の飾り */
+    /* 右上の角に沿うアクセント色の飾り。外側の斜めの辺は、カード自体の切り欠きで切り取られてできる */
+    /* 内側の枠線と同じ重なり順にして、後から描かれるこちらを枠線の上に重ねる */
     &:after {
       content: "";
       position: absolute;
       right: 0;
       top: 0;
-      width: 17.95vw;
-      height: 21.03vw;
+      z-index: 2;
+      width: 9.55vw;
+      height: 11.09vw;
       background: var(--accent);
-      clip-path: polygon(0 0, 60% 0, 100% 32.9%, 100% 100%, 88.6% 91.5%, 88.6% 41.5%, 55.7% 11%, 12.9% 11%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 88.6% 91.5%, 88.6% 41.5%, 55.7% 11%, 12.9% 11%);
       pointer-events: none;
 
       @media(min-width:761px) {
-        width: 3.65vw;
-        height: 4.27vw;
+        width: 2.92vw;
+        height: 3.39vw;
       }
     }
   }
@@ -116,7 +126,7 @@
   .art {
     position: absolute;
     inset: 0 0 auto;
-    aspect-ratio: 395 / 277;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
 
     img {
@@ -128,11 +138,11 @@
       content: "";
       position: absolute;
       inset: auto 0 0;
-      height: 9.23vw;
+      height: 4.77vw;
       background: linear-gradient(transparent, var(--color-black));
 
       @media(min-width:761px) {
-        height: 1.88vw;
+        height: 1.46vw;
       }
     }
   }
@@ -140,171 +150,173 @@
   /* 日付のプレート。年と月日を2段で出す */
   .date {
     position: absolute;
-    left: 4.62vw;
-    top: 4.1vw;
+    left: 3.07vw;
+    top: 2.71vw;
     z-index: 1;
-    width: 27.31vw;
-    height: 26.41vw;
-    padding: 1.28vw 1.28vw 2.31vw;
+    width: 14.49vw;
+    height: 13.96vw;
+    padding: .69vw .69vw 1.18vw;
     background: var(--color-black);
     line-height: 1.1;
-    letter-spacing: .77vw;
+    letter-spacing: .43vw;
 
     @media(min-width:761px) {
-      left: 1.15vw;
-      top: 1.04vw;
-      width: 5.54vw;
-      height: 5.36vw;
-      padding: .26vw .26vw .47vw;
-      letter-spacing: .16vw;
+      left: .94vw;
+      top: .83vw;
+      width: 4.43vw;
+      height: 4.27vw;
+      padding: .21vw .21vw .36vw;
+      letter-spacing: .13vw;
     }
 
     span {
       display: block;
-      font-size: 7.44vw;
+      font-size: 3.92vw;
       font-weight: 400;
 
       @media(min-width:761px) {
-        font-size: 1.51vw;
+        font-size: 1.2vw;
       }
     }
 
     strong {
       display: block;
-      margin-top: .77vw;
-      font-size: 9.23vw;
+      margin-top: .43vw;
+      font-size: 4.94vw;
       font-weight: 700;
-      letter-spacing: .26vw;
+      letter-spacing: .13vw;
 
       @media(min-width:761px) {
-        margin-top: .16vw;
-        font-size: 1.88vw;
-        letter-spacing: .05vw;
+        margin-top: .13vw;
+        font-size: 1.51vw;
+        letter-spacing: .04vw;
       }
     }
 
     &:after {
       content: "";
       position: absolute;
-      left: 1.28vw;
-      bottom: 2.31vw;
-      width: 4.87vw;
+      left: .69vw;
+      bottom: 1.18vw;
+      width: 2.55vw;
       height: 1px;
       background: color-mix(in srgb, var(--color-white) 60%, transparent);
 
       @media(min-width:761px) {
-        left: .26vw;
-        bottom: .47vw;
-        width: .99vw;
+        left: .21vw;
+        bottom: .36vw;
+        width: .78vw;
       }
     }
   }
 
-  /* カテゴリ・タイトル・本文。下の余白は VIEW MORE の置き場所 */
+  /* カテゴリ・タイトル・本文。上の余白は画像の高さ、下の余白は VIEW MORE の置き場所 */
   .content {
     position: relative;
     z-index: 2;
-    padding: 64.1vw 5.9vw 19.49vw;
+    padding: 31.33vw 3.92vw 9.55vw;
 
     @media(min-width:761px) {
-      padding: 14.9vw 1.46vw 3.54vw 1.51vw;
+      padding: 9.58vw 1.2vw 2.92vw;
     }
 
     h3 {
-      margin: 4.1vw 0 0;
-      font-size: 5.38vw;
+      margin: 2.39vw 0 0;
+      font-size: 3.4vw;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.34;
       /* 日本語は文節の切れ目で折り返す */
       word-break: auto-phrase;
       overflow-wrap: anywhere;
 
       @media(min-width:761px) {
-        margin: .94vw 0 0;
-        font-size: 1.25vw;
-        line-height: 1.34;
+        margin: .73vw 0 0;
+        font-size: 1.04vw;
       }
 
       &:after {
         content: "";
         display: block;
-        width: 5.13vw;
+        width: 2.71vw;
         height: 1px;
-        margin-top: 1.54vw;
+        margin-top: .85vw;
         background: color-mix(in srgb, var(--color-white) 25%, transparent);
 
         @media(min-width:761px) {
-          width: 1.04vw;
-          margin-top: .31vw;
+          width: .83vw;
+          margin-top: .26vw;
         }
       }
     }
 
     p {
-      margin: 2.82vw 0 0;
-      font-size: 3.85vw;
-      line-height: 1.75;
-      letter-spacing: .04vw;
+      margin: 1.54vw 0 0;
+      font-size: 2.39vw;
+      line-height: 1.56;
+      letter-spacing: .07vw;
       white-space: pre-line;
       overflow-wrap: anywhere;
 
       @media(min-width:761px) {
-        margin: .57vw 0 0;
-        font-size: .83vw;
-        line-height: 1.56;
+        margin: .47vw 0 0;
+        font-size: .73vw;
         letter-spacing: .02vw;
       }
     }
   }
 
   .category {
-    display: inline-flex;
+    /* 行の中に置くと周りの文字サイズで位置がずれるので、ブロックとして置く */
+    display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 25.64vw;
-    height: 6.92vw;
+    width: fit-content;
+    min-width: 14.98vw;
+    height: 3.92vw;
+    padding: 0 .85vw;
     background: var(--accent);
     color: var(--color-black);
-    font-size: 4.87vw;
+    font-size: 2.91vw;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: .38vw;
-    clip-path: polygon(.51vw 0, 100% 0, 100% 100%, .77vw 100%, 0 calc(100% - 1.03vw), 0 1.03vw);
+    letter-spacing: .2vw;
+    clip-path: polygon(.26vw 0, 100% 0, 100% 100%, .43vw 100%, 0 calc(100% - .56vw), 0 .56vw);
 
     @media(min-width:761px) {
-      min-width: 5.73vw;
-      height: 1.46vw;
-      font-size: 1.09vw;
-      letter-spacing: .08vw;
-      clip-path: polygon(.1vw 0, 100% 0, 100% 100%, .16vw 100%, 0 calc(100% - .21vw), 0 .21vw);
+      min-width: 4.58vw;
+      height: 1.2vw;
+      padding: 0 .26vw;
+      font-size: .89vw;
+      letter-spacing: .06vw;
+      clip-path: polygon(.08vw 0, 100% 0, 100% 100%, .13vw 100%, 0 calc(100% - .17vw), 0 .17vw);
     }
   }
 
   /* 記事詳細へのリンク */
   .view-more {
     position: absolute;
-    left: 6.15vw;
-    right: 13.85vw;
-    bottom: 5.13vw;
+    left: 3.92vw;
+    right: 3.92vw;
+    bottom: 2.22vw;
     z-index: 3;
     display: flex;
     align-items: center;
-    gap: 3.85vw;
-    height: 5.9vw;
-    font-size: 3.33vw;
+    gap: 2.39vw;
+    height: 3.24vw;
+    font-size: 2.06vw;
     font-weight: 700;
-    letter-spacing: .77vw;
+    letter-spacing: .56vw;
     white-space: nowrap;
     transition: color .2s;
 
     @media(min-width:761px) {
-      left: 1.51vw;
-      right: 3.07vw;
-      bottom: .83vw;
-      gap: .94vw;
-      height: 1.2vw;
-      font-size: .73vw;
-      letter-spacing: .21vw;
+      left: 1.2vw;
+      right: 1.2vw;
+      bottom: .68vw;
+      gap: .73vw;
+      height: .99vw;
+      font-size: .63vw;
+      letter-spacing: .17vw;
     }
 
     /* 見た目の高さは変えずに、押せる範囲だけ44pxへ広げる */
@@ -327,95 +339,75 @@
     /* 矢印の軸になる横線。ホバーで伸びる */
     .line {
       position: relative;
-      flex: none;
-      width: 8.72vw;
+      flex: 0 0 4.61vw;
       height: 1px;
       background: color-mix(in srgb, var(--color-white) 75%, transparent);
-      transition: width .2s, background .2s;
+      transition: flex-grow .2s, flex-basis .2s, background .2s;
 
       @media(min-width:761px) {
-        width: 1.77vw;
+        flex-basis: 1.41vw;
       }
     }
 
+    /* 右の罫線と同じ長さになるまで伸ばし、間の VIEW MORE がカードの中央に来たところで止める */
     &:hover .line {
-      width: 10vw;
+      flex: 1 0 0px;
       background: var(--accent-hover);
-
-      @media(min-width:761px) {
-        width: 3.8vw;
-      }
     }
 
     /* 右へ伸びる罫線と、その端の斜めの刻み */
     .tail {
+      /* 帯の色。下の罫線が透けないよう、カードの地色と混ぜた不透明な色にする */
+      --stripe-accent: color-mix(in srgb, var(--accent) 80%, var(--color-black));
+      --stripe-white: color-mix(in srgb, var(--color-white) 56%, var(--color-black));
       position: relative;
       flex: 1;
       height: 1px;
       background: color-mix(in srgb, var(--color-white) 25%, transparent);
 
+      /* 同じ形の斜めの帯を4本、右端にそろえて並べる。1本を描き、残りは影で等間隔に複製する */
       &:after {
         content: "";
         position: absolute;
-        right: 0;
-        top: -.51vw;
-        width: 7.69vw;
-        height: 1.28vw;
-        background: repeating-linear-gradient(125deg, var(--accent) 0 1.03vw, transparent 1.03vw 1.79vw, color-mix(in srgb, var(--color-white) 70%, transparent) 1.79vw 2.82vw, transparent 2.82vw 3.59vw);
-        opacity: .8;
+        right: 3.53vw;
+        top: -.26vw;
+        width: .69vw;
+        height: .69vw;
+        background: var(--stripe-accent);
+        box-shadow: 1.18vw 0 var(--stripe-white), 2.35vw 0 var(--stripe-accent), 3.53vw 0 var(--stripe-white);
+        transform: skewX(-35deg);
 
         @media(min-width:761px) {
-          top: -.1vw;
-          width: 1.56vw;
-          height: .26vw;
-          background: repeating-linear-gradient(125deg, var(--accent) 0 .21vw, transparent .21vw .36vw, color-mix(in srgb, var(--color-white) 70%, transparent) .36vw .57vw, transparent .57vw .73vw);
+          right: 1.08vw;
+          top: -.08vw;
+          width: .21vw;
+          height: .21vw;
+          box-shadow: .36vw 0 var(--stripe-white), .72vw 0 var(--stripe-accent), 1.08vw 0 var(--stripe-white);
         }
       }
     }
   }
 
-  /* カード右下の切り欠きに置く通し番号 */
-  .number {
-    position: absolute;
-    right: 2.05vw;
-    bottom: 1.28vw;
-    font-size: 6.92vw;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--color-black);
-    pointer-events: none;
-
-    @media(min-width:761px) {
-      right: .42vw;
-      bottom: .26vw;
-      font-size: 1.41vw;
-    }
-  }
-
-  /* 前後へ送る丸い矢印ボタン。スマホはカードの下、PCはカードの左右に置く */
+  /* 前後へ送る丸い矢印ボタン。PCでだけ、カードの左右に出す */
   .arrow {
-    position: absolute;
-    bottom: -18.72vw;
-    z-index: 4;
-    display: grid;
-    place-items: center;
-    width: 11.79vw;
-    height: 11.79vw;
-    min-width: 44px;
-    min-height: 44px;
-    border: 1px solid color-mix(in srgb, var(--color-black) 45%, transparent);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--color-white) 93%, transparent);
-    color: var(--color-black);
-    cursor: pointer;
-    transition: border-color .2s, background .2s, opacity .2s;
+    display: none;
 
     @media(min-width:761px) {
+      position: absolute;
       top: calc(50% - 2.29vw);
-      bottom: auto;
+      z-index: 4;
+      display: grid;
+      place-items: center;
       width: 4.01vw;
       height: 4.01vw;
-      border-width: 2px;
+      min-width: 44px;
+      min-height: 44px;
+      border: 2px solid color-mix(in srgb, var(--color-black) 45%, transparent);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--color-white) 93%, transparent);
+      color: var(--color-black);
+      cursor: pointer;
+      transition: border-color .2s, background .2s, opacity .2s;
     }
 
     &:hover:not(:disabled) {
@@ -430,16 +422,12 @@
   }
 
   .previous {
-    left: 5.9vw;
-
     @media(min-width:761px) {
       left: 1.35vw;
     }
   }
 
   .next {
-    right: 5.9vw;
-
     @media(min-width:761px) {
       right: 1.35vw;
     }
@@ -487,16 +475,29 @@
       }
     }
 
+    /* 同じ形の斜めの帯を4本並べる。1本を描き、残りは影で等間隔に複製する */
     .slashes {
-      width: 7.18vw;
+      width: 8.21vw;
       height: 2.05vw;
-      transform: skewX(-34deg);
-      background: repeating-linear-gradient(90deg, var(--color-black) 0 1.28vw, transparent 1.28vw 2.31vw);
 
       @media(min-width:761px) {
-        width: 2.19vw;
+        width: 2.4vw;
         height: .63vw;
-        background: repeating-linear-gradient(90deg, var(--color-black) 0 .36vw, transparent .36vw .68vw);
+      }
+
+      &:before {
+        content: "";
+        display: block;
+        width: 1.28vw;
+        height: 100%;
+        background: var(--color-black);
+        box-shadow: 2.31vw 0 var(--color-black), 4.62vw 0 var(--color-black), 6.93vw 0 var(--color-black);
+        transform: skewX(-34deg);
+
+        @media(min-width:761px) {
+          width: .36vw;
+          box-shadow: .68vw 0 var(--color-black), 1.36vw 0 var(--color-black), 2.04vw 0 var(--color-black);
+        }
       }
     }
 
@@ -541,6 +542,11 @@
       background: var(--color-lime-hover);
     }
 
+    /* フォーカス中はつまみの色で示すので、枠線は出さない */
+    &:focus-visible {
+      outline: none;
+    }
+
     &[aria-disabled="true"] {
       opacity: .4;
       cursor: default;
@@ -568,20 +574,18 @@
       clip-path: polygon(0 0, calc(100% - .36vw) 0, 100% .31vw, 100% 100%, .36vw 100%, 0 calc(100% - .31vw));
     }
 
+    /* 中央を通るライムの帯。上下に同じ太さの透明な枠線を付け、その内側だけを塗る */
+    /* 枠線の太さは上下で必ず同じピクセル数になるので、帯が上下中央からずれない */
     &:before {
       content: "";
       position: absolute;
-      left: 1.79vw;
-      right: 1.79vw;
-      top: 1.28vw;
-      height: 1.28vw;
-      background: color-mix(in srgb, var(--color-lime) 45%, transparent);
+      inset: 0 1.79vw;
+      border-block: 1.38vw solid transparent;
+      background: color-mix(in srgb, var(--color-lime) 45%, transparent) padding-box;
 
       @media(min-width:761px) {
-        left: .36vw;
-        right: .36vw;
-        top: .26vw;
-        height: .26vw;
+        inset: 0 .36vw;
+        border-block-width: .28vw;
       }
     }
   }

@@ -14,7 +14,7 @@ import {
   type PointerEvent,
 } from "react";
 import { MdOutlineKeyboardArrowLeft, MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { newsItems } from "@/lib/constants/eclipse-news";
+import { carouselNewsCount, newsCategoryAccents, newsItems } from "@/lib/constants/eclipse-news";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./NewsCarousel.module.css";
@@ -28,6 +28,9 @@ type View = {
   atEnd: boolean;   // 末尾までスクロールしているか
 };
 
+// カードとして並べる最新の記事
+const carouselItems = newsItems.slice(0, carouselNewsCount);
+
 // 値を最小と最大の間に収める
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
@@ -39,10 +42,16 @@ function maxScroll(track: HTMLElement) {
 }
 
 // 各カードを左端に合わせるためのスクロール位置
+// 末尾より先や、端数の丸めで末尾と1〜2pxだけずれる位置は、末尾そのものとして扱う
 function cardStarts(track: HTMLElement) {
   const cards = Array.from(track.children) as HTMLElement[];
+  const maximum = maxScroll(track);
 
-  return cards.map((card) => card.offsetLeft - cards[0].offsetLeft);
+  return cards.map((card) => {
+    const start = card.offsetLeft - cards[0].offsetLeft;
+
+    return start > maximum - 2 ? maximum : start;
+  });
 }
 
 // 1始まりの番号を「01」のような2桁にする
@@ -125,7 +134,7 @@ export default function NewsCarousel({ locale, dict }: {
 
     const maximum = maxScroll(track);
     const origin = requested.current ?? track.scrollLeft;
-    const starts = cardStarts(track).map((start) => Math.min(start, maximum));
+    const starts = cardStarts(track);
     const target = direction > 0
       ? starts.find((start) => start > origin + 1) ?? maximum
       : starts.findLast((start) => start < origin - 1) ?? 0;
@@ -223,7 +232,7 @@ export default function NewsCarousel({ locale, dict }: {
   const percent = Math.round(view.progress * 100);
   const status = dict.news.status
     .replace("{current}", String(view.current + 1))
-    .replace("{total}", String(newsItems.length));
+    .replace("{total}", String(carouselItems.length));
 
   return (
     <div className={styles["carousel"]}>
@@ -242,7 +251,7 @@ export default function NewsCarousel({ locale, dict }: {
           aria-label={dict.news.previous}
           aria-controls="news-track"
         >
-          <MdOutlineKeyboardArrowLeft className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[2.3vw] desktop:w-[2.3vw]" aria-hidden="true" />
+          <MdOutlineKeyboardArrowLeft className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
         </button>
         <button
           className={`${styles["arrow"]} ${styles["next"]}`}
@@ -252,7 +261,7 @@ export default function NewsCarousel({ locale, dict }: {
           aria-label={dict.news.next}
           aria-controls="news-track"
         >
-          <MdOutlineKeyboardArrowRight className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[2.3vw] desktop:w-[2.3vw]" aria-hidden="true" />
+          <MdOutlineKeyboardArrowRight className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
         </button>
 
         <div
@@ -270,24 +279,26 @@ export default function NewsCarousel({ locale, dict }: {
           onKeyDown={handleTrackKeyDown}
           aria-label={dict.news.trackLabel}
         >
-          {newsItems.map((item, index) => {
+          {carouselItems.map((item) => {
             const text = dict.news.items[item.slug];
 
             return (
               <article
                 key={item.slug}
                 className={styles["card"]}
-                data-accent={item.accent}
+                data-accent={newsCategoryAccents[item.category]}
               >
                 <div className={styles["shell"]}>
-                  <div className={styles["art"]}>
-                    <Image
-                      src={item.image}
-                      alt={text.imageAlt}
-                      fill
-                      sizes="(min-width: 761px) 21vw, 87vw"
-                    />
-                  </div>
+                  {item.image && (
+                    <div className={styles["art"]}>
+                      <Image
+                        src={item.image}
+                        alt={text.imageAlt ?? ""}
+                        fill
+                        sizes="(min-width: 761px) 16vw, 51vw"
+                      />
+                    </div>
+                  )}
                   <time className={styles["date"]} dateTime={item.dateTime}>
                     <span>{item.dateTime.slice(0, 4)}</span>
                     <strong>{item.dateTime.slice(5).replace("-", ".")}</strong>
@@ -303,13 +314,12 @@ export default function NewsCarousel({ locale, dict }: {
                     aria-label={dict.news.viewMore.replace("{title}", text.title)}
                   >
                     <span className={styles["line"]} aria-hidden="true">
-                      <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.88vw] h-[5.64vw] w-[5.64vw] flex-none -translate-y-1/2 desktop:-right-[.38vw] desktop:h-[1.15vw] desktop:w-[1.15vw]" />
+                      <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.01vw] h-[3.07vw] w-[3.07vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
                     </span>
                     <span>VIEW MORE</span>
                     <span className={styles["tail"]} aria-hidden="true"></span>
                   </Link>
                 </div>
-                <span className={styles["number"]} aria-hidden="true">{twoDigits(index)}</span>
               </article>
             );
           })}
