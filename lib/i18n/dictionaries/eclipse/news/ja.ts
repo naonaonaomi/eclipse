@@ -186,7 +186,6 @@ const items: Record<NewsSlug, NewsItemText> = {
 
 const messages = {
   newLabel: "NEW",
-  heading: "最新情報",
   carouselLabel: "最新ニュース",
   carouselRole: "カルーセル",
   previous: "前のニュースへ",

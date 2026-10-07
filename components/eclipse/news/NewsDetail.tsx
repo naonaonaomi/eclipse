@@ -41,9 +41,9 @@ export default function NewsDetail({ locale, dict, item }: {
             </span>
             <time
               className="text-[4.87vw] tracking-[.51vw] text-white/75 desktop:text-[.99vw] desktop:tracking-[.1vw]"
-              dateTime={item.dateTime}
+              dateTime={item.date.replaceAll(".", "-")}
             >
-              {item.dateTime.replaceAll("-", ".")}
+              {item.date}
             </time>
           </div>
 

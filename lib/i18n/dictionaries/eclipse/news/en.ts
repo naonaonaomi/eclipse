@@ -2,7 +2,6 @@ import type { NewsMessages } from "./ja";
 
 const messages = {
   newLabel: "NEW",
-  heading: "LATEST NEWS",
   carouselLabel: "Latest news",
   carouselRole: "carousel",
   previous: "Previous news",

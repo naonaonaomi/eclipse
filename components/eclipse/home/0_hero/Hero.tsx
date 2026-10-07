@@ -248,9 +248,9 @@ export default function Hero({ locale, dict }: {
               >
                 <time
                   className="flex-none tracking-[0]"
-                  dateTime={item.dateTime}
+                  dateTime={item.date.replaceAll(".", "-")}
                 >
-                  {item.dateTime.replaceAll("-", ".")}
+                  {item.date}
                 </time>
                 <span>{dict.news.items[item.slug].title}</span>
                 {item.isNew && (

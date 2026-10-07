@@ -31,6 +31,12 @@ type View = {
 // カードとして並べる最新の記事
 const carouselItems = newsItems.slice(0, carouselNewsCount);
 
+// 矢印ボタン1回で送るカードの枚数
+const cardsPerClick = 3;
+
+// 前後へ送る丸い矢印ボタンの見た目。PCでだけ、カードの左右に出す
+const arrowButton = "absolute top-[calc(50%-2.29vw)] z-4 hidden size-[4.01vw] min-h-[44px] min-w-[44px] cursor-pointer place-items-center rounded-full border-2 border-black bg-white/93 transition duration-200 hover:enabled:bg-lime-hover disabled:cursor-default disabled:opacity-40 desktop:grid";
+
 // 値を最小と最大の間に収める
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
@@ -54,11 +60,6 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-// 1始まりの番号を「01」のような2桁にする
-function twoDigits(index: number) {
-  return String(index + 1).padStart(2, "0");
-}
-
 export default function NewsCarousel({ locale, dict }: {
   locale: Locale;
   dict: Pick<Dictionary, "news">;
@@ -72,7 +73,7 @@ export default function NewsCarousel({ locale, dict }: {
   const [view, setView] = useState<View>({ current: 0, progress: 0, ratio: 1, atStart: true, atEnd: false });
   const [dragging, setDragging] = useState(false);
 
-  // 今のスクロール位置を読み取り、番号・つまみ・矢印の状態へ反映する
+  // 今のスクロール位置を読み取り、つまみ・矢印・読み上げ用の状態へ反映する
   const updateView = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -127,17 +128,19 @@ export default function NewsCarousel({ locale, dict }: {
     if (!smooth) updateView();
   };
 
-  // カード1枚分だけ前後へ動かす。連打しても、向かっている途中の位置を起点に次へ進む
-  const moveByCard = (direction: 1 | -1) => {
+  // カード count 枚分だけ前後へ動かす。連打しても、向かっている途中の位置を起点に次へ進む
+  // 残りが count 枚に満たないときは端まで送る
+  const moveByCard = (direction: 1 | -1, count = 1) => {
     const track = trackRef.current;
     if (!track) return;
 
     const maximum = maxScroll(track);
     const origin = requested.current ?? track.scrollLeft;
     const starts = cardStarts(track);
-    const target = direction > 0
-      ? starts.find((start) => start > origin + 1) ?? maximum
-      : starts.findLast((start) => start < origin - 1) ?? 0;
+    const ahead = direction > 0
+      ? starts.filter((start) => start > origin + 1)
+      : starts.filter((start) => start < origin - 1).reverse();
+    const target = ahead[Math.min(count, ahead.length) - 1] ?? (direction > 0 ? maximum : 0);
     scrollToPosition(target);
   };
 
@@ -235,7 +238,7 @@ export default function NewsCarousel({ locale, dict }: {
     .replace("{total}", String(carouselItems.length));
 
   return (
-    <div className={styles["carousel"]}>
+    <div className={styles["news-carousel"]}>
       {/* カード一覧 */}
       <div
         className={styles["viewport"]}
@@ -244,9 +247,9 @@ export default function NewsCarousel({ locale, dict }: {
         aria-label={dict.news.carouselLabel}
       >
         <button
-          className={`${styles["arrow"]} ${styles["previous"]}`}
+          className={`${arrowButton} desktop:left-[1.35vw]`}
           type="button"
-          onClick={() => moveByCard(-1)}
+          onClick={() => moveByCard(-1, cardsPerClick)}
           disabled={view.atStart}
           aria-label={dict.news.previous}
           aria-controls="news-track"
@@ -254,9 +257,9 @@ export default function NewsCarousel({ locale, dict }: {
           <MdOutlineKeyboardArrowLeft className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
         </button>
         <button
-          className={`${styles["arrow"]} ${styles["next"]}`}
+          className={`${arrowButton} desktop:right-[1.35vw]`}
           type="button"
-          onClick={() => moveByCard(1)}
+          onClick={() => moveByCard(1, cardsPerClick)}
           disabled={view.atEnd}
           aria-label={dict.news.next}
           aria-controls="news-track"
@@ -288,7 +291,12 @@ export default function NewsCarousel({ locale, dict }: {
                 className={styles["card"]}
                 data-accent={newsCategoryAccents[item.category]}
               >
-                <div className={styles["shell"]}>
+                {/* カード全体が記事詳細へのリンク */}
+                <Link
+                  className={styles["shell"]}
+                  href={localePath(locale, `/eclipse/news/${item.slug}`)}
+                  aria-label={dict.news.viewMore.replace("{title}", text.title)}
+                >
                   {item.image && (
                     <div className={styles["art"]}>
                       <Image
@@ -299,40 +307,37 @@ export default function NewsCarousel({ locale, dict }: {
                       />
                     </div>
                   )}
-                  <time className={styles["date"]} dateTime={item.dateTime}>
-                    <span>{item.dateTime.slice(0, 4)}</span>
-                    <strong>{item.dateTime.slice(5).replace("-", ".")}</strong>
-                  </time>
                   <div className={styles["content"]}>
-                    <span className={styles["category"]}>{item.category}</span>
+                    {/* 日付とカテゴリ */}
+                    <div className={styles["meta"]}>
+                      <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
+                      <span className={styles["category"]}>{item.category}</span>
+                    </div>
                     <h3>{text.title}</h3>
                     <p>{text.body}</p>
                   </div>
-                  <Link
-                    className={styles["view-more"]}
-                    href={localePath(locale, `/eclipse/news/${item.slug}`)}
-                    aria-label={dict.news.viewMore.replace("{title}", text.title)}
-                  >
-                    <span className={styles["line"]} aria-hidden="true">
+                  <span className={styles["view-more"]} aria-hidden="true">
+                    <span className={styles["line"]}>
                       <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.01vw] h-[3.07vw] w-[3.07vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
                     </span>
                     <span>VIEW MORE</span>
-                    <span className={styles["tail"]} aria-hidden="true"></span>
-                  </Link>
-                </div>
+                    <span className={styles["tail"]}></span>
+                  </span>
+                </Link>
               </article>
             );
           })}
         </div>
       </div>
 
-      {/* 現在位置とスクロールバー */}
+      {/* 飾りの斜線とスクロールバー */}
       <div className={styles["footer"]}>
-        <div className={styles["indicator"]}>
-          <span className={styles["slashes"]} aria-hidden="true"></span>
-          <span>/ <b>{twoDigits(view.current)}</b></span>
-          <span className={styles["indicator-rule"]} aria-hidden="true"></span>
-        </div>
+        {/* 斜線4本。before で1本描き、残りは影で等間隔に複製する */}
+        <div
+          className="absolute bottom-0 left-[6.67vw] h-[2.05vw] w-[8.21vw] before:block before:h-full before:w-[1.28vw] before:-skew-x-[34deg] before:bg-black before:shadow-[2.31vw_0_var(--color-black),4.62vw_0_var(--color-black),6.93vw_0_var(--color-black)]
+            desktop:left-[1.93vw] desktop:h-[.63vw] desktop:w-[2.4vw] desktop:before:w-[.36vw] desktop:before:shadow-[.68vw_0_var(--color-black),1.36vw_0_var(--color-black),2.04vw_0_var(--color-black)]"
+          aria-hidden="true"
+        ></div>
         <div
           ref={scrollbarRef}
           className={styles["scrollbar"]}

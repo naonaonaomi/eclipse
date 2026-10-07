@@ -11,8 +11,8 @@ export default function News({ locale, dict }: {
   return (
     // 地は白にごく薄く黒を混ぜた紙の色。before は上下の端にだけ見える斜めの縞
     <section
-      className="relative isolate overflow-hidden bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] bg-[radial-gradient(ellipse_at_90%_3%,color-mix(in_srgb,var(--color-white)_60%,transparent),transparent_50%),linear-gradient(113deg,transparent_2%,var(--streak)_2.2%,transparent_2.5%,transparent_48%,var(--streak)_48.2%,transparent_58%)] pb-[2.05vw] leading-[normal] text-black [--streak:color-mix(in_srgb,var(--color-black)_5%,transparent)]
-        before:absolute before:inset-0 before:-z-2 before:bg-[repeating-linear-gradient(107deg,transparent_0_5.9vw,var(--streak)_6.41vw_11.03vw,transparent_11.28vw_17.69vw)] before:opacity-45 before:[mask-image:linear-gradient(transparent_0,var(--color-black)_4%,transparent_21%,transparent_84%,var(--color-black)_100%)] desktop:pb-0 desktop:before:bg-[repeating-linear-gradient(107deg,transparent_0_1.2vw,var(--streak)_1.3vw_2.24vw,transparent_2.29vw_3.59vw)]"
+      className="relative isolate overflow-hidden bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] bg-[radial-gradient(ellipse_at_90%_3%,color-mix(in_srgb,var(--color-white)_60%,transparent),transparent_50%),linear-gradient(113deg,transparent_2%,var(--streak)_2.2%,transparent_2.5%,transparent_48%,var(--streak)_48.2%,transparent_58%)] py-[6.15vw] leading-[normal] text-black [--streak:color-mix(in_srgb,var(--color-black)_5%,transparent)]
+        before:absolute before:inset-0 before:-z-2 before:bg-[repeating-linear-gradient(107deg,transparent_0_5.9vw,var(--streak)_6.41vw_11.03vw,transparent_11.28vw_17.69vw)] before:opacity-45 before:[mask-image:linear-gradient(transparent_0,var(--color-black)_4%,transparent_21%,transparent_84%,var(--color-black)_100%)] desktop:pt-[1.56vw] desktop:pb-[1.04vw] desktop:before:bg-[repeating-linear-gradient(107deg,transparent_0_1.2vw,var(--streak)_1.3vw_2.24vw,transparent_2.29vw_3.59vw)]"
       id="news"
       aria-labelledby="news-heading"
     >
@@ -25,33 +25,27 @@ export default function News({ locale, dict }: {
 
       {/* 見出し */}
       <header
-        className="relative flex h-[32.31vw] items-start gap-[5.13vw] px-[5.38vw] pt-[6.15vw]
+        className="relative flex h-[32.31vw] gap-[5.13vw] px-[5.38vw] pt-[6.15vw]
           desktop:h-[7.55vw] desktop:gap-[2.34vw] desktop:px-[1.56vw] desktop:pt-[1.04vw]"
       >
         {/* NEWSの文字。before は後ろを斜めに走るライムの帯、after は右脇の細い斜線 */}
         <div
           className="relative h-[17.44vw] w-[42.05vw] flex-none
-            before:absolute before:inset-[1.03vw_0_0_12.82vw] before:bg-lime before:opacity-85 before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] 
-            after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[24deg] after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))] desktop:h-[5.47vw] desktop:w-[13.13vw] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]"
+            before:absolute before:inset-[1.03vw_0_0_12.82vw] before:bg-lime/85 before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] 
+            after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[30deg] after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))] desktop:h-[5.47vw] desktop:w-[13.13vw] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]"
         >
           <h2
-            className="relative mt-[1.54vw] text-[12.82vw] leading-[1] font-bold tracking-[.38vw]
+            className="relative mt-[1.54vw] text-[12.82vw] leading-none font-bold tracking-[.38vw]
               desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]"
             id="news-heading"
           >
             NEWS
           </h2>
         </div>
-        <div className="flex-none pt-[2.05vw] desktop:pt-[1.56vw]">
+        <div className="flex h-[17.44vw] flex-none flex-col justify-end pb-[4.62vw] desktop:h-[5.47vw] desktop:pb-[1.56vw]">
           <p
-            className="mb-[2.31vw] text-[4.62vw] leading-[1.5] font-bold tracking-[.26vw]
-              desktop:mb-[.42vw] desktop:text-[1.2vw] desktop:tracking-[.1vw]"
-          >
-            {dict.news.heading}
-          </p>
-          <p
-            className="text-[2.31vw] leading-[1.55] tracking-[.41vw] text-black/70
-              desktop:text-[.57vw] desktop:tracking-[.18vw]"
+            className="text-[1.79vw] leading-[1.55] tracking-[.31vw] text-black/70
+              desktop:text-[.42vw] desktop:tracking-[.13vw]"
           >
             STAY CONNECTED<br />
             TO A CHANGING WORLD.
