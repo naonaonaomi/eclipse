@@ -12,7 +12,6 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { MdOutlineKeyboardArrowRight, MdOutlineMail } from "react-icons/md";
-import { heroNewsCount, newsItems } from "@/lib/constants/eclipse-news";
 import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -104,7 +103,7 @@ export default function Hero({ locale, dict }: {
                   ></span>
                 )}
                 <a
-                  className="flex h-[2vw] w-[2vw] items-center justify-center transition-colors duration-200 hover:text-lime-hover"
+                  className="flex h-[2vw] w-[2vw] items-center justify-center transition-colors duration-200 hover:text-lime"
                   href={item.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noreferrer" : undefined}
@@ -137,8 +136,8 @@ export default function Hero({ locale, dict }: {
 
       {/* 購入導線と対応プラットフォーム。PCは横並び、スマホは縦積み */}
       <div
-        className="absolute top-[88.21vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw]
-          desktop:top-[calc(31vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]"
+        className="absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw]
+          desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]"
       >
         {/* 購入ボタン。光彩は親に置く。clip-path と同じ要素だと影まで切り取られる */}
         <div className="glow-lime flex flex-none">
@@ -207,76 +206,25 @@ export default function Hero({ locale, dict }: {
               </span>
             </span>
           </h2>
-          <p className={`${styles["update-copy"]} font-eclipse-serif`}>{dict.hero.updateCopy}</p>
+
+          {/* Version表記の右に置く白枠の四角。画像が入るまでの仮置き */}
+          <div
+            className="-ml-[2.82vw] mt-[1.5vw] h-[17.5vw] w-[calc(100%_+_5.6vw)] border border-white bg-white/15
+              desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[3.6vw] desktop:w-[18vw]"
+            aria-hidden="true"
+          ></div>
         </section>
       </div>
 
-      {/* 最新のニュース */}
-      <section
-        className="absolute top-[231.54vw] right-[6.15vw] left-[6.15vw] pt-[5.13vw] text-white
-          desktop:top-[calc(43.25vw_-_var(--shift))] desktop:right-[2.5vw] desktop:left-[67.55vw] desktop:min-h-[8.95vw] desktop:border-l desktop:border-l-white/50 desktop:pt-0 desktop:pl-[1.5vw]"
-        aria-labelledby="news-title"
-      >
-        <div className="flex items-center gap-[3.59vw] desktop:gap-[1.1vw]">
-          <h2
-            className="m-0 text-[3.33vw] font-normal tracking-[1.03vw] desktop:text-[.9vw] desktop:tracking-[.21vw]"
-            id="news-title"
-          >
-            NEWS
-          </h2>
-          <Link
-            className="ml-auto inline-flex items-center gap-[2.56vw] text-[2.82vw] tracking-[.77vw] desktop:gap-[.5vw] desktop:text-[.85vw] desktop:tracking-[.16vw]"
-            href={localePath(locale, "/eclipse/news")}
-          >
-            MORE
-            <MdOutlineKeyboardArrowRight
-              className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.4vw] desktop:w-[1.4vw]"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-        <ul className="mt-[2.56vw] list-none border-t border-t-white/50 pt-[2.05vw] desktop:mt-[.4vw] desktop:pt-[.7vw]">
-          {newsItems.slice(0, heroNewsCount).map((item) => (
-            <li
-              key={item.slug}
-              className="-ml-[1.03vw] mb-[1.27vw] desktop:mb-[.4vw] desktop:ml-[.3vw]"
-            >
-              <Link
-                className="flex items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-[2.56vw] tracking-[0] whitespace-normal
-                  transition-[background-color,filter] duration-200 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw] desktop:whitespace-nowrap"
-                href={localePath(locale, `/eclipse/news/${item.slug}`)}
-              >
-                <time
-                  className="flex-none tracking-[0]"
-                  dateTime={item.date.replaceAll(".", "-")}
-                >
-                  {item.date}
-                </time>
-                <span>{dict.news.items[item.slug].title}</span>
-                {item.isNew && (
-                  <b className="bg-lime px-[1.03vw] py-[.51vw] text-[2.05vw] font-medium text-black desktop:-ml-[1.2vw] desktop:px-[.45vw] desktop:py-[.2vw] desktop:text-[.6vw]">
-                    {dict.news.newLabel}
-                  </b>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* キービジュアルのスライドカウント */}
-      <div className={styles["slide-count"]} aria-label="キービジュアル 1 / 3">
-        01<span></span>03
-      </div>
+      {/* コーナーマークの上の大きな白枠。画像が入るまでの仮置き */}
+      <div
+        className="absolute right-[6.15vw] bottom-[20.51vw] left-[6.15vw] h-[28.19vw] border border-white bg-white/15
+          desktop:right-[2.5vw] desktop:bottom-[3.5vw] desktop:left-auto desktop:h-[9vw] desktop:w-[28vw]"
+        aria-hidden="true"
+      ></div>
 
       {/* コーナーマーク */}
-      <div className={styles["corner-mark"]} aria-hidden="true">
-        <i></i>
-        <small>
-          ECLIPSE:<br />
-          GHOST AWAKENING
-        </small>
-      </div>
+      <div className={styles["corner-mark"]} aria-hidden="true"></div>
     </section>
   );
 }

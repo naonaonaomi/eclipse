@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUD 装飾ライン</title>
+<style>
+:root {
+  --white: #ffffff;
+  --lime: #c6ff33;
+  --black: #252736;
+  --purple: #7f3cee;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--black); color: var(--white); font-family: Arial, "Noto Sans JP", sans-serif; }
+main { max-width: 1040px; margin: auto; padding: 64px 28px; }
+header { margin-bottom: 48px; }
+.eyebrow { color: var(--lime); letter-spacing: .2em; font: 12px monospace; }
+h1 { font-size: clamp(28px, 5vw, 48px); margin: 16px 0; letter-spacing: -.03em; }
+.intro { font-size: 14px; line-height: 1.8; }
+.sample { margin: 0 0 34px; }
+.label { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 12px; letter-spacing: .08em; }
+.label span { color: var(--lime); font-family: monospace; }
+
+/* ===== 再利用する装飾ライン：ここから =====
+   .hud-line と内部の3つの span をコピーして使用。
+   --line-color / --band-color / --accent-color で配色変更。
+   横幅は親に追従。斜め部分はpx指定で45度を維持する。
+*/
+.hud-line {
+  --line-color: var(--white);
+  --band-color: var(--lime);
+  --accent-color: var(--purple);
+  position: relative;
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+}
+.hud-line > span { position: absolute; display: block; }
+/* 2pxの水平線。12px下がり、終端側で8px上がる。 */
+.hud-line__rail {
+  inset: 0;
+  background: var(--line-color);
+  clip-path: polygon(
+    0 8px, 26% 8px, calc(26% + 12px) 20px,
+    76% 20px, calc(76% + 8px) 12px, 100% 12px,
+    100% 14px, calc(76% + 9px) 14px, calc(76% + 1px) 22px,
+    calc(26% + 11px) 22px, calc(26% - 1px) 10px, 0 10px
+  );
+}
+/* ライムの太い帯。左端と右側に斜めの切り欠き。 */
+.hud-line__band {
+  left: 0; top: 8px; width: 22%; height: 10px;
+  background: var(--band-color);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 5px,
+    100% 10px, 10px 10px);
+}
+/* 短い紫のアクセント帯 */
+.hud-line__accent {
+  right: 0; top: 5px; width: 14%; height: 7px;
+  background: var(--accent-color);
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 0 7px);
+}
+/* 細いサブライン */
+.hud-line::after {
+  content: ""; position: absolute; left: 35%; right: 9%; top: 29px;
+  height: 1px; background: var(--accent-color);
+}
+/* 斜めスリット入り */
+.hud-line--slotted { --line-color: var(--lime); --band-color: var(--white); }
+.hud-line--slotted .hud-line__band {
+  background: repeating-linear-gradient(45deg, var(--band-color) 0 12px, transparent 12px 15px);
+}
+.hud-line--slotted .hud-line__accent { width: 27%; }
+/* 左右反転：上り方向の段差 */
+.hud-line--reverse { transform: scaleX(-1); }
+/* 中央をくぼませた左右対称タイプ */
+.hud-line--bridge .hud-line__rail {
+  clip-path: polygon(0 7px, 30% 7px, calc(30% + 12px) 19px,
+    calc(70% - 12px) 19px, 70% 7px, 100% 7px,
+    100% 9px, calc(70% + 1px) 9px, calc(70% - 11px) 21px,
+    calc(30% + 11px) 21px, calc(30% - 1px) 9px, 0 9px);
+}
+.hud-line--bridge .hud-line__band { top: 0; width: 27%; height: 9px; }
+.hud-line--bridge .hud-line__accent {
+  top: 0; width: 27%; height: 9px;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 9px, 0 9px);
+}
+.hud-line--bridge::after { left: 40%; right: 40%; background: var(--lime); }
+/* サイズは横幅だけを変更し、斜めの角度は保つ */
+.hud-line--xs { width: min(100%, 160px); }
+.hud-line--sm { width: min(100%, 300px); }
+.hud-line--md { width: min(100%, 540px); }
+.hud-line--hairline .hud-line__band { height: 3px; }
+.hud-line--hairline .hud-line__accent { height: 3px; top: 9px; }
+.hud-line--hairline::after { display: none; }
+.hud-line--heavy { height: 56px; }
+.hud-line--heavy .hud-line__band {
+  top: 0; height: 22px; width: 40%;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 22px 22px);
+}
+.hud-line--heavy .hud-line__accent { height: 12px; top: 0; width: 23%; }
+.hud-line--heavy::after { top: 35px; left: 8%; right: 24%; }
+.hud-line--double { height: 58px; }
+.hud-line--double::after {
+  left: 0; right: 0; top: 29px; height: 24px;
+  clip-path: polygon(0 0, 58% 0, calc(58% + 10px) 10px, 100% 10px,
+    100% 12px, calc(58% + 9px) 12px, calc(58% - 1px) 2px, 0 2px);
+}
+.hud-line--double .hud-line__accent { width: 8%; }
+.hud-line--notch .hud-line__band {
+  top: 0; height: 22px; width: 60%;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 11px,
+    100% 22px, 65% 22px, calc(65% - 7px) 15px,
+    25% 15px, calc(25% - 7px) 22px, 22px 22px);
+}
+.hud-line--terminal .hud-line__accent { width: 22px; height: 22px; top: 2px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.hud-line--terminal .hud-line__band { width: 12%; }
+.hud-line--terminal::after { left: 0; right: 75%; background: var(--lime); }
+.hud-line--purple { --band-color: var(--purple); --accent-color: var(--lime); }
+.section-title { font: 12px monospace; letter-spacing: .15em; color: var(--lime); margin: 48px 0 30px; padding-top: 24px; border-top: 1px solid var(--purple); }
+
+/* 追加パターン：45度の折れ曲がりと大小の帯 */
+.hud-line--stair .hud-line__rail { clip-path: polygon(0% 4px, 22% 4px, calc(22% + 10px) 14px, 55% 14px, calc(55% + 10px) 24px, 100% 24px, 100% 26px, calc(55% + 10px) 26px, 55% 16px, calc(22% + 10px) 16px, 22% 6px, 0% 6px); }
+.hud-line--stair .hud-line__band { top: 4px; width: 10%; }
+.hud-line--stair .hud-line__accent { top: 19px; width: 8%; }
+.hud-line--rise .hud-line__rail { clip-path: polygon(0% 26px, 30% 26px, calc(30% + 12px) 14px, 68% 14px, calc(68% + 10px) 4px, 100% 4px, 100% 6px, calc(68% + 10px) 6px, 68% 16px, calc(30% + 12px) 16px, 30% 28px, 0% 28px); }
+.hud-line--rise .hud-line__band { top: 26px; width: 14%; }
+.hud-line--rise .hud-line__accent { top: 0px; width: 13%; }
+.hud-line--ridge .hud-line__rail { clip-path: polygon(0% 22px, 32% 22px, calc(32% + 14px) 8px, 65% 8px, calc(65% + 14px) 22px, 100% 22px, 100% 24px, calc(65% + 14px) 24px, 65% 10px, calc(32% + 14px) 10px, 32% 24px, 0% 24px); }
+.hud-line--ridge .hud-line__band { top: 22px; width: 18%; }
+.hud-line--ridge .hud-line__accent { top: 17px; width: 18%; }
+.hud-line--deep .hud-line__rail { clip-path: polygon(0% 3px, 22% 3px, calc(22% + 24px) 27px, calc(72% - 24px) 27px, 72% 3px, 100% 3px, 100% 5px, 72% 5px, calc(72% - 24px) 29px, calc(22% + 24px) 29px, 22% 5px, 0% 5px); }
+.hud-line--deep .hud-line__band { top: 3px; width: 22%; }
+.hud-line--deep .hud-line__accent { top: 0px; width: 8%; }
+.hud-line--pulse .hud-line__rail { clip-path: polygon(0% 20px, 35% 20px, calc(35% + 12px) 8px, 58% 8px, calc(58% + 12px) 20px, 100% 20px, 100% 22px, calc(58% + 12px) 22px, 58% 10px, calc(35% + 12px) 10px, 35% 22px, 0% 22px); }
+.hud-line--pulse .hud-line__band { top: 20px; width: 10%; }
+.hud-line--pulse .hud-line__accent { top: 15px; width: 13%; }
+.hud-line--offset .hud-line__rail { clip-path: polygon(0% 8px, calc(80% - 14px) 8px, 80% 22px, 100% 22px, 100% 24px, 80% 24px, calc(80% - 14px) 10px, 0% 10px); }
+.hud-line--offset .hud-line__band { top: 8px; width: 14%; }
+.hud-line--offset .hud-line__accent { top: 17px; width: 18%; }
+.hud-line--early .hud-line__rail { clip-path: polygon(0% 5px, 12% 5px, calc(12% + 16px) 21px, 100% 21px, 100% 23px, calc(12% + 16px) 23px, 12% 7px, 0% 7px); }
+.hud-line--early .hud-line__band { top: 5px; width: 18%; }
+.hud-line--early .hud-line__accent { top: 16px; width: 8%; }
+.hud-line--channel .hud-line__rail { clip-path: polygon(0% 5px, 15% 5px, calc(15% + 10px) 15px, 36% 15px, calc(36% + 10px) 5px, 60% 5px, calc(60% + 10px) 15px, 83% 15px, calc(83% + 10px) 5px, 100% 5px, 100% 7px, calc(83% + 10px) 7px, 83% 17px, calc(60% + 10px) 17px, 60% 7px, calc(36% + 10px) 7px, 36% 17px, calc(15% + 10px) 17px, 15% 7px, 0% 7px); }
+.hud-line--channel .hud-line__band { top: 5px; width: 22%; }
+.hud-line--channel .hud-line__accent { top: 0px; width: 13%; }
+.hud-line--blade .hud-line__rail { clip-path: polygon(0% 18px, 100% 18px, 100% 20px, 0% 20px); }
+.hud-line--blade .hud-line__band { top: 18px; width: 10%; }
+.hud-line--blade .hud-line__accent { top: 13px; width: 18%; }
+.hud-line--split .hud-line__rail { clip-path: polygon(0% 8px, 25% 8px, calc(25% + 10px) 18px, calc(75% - 10px) 18px, 75% 8px, 100% 8px, 100% 10px, 75% 10px, calc(75% - 10px) 20px, calc(25% + 10px) 20px, 25% 10px, 0% 10px); }
+.hud-line--split .hud-line__band { top: 8px; width: 14%; }
+.hud-line--split .hud-line__accent { top: 3px; width: 8%; }
+.hud-line--needle .hud-line__rail { clip-path: polygon(0% 5px, 40% 5px, calc(40% + 8px) 13px, 100% 13px, 100% 15px, calc(40% + 8px) 15px, 40% 7px, 0% 7px); }
+.hud-line--needle .hud-line__band { top: 5px; width: 18%; }
+.hud-line--needle .hud-line__accent { top: 8px; width: 13%; }
+
+.hud-line--stair { height: 52px; }
+.hud-line--stair::after { top: 36px; left: 58%; right: 0; background: var(--lime); }
+.hud-line--rise { --band-color: var(--purple); --accent-color: var(--lime); }
+.hud-line--rise::after { left: 5%; right: 55%; top: 37px; }
+.hud-line--ridge .hud-line__band { left: 40%; top: 2px; width: 18%; height: 8px; }
+.hud-line--ridge::after { left: 37%; right: 33%; top: 17px; }
+.hud-line--deep { height: 48px; }
+.hud-line--deep::after { top: 36px; left: 34%; right: 30%; background: var(--lime); }
+.hud-line--pulse::after { display: none; }
+.hud-line--offset .hud-line__band { width: 42%; height: 5px; }
+.hud-line--offset::after { left: 0; right: 30%; top: 16px; }
+.hud-line--early .hud-line__band { width: 10%; height: 7px; }
+.hud-line--early::after { left: 22%; right: 12%; top: 30px; }
+.hud-line--channel .hud-line__band { width: 9%; height: 6px; }
+.hud-line--channel .hud-line__accent { width: 9%; height: 5px; }
+.hud-line--channel::after { left: 40%; right: 42%; top: 23px; background: var(--lime); }
+.hud-line--blade { height: 50px; }
+.hud-line--blade .hud-line__band { top: 0; width: 38%; height: 20px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 8px 20px, 0 12px); }
+.hud-line--blade::after { top: 27px; left: 12%; right: 45%; }
+.hud-line--split { mask-image: linear-gradient(to right, #000 0 44%, transparent 44% 56%, #000 56%); }
+.hud-line--split::after { left: 12%; right: 12%; top: 29px; }
+.hud-line--needle .hud-line__band { width: 25%; height: 4px; clip-path: polygon(0 0,100% 0,calc(100% - 4px) 4px,4px 4px); }
+.hud-line--needle .hud-line__accent { width: 12%; height: 4px; top: 11px; clip-path: none; }
+.hud-line--needle::after { display: none; }
+/* ===== 再利用する装飾ライン：ここまで ===== */
+
+.light-panel { background: var(--white); color: var(--black); padding: 28px; margin-top: 40px; }
+.light-panel .label span { color: var(--purple); }
+.light-panel .hud-line { --line-color: var(--black); }
+.palette { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 32px; font: 12px monospace; }
+.palette span { display: inline-flex; align-items: center; gap: 8px; }
+.palette i { width: 12px; height: 12px; background: var(--swatch); border: 1px solid var(--white); }
+footer { margin-top: 36px; font-size: 12px; line-height: 1.8; }
+code { color: var(--lime); }
+@media (max-width: 480px) {
+  main { padding: 32px 20px; }
+  .light-panel { padding: 20px; }
+  .label { font-size: 11px; }
+}
+
+/* 参考画像の丸い始点＋斜めに上がる細線＋終端の帯。
+   --joint: 折れ曲がる位置 / --rise: 段差の高さ */
+.hud-callout {
+  --joint: 52%; --rise: 20px; --ink: var(--white);
+  --tip: var(--lime); --sub: var(--purple);
+  position: relative; width: 100%; height: 56px;
+}
+.hud-callout > span { position: absolute; display: block; }
+.hud-callout__path {
+  inset: 0; background: var(--ink);
+  clip-path: polygon(5px calc(8px + var(--rise)), var(--joint) calc(8px + var(--rise)),
+    calc(var(--joint) + var(--rise)) 8px, 100% 8px,
+    100% 9.5px, calc(var(--joint) + var(--rise) + .6px) 9.5px,
+    calc(var(--joint) + .6px) calc(9.5px + var(--rise)), 5px calc(9.5px + var(--rise)));
+}
+.hud-callout__dot {
+  left: 1px; top: calc(5px + var(--rise)); width: 8px; height: 8px;
+  border-radius: 50%; background: var(--ink);
+}
+.hud-callout__tip {
+  left: calc(var(--joint) + var(--rise) + 2px); right: 10px; top: 12px;
+  height: 5px; background: var(--tip);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 5px, 0 5px);
+  /* 2本の斜めの切れ目。独立した連続タイルではなく終端の帯。 */
+  mask-image: linear-gradient(135deg, #000 0 68%, transparent 68% 69.5%, #000 69.5% 84%, transparent 84% 85.5%, #000 85.5%);
+}
+.hud-callout__sub {
+  right: 10px; top: 22px; width: 25%; height: 1px; background: var(--sub);
+}
+.hud-callout--compact { width: min(100%, 340px); --joint: 38%; --rise: 14px; }
+.hud-callout--compact .hud-callout__dot { width: 6px; height: 6px; top: calc(6px + var(--rise)); left: 2px; }
+.hud-callout--compact .hud-callout__tip { height: 3px; mask-image: none; }
+.hud-callout--long { --joint: 68%; --rise: 24px; --tip: var(--purple); --sub: var(--lime); }
+.hud-callout--long .hud-callout__sub { width: 18%; }
+.hud-callout--ring { width: min(100%, 620px); --joint: 32%; --rise: 26px; }
+.hud-callout--ring .hud-callout__dot {
+  width: 10px; height: 10px; top: calc(4px + var(--rise)); left: 0;
+  background: var(--black); border: 2px solid var(--lime);
+}
+.hud-callout--ring .hud-callout__tip { height: 8px; clip-path: polygon(0 0,100% 0,calc(100% - 8px) 8px,0 8px); }
+.hud-callout--ring .hud-callout__sub { top: 25px; width: 38%; }
+.hud-callout--light { --ink: var(--black); --tip: var(--black); --sub: var(--purple); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">INTERFACE / LINE STUDIES</div>
+    <h1>HUD 装飾ライン</h1>
+    <p class="intro">白の細線に、ライムの帯と紫のアクセント。45度の段差で構成した装飾パーツ。</p>
+  </header>
+  <section class="sample" aria-label="段差と切り欠き">
+    <div class="label"><span>01</span> STEP / 段差と切り欠き</div>
+    <div class="hud-line" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div>
+  </section>
+  <section class="sample" aria-label="斜めスリット">
+    <div class="label"><span>02</span> SLIT / 斜めスリット</div>
+    <div class="hud-line hud-line--slotted" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div>
+  </section>
+  <section class="sample" aria-label="反転ライン">
+    <div class="label"><span>03</span> REVERSE / 反転ライン</div>
+    <div class="hud-line hud-line--reverse" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div>
+  </section>
+  <section class="sample" aria-label="中央のくぼみ">
+    <div class="label"><span>04</span> BRIDGE / 中央のくぼみ</div>
+    <div class="hud-line hud-line--bridge" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div>
+  </section>
+  <section class="light-panel" aria-label="白背景での使用例">
+    <div class="label"><span>05</span> LIGHT SURFACE / 白背景での使用例</div>
+    <div class="hud-line" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div>
+  </section>
+<h2 class="section-title">EXTENDED / SIZE &amp; PATTERN</h2>
+<section class="sample"><div class="label"><span>06</span>MICRO / 極短・細線</div><div class="hud-line hud-line--xs hud-line--hairline" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>07</span>COMPACT / 短い段差</div><div class="hud-line hud-line--sm" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>08</span>MEDIUM / 中くらいの二重線</div><div class="hud-line hud-line--md hud-line--double" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>09</span>HEAVY / 大きな斜め帯</div><div class="hud-line hud-line--heavy" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>10</span>NOTCH / 太帯と複数の切り欠き</div><div class="hud-line hud-line--notch hud-line--purple" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>11</span>TERMINAL / ひし形の終端</div><div class="hud-line hud-line--md hud-line--terminal" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<h2 class="section-title">NEW / STEP &amp; EDGE</h2>
+<section class="sample"><div class="label"><span>12</span>STAIR / 二段下降</div><div class="hud-line hud-line--stair " aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>13</span>RISE / 二段上昇</div><div class="hud-line hud-line--rise hud-line--md" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>14</span>RIDGE / 中央がせり上がる細線</div><div class="hud-line hud-line--ridge " aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>15</span>DEEP / 深いくぼみ</div><div class="hud-line hud-line--deep hud-line--md" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>16</span>PULSE / 短い山形の段差</div><div class="hud-line hud-line--pulse hud-line--sm" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>17</span>OFFSET / 終端寄りの折れ曲がり</div><div class="hud-line hud-line--offset " aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>18</span>EARLY / 始端寄りの折れ曲がり</div><div class="hud-line hud-line--early hud-line--md" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>19</span>CHANNEL / 二重のくぼみ</div><div class="hud-line hud-line--channel " aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>20</span>BLADE / 太い帯から伸びる長い細線</div><div class="hud-line hud-line--blade " aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>21</span>SPLIT / 中央に余白を設けたライン</div><div class="hud-line hud-line--split hud-line--md" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<section class="sample"><div class="label"><span>22</span>NEEDLE / 小さな段差と短い終端</div><div class="hud-line hud-line--needle hud-line--xs" aria-hidden="true"><span class="hud-line__rail"></span><span class="hud-line__band"></span><span class="hud-line__accent"></span></div></section>
+<h2 class="section-title">NEW / DOT &amp; CALLOUT</h2>
+<section class="sample"><div class="label"><span>23</span>REFERENCE / 丸い始点と立ち上がる終端</div><div class="hud-callout " aria-hidden="true"><span class="hud-callout__path"></span><span class="hud-callout__dot"></span><span class="hud-callout__tip"></span><span class="hud-callout__sub"></span></div></section>
+<section class="sample"><div class="label"><span>24</span>SHORT / 短いコールアウト</div><div class="hud-callout hud-callout--compact" aria-hidden="true"><span class="hud-callout__path"></span><span class="hud-callout__dot"></span><span class="hud-callout__tip"></span><span class="hud-callout__sub"></span></div></section>
+<section class="sample"><div class="label"><span>25</span>LONG / 長いリード線と紫の終端</div><div class="hud-callout hud-callout--long" aria-hidden="true"><span class="hud-callout__path"></span><span class="hud-callout__dot"></span><span class="hud-callout__tip"></span><span class="hud-callout__sub"></span></div></section>
+<section class="sample"><div class="label"><span>26</span>RING / 中抜きの始点と太い終端</div><div class="hud-callout hud-callout--ring" aria-hidden="true"><span class="hud-callout__path"></span><span class="hud-callout__dot"></span><span class="hud-callout__tip"></span><span class="hud-callout__sub"></span></div></section>
+<section class="light-panel"><div class="label"><span>27</span>LIGHT / 参考画像に近い白背景</div><div class="hud-callout hud-callout--light" aria-hidden="true"><span class="hud-callout__path"></span><span class="hud-callout__dot"></span><span class="hud-callout__tip"></span><span class="hud-callout__sub"></span></div></section>
+  <div class="palette" aria-label="配色">
+    <span><i style="--swatch:var(--white)"></i>#ffffff</span>
+    <span><i style="--swatch:var(--lime)"></i>#c6ff33</span>
+    <span><i style="--swatch:var(--black)"></i>#252736</span>
+    <span><i style="--swatch:var(--purple)"></i>#7f3cee</span>
+  </div>
+  <footer>HTML・CSSのみで描画。画像・JavaScript・外部ライブラリは不要です。<br>各パーツは親要素の横幅に追従します。ソース内の <code>.hud-line</code> と対応するCSSをコピーして使えます。</footer>
+</main>
+</body>
+</html>
