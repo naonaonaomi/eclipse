@@ -3,7 +3,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -15,7 +14,6 @@ import {
 } from "react";
 import { MdOutlineKeyboardArrowLeft, MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { carouselNewsCount, newsCategoryAccents, newsItems } from "@/lib/constants/eclipse-news";
-import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./NewsCarousel.module.css";
 
@@ -60,8 +58,7 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-export default function NewsCarousel({ locale, dict }: {
-  locale: Locale;
+export default function NewsCarousel({ dict }: {
   dict: Pick<Dictionary, "news">;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -291,12 +288,8 @@ export default function NewsCarousel({ locale, dict }: {
                 className={styles["card"]}
                 data-accent={newsCategoryAccents[item.category]}
               >
-                {/* カード全体が記事詳細へのリンク */}
-                <Link
-                  className={styles["shell"]}
-                  href={localePath(locale, `/eclipse/news/${item.slug}`)}
-                  aria-label={dict.news.viewMore.replace("{title}", text.title)}
-                >
+                {/* カード本体。記事詳細ページは作らないので、どこにも遷移しない */}
+                <div className={styles["shell"]}>
                   {item.image && (
                     <div className={styles["art"]}>
                       <Image
@@ -323,7 +316,7 @@ export default function NewsCarousel({ locale, dict }: {
                     <span>VIEW MORE</span>
                     <span className={styles["tail"]}></span>
                   </span>
-                </Link>
+                </div>
               </article>
             );
           })}

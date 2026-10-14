@@ -1,11 +1,9 @@
 // 最新ニュースを横スクロールのカードで見せるNEWSセクション
 
-import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import NewsCarousel from "./NewsCarousel";
 
-export default function News({ locale, dict }: {
-  locale: Locale;
+export default function News({ dict }: {
   dict: Dictionary;
 }) {
   return (
@@ -53,7 +51,7 @@ export default function News({ locale, dict }: {
         </div>
       </header>
 
-      <NewsCarousel locale={locale} dict={{ news: dict.news }} />
+      <NewsCarousel dict={{ news: dict.news }} />
     </section>
   );
 }

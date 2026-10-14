@@ -2,7 +2,6 @@
 
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { HiBars3, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
@@ -10,7 +9,7 @@ import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import LanguageModal from "./LanguageModal";
 import MenuModal from "./MenuModal";
 import { navigationItems } from "@/lib/constants/eclipse-site";
-import { localeMeta, localePath, type Locale } from "@/lib/i18n/config";
+import { localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 export default function Header({
@@ -97,27 +96,16 @@ export default function Header({
           desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:items-center desktop:justify-end desktop:whitespace-nowrap"
         aria-label="メインナビゲーション"
       >
-        {navigationItems.map((item) => {
-          const href = localePath(locale, `/eclipse${item.path}`);
-          const active = pathname === href || (
-            item.path !== "" && pathname.startsWith(`${href}/`)
-          );
-          const itemState = active
-            ? " after:absolute after:right-[calc(var(--nav-pad)_-_4px)] after:left-[calc(var(--nav-pad)_-_4px)] after:bottom-[2px] after:h-[2px] after:bg-lime after:content-['']"
-            : " hover:border-lime-hover";
-
-          return (
-            <Link
-              key={item.label}
-              className={`[--nav-pad:clamp(18px,1.6vw,26px)] relative inline-flex min-h-[44px] items-center border border-transparent px-[var(--nav-pad)] text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
-                transition-[background-color,border-color] duration-200 hover:bg-lime-hover/15 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none${itemState}`}
-              href={href}
-              aria-current={active ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+        {/* 遷移先のページは未実装なので、リンクにせず項目名だけ並べる */}
+        {navigationItems.map((item) => (
+          <span
+            key={item.label}
+            className="[--nav-pad:clamp(18px,1.6vw,26px)] relative inline-flex min-h-[44px] items-center border border-transparent px-[var(--nav-pad)] text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
+              transition-[background-color,border-color] duration-200 hover:border-lime-hover hover:bg-lime-hover/15 motion-reduce:transition-none"
+          >
+            {item.label}
+          </span>
+        ))}
       </nav>
 
       {/* モバイルメニュー */}
@@ -141,10 +129,8 @@ export default function Header({
       </button>
 
       <MenuModal
-        locale={locale}
         label="モバイルナビゲーション"
         open={menuOpen}
-        onSelect={() => setMenuOpen(false)}
       />
     </header>
   );

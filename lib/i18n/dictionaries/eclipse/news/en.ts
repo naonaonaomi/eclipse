@@ -9,8 +9,6 @@ const messages = {
   trackLabel: "News list. Use the left and right arrow keys to move",
   scrollbarLabel: "Horizontal scroll position of the news",
   status: "News {current} / {total}",
-  viewMore: "View details: {title}",
-  backToNews: "Back to news",
   items: {
     "ver-1-2-echoes": {
       title: "Update Ver.1.2 “ECHOES” Now Available",

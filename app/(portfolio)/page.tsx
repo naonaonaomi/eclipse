@@ -1,53 +1,29 @@
 import WorkThumbnail from "@/components/portfolio/WorkThumbnail";
 import { defaultLocale, localePath } from "@/lib/i18n/config";
 
-// TOP：架空サイト＆LPのサムネを横並び表示。
+// TOP：架空ゲーム公式サイトのサムネと解説を表示。
 // ポートフォリオ側は日本語のみなので、作品へは既定ロケールのURLで送る
 export default function Home() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
       <h1 className="text-3xl font-bold tracking-tight">Works</h1>
       <p className="mt-2 text-black">
-        制作した2つの作品です。
+        制作した作品です。
       </p>
 
-      <div className="mt-10 flex flex-col gap-6 sm:flex-row">
+      <div className="mt-10 flex flex-col gap-6">
         <WorkThumbnail
           href={localePath(defaultLocale, "/eclipse")}
-          label="作品1"
+          label="作品"
           title="架空ゲーム公式サイト"
           description="完全オリジナルIPのゲーム公式情報ハブ。"
-        />
-        <WorkThumbnail
-          href={localePath(defaultLocale, "/eclipse/dlc/twilight-corridor")}
-          label="作品2"
-          title="DLC配信 LP"
-          description="作品1に関連したDLCのランディングページ。"
         />
       </div>
 
       {/* 作品解説（サムネの下にコンパクトに記載） */}
-      <div className="mt-8 grid gap-8 sm:grid-cols-2">
+      <div className="mt-8">
         <div className="space-y-3 text-sm">
-          <h3 className="font-semibold">作品1 — 架空ゲーム公式サイト</h3>
-          <dl className="space-y-2 text-black">
-            <div>
-              <dt className="font-medium text-black">コンセプト</dt>
-              <dd>ここに解説を書きます。</dd>
-            </div>
-            <div>
-              <dt className="font-medium text-black">設計</dt>
-              <dd>ここに解説を書きます。</dd>
-            </div>
-            <div>
-              <dt className="font-medium text-black">実装</dt>
-              <dd>ここに解説を書きます。</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="space-y-3 text-sm">
-          <h3 className="font-semibold">作品2 — DLC配信 LP</h3>
+          <h3 className="font-semibold">架空ゲーム公式サイト</h3>
           <dl className="space-y-2 text-black">
             <div>
               <dt className="font-medium text-black">コンセプト</dt>
