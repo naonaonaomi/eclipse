@@ -1,6 +1,7 @@
 // 最新ニュースを横スクロールのカードで見せるNEWSセクション
 
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import NewsCarousel from "./NewsCarousel";
 
 export default function News({ dict }: {
@@ -22,34 +23,12 @@ export default function News({ dict }: {
       ></div>
 
       {/* 見出し */}
-      <header
-        className="relative flex h-[32.31vw] gap-[5.13vw] px-[5.38vw] pt-[6.15vw]
-          desktop:h-[7.55vw] desktop:gap-[2.34vw] desktop:px-[1.56vw] desktop:pt-[1.04vw]"
-      >
-        {/* NEWSの文字。before は後ろを斜めに走るライムの帯、after は右脇の細い斜線 */}
-        <div
-          className="relative h-[17.44vw] w-[42.05vw] flex-none
-            before:absolute before:inset-[1.03vw_0_0_12.82vw] before:bg-lime/85 before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] 
-            after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[30deg] after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))] desktop:h-[5.47vw] desktop:w-[13.13vw] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]"
-        >
-          <h2
-            className="relative mt-[1.54vw] text-[12.82vw] leading-none font-bold tracking-[.38vw]
-              desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]"
-            id="news-heading"
-          >
-            NEWS
-          </h2>
-        </div>
-        <div className="flex h-[17.44vw] flex-none flex-col justify-end pb-[4.62vw] desktop:h-[5.47vw] desktop:pb-[1.56vw]">
-          <p
-            className="text-[1.79vw] leading-[1.55] tracking-[.31vw] text-black/70
-              desktop:text-[.42vw] desktop:tracking-[.13vw]"
-          >
-            STAY CONNECTED<br />
-            TO A CHANGING WORLD.
-          </p>
-        </div>
-      </header>
+      <SectionTitle
+        id="news-heading"
+        title="NEWS"
+        width={{ mobile: "42.05vw", desktop: "13.13vw" }}
+        tagline={["STAY CONNECTED", "TO A CHANGING WORLD."]}
+      />
 
       <NewsCarousel dict={{ news: dict.news }} />
     </section>
