@@ -6,11 +6,13 @@ import { localeMeta } from "./config";
 import type { CommonMessages } from "./dictionaries/common/ja";
 import type { HeroMessages } from "./dictionaries/eclipse/home/hero/ja";
 import type { NewsMessages } from "./dictionaries/eclipse/news/ja";
+import type { SystemMessages } from "./dictionaries/eclipse/system/ja";
 
 export type Dictionary = {
   common: CommonMessages;
   hero: HeroMessages;
   news: NewsMessages;
+  system: SystemMessages;
 };
 
 // 指定された言語の辞書を読み込んで返す（en-US は英語の辞書を使う）
@@ -19,20 +21,22 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
   // 日本語・英語それぞれの翻訳ファイルを読み込む処理を登録する
   const bases: Record<BaseLocale, () => Promise<Dictionary>> = {
     ja: async () => {
-      const [common, hero, news] = await Promise.all([
+      const [common, hero, news, system] = await Promise.all([
         import("./dictionaries/common/ja").then((m) => m.default),
         import("./dictionaries/eclipse/home/hero/ja").then((m) => m.default),
         import("./dictionaries/eclipse/news/ja").then((m) => m.default),
+        import("./dictionaries/eclipse/system/ja").then((m) => m.default),
       ]);
-      return { common, hero, news };
+      return { common, hero, news, system };
     },
     en: async () => {
-      const [common, hero, news] = await Promise.all([
+      const [common, hero, news, system] = await Promise.all([
         import("./dictionaries/common/en").then((m) => m.default),
         import("./dictionaries/eclipse/home/hero/en").then((m) => m.default),
         import("./dictionaries/eclipse/news/en").then((m) => m.default),
+        import("./dictionaries/eclipse/system/en").then((m) => m.default),
       ]);
-      return { common, hero, news };
+      return { common, hero, news, system };
     },
   };
 

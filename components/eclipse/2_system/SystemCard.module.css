@@ -1,0 +1,337 @@
+@charset "UTF-8";
+
+/* スマホは枠を clip-path で作り、中身を縦に並べる。
+   PCは幅1774×高さ887のモックに合わせ、枠を SVG で描いて中身を絶対配置する。
+   PCの値はモックの px ÷ 1920 × 100 で vw にしたもの。
+   data-layout="scaled" のカードは、スマホでもPCと同じ配置をそのまま使う（末尾のブロック） */
+.system-card {
+  --frame-color: var(--color-black);
+  position: relative;
+  width: 89.23vw;
+  margin: 0 auto;
+  color: var(--color-black);
+  line-height: normal;
+  /* 切り欠きのある外枠。黒の地を切り抜き、内側の白い面を少し小さい同じ形で重ねて枠線に見せる */
+  background: var(--frame-color);
+  clip-path: polygon(3.08vw 0, calc(100% - 3.08vw) 0, 100% 3.08vw, 100% calc(100% - 10.26vw), calc(100% - 10.26vw) 100%, 3.08vw 100%, 0 calc(100% - 3.08vw), 0 3.08vw);
+
+  @media(min-width:761px) {
+    width: 92.4vw;
+    aspect-ratio: 1774 / 887;
+    background: none;
+    clip-path: none;
+  }
+
+  /* PCの枠と飾り。frame は地と飾りで中身の下、edges は枠線で中身の上に置く */
+  .frame,
+  .edges {
+    display: none;
+
+    @media(min-width:761px) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .edges {
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .outline {
+    fill: none;
+    stroke: var(--frame-color);
+    stroke-width: 5.5;
+  }
+
+  .accent-edge {
+    fill: none;
+    stroke: var(--color-purple);
+    stroke-width: 5.5;
+  }
+
+  /* 内側の白い面。スマホは枠の分だけ内側に寄せる */
+  .face {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: .51vw;
+    padding: 0 0 6.15vw;
+    background: var(--color-white);
+    clip-path: polygon(3.08vw 0, calc(100% - 3.08vw) 0, 100% 3.08vw, 100% calc(100% - 10.26vw), calc(100% - 10.26vw) 100%, 3.08vw 100%, 0 calc(100% - 3.08vw), 0 3.08vw);
+
+    @media(min-width:761px) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      background: none;
+      clip-path: none;
+    }
+  }
+
+  /* 分類。スマホは右端を矢印の形に切ったライムのタブ */
+  .eyebrow {
+    align-self: flex-start;
+    margin: 3.08vw 0 0 3.08vw;
+    padding: 1.03vw 6.15vw 1.03vw 4.1vw;
+    background: var(--color-lime);
+    clip-path: polygon(0 0, calc(100% - 3.08vw) 0, 100% 50%, calc(100% - 3.08vw) 100%, 0 100%);
+    font-size: 3.08vw;
+    font-weight: 800;
+    letter-spacing: .26vw;
+    white-space: nowrap;
+
+    @media(min-width:761px) {
+      position: absolute;
+      top: 5.68vw;
+      left: 6.25vw;
+      margin: 0;
+      padding: 0;
+      height: 3.39vw;
+      line-height: 3.39vw;
+      background: none;
+      clip-path: none;
+      font-size: 1.77vw;
+      letter-spacing: .16vw;
+    }
+  }
+
+  /* 画像。スマホは左下を斜めに切る。
+     PCは左辺を斜めに切り、さらに外枠の切り欠き（右上の角・右下の斜め・下の凹み）に沿って切り抜く */
+  .art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: 3.08vw 3.08vw 0;
+    background: color-mix(in srgb, var(--color-black) 35%, var(--color-white));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%, 0 80%);
+
+    @media(min-width:761px) {
+      position: absolute;
+      top: 8.75vw;
+      left: 33.65vw;
+      width: 55.16vw;
+      height: 32.34vw;
+      margin: 0;
+      aspect-ratio: auto;
+      clip-path: polygon(4.63% 0, 98.02% 0, 100% 3.38%, 100% 71.5%, 83.19% 100%, 47.78% 100%, 46.08% 97.1%, 46.08% 91.3%, 22.76% 91.3%, 17.75% 100%, 0 100%, 23.51% 59.42%);
+    }
+
+    & img {
+      object-fit: cover;
+    }
+  }
+
+  /* 英字タイトル。横に .6 倍に縮めて長体にする */
+  .title {
+    margin: 4.1vw 0 0 3.08vw;
+    font-size: 11.28vw;
+    font-weight: 700;
+    line-height: .95;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    transform: scaleX(.6);
+    transform-origin: left top;
+
+    @media(min-width:761px) {
+      position: absolute;
+      top: 12.45vw;
+      left: 7.29vw;
+      margin: 0;
+      font-size: 7.29vw;
+      line-height: .75;
+    }
+
+    & span {
+      display: block;
+
+      /* 2行目はモックに合わせて少し低くする */
+      @media(min-width:761px) {
+        &:last-child {
+          margin-top: .36vw;
+          transform: scaleY(.943);
+          transform-origin: left top;
+        }
+      }
+    }
+  }
+
+  /* キャッチコピーと説明文の列 */
+  .body {
+    margin: 4.1vw 3.08vw 0;
+
+    @media(min-width:761px) {
+      position: absolute;
+      top: 25.78vw;
+      left: 7.76vw;
+      width: 28.65vw;
+      margin: 0;
+    }
+  }
+
+  .headline {
+    font-size: 4.1vw;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+    font-feature-settings: "palt";
+
+    @media(min-width:761px) {
+      font-size: 2.19vw;
+      line-height: 1.2;
+    }
+  }
+
+  /* 見出し下の罫線。右へ向かって薄くなる */
+  .rule {
+    display: block;
+    height: .77vw;
+    margin: 2.05vw 0 2.56vw;
+    background: linear-gradient(90deg, var(--color-lime) 0 40%, color-mix(in srgb, var(--color-lime) 95%, transparent) 40%, transparent 100%);
+
+    @media(min-width:761px) {
+      height: .36vw;
+      margin: 1.02vw 0 .83vw;
+    }
+  }
+
+  .description {
+    font-size: 3.33vw;
+    line-height: 1.6;
+    letter-spacing: -.02em;
+    font-feature-settings: "palt";
+
+    @media(min-width:761px) {
+      font-size: 1.25vw;
+      line-height: 1.72vw;
+    }
+  }
+
+  /* 右下の3ドット。1つ目だけライム、残りは薄い色。影で3つ描く */
+  .dots {
+    position: absolute;
+    right: 9.23vw;
+    bottom: 2.05vw;
+    width: 2.56vw;
+    height: 2.56vw;
+    border-radius: 50%;
+    background: var(--color-lime);
+    --dot-muted: color-mix(in srgb, var(--color-black) 20%, var(--color-white));
+    box-shadow: 4.62vw 0 0 var(--dot-muted), 9.23vw 0 0 var(--dot-muted);
+
+    @media(min-width:761px) {
+      right: auto;
+      bottom: auto;
+      top: 39.32vw;
+      left: 48.33vw;
+      width: 1.25vw;
+      height: 1.25vw;
+      box-shadow: 2.97vw 0 0 var(--dot-muted), 5.94vw 0 0 var(--dot-muted);
+    }
+  }
+
+  /* スマホでもPCの配置をそのまま使うカード。上の各 min-width ブロックと同じ値を、画面幅に関係なく当てる。
+     値を変えるときは min-width ブロックと揃える */
+  &[data-layout="scaled"] {
+    width: 92.4vw;
+    aspect-ratio: 1774 / 887;
+    background: none;
+    clip-path: none;
+
+    .frame,
+    .edges {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .face {
+      display: block;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      background: none;
+      clip-path: none;
+    }
+
+    .eyebrow {
+      position: absolute;
+      top: 5.68vw;
+      left: 6.25vw;
+      margin: 0;
+      padding: 0;
+      height: 3.39vw;
+      line-height: 3.39vw;
+      background: none;
+      clip-path: none;
+      font-size: 1.77vw;
+      letter-spacing: .16vw;
+    }
+
+    .art {
+      position: absolute;
+      top: 8.75vw;
+      left: 33.65vw;
+      width: 55.16vw;
+      height: 32.34vw;
+      margin: 0;
+      aspect-ratio: auto;
+      clip-path: polygon(4.63% 0, 98.02% 0, 100% 3.38%, 100% 71.5%, 83.19% 100%, 47.78% 100%, 46.08% 97.1%, 46.08% 91.3%, 22.76% 91.3%, 17.75% 100%, 0 100%, 23.51% 59.42%);
+    }
+
+    .title {
+      position: absolute;
+      top: 12.45vw;
+      left: 7.29vw;
+      margin: 0;
+      font-size: 7.29vw;
+      line-height: .75;
+
+      & span:last-child {
+        margin-top: .36vw;
+        transform: scaleY(.943);
+        transform-origin: left top;
+      }
+    }
+
+    .body {
+      position: absolute;
+      top: 25.78vw;
+      left: 7.76vw;
+      width: 28.65vw;
+      margin: 0;
+    }
+
+    .headline {
+      font-size: 2.19vw;
+      line-height: 1.2;
+    }
+
+    .rule {
+      height: .36vw;
+      margin: 1.02vw 0 .83vw;
+    }
+
+    .description {
+      font-size: 1.25vw;
+      line-height: 1.72vw;
+    }
+
+    .dots {
+      right: auto;
+      bottom: auto;
+      top: 39.32vw;
+      left: 48.33vw;
+      width: 1.25vw;
+      height: 1.25vw;
+      box-shadow: 2.97vw 0 0 var(--dot-muted), 5.94vw 0 0 var(--dot-muted);
+    }
+  }
+}
