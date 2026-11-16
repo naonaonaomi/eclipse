@@ -9,22 +9,17 @@ export default function SystemCard({ item, text }: {
   text: SystemCardText; // 表示言語の文章
 }) {
   return (
-    <article className={styles["system-card"]} data-layout={item.mobileLayout}>
+    <article className={styles["system-card"]}>
       {/* PCの白い地と飾り。切り欠きのある白い面、ライムのタブ、斜線など */}
       <svg
         className={styles["frame"]}
         viewBox="0 0 1774 887"
         aria-hidden="true"
       >
-        {/* 白い地。切り欠きのあるカードの形 */}
-        <path d="M75 129 95 109H508L590 168H1684L1705 189V612L1527 789H1152L1134 771V735H887L834 789H95L75 770Z" fill="var(--color-white)" />
-        {/* 左上のライムのタブ */}
-        <path d="M75 129 95 109H508L541 134 499 174H75Z" fill="var(--color-lime)" />
-        <path d="M78 174H499" fill="none" stroke="var(--color-black)" strokeWidth="1" opacity=".4" />
+        {/* 白い地。切り欠きのあるカードの形。左上に飛び出すタブは、幅が文字数で変わるので分類の側で描く */}
+        <path d="M75 168H1684L1705 189V612L1527 789H1152L1134 771V735H887L834 789H95L75 770Z" fill="var(--color-white)" />
         {/* 白と画像の境界線 */}
         <path d="M677 175 879 537 630 788" fill="none" stroke="var(--color-lime)" strokeWidth="1.5" />
-        {/* ライムのスラッシュ4本 */}
-        <path d="M563 427H577L563 453H549ZM584 427H598L584 453H570ZM605 427H619L605 453H591ZM626 427H640L626 453H612Z" fill="var(--color-lime)" />
         {/* 下端左の斜線。塗り5本と線だけ5本 */}
         <g transform="translate(110 745)">
           <path d="M11 0H21L10 20H0ZM25 0H35L24 20H14ZM39 0H49L38 20H28ZM53 0H63L52 20H42ZM67 0H77L66 20H56Z" fill="var(--color-black)" />

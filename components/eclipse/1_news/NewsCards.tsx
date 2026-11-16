@@ -3,25 +3,16 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type PointerEvent,
-} from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MdOutlineKeyboardArrowLeft, MdOutlineKeyboardArrowRight } from "react-icons/md";
+import ScrollBar from "@/components/eclipse/common/ScrollBar";
 import { carouselNewsCount, newsCategoryAccents, newsItems } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import styles from "./NewsCarousel.module.css";
+import styles from "./NewsCards.module.css";
 
 // スクロール位置から決まる表示状態
 type View = {
   current: number;  // 左端にいちばん近いカードの番号（0始まり）
-  progress: number; // スクロールの進み具合（0〜1）
-  ratio: number;    // 全体のうち画面に見えている割合（0〜1）
   atStart: boolean; // 先頭までスクロールしているか
   atEnd: boolean;   // 末尾までスクロールしているか
 };
@@ -58,19 +49,15 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-export default function NewsCarousel({ dict }: {
+export default function NewsCards({ dict }: {
   dict: Pick<Dictionary, "news">;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const scrollbarRef = useRef<HTMLDivElement>(null);
-  const thumbRef = useRef<HTMLSpanElement>(null);
   const requested = useRef<number | null>(null); // 矢印で向かっている途中のスクロール位置
-  const drag = useRef<{ pointerId: number; offset: number } | null>(null);
   const frame = useRef(0);
-  const [view, setView] = useState<View>({ current: 0, progress: 0, ratio: 1, atStart: true, atEnd: false });
-  const [dragging, setDragging] = useState(false);
+  const [view, setView] = useState<View>({ current: 0, atStart: true, atEnd: false });
 
-  // 今のスクロール位置を読み取り、つまみ・矢印・読み上げ用の状態へ反映する
+  // 今のスクロール位置を読み取り、矢印・読み上げ用の状態へ反映する
   const updateView = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -89,8 +76,6 @@ export default function NewsCarousel({ dict }: {
 
     const next: View = {
       current,
-      progress: maximum > 0 ? position / maximum : 0,
-      ratio: track.clientWidth / Math.max(1, track.scrollWidth),
       atStart: position < 1,
       atEnd: maximum - position < 1,
     };
@@ -113,16 +98,15 @@ export default function NewsCarousel({ dict }: {
     };
   }, [updateView]);
 
-  // 指定した位置へスクロールする。smooth が false のときはアニメーションなしで即座に動かす
-  const scrollToPosition = (position: number, smooth = true) => {
+  // 指定した位置へなめらかにスクロールする。動きを減らす設定のときは即座に動かす
+  const scrollToPosition = (position: number) => {
     const track = trackRef.current;
     if (!track) return;
 
     const left = clamp(position, 0, maxScroll(track));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requested.current = smooth ? left : null;
-    track.scrollTo({ left, behavior: smooth && !reduceMotion ? "smooth" : "instant" });
-    if (!smooth) updateView();
+    requested.current = left;
+    track.scrollTo({ left, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
   // カード count 枚分だけ前後へ動かす。連打しても、向かっている途中の位置を起点に次へ進む
@@ -159,83 +143,12 @@ export default function NewsCarousel({ dict }: {
     }
   };
 
-  // ドラッグ中のポインター位置に合わせてスクロールする
-  const scrubTo = (clientX: number) => {
-    const track = trackRef.current;
-    const scrollbar = scrollbarRef.current;
-    const thumb = thumbRef.current;
-    if (!track || !scrollbar || !thumb || !drag.current) return;
-
-    const travel = scrollbar.clientWidth - thumb.offsetWidth;
-    const x = clientX - scrollbar.getBoundingClientRect().left - drag.current.offset;
-    scrollToPosition(travel > 0 ? clamp(x / travel, 0, 1) * maxScroll(track) : 0, false);
-  };
-
-  // つまみを掴むとドラッグ開始。レールを押したときは、つまみの中央をその位置へ移す
-  const handleScrollbarPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    const track = trackRef.current;
-    const scrollbar = scrollbarRef.current;
-    const thumb = thumbRef.current;
-    if (!track || !scrollbar || !thumb) return;
-    if (event.button !== 0 || maxScroll(track) < 1 || drag.current) return;
-
-    event.preventDefault();
-    scrollbar.focus({ preventScroll: true });
-    // 進行中のスムーススクロールを止めてから、つまみを直接動かす
-    scrollToPosition(track.scrollLeft, false);
-
-    const box = thumb.getBoundingClientRect();
-    const onThumb = thumb.contains(event.target as Node);
-    drag.current = {
-      pointerId: event.pointerId,
-      offset: onThumb ? event.clientX - box.left : box.width / 2,
-    };
-    setDragging(true);
-    scrollbar.setPointerCapture(event.pointerId);
-    if (!onThumb) scrubTo(event.clientX);
-  };
-
-  const handleScrollbarPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (drag.current?.pointerId === event.pointerId) scrubTo(event.clientX);
-  };
-
-  const finishDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (drag.current?.pointerId !== event.pointerId) return;
-
-    drag.current = null;
-    setDragging(false);
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    updateView();
-  };
-
-  const handleScrollbarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const step = track.clientWidth / 10;
-    const targets: Record<string, number> = {
-      ArrowLeft: track.scrollLeft - step,
-      ArrowRight: track.scrollLeft + step,
-      PageUp: track.scrollLeft - track.clientWidth,
-      PageDown: track.scrollLeft + track.clientWidth,
-      Home: 0,
-      End: maxScroll(track),
-    };
-    if (event.key in targets) {
-      event.preventDefault();
-      scrollToPosition(targets[event.key], false);
-    }
-  };
-
-  const percent = Math.round(view.progress * 100);
   const status = dict.news.status
     .replace("{current}", String(view.current + 1))
     .replace("{total}", String(carouselItems.length));
 
   return (
-    <div className={styles["news-carousel"]}>
+    <div className={styles["news-cards"]}>
       {/* カード一覧 */}
       <div
         className={styles["viewport"]}
@@ -331,33 +244,14 @@ export default function NewsCarousel({ dict }: {
             desktop:left-[1.93vw] desktop:h-[.63vw] desktop:w-[2.4vw] desktop:before:w-[.36vw] desktop:before:shadow-[.68vw_0_var(--color-black),1.36vw_0_var(--color-black),2.04vw_0_var(--color-black)]"
           aria-hidden="true"
         ></div>
-        <div
-          ref={scrollbarRef}
+        <ScrollBar
+          targetRef={trackRef}
+          controls="news-track"
+          label={dict.news.scrollbarLabel}
+          status={status}
+          onScrub={releaseRequested}
           className={styles["scrollbar"]}
-          style={{ "--ratio": view.ratio, "--progress": view.progress } as CSSProperties}
-          role="scrollbar"
-          tabIndex={0}
-          data-dragging={dragging}
-          onPointerDown={handleScrollbarPointerDown}
-          onPointerMove={handleScrollbarPointerMove}
-          onPointerUp={finishDrag}
-          onPointerCancel={finishDrag}
-          onLostPointerCapture={finishDrag}
-          onKeyDown={handleScrollbarKeyDown}
-          aria-label={dict.news.scrollbarLabel}
-          aria-controls="news-track"
-          aria-orientation="horizontal"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-          aria-valuetext={`${percent}%, ${status}`}
-          aria-disabled={view.atStart && view.atEnd}
-        >
-          <span className={styles["rail"]} aria-hidden="true"></span>
-          <span ref={thumbRef} className={styles["thumb"]} aria-hidden="true">
-            <span className={styles["grip"]}></span>
-          </span>
-        </div>
+        />
       </div>
 
       <p className="sr-only" role="status" aria-live="polite">{status}</p>

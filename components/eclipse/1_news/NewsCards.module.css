@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-.news-carousel {
+.news-cards {
   --inset: 5.64vw;       /* 先頭カードの左に空ける余白 */
   --card-width: 51.28vw;
   --gap: 5.46vw;
@@ -344,117 +344,18 @@
     }
   }
 
-  /* カードの横スクロールと連動する独自のスクロールバー */
+  /* 共通のスクロールバーの置き場所と幅 */
   .scrollbar {
     position: absolute;
     left: 50%;
     top: 4.1vw;
     width: calc(100% - 44.62vw);
-    height: 13.59vw;
     transform: translateX(-50%);
-    cursor: pointer;
-    touch-action: none;
-    user-select: none;
 
     @media(min-width:761px) {
       left: 50.5%;
       top: 1.46vw;
       width: 18.75vw;
-      height: 2.76vw;
-    }
-
-    &[data-dragging="true"],
-    &[data-dragging="true"] .thumb {
-      cursor: grabbing;
-    }
-
-    &:hover .thumb,
-    &:focus-visible .thumb {
-      background: var(--color-lime-hover);
-    }
-
-    /* フォーカス中はつまみの色で示すので、枠線は出さない */
-    &:focus-visible {
-      outline: none;
-    }
-
-    &[aria-disabled="true"] {
-      opacity: .4;
-      cursor: default;
-
-      .thumb {
-        cursor: default;
-      }
-    }
-  }
-
-  .rail {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 4.1vw;
-    height: 5.13vw;
-    border: 2px solid var(--color-black);
-    background: var(--color-white);
-    clip-path: polygon(0 0, calc(100% - 1.79vw) 0, 100% 1.54vw, 100% 100%, 1.79vw 100%, 0 calc(100% - 1.54vw));
-    pointer-events: none;
-
-    @media(min-width:761px) {
-      top: .83vw;
-      height: 1.04vw;
-      clip-path: polygon(0 0, calc(100% - .36vw) 0, 100% .31vw, 100% 100%, .36vw 100%, 0 calc(100% - .31vw));
-    }
-
-    /* 中央を通るライムの帯。上下に同じ太さの透明な枠線を付け、その内側だけを塗る */
-    /* 枠線の太さは上下で必ず同じピクセル数になるので、帯が上下中央からずれない */
-    &:before {
-      content: "";
-      position: absolute;
-      inset: 0 1.79vw;
-      border-block: 1.38vw solid transparent;
-      background: color-mix(in srgb, var(--color-lime) 45%, transparent) padding-box;
-
-      @media(min-width:761px) {
-        inset: 0 .36vw;
-        border-block-width: .28vw;
-      }
-    }
-  }
-
-  /* つまみ。幅は見えている割合（--ratio）、位置は進み具合（--progress）で決まる */
-  .thumb {
-    --thumb-width: max(10.26vw, calc(var(--ratio) * 100%));
-    position: absolute;
-    left: calc(var(--progress) * (100% - var(--thumb-width)));
-    top: 3.08vw;
-    display: grid;
-    place-items: center;
-    width: var(--thumb-width);
-    height: 7.18vw;
-    border: 2px solid var(--color-black);
-    background: var(--color-lime);
-    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-lime) 45%, var(--color-white));
-    clip-path: polygon(0 0, calc(100% - 1.79vw) 0, 100% 1.79vw, 100% 100%, 1.79vw 100%, 0 calc(100% - 1.79vw));
-    cursor: grab;
-
-    @media(min-width:761px) {
-      --thumb-width: max(2.08vw, calc(var(--ratio) * 100%));
-      top: .63vw;
-      height: 1.46vw;
-      clip-path: polygon(0 0, calc(100% - .36vw) 0, 100% .36vw, 100% 100%, .36vw 100%, 0 calc(100% - .36vw));
-    }
-  }
-
-  .grip {
-    width: 4.36vw;
-    height: 3.08vw;
-    background: repeating-linear-gradient(90deg, var(--color-black) 0 .51vw, transparent .51vw 1.54vw);
-    pointer-events: none;
-
-    @media(min-width:761px) {
-      width: .89vw;
-      height: .63vw;
-      background: repeating-linear-gradient(90deg, var(--color-black) 0 .1vw, transparent .1vw .31vw);
     }
   }
 }

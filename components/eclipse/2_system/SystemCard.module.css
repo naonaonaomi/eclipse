@@ -1,9 +1,8 @@
 @charset "UTF-8";
 
-/* スマホは枠を clip-path で作り、中身を縦に並べる。
+/* スマホは中身を縦に並べ、高さが文章の量で変わるので、PCに似せた形を clip-path で作る。
    PCは幅1774×高さ887のモックに合わせ、枠を SVG で描いて中身を絶対配置する。
-   PCの値はモックの px ÷ 1920 × 100 で vw にしたもの。
-   data-layout="scaled" のカードは、スマホでもPCと同じ配置をそのまま使う（末尾のブロック） */
+   PCの値はモックの px ÷ 1920 × 100 で vw にしたもの */
 .system-card {
   position: relative;
   width: 89.23vw;
@@ -35,60 +34,101 @@
     pointer-events: none;
   }
 
-  /* 白い面。スマホは切り欠きのある形に切り抜く */
+  /* 中身を入れる面。スマホは before で白い地、after で紫の縁を描く */
   .face {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     padding: 0 0 6.15vw;
-    background: var(--color-white);
-    clip-path: polygon(3.08vw 0, calc(100% - 3.08vw) 0, 100% 3.08vw, 100% calc(100% - 10.26vw), calc(100% - 10.26vw) 100%, 3.08vw 100%, 0 calc(100% - 3.08vw), 0 3.08vw);
 
     @media(min-width:761px) {
       display: block;
       position: absolute;
       inset: 0;
       padding: 0;
-      background: none;
-      clip-path: none;
+    }
+
+    /* 白い地。上端はタブの段の高さから始め、右上の角・右下の斜め・左下の角を切る */
+    &:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-white);
+      clip-path: polygon(0 6.15vw, calc(100% - 2.05vw) 6.15vw, 100% 8.2vw, 100% calc(100% - 10.26vw), calc(100% - 10.26vw) 100%, 2.05vw 100%, 0 calc(100% - 2.05vw));
+
+      @media(min-width:761px) {
+        display: none;
+      }
+    }
+
+    /* 紫の縁。左辺・下辺・右下の斜めに沿う幅 .51vw の帯。前半が外側の辺、後半が内側の辺 */
+    &:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-purple);
+      clip-path: polygon(0 2.05vw, 0 calc(100% - 2.05vw), 2.05vw 100%, calc(100% - 10.26vw) 100%, 100% calc(100% - 10.26vw), calc(100% - .72vw) calc(100% - 10.26vw), calc(100% - 10.47vw) calc(100% - .51vw), 2.26vw calc(100% - .51vw), .51vw calc(100% - 2.26vw), .51vw 2.56vw);
+      pointer-events: none;
+
+      @media(min-width:761px) {
+        display: none;
+      }
     }
   }
 
-  /* 分類。スマホは右端を矢印の形に切ったライムのタブ */
+  /* 分類。カードの左上に飛び出すタブ。幅は文字数で決まる。
+     自身の白い地でタブと右の斜面を作り、before でその上に矢印形のライムを重ねる */
   .eyebrow {
+    position: relative;
+    isolation: isolate;
     align-self: flex-start;
-    margin: 3.08vw 0 0 3.08vw;
-    padding: 1.03vw 6.15vw 1.03vw 4.1vw;
-    background: var(--color-lime);
-    clip-path: polygon(0 0, calc(100% - 3.08vw) 0, 100% 50%, calc(100% - 3.08vw) 100%, 0 100%);
+    height: 6.92vw;
+    padding: 0 10.77vw 0 4.1vw;
+    background: var(--color-white);
+    clip-path: polygon(0 2.05vw, 2.05vw 0, calc(100% - 8.55vw) 0, 100% 6.15vw, 100% 100%, 0 100%);
     font-size: 3.08vw;
     font-weight: 800;
+    line-height: 6.92vw;
     letter-spacing: .26vw;
     white-space: nowrap;
 
     @media(min-width:761px) {
       position: absolute;
       top: 5.68vw;
-      left: 6.25vw;
-      margin: 0;
-      padding: 0;
+      left: 3.91vw;
       height: 3.39vw;
-      line-height: 3.39vw;
-      background: none;
-      clip-path: none;
+      padding: 0 5.55vw 0 2.34vw;
+      clip-path: polygon(0 1.04vw, 1.04vw 0, calc(100% - 4.27vw) 0, 100% 3.07vw, 100% 100%, 0 100%);
       font-size: 1.77vw;
+      line-height: 3.39vw;
       letter-spacing: .16vw;
+    }
+
+    &:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-black) 40%, transparent);
+      background: var(--color-lime);
+      clip-path: polygon(0 0, calc(100% - 8.55vw) 0, calc(100% - 5.13vw) 2.46vw, calc(100% - 9.51vw) 100%, 0 100%);
+
+      @media(min-width:761px) {
+        clip-path: polygon(0 0, calc(100% - 4.27vw) 0, calc(100% - 2.55vw) 1.3vw, calc(100% - 4.74vw) 100%, 0 100%);
+      }
     }
   }
 
-  /* 画像。スマホは左下を斜めに切る。
+  /* 画像。スマホは4つの角を小さく斜めに切る。
      PCは左辺を斜めに切り、さらに外枠の切り欠き（右上の角・右下の斜め・下の凹み）に沿って切り抜く */
   .art {
     position: relative;
     aspect-ratio: 16 / 9;
     margin: 3.08vw 3.08vw 0;
     background: color-mix(in srgb, var(--color-black) 35%, var(--color-white));
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%, 0 80%);
+    clip-path: polygon(1.03vw 0, calc(100% - 1.03vw) 0, 100% 1.03vw, 100% calc(100% - 1.03vw), calc(100% - 1.03vw) 100%, 1.03vw 100%, 0 calc(100% - 1.03vw), 0 1.03vw);
 
     @media(min-width:761px) {
       position: absolute;
@@ -106,9 +146,10 @@
     }
   }
 
-  /* 英字タイトル。横に .6 倍に縮めて長体にする */
+  /* 英字タイトル。横に .6 倍に縮めて長体にする。
+     スマホは上へずらし、1行目の文字の高さの約3分の2を画像に重ねる */
   .title {
-    margin: 4.1vw 0 0 3.08vw;
+    margin: -6.6vw 0 0 3.08vw;
     font-size: 11.28vw;
     font-weight: 700;
     line-height: .95;
@@ -135,6 +176,28 @@
           margin-top: .36vw;
           transform: scaleY(.943);
           transform-origin: left top;
+        }
+      }
+
+      /* 2行目の文字のすぐ右に置くライムのスラッシュ4本。1本を描き、残りは影で等間隔に複製する。
+         タイトルごと横に縮むので、幅・間隔・傾きは縮んだ後にモックの形になる値にしてある */
+      &:last-child:after {
+        content: "";
+        display: inline-block;
+        width: 1.88vw;
+        height: 2.1vw;
+        margin-left: 4.73vw;
+        background: var(--color-lime);
+        box-shadow: 2.82vw 0 var(--color-lime), 5.64vw 0 var(--color-lime), 8.46vw 0 var(--color-lime);
+        transform: skewX(-41.9deg);
+        transform-origin: left bottom;
+
+        @media(min-width:761px) {
+          width: 1.22vw;
+          height: 1.44vw;
+          margin-left: 3.06vw;
+          box-shadow: 1.82vw 0 var(--color-lime), 3.64vw 0 var(--color-lime), 5.46vw 0 var(--color-lime);
+          transform: skewX(-40.2deg);
         }
       }
     }
@@ -191,11 +254,13 @@
     }
   }
 
-  /* 右下の3ドット。1つ目だけライム、残りは薄い色。影で3つ描く */
+  /* 画像の枚数を示す3ドット。1つ目だけライム、残りは薄い色。影で3つ描く。
+     スマホは画像のすぐ下の右端、PCは下の凹みに置く。
+     スマホの top は、タブの高さ 6.92 + 画像の上余白 3.08 + 画像の高さ 46.73 + 間隔 2.05 */
   .dots {
     position: absolute;
-    right: 9.23vw;
-    bottom: 2.05vw;
+    top: 58.78vw;
+    right: 12.31vw;
     width: 2.56vw;
     height: 2.56vw;
     border-radius: 50%;
@@ -204,104 +269,6 @@
     box-shadow: 4.62vw 0 0 var(--dot-muted), 9.23vw 0 0 var(--dot-muted);
 
     @media(min-width:761px) {
-      right: auto;
-      bottom: auto;
-      top: 39.32vw;
-      left: 48.33vw;
-      width: 1.25vw;
-      height: 1.25vw;
-      box-shadow: 2.97vw 0 0 var(--dot-muted), 5.94vw 0 0 var(--dot-muted);
-    }
-  }
-
-  /* スマホでもPCの配置をそのまま使うカード。上の各 min-width ブロックと同じ値を、画面幅に関係なく当てる。
-     値を変えるときは min-width ブロックと揃える */
-  &[data-layout="scaled"] {
-    width: 92.4vw;
-    aspect-ratio: 1774 / 887;
-
-    .frame,
-    .edges {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .face {
-      display: block;
-      position: absolute;
-      inset: 0;
-      padding: 0;
-      background: none;
-      clip-path: none;
-    }
-
-    .eyebrow {
-      position: absolute;
-      top: 5.68vw;
-      left: 6.25vw;
-      margin: 0;
-      padding: 0;
-      height: 3.39vw;
-      line-height: 3.39vw;
-      background: none;
-      clip-path: none;
-      font-size: 1.77vw;
-      letter-spacing: .16vw;
-    }
-
-    .art {
-      position: absolute;
-      top: 8.75vw;
-      left: 33.65vw;
-      width: 55.16vw;
-      height: 32.34vw;
-      margin: 0;
-      aspect-ratio: auto;
-      clip-path: polygon(4.63% 0, 98.02% 0, 100% 3.38%, 100% 71.5%, 83.19% 100%, 47.78% 100%, 46.08% 97.1%, 46.08% 91.3%, 22.76% 91.3%, 17.75% 100%, 0 100%, 23.51% 59.42%);
-    }
-
-    .title {
-      position: absolute;
-      top: 12.45vw;
-      left: 7.29vw;
-      margin: 0;
-      font-size: 7.29vw;
-      line-height: .75;
-
-      & span:last-child {
-        margin-top: .36vw;
-        transform: scaleY(.943);
-        transform-origin: left top;
-      }
-    }
-
-    .body {
-      position: absolute;
-      top: 25.78vw;
-      left: 7.76vw;
-      width: 28.65vw;
-      margin: 0;
-    }
-
-    .headline {
-      font-size: 2.19vw;
-      line-height: 1.2;
-    }
-
-    .rule {
-      height: .36vw;
-      margin: 1.02vw 0 .83vw;
-    }
-
-    .description {
-      font-size: 1.25vw;
-      line-height: 1.72vw;
-    }
-
-    .dots {
       right: auto;
       bottom: auto;
       top: 39.32vw;

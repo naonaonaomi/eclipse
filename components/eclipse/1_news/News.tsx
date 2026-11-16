@@ -2,7 +2,7 @@
 
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import NewsCarousel from "./NewsCarousel";
+import NewsCards from "./NewsCards";
 
 export default function News({ dict }: {
   dict: Dictionary;
@@ -30,7 +30,7 @@ export default function News({ dict }: {
         tagline={["STAY CONNECTED", "TO A CHANGING WORLD."]}
       />
 
-      <NewsCarousel dict={{ news: dict.news }} />
+      <NewsCards dict={{ news: dict.news }} />
     </section>
   );
 }

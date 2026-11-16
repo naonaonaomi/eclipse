@@ -6,15 +6,14 @@ type SystemCardBase = {
   slug: string;
   title: readonly [string, string]; // 英字タイトル。カードでは2行に分けて大きく出す
   image?: string;                   // 右側に出す画像のパス。省くとグレーの地だけになる
-  mobileLayout?: "scaled";          // スマホでもPCの見た目を縮小してそのまま出す。省くと縦並びにする
 };
 
 // カードの一覧。表示順に並べる
 const cards = [
-  { slug: "network-assault",       title: ["NETWORK", "ASSAULT"],     mobileLayout: "scaled" },
-  { slug: "ghost-link",            title: ["GHOST", "LINK"],          mobileLayout: "scaled" },
+  { slug: "network-assault",       title: ["COMBAT", "DRIVE"] },
+  { slug: "ghost-link",            title: ["GHOST", "LINK"] },
   { slug: "memory-trace",          title: ["MEMORY", "TRACE"] },
-  { slug: "cyberpunk-exploration", title: ["CYBERPUNK", "EXPLORATION"] },
+  { slug: "cyberpunk-exploration", title: ["CITY", "DIVE"] },
 ] as const satisfies readonly SystemCardBase[];
 
 // カードを特定する名前
