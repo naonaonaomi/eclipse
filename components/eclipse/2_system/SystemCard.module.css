@@ -5,24 +5,18 @@
    PCの値はモックの px ÷ 1920 × 100 で vw にしたもの。
    data-layout="scaled" のカードは、スマホでもPCと同じ配置をそのまま使う（末尾のブロック） */
 .system-card {
-  --frame-color: var(--color-black);
   position: relative;
   width: 89.23vw;
   margin: 0 auto;
   color: var(--color-black);
   line-height: normal;
-  /* 切り欠きのある外枠。黒の地を切り抜き、内側の白い面を少し小さい同じ形で重ねて枠線に見せる */
-  background: var(--frame-color);
-  clip-path: polygon(3.08vw 0, calc(100% - 3.08vw) 0, 100% 3.08vw, 100% calc(100% - 10.26vw), calc(100% - 10.26vw) 100%, 3.08vw 100%, 0 calc(100% - 3.08vw), 0 3.08vw);
 
   @media(min-width:761px) {
     width: 92.4vw;
     aspect-ratio: 1774 / 887;
-    background: none;
-    clip-path: none;
   }
 
-  /* PCの枠と飾り。frame は地と飾りで中身の下、edges は枠線で中身の上に置く */
+  /* PCの地と紫の縁。frame は白い地と飾りで中身の下、edges は紫の縁で中身の上に置く */
   .frame,
   .edges {
     display: none;
@@ -41,24 +35,11 @@
     pointer-events: none;
   }
 
-  .outline {
-    fill: none;
-    stroke: var(--frame-color);
-    stroke-width: 5.5;
-  }
-
-  .accent-edge {
-    fill: none;
-    stroke: var(--color-purple);
-    stroke-width: 5.5;
-  }
-
-  /* 内側の白い面。スマホは枠の分だけ内側に寄せる */
+  /* 白い面。スマホは切り欠きのある形に切り抜く */
   .face {
     position: relative;
     display: flex;
     flex-direction: column;
-    margin: .51vw;
     padding: 0 0 6.15vw;
     background: var(--color-white);
     clip-path: polygon(3.08vw 0, calc(100% - 3.08vw) 0, 100% 3.08vw, 100% calc(100% - 10.26vw), calc(100% - 10.26vw) 100%, 3.08vw 100%, 0 calc(100% - 3.08vw), 0 3.08vw);
@@ -67,7 +48,6 @@
       display: block;
       position: absolute;
       inset: 0;
-      margin: 0;
       padding: 0;
       background: none;
       clip-path: none;
@@ -239,8 +219,6 @@
   &[data-layout="scaled"] {
     width: 92.4vw;
     aspect-ratio: 1774 / 887;
-    background: none;
-    clip-path: none;
 
     .frame,
     .edges {
@@ -255,7 +233,6 @@
       display: block;
       position: absolute;
       inset: 0;
-      margin: 0;
       padding: 0;
       background: none;
       clip-path: none;
