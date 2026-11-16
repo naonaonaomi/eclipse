@@ -165,10 +165,11 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
 
   return (
     // 見た目と高さだけを持つ。置き場所と幅は、使う側が className で渡すクラスで決める
+    // スクロールできる余地がないときは、場所を残したまま見えなくする
     <div
       ref={barRef}
       className={`group relative h-[13.59vw] cursor-pointer touch-none select-none ${className}
-        aria-disabled:cursor-default aria-disabled:opacity-40 data-[dragging=true]:cursor-grabbing desktop:h-[2.76vw]`}
+        aria-disabled:invisible data-[dragging=true]:cursor-grabbing desktop:h-[2.76vw]`}
       style={{ "--ratio": thumb.ratio, "--progress": thumb.progress } as CSSProperties}
       role="scrollbar"
       tabIndex={0}

@@ -1,12 +1,13 @@
-// NEWSセクションのカード一覧。矢印ボタン・キーボード・下部のスクロールバーで横に動かせる
+// NEWSセクションの見出しとカード一覧。カテゴリで絞り込め、矢印ボタン・キーボード・下部のスクロールバーで横に動かせる
 
 "use client";
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { MdOutlineKeyboardArrowLeft, MdOutlineKeyboardArrowRight } from "react-icons/md";
+import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowLeft, MdOutlineKeyboardArrowRight } from "react-icons/md";
 import ScrollBar from "@/components/eclipse/common/ScrollBar";
-import { carouselNewsCount, newsCategoryAccents, newsItems } from "@/lib/constants/eclipse-news";
+import SectionTitle from "@/components/eclipse/common/SectionTitle";
+import { newsCategoryAccents, newsItems, type NewsCategory } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./NewsCards.module.css";
 
@@ -17,8 +18,20 @@ type View = {
   atEnd: boolean;   // 末尾までスクロールしているか
 };
 
-// カードとして並べる最新の記事
-const carouselItems = newsItems.slice(0, carouselNewsCount);
+// カードとして並べる記事の件数
+const carouselNewsCount = 45;
+
+// 絞り込みの選択肢。ALL は絞り込まずに全カテゴリを出す
+const allCategories = "ALL";
+const filterOptions = [allCategories, ...Object.keys(newsCategoryAccents) as NewsCategory[]] as const;
+
+// 絞り込みで選択中のボタンの色。背景はカテゴリのアクセント色で、ALL はライム。紫地のときは文字を白にする
+// Tailwind がクラス名を拾えるよう、色ごとに完成したクラスを持つ
+const pressedClasses = { lime: "aria-pressed:bg-lime", purple: "aria-pressed:bg-purple aria-pressed:text-white" } as const;
+
+function filterPressedColor(name: (typeof filterOptions)[number]) {
+  return pressedClasses[name === allCategories ? "lime" : newsCategoryAccents[name]];
+}
 
 // 矢印ボタン1回で送るカードの枚数
 const cardsPerClick = 3;
@@ -49,13 +62,20 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-export default function NewsCards({ dict }: {
+export default function NewsCards({ dict, images }: {
   dict: Pick<Dictionary, "news">;
+  images: Record<string, string>; // 画像のファイル名（news-1 など）と、その画像のパス
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const requested = useRef<number | null>(null); // 矢印で向かっている途中のスクロール位置
   const frame = useRef(0);
   const [view, setView] = useState<View>({ current: 0, atStart: true, atEnd: false });
+  const [category, setCategory] = useState<NewsCategory | typeof allCategories>(allCategories);
+
+  // カードとして並べる記事。選んだカテゴリの中から、新しい順に carouselNewsCount 件まで
+  const carouselItems = newsItems
+    .filter((item) => category === allCategories || item.category === category)
+    .slice(0, carouselNewsCount);
 
   // 今のスクロール位置を読み取り、矢印・読み上げ用の状態へ反映する
   const updateView = useCallback(() => {
@@ -97,6 +117,13 @@ export default function NewsCards({ dict }: {
       cancelAnimationFrame(frame.current);
     };
   }, [updateView]);
+
+  // カテゴリを切り替えたら先頭へ戻し、並べ直したカードに合わせて状態を取り直す
+  useEffect(() => {
+    requested.current = null;
+    trackRef.current?.scrollTo({ left: 0, behavior: "instant" });
+    updateView();
+  }, [category, updateView]);
 
   // 指定した位置へなめらかにスクロールする。動きを減らす設定のときは即座に動かす
   const scrollToPosition = (position: number) => {
@@ -148,107 +175,158 @@ export default function NewsCards({ dict }: {
     .replace("{total}", String(carouselItems.length));
 
   return (
-    <div className={styles["news-cards"]}>
-      {/* カード一覧 */}
-      <div
-        className={styles["viewport"]}
-        role="region"
-        aria-roledescription={dict.news.carouselRole}
-        aria-label={dict.news.carouselLabel}
+    <>
+      {/* 見出しと、カテゴリの絞り込み */}
+      <SectionTitle
+        id="news-heading"
+        title="NEWS"
+        width={{ mobile: "42.05vw", desktop: "13.13vw" }}
       >
-        <button
-          className={`${arrowButton} desktop:left-[1.35vw]`}
-          type="button"
-          onClick={() => moveByCard(-1, cardsPerClick)}
-          disabled={view.atStart}
-          aria-label={dict.news.previous}
-          aria-controls="news-track"
-        >
-          <MdOutlineKeyboardArrowLeft className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
-        </button>
-        <button
-          className={`${arrowButton} desktop:right-[1.35vw]`}
-          type="button"
-          onClick={() => moveByCard(1, cardsPerClick)}
-          disabled={view.atEnd}
-          aria-label={dict.news.next}
-          aria-controls="news-track"
-        >
-          <MdOutlineKeyboardArrowRight className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
-        </button>
+        {/* スマホの絞り込み。プルダウンで選ぶ */}
+        <label className="relative block desktop:hidden">
+          <span className="sr-only">{dict.news.filterLabel}</span>
+          <select
+            className="h-[9.23vw] w-[30.77vw] cursor-pointer appearance-none rounded-none border-2 border-black bg-white/93 pr-[7.18vw] pl-[2.56vw] text-[3.59vw] font-bold tracking-[.26vw]"
+            value={category}
+            onChange={(event) => setCategory(event.target.value as typeof category)}
+            aria-controls="news-track"
+          >
+            {filterOptions.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+          <MdOutlineKeyboardArrowDown
+            className="pointer-events-none absolute top-1/2 right-[1.28vw] h-[5.13vw] w-[5.13vw] flex-none -translate-y-1/2"
+            aria-hidden="true"
+          />
+        </label>
 
+        {/* PCの絞り込み。文字を横に並べ、選択中のものだけ黒枠で囲んでカテゴリの色で塗る */}
         <div
-          ref={trackRef}
-          className={styles["track"]}
-          id="news-track"
-          tabIndex={0}
-          onScroll={() => {
-            cancelAnimationFrame(frame.current);
-            frame.current = requestAnimationFrame(updateView);
-          }}
-          onScrollEnd={releaseRequested}
-          onPointerDown={releaseRequested}
-          onWheel={releaseRequested}
-          onKeyDown={handleTrackKeyDown}
-          aria-label={dict.news.trackLabel}
+          className="hidden gap-[.31vw] desktop:flex"
+          role="group"
+          aria-label={dict.news.filterLabel}
         >
-          {carouselItems.map((item) => {
-            const text = dict.news.items[item.slug];
-
-            return (
-              <article
-                key={item.slug}
-                className={styles["card"]}
-                data-accent={newsCategoryAccents[item.category]}
-              >
-                {/* カード本体。記事詳細ページは作らないので、どこにも遷移しない */}
-                <div className={styles["shell"]}>
-                  {item.image && (
-                    <div className={styles["art"]}>
-                      <Image
-                        src={item.image}
-                        alt={text.imageAlt ?? ""}
-                        fill
-                        sizes="(min-width: 761px) 16vw, 51vw"
-                      />
-                    </div>
-                  )}
-                  <div className={styles["content"]}>
-                    {/* 日付とカテゴリ */}
-                    <div className={styles["meta"]}>
-                      <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
-                      <span className={styles["category"]}>{item.category}</span>
-                    </div>
-                    <h3>{text.title}</h3>
-                    <p>{text.body}</p>
-                  </div>
-                  <span className={styles["view-more"]} aria-hidden="true">
-                    <span className={styles["line"]}>
-                      <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.01vw] h-[3.07vw] w-[3.07vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
-                    </span>
-                    <span>VIEW MORE</span>
-                    <span className={styles["tail"]}></span>
-                  </span>
-                </div>
-              </article>
-            );
-          })}
+          {filterOptions.map((name) => (
+            <button
+              key={name}
+              className={`h-[2.5vw] cursor-pointer border-2 border-transparent px-[.83vw] text-[.73vw] font-bold tracking-[.05vw]
+                transition duration-200 hover:border-black/30 aria-pressed:border-black ${filterPressedColor(name)}`}
+              type="button"
+              onClick={() => setCategory(name)}
+              aria-pressed={category === name}
+              aria-controls="news-track"
+            >
+              {name}
+            </button>
+          ))}
         </div>
-      </div>
+      </SectionTitle>
 
-      {/* スクロールバー */}
-      <div className={styles["footer"]}>
-        <ScrollBar
-          targetRef={trackRef}
-          controls="news-track"
-          label={dict.news.scrollbarLabel}
-          status={status}
-          onScrub={releaseRequested}
-          className={styles["scrollbar"]}
-        />
-      </div>
+      <div className={styles["news-cards"]}>
+        {/* カード一覧 */}
+        <div
+          className={styles["viewport"]}
+          role="region"
+          aria-roledescription={dict.news.carouselRole}
+          aria-label={dict.news.carouselLabel}
+        >
+          <button
+            className={`${arrowButton} desktop:left-[1.35vw]`}
+            type="button"
+            onClick={() => moveByCard(-1, cardsPerClick)}
+            disabled={view.atStart}
+            aria-label={dict.news.previous}
+            aria-controls="news-track"
+          >
+            <MdOutlineKeyboardArrowLeft className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
+          </button>
+          <button
+            className={`${arrowButton} desktop:right-[1.35vw]`}
+            type="button"
+            onClick={() => moveByCard(1, cardsPerClick)}
+            disabled={view.atEnd}
+            aria-label={dict.news.next}
+            aria-controls="news-track"
+          >
+            <MdOutlineKeyboardArrowRight className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
+          </button>
 
-      <p className="sr-only" role="status" aria-live="polite">{status}</p>
-    </div>
+          <div
+            ref={trackRef}
+            className={styles["track"]}
+            id="news-track"
+            tabIndex={0}
+            onScroll={() => {
+              cancelAnimationFrame(frame.current);
+              frame.current = requestAnimationFrame(updateView);
+            }}
+            onScrollEnd={releaseRequested}
+            onPointerDown={releaseRequested}
+            onWheel={releaseRequested}
+            onKeyDown={handleTrackKeyDown}
+            aria-label={dict.news.trackLabel}
+          >
+            {carouselItems.map((item) => {
+              const text = dict.news.items[item.slug];
+              const image = images[`news-${item.id}`];
+
+              return (
+                <article
+                  key={item.slug}
+                  className={styles["card"]}
+                  data-accent={newsCategoryAccents[item.category]}
+                >
+                  {/* カード本体。記事詳細ページは作らないので、どこにも遷移しない */}
+                  <div className={styles["shell"]}>
+                    {image && (
+                      <div className={styles["art"]}>
+                        <Image
+                          src={image}
+                          alt={text.imageAlt ?? ""}
+                          fill
+                          sizes="(min-width: 761px) 16vw, 51vw"
+                        />
+                      </div>
+                    )}
+                    <div className={styles["content"]}>
+                      {/* 日付とカテゴリ */}
+                      <div className={styles["meta"]}>
+                        <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
+                        <span className={styles["category"]}>{item.category}</span>
+                      </div>
+                      <h3>{text.title}</h3>
+                      <p>{text.body}</p>
+                    </div>
+                    <span className={styles["view-more"]} aria-hidden="true">
+                      <span className={styles["line"]}>
+                        <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.01vw] h-[3.07vw] w-[3.07vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
+                      </span>
+                      <span>VIEW MORE</span>
+                      <span className={styles["tail"]}></span>
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* スクロールバー。カードの枚数が変わったら作り直し、つまみの幅を測り直させる */}
+        <div className={styles["footer"]}>
+          <ScrollBar
+            key={category}
+            targetRef={trackRef}
+            controls="news-track"
+            label={dict.news.scrollbarLabel}
+            status={status}
+            onScrub={releaseRequested}
+            className={styles["scrollbar"]}
+          />
+        </div>
+
+        <p className="sr-only" role="status" aria-live="polite">{status}</p>
+      </div>
+    </>
   );
 }

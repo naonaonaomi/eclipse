@@ -8,6 +8,7 @@ const messages = {
   next: "Next news",
   trackLabel: "News list. Use the left and right arrow keys to move",
   scrollbarLabel: "Horizontal scroll position of the news",
+  filterLabel: "Filter by category",
   status: "News {current} / {total}",
   items: {
     "ver-1-2-echoes": {

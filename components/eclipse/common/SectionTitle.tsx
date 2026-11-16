@@ -1,7 +1,7 @@
-// 各セクションの先頭に置く共通の見出し。大きなタイトルの右脇に短いキャッチコピーを添えられる
+// 各セクションの先頭に置く共通の見出し。タイトルの右脇にキャッチコピー、行の右端に操作部品を添えられる
 // 文字色は親から継承するので、黒地のセクションでは親に text-white を付ける
 
-import { Fragment, type CSSProperties } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 
 // 帯と斜線の色。Tailwind がクラス名を拾えるよう、色ごとに完成したクラスを持つ
 const accentClasses = {
@@ -9,12 +9,13 @@ const accentClasses = {
   purple: "before:bg-purple/85 after:bg-[color-mix(in_srgb,var(--color-purple)_75%,var(--color-black))]",
 } as const;
 
-export default function SectionTitle({ id, title, width, accent = "lime", tagline }: {
+export default function SectionTitle({ id, title, width, accent = "lime", tagline, children }: {
   id: string;                                  // h2 の id。セクションの aria-labelledby から参照する
   title: string;                               // 見出しの文字（NEWS など）
   width: { mobile: string; desktop: string };  // 見出しと帯の横幅。モックの幅を vw で指定する
   accent?: keyof typeof accentClasses;         // 帯と右脇の斜線の色。省くとライム
   tagline?: string[];                          // 右脇に出すキャッチコピー。1 要素が 1 行になる。省くと見出しだけ
+  children?: ReactNode;                        // 行の右端に置く操作部品（絞り込みなど）
 }) {
   // 帯の幅は文字数で変わるので、CSS 変数で受け取って w- に渡す
   const titleWidth = {
@@ -57,6 +58,13 @@ export default function SectionTitle({ id, title, width, accent = "lime", taglin
               </Fragment>
             ))}
           </p>
+        </div>
+      )}
+
+      {/* 右端の操作部品。タイトルの高さの中央にそろえる */}
+      {children && (
+        <div className="ml-auto flex h-[17.44vw] flex-none items-center desktop:h-[5.47vw]">
+          {children}
         </div>
       )}
     </header>

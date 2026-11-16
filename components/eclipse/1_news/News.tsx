@@ -1,7 +1,7 @@
 // 最新ニュースを横スクロールのカードで見せるNEWSセクション
 
+import { findNewsImages } from "@/lib/eclipse-news-images";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import NewsCards from "./NewsCards";
 
 export default function News({ dict }: {
@@ -22,15 +22,8 @@ export default function News({ dict }: {
         aria-hidden="true"
       ></div>
 
-      {/* 見出し */}
-      <SectionTitle
-        id="news-heading"
-        title="NEWS"
-        width={{ mobile: "42.05vw", desktop: "13.13vw" }}
-        tagline={["STAY CONNECTED", "TO A CHANGING WORLD."]}
-      />
-
-      <NewsCards dict={{ news: dict.news }} />
+      {/* 見出しとカード一覧。絞り込みの状態を共有するので、見出しも NewsCards の中で出す */}
+      <NewsCards dict={{ news: dict.news }} images={findNewsImages()} />
     </section>
   );
 }

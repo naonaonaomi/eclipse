@@ -192,6 +192,7 @@ const messages = {
   next: "次のニュースへ",
   trackLabel: "ニュース一覧。左右の矢印キーで移動できます",
   scrollbarLabel: "ニュースの横スクロール位置",
+  filterLabel: "カテゴリで絞り込む",
   status: "ニュース {current} / {total}", // {current} と {total} は数字に置き換わる
   items,
 };
