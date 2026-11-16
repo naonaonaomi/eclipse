@@ -33,10 +33,10 @@
     display: flex;
     gap: var(--gap);
     overflow-x: auto;
+    overflow-y: hidden;
     padding: 0 var(--end) 1.54vw var(--inset);
     scrollbar-width: none;
     overscroll-behavior-x: contain;
-    touch-action: pan-x;
 
     @media(min-width:761px) {
       padding-bottom: .21vw;

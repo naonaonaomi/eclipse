@@ -10,7 +10,7 @@ export default function SystemCard({ item, text }: {
 }) {
   return (
     <article className={styles["system-card"]}>
-      {/* PCの白い地と飾り。切り欠きのある白い面、ライムのタブ、斜線など */}
+      {/* PCの白い地と飾り。切り欠きのある白い面と、画像との境界線 */}
       <svg
         className={styles["frame"]}
         viewBox="0 0 1774 887"
@@ -19,12 +19,7 @@ export default function SystemCard({ item, text }: {
         {/* 白い地。切り欠きのあるカードの形。左上に飛び出すタブは、幅が文字数で変わるので分類の側で描く */}
         <path d="M75 168H1684L1705 189V612L1527 789H1152L1134 771V735H887L834 789H95L75 770Z" fill="var(--color-white)" />
         {/* 白と画像の境界線 */}
-        <path d="M677 175 879 537 630 788" fill="none" stroke="var(--color-lime)" strokeWidth="1.5" />
-        {/* 下端左の斜線。塗り5本と線だけ5本 */}
-        <g transform="translate(110 745)">
-          <path d="M11 0H21L10 20H0ZM25 0H35L24 20H14ZM39 0H49L38 20H28ZM53 0H63L52 20H42ZM67 0H77L66 20H56Z" fill="var(--color-black)" />
-          <path d="M87 0H97L86 20H76ZM101 0H111L100 20H90ZM115 0H125L114 20H104ZM129 0H139L128 20H118ZM143 0H153L142 20H132Z" fill="none" stroke="var(--color-black)" strokeWidth=".6" opacity=".65" />
-        </g>
+        <path d="M678.2 168 816.9 592.6 624.5 788" fill="none" stroke="var(--color-lime)" strokeWidth="1.5" />
       </svg>
 
       <div className={styles["face"]}>

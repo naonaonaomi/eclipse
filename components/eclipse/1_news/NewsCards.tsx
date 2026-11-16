@@ -236,14 +236,8 @@ export default function NewsCards({ dict }: {
         </div>
       </div>
 
-      {/* 飾りの斜線とスクロールバー */}
+      {/* スクロールバー */}
       <div className={styles["footer"]}>
-        {/* 斜線4本。before で1本描き、残りは影で等間隔に複製する */}
-        <div
-          className="absolute bottom-0 left-[6.67vw] h-[2.05vw] w-[8.21vw] before:block before:h-full before:w-[1.28vw] before:-skew-x-[34deg] before:bg-black before:shadow-[2.31vw_0_var(--color-black),4.62vw_0_var(--color-black),6.93vw_0_var(--color-black)]
-            desktop:left-[1.93vw] desktop:h-[.63vw] desktop:w-[2.4vw] desktop:before:w-[.36vw] desktop:before:shadow-[.68vw_0_var(--color-black),1.36vw_0_var(--color-black),2.04vw_0_var(--color-black)]"
-          aria-hidden="true"
-        ></div>
         <ScrollBar
           targetRef={trackRef}
           controls="news-track"
