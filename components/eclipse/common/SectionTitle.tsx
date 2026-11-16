@@ -24,8 +24,7 @@ export default function SectionTitle({ id, title, width, accent = "lime", taglin
 
   return (
     <header
-      className="relative flex h-[32.31vw] gap-[5.13vw] px-[5.38vw] pt-[6.15vw]
-        desktop:h-[7.55vw] desktop:gap-[2.34vw] desktop:px-[1.56vw] desktop:pt-[1.04vw]"
+      className="relative flex h-[26.16vw] gap-[5.13vw] px-[5.38vw] desktop:h-[6.51vw] desktop:gap-[2.34vw] desktop:px-[1.56vw]"
     >
       {/* 見出しの文字。before は後ろを斜めに走る帯、after は右脇の細い斜線。色は accent で決まる */}
       <div

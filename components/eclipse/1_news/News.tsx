@@ -11,7 +11,7 @@ export default function News({ dict }: {
     // 地は白にごく薄く黒を混ぜた紙の色。before は上下の端にだけ見える斜めの縞
     <section
       className="relative isolate overflow-hidden bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] bg-[radial-gradient(ellipse_at_90%_3%,color-mix(in_srgb,var(--color-white)_60%,transparent),transparent_50%),linear-gradient(113deg,transparent_2%,var(--streak)_2.2%,transparent_2.5%,transparent_48%,var(--streak)_48.2%,transparent_58%)] py-[6.15vw] leading-[normal] text-black [--streak:color-mix(in_srgb,var(--color-black)_5%,transparent)]
-        before:absolute before:inset-0 before:-z-2 before:bg-[repeating-linear-gradient(107deg,transparent_0_5.9vw,var(--streak)_6.41vw_11.03vw,transparent_11.28vw_17.69vw)] before:opacity-45 before:[mask-image:linear-gradient(transparent_0,var(--color-black)_4%,transparent_21%,transparent_84%,var(--color-black)_100%)] desktop:pt-[1.56vw] desktop:pb-[1.04vw] desktop:before:bg-[repeating-linear-gradient(107deg,transparent_0_1.2vw,var(--streak)_1.3vw_2.24vw,transparent_2.29vw_3.59vw)]"
+        before:absolute before:inset-0 before:-z-2 before:bg-[repeating-linear-gradient(107deg,transparent_0_5.9vw,var(--streak)_6.41vw_11.03vw,transparent_11.28vw_17.69vw)] before:opacity-45 before:[mask-image:linear-gradient(transparent_0,var(--color-black)_4%,transparent_21%,transparent_84%,var(--color-black)_100%)] desktop:pt-[6.25vw] desktop:pb-[5.21vw] desktop:before:bg-[repeating-linear-gradient(107deg,transparent_0_1.2vw,var(--streak)_1.3vw_2.24vw,transparent_2.29vw_3.59vw)]"
       id="news"
       aria-labelledby="news-heading"
     >

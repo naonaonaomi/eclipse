@@ -10,6 +10,7 @@
   direction: ltr;
 
   @media(min-width:761px) {
+    margin-top: 1.56vw;
     --inset: 7.45vw;
     --card-width: 15.68vw;
     --gap: 1.67vw;
@@ -339,7 +340,7 @@
     padding: 0 6.15vw;
 
     @media(min-width:761px) {
-      height: 5.57vw;
+      height: 7.13vw;
       padding: 0 1.93vw;
     }
   }
@@ -354,7 +355,7 @@
 
     @media(min-width:761px) {
       left: 50.5%;
-      top: 1.46vw;
+      top: 3.02vw;
       width: 18.75vw;
     }
   }

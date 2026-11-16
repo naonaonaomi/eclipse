@@ -10,7 +10,7 @@ export default function System({ dict }: {
 }) {
   return (
     <section
-      className="relative bg-black py-[6.15vw] leading-[normal] text-white desktop:pt-[1.56vw] desktop:pb-[3.13vw]"
+      className="relative bg-black py-[6.15vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[3.13vw]"
       id="system"
       aria-labelledby="system-heading"
     >
@@ -23,7 +23,7 @@ export default function System({ dict }: {
       />
 
       {/* カード一覧。PCのカードは上下に透明な余白を含むので、負の余白で重ねて間隔を詰める */}
-      <ul className="mt-[3.08vw] flex flex-col gap-[10.26vw] desktop:-mt-[2.6vw] desktop:gap-0 desktop:[&>li+li]:-mt-[6.09vw]">
+      <ul className="mt-[3.08vw] flex flex-col gap-[10.26vw] desktop:-mt-[2.6vw] desktop:gap-0 desktop:[&>li+li]:-mt-[5.31vw]">
         {systemCards.map((item) => (
           <li key={item.slug}>
             <SystemCard item={item} text={dict.system.items[item.slug]} />
