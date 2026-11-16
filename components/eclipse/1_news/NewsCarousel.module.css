@@ -221,7 +221,7 @@
     time {
       font-size: 2.31vw;
       letter-spacing: .15vw;
-      color: color-mix(in srgb, var(--color-white) 75%, transparent);
+      color: var(--color-gray);
 
       @media(min-width:761px) {
         font-size: .68vw;
