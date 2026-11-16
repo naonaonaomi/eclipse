@@ -8,10 +8,11 @@
 @theme {
   --color-white: #ffffff;
   --color-black: #252736;
-  --color-gray: #c9c9cd;
+  --color-gray: #a8a9af;
   --color-lime: #c6ff33;
   --color-lime-hover: #d4ff66;
   --color-purple: #7f3cee;
+  --color-purple-hover: #9f6df2;
 }
 
 :root {
