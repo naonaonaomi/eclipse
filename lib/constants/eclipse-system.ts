@@ -5,7 +5,6 @@
 type SystemCardBase = {
   slug: string;
   title: readonly [string, string]; // 英字タイトル。カードでは2行に分けて大きく出す
-  image?: string;                   // 右側に出す画像のパス。省くとグレーの地だけになる
 };
 
 // カードの一覧。表示順に並べる

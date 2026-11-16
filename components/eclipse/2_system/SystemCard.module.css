@@ -122,14 +122,13 @@
     }
   }
 
-  /* 画像。スマホは4つの角を小さく斜めに切る。
-     PCは左辺を斜めに切り、さらに外枠の切り欠き（右上の角・右下の斜め・下の凹み）に沿って切り抜く */
+  /* 画像。スマホは四角のまま置く。
+     PCは外枠の切り欠き（右上の角・右下の斜め・下の凹み）に沿って切り抜く */
   .art {
     position: relative;
     aspect-ratio: 16 / 9;
     margin: 5.13vw 5.13vw 0;
     background: color-mix(in srgb, var(--color-black) 35%, var(--color-white));
-    clip-path: polygon(1.03vw 0, calc(100% - 1.03vw) 0, 100% 1.03vw, 100% calc(100% - 1.03vw), calc(100% - 1.03vw) 100%, 1.03vw 100%, 0 calc(100% - 1.03vw), 0 1.03vw);
 
     @media(min-width:761px) {
       position: absolute;
@@ -139,18 +138,44 @@
       height: 32.34vw;
       margin: 0;
       aspect-ratio: auto;
-      clip-path: polygon(4.63% 0, 98.02% 0, 100% 3.38%, 100% 71.5%, 83.19% 100%, 47.78% 100%, 46.08% 97.1%, 46.08% 91.3%, 22.76% 91.3%, 17.75% 100%, 0 100%, 17.85% 69.08%);
+      clip-path: polygon(0 0, 98.02% 0, 100% 3.38%, 100% 71.5%, 83.19% 100%, 47.78% 100%, 46.08% 97.1%, 46.08% 91.3%, 22.76% 91.3%, 17.75% 100%, 0 100%);
     }
 
+    /* PCで画像の左端に重ねる白いグラデーション。文章の列が並ぶ側を白くして読みやすくする */
+    &:after {
+      display: none;
+
+      @media(min-width:761px) {
+        content: "";
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(90deg, var(--color-white), transparent 12%);
+        pointer-events: none;
+      }
+    }
+
+    /* 画像は重ねて置き、表示中の1枚だけを見せる。切り替えはフェードでつなぐ */
     & img {
       object-fit: cover;
+      opacity: 0;
+      transition: opacity .3s;
+
+      @media(prefers-reduced-motion:reduce) {
+        transition: none;
+      }
+
+      &[data-active="true"] {
+        opacity: 1;
+      }
     }
   }
 
   /* 英字タイトル。横に .6 倍に縮めて長体にする。
      スマホは上へずらし、1行目の文字の高さの約3分の2を画像に重ねる */
   .title {
-    order: 1;
+    align-self: flex-start;
     margin: -7.5vw 0 0 5.13vw;
     font-size: 12.82vw;
     font-weight: 700;
@@ -167,6 +192,24 @@
       margin: 0;
       font-size: 7.29vw;
       line-height: .75;
+    }
+
+    /* スマホで文字の後ろに敷く白いグラデーション。画像に重なる1行目を読みやすくする。
+       幅は文字の幅に合わせ、上と右へ向かって透けさせる。下端は画像の下端にそろえる */
+    &:before {
+      content: "";
+      position: absolute;
+      top: -5.13vw;
+      left: 0;
+      right: -16vw;
+      z-index: -1;
+      height: 12.63vw;
+      background: linear-gradient(transparent, var(--color-white) 75%);
+      mask-image: linear-gradient(90deg, var(--color-black) 55%, transparent);
+
+      @media(min-width:761px) {
+        display: none;
+      }
     }
 
     & span {
@@ -207,7 +250,6 @@
 
   /* キャッチコピーと説明文の列 */
   .body {
-    order: 1;
     margin: 4.1vw 5.13vw 0;
 
     @media(min-width:761px) {
@@ -259,29 +301,70 @@
     }
   }
 
-  /* 画像の枚数を示す3ドット。1つ目だけライム、残りは薄い色。影で3つ描く。
-     スマホは画像のすぐ下の右端、PCは下の凹みに置く。
-     スマホは order で画像の直後に並べるので、画像の高さが変わっても重ならない。
-     下の負の余白で自身の高さを打ち消し、タイトルの位置を動かさない。右の余白は影の2つ分を含む */
+  /* 画像を切り替えるドット */
   .dots {
-    order: 0;
+    position: relative;
+    z-index: 1;
     align-self: flex-end;
-    width: 7.18vw;
-    height: 7.18vw;
-    margin: 3.59vw 25.65vw -10.77vw 0;
-    border-radius: 50%;
-    background: var(--color-lime);
-    --dot-muted: color-mix(in srgb, var(--color-black) 20%, var(--color-white));
-    box-shadow: 10.26vw 0 0 var(--dot-muted), 20.52vw 0 0 var(--dot-muted);
+    display: flex;
+    gap: 3.08vw;
+    margin: 3.59vw 5.13vw -10.77vw 0;
 
     @media(min-width:761px) {
       position: absolute;
       top: 39.32vw;
       left: 48.33vw;
-      width: 1.25vw;
-      height: 1.25vw;
+      gap: 1.72vw;
       margin: 0;
-      box-shadow: 2.97vw 0 0 var(--dot-muted), 5.94vw 0 0 var(--dot-muted);
+    }
+
+    /* ドット1つ。表示中の画像のものだけライム、残りは薄い色 */
+    & button {
+      position: relative;
+      width: 7.18vw;
+      height: 7.18vw;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--color-black) 20%, var(--color-white));
+      cursor: pointer;
+      transition: background .2s;
+
+      @media(min-width:761px) {
+        width: 1.25vw;
+        height: 1.25vw;
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+        transition: none;
+      }
+
+      /* 押せる範囲を、見た目より外へ広げる */
+      &:before {
+        content: "";
+        position: absolute;
+        inset: -8px -1.54vw;
+
+        @media(min-width:761px) {
+          inset: -.86vw;
+        }
+      }
+
+      &[aria-pressed="true"] {
+        background: var(--color-lime);
+      }
+
+      /* 表示中のドットに重ねる、日食のような黒い三日月 */
+      &[aria-pressed="true"]:after {
+        --moon: 5.17vw;
+        content: "";
+        position: absolute;
+        inset: 14%;
+        border-radius: 50%;
+        box-shadow: inset calc(var(--moon) * .063) 0 0 calc(var(--moon) * .059) var(--color-black);
+
+        @media(min-width:761px) {
+          --moon: .9vw;
+        }
+      }
     }
   }
 }

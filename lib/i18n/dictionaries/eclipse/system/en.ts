@@ -1,6 +1,8 @@
 import type { SystemMessages } from "./ja";
 
 const messages = {
+  imagesLabel: "Switch images",
+  imageLabel: "Image {current} / {total}",
   items: {
     "network-assault": {
       eyebrow: "ACTION / COMBAT",

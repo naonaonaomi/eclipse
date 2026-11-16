@@ -25,6 +25,8 @@ const items: Record<SystemSlug, SystemCardText> = {
 };
 
 const messages = {
+  imagesLabel: "画像の切り替え",
+  imageLabel: "画像 {current} / {total}", // {current} と {total} は数字に置き換わる
   items,
 };
 
