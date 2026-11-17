@@ -3,7 +3,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Crescent from "@/components/eclipse/common/Crescent";
 import { systemCards, systemImageCount, type SystemCard as SystemCardItem, type SystemCardText } from "@/lib/constants/eclipse-system";
 import useSwipe from "@/lib/hooks/useSwipe";
@@ -12,6 +12,16 @@ import styles from "./SystemCards.module.css";
 
 // 画像の番号（1始まり）。どのカードも systemImageCount 枚で固定
 const imageNumbers = Array.from({ length: systemImageCount }, (_, index) => index + 1);
+
+// PCの幅かどうか
+const desktopQuery = "(min-width: 761px)";
+
+function subscribeDesktop(onChange: () => void) {
+  const media = window.matchMedia(desktopQuery);
+  media.addEventListener("change", onChange);
+
+  return () => media.removeEventListener("change", onChange);
+}
 
 export default function SystemCards({ dict }: {
   dict: Pick<Dictionary, "system">;
@@ -45,8 +55,14 @@ function SystemCard({ item, text, labels }: {
     onSwipe: (direction) => setCurrent((index) => (index + direction + systemImageCount) % systemImageCount),
   });
 
+  // ドラッグを受け付ける範囲
+  const isDesktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia(desktopQuery).matches, () => false);
+
   return (
-    <article className={styles["card"]}>
+    <article
+      className={styles["card"]}
+      {...(isDesktop ? {} : swipeProps)}
+    >
       {/* PCの白い地 */}
       <svg
         className={styles["frame"]}
@@ -64,7 +80,7 @@ function SystemCard({ item, text, labels }: {
         {/* 画像 */}
         <div
           className={styles["art"]}
-          {...swipeProps}
+          {...(isDesktop ? swipeProps : {})}
         >
           {imageNumbers.map((number, index) => !missing.includes(number) && (
             <Image
