@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useState } from "react";
 import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { clamp } from "@/lib/utils/number";
 import styles from "./SystemCard.module.css";
 
 export default function SystemCardImages({ images, alt, labels }: {
@@ -16,9 +15,9 @@ export default function SystemCardImages({ images, alt, labels }: {
 }) {
   const [current, setCurrent] = useState(0); // 表示中の画像の番号（0始まり）
 
-  // 左右のドラッグで前後の画像へ切り替える。端の画像では、それより先へは進まない
+  // 左右のドラッグで前後の画像へ切り替える。最後の画像の次は最初へ、最初の画像の前は最後へ回る
   const { props: swipeProps } = useSwipe({
-    onSwipe: (direction) => setCurrent((index) => clamp(index + direction, 0, images.length - 1)),
+    onSwipe: (direction) => setCurrent((index) => (index + direction + images.length) % images.length),
   });
 
   return (
