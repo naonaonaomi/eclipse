@@ -381,7 +381,7 @@
         position: absolute;
         inset: 14%;
         border-radius: 50%;
-        box-shadow: inset calc(var(--moon) * .063) 0 0 calc(var(--moon) * .059) var(--color-black);
+        background: radial-gradient(circle at 56.3% 50%, transparent calc(var(--moon) * .441 - .25px), var(--color-black) calc(var(--moon) * .441 + .25px));
 
         @media(min-width:761px) {
           --moon: .9vw;
