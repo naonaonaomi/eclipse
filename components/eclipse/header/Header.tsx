@@ -4,13 +4,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { HiBars3, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import Crescent from "@/components/eclipse/common/Crescent";
 import Modal, { modalItemClasses } from "@/components/eclipse/common/Modal";
 import { navigationItems } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";
+import { scrollToTop } from "@/lib/utils/scroll";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -41,6 +42,15 @@ export default function Header({ locale, dict }: {
   // 一覧を開閉する
   const toggle = (panel: Panel) => setOpenPanel((current) => (current === panel ? null : panel));
   const close = useCallback(() => setOpenPanel(null), []);
+
+  // TOPだけは、決まった時間で先頭へ戻す。ほかの項目はリンクの移動に任せる
+  const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    close();
+    if (id !== "top") return;
+
+    event.preventDefault();
+    scrollToTop();
+  };
 
   // ヘッダー外のクリックとEscapeキーで、開いている一覧を閉じる
   useDismiss(headerRef, openPanel !== null, close);
@@ -101,15 +111,16 @@ export default function Header({ locale, dict }: {
         className="hidden desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:gap-[clamp(36px,3.2vw,52px)]"
         aria-label="メインナビゲーション"
       >
-        {/* 遷移先のページは未実装なので、リンクにせず項目名だけ並べる */}
         {navigationItems.map((item) => (
-          <span
+          <a
             key={item.label}
+            href={`#${item.id}`}
             className="flex min-h-[44px] items-center text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
               transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]"
+            onClick={(event) => handleNavigate(event, item.id)}
           >
             {item.label}
-          </span>
+          </a>
         ))}
       </nav>
 
@@ -142,14 +153,15 @@ export default function Header({ locale, dict }: {
         open={openPanel === "menu"}
         className="pointer-events-auto absolute top-full right-[var(--gutter)] left-[var(--gutter)] max-h-[calc(100dvh-88px)]"
       >
-        {/* 遷移先のページは未実装なので、リンクにせず項目名だけ並べる */}
         {navigationItems.map((item) => (
-          <span
+          <a
             key={item.label}
+            href={`#${item.id}`}
             className={`text-[13px] font-bold tracking-[.14em] ${modalItemClasses}`}
+            onClick={(event) => handleNavigate(event, item.id)}
           >
             {item.label}
-          </span>
+          </a>
         ))}
       </Modal>
     </header>

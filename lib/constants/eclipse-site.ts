@@ -5,15 +5,15 @@ export const gameSite = {
   copyright: "© 2026 ECLIPSE PROJECT",
 } as const;
 
-// ヘッダーのPCナビとモバイルメニューで共通して使う項目。遷移先のページは未実装なので名前だけ持つ
+// ヘッダーのPCナビとモバイルメニューで共通して使う項目。id は移動先のセクションの id
 export const navigationItems = [
-  { label: "TOP" },
-  { label: "NEWS" },
-  { label: "SYSTEM" },
-  { label: "MOVIE" },
-  { label: "STORY" },
-  { label: "CHARACTERS" },
-  { label: "PRODUCTS" },
+  { label: "TOP", id: "top" },
+  { label: "NEWS", id: "news" },
+  { label: "SYSTEM", id: "system" },
+  { label: "MOVIE", id: "movie" },
+  { label: "STORY", id: "story" },
+  { label: "CHARACTERS", id: "characters" },
+  { label: "PRODUCTS", id: "products" },
 ] as const;
 
 // HEROの右端に縦並びで出す公式SNS

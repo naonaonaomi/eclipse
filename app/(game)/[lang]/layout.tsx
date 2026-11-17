@@ -67,7 +67,8 @@ export default async function GameLayout({
     <html
       lang={lang}
       dir={localeMeta[lang].dir}
-      className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} h-full antialiased`}
+      className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
+      data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col bg-white font-eclipse text-black">
         <Header locale={lang} dict={{ common: dict.common }} />

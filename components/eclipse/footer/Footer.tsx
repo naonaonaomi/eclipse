@@ -1,6 +1,7 @@
 // サイト最下部の共通フッター。文言はすべて仮置き
 
 import { gameSite } from "@/lib/constants/eclipse-site";
+import TopButton from "./TopButton";
 
 // 規約などの項目。遷移先のページは未実装なので名前だけ持つ
 const footerItems = ["利用規約", "プライバシーポリシー", "特定商取引法に基づく表記", "動画・配信ガイドライン", "サポート", "お問い合わせ"];
@@ -15,8 +16,13 @@ const notices = [
 export default function Footer() {
   return (
     <footer className="border-t border-black/15 bg-white px-[var(--gutter)] py-[10.26vw] leading-[normal] text-black desktop:py-[3.13vw]">
-      {/* タイトルロゴ */}
-      <p className="text-[8.21vw] leading-none font-bold tracking-[.12em] desktop:text-[2.08vw]">{gameSite.title}</p>
+      <div className="flex items-start justify-between">
+        {/* タイトルロゴ */}
+        <p className="text-[8.21vw] leading-none font-bold tracking-[.12em] desktop:text-[2.08vw]">{gameSite.title}</p>
+
+        {/* TOPへ戻るボタン */}
+        <TopButton />
+      </div>
 
       {/* 発売情報 */}
       <p className="mt-[3.08vw] text-[3.08vw] font-bold tracking-[.08em] desktop:mt-[.83vw] desktop:text-[.83vw]">
