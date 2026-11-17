@@ -373,20 +373,6 @@
       &[aria-pressed="true"] {
         background: var(--color-lime);
       }
-
-      /* 表示中のドットに重ねる、日食のような黒い三日月 */
-      &[aria-pressed="true"]:after {
-        --moon: 5.17vw;
-        content: "";
-        position: absolute;
-        inset: 14%;
-        border-radius: 50%;
-        background: radial-gradient(circle at 56.3% 50%, transparent calc(var(--moon) * .441 - .25px), var(--color-black) calc(var(--moon) * .441 + .25px));
-
-        @media(min-width:761px) {
-          --moon: .9vw;
-        }
-      }
     }
   }
 }

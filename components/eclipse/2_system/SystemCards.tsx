@@ -4,6 +4,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import Crescent from "@/components/eclipse/common/Crescent";
 import { systemCards, systemImageCount, type SystemCard as SystemCardItem, type SystemCardText } from "@/lib/constants/eclipse-system";
 import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -94,7 +95,10 @@ function SystemCard({ item, text, labels }: {
               aria-label={labels.imageLabel
                 .replace("{current}", String(number))
                 .replace("{total}", String(systemImageCount))}
-            ></button>
+            >
+              {/* 表示中のドットに重ねる三日月 */}
+              {index === current && <Crescent className="absolute inset-[14%]" />}
+            </button>
           ))}
         </div>
 
