@@ -20,7 +20,7 @@ export default function Home() {
         />
       </div>
 
-      {/* 作品解説（サムネの下にコンパクトに記載） */}
+      {/* 作品解説 */}
       <div className="mt-8">
         <div className="space-y-3 text-sm">
           <h3 className="font-semibold">架空ゲーム公式サイト</h3>
@@ -41,7 +41,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* プロフィール（Worksの下に表示） */}
+      {/* プロフィール */}
       <section className="mt-20">
         <h2 className="text-3xl font-bold tracking-tight">Profile</h2>
 

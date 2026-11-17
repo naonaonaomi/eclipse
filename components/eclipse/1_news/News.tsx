@@ -29,7 +29,7 @@ export default function News({ dict }: {
         aria-hidden="true"
       ></div>
 
-      {/* 見出しと、カテゴリの絞り込み */}
+      {/* 見出しと絞り込み */}
       <SectionTitle
         id="news-heading"
         title="NEWS"

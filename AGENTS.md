@@ -50,7 +50,7 @@
 Use these formats for comments that identify roles:
 
 - **Component headers:** Describe the component's role in one line at the top, above `"use client"`, followed by one blank line.
-- **JSX blocks:** Add a short name only, such as `{/* News list */}`, to meaningful blocks, not every element.
+- **JSX blocks:** Add a short name only, such as `{/* News list */}`, to meaningful blocks, not every element. Do not append where the block appears, how it is laid out, or how it behaves: write `{/* モバイルメニューの一覧 */}`, not `{/* モバイルメニューの一覧。ヘッダーのすぐ下に、左右の余白の内側いっぱいで出す */}`.
 - **Member notes:** For types, enums, inline parameter object types, and object constants with one member per line, comment only where needed, at the end of the line. Align `//` within each block. Shorten long notes instead of wrapping them.
 
 The locale list and language-addition instructions at the top of `lib/i18n/config.ts` are exempt from the comment line limit.

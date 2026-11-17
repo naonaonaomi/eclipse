@@ -95,7 +95,7 @@ export default function Hero({ locale, dict }: {
                 key={item.label}
                 className="flex flex-col items-center"
               >
-                {/* 外部SNSではないメール導線だけ、直前に区切りの横線を置く */}
+                {/* メール導線の前の区切り線 */}
                 {!external && (
                   <span
                     className="my-[.4vw] h-[1px] w-[1.2vw] flex-none bg-white/50"
@@ -134,7 +134,7 @@ export default function Hero({ locale, dict }: {
         </span>
       </h1>
 
-      {/* 購入導線と対応プラットフォーム。PCは横並び、スマホは縦積み */}
+      {/* 購入導線と対応プラットフォーム */}
       <div
         className="absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw]
           desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]"
@@ -154,7 +154,7 @@ export default function Hero({ locale, dict }: {
           </Link>
         </div>
 
-        {/* 対応プラットフォーム。スマホは白、PCは黒のロゴを出す */}
+        {/* 対応プラットフォーム */}
         <div
           className="flex h-[7.4vw] w-full items-center justify-between px-[5.15vw]
             desktop:h-[2.4vw] desktop:w-auto desktop:shrink-0 desktop:justify-normal desktop:gap-[1.6vw] desktop:px-0"
@@ -180,7 +180,7 @@ export default function Hero({ locale, dict }: {
         </div>
       </div>
 
-      {/* アップデート情報をまとめたパネル */}
+      {/* アップデート情報のパネル */}
       <div className={styles["panel"]}>
         {/* 背景の影 */}
         <div className={styles["purple-wedge"]} aria-hidden="true"></div>
@@ -192,7 +192,7 @@ export default function Hero({ locale, dict }: {
           <p className="m-0 mt-[1.54vw] text-[2.82vw] tracking-[.23em] text-lime desktop:mt-0 desktop:text-[.68vw]">
             LATEST UPDATE
           </p>
-          {/* 読み込み時に1文字ずつ現れる。読み上げ用に分割前の文字列も置く */}
+          {/* バージョン表記。読み上げ用に、分割前の文字列も置く */}
           <h2 id="version">
             <span className="sr-only">
               Version {gameSite.version} {dict.hero.available}
@@ -207,7 +207,7 @@ export default function Hero({ locale, dict }: {
             </span>
           </h2>
 
-          {/* Version表記の右に置く白枠の四角。画像が入るまでの仮置き */}
+          {/* 画像の仮置きの白枠 */}
           <div
             className="-ml-[2.82vw] mt-[1.5vw] h-[17.5vw] w-[calc(100%_+_5.6vw)] border border-white bg-white/15
               desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[3.6vw] desktop:w-[18vw]"
@@ -216,7 +216,7 @@ export default function Hero({ locale, dict }: {
         </section>
       </div>
 
-      {/* コーナーマークの上の大きな白枠。画像が入るまでの仮置き */}
+      {/* 画像の仮置きの白枠 */}
       <div
         className="absolute right-[6.15vw] bottom-[20.51vw] left-[6.15vw] h-[28.19vw] border border-white bg-white/15
           desktop:right-[2.5vw] desktop:bottom-[3.5vw] desktop:left-auto desktop:h-[9vw] desktop:w-[28vw]"

@@ -47,13 +47,13 @@ function SystemCard({ item, text, labels }: {
 
   return (
     <article className={styles["card"]}>
-      {/* PCの白い地。切り欠きのある白い面 */}
+      {/* PCの白い地 */}
       <svg
         className={styles["frame"]}
         viewBox="0 0 1774 887"
         aria-hidden="true"
       >
-        {/* 白い地。切り欠きのあるカードの形。左上に飛び出すタブは、幅が文字数で変わるので分類の側で描く */}
+        {/* 左上のタブは幅が文字数で変わるので、分類の側で描く */}
         <path d="M75 168H1684L1705 189V612L1527 789H1152L1134 771V735H887L834 789H95L75 770Z" fill="var(--color-white)" />
       </svg>
 
@@ -61,7 +61,7 @@ function SystemCard({ item, text, labels }: {
         {/* 分類 */}
         <p className={styles["eyebrow"]}>{text.eyebrow}</p>
 
-        {/* 画像。すべて重ねて置き、表示中の1枚だけを見せる。ファイルが無い番号は外し、下のグレーの地を見せる */}
+        {/* 画像 */}
         <div
           className={styles["art"]}
           {...swipeProps}
@@ -102,7 +102,7 @@ function SystemCard({ item, text, labels }: {
           ))}
         </div>
 
-        {/* 英字タイトル。2行に分けて大きく出す */}
+        {/* 英字タイトル */}
         <h3 className={`${styles["title"]} font-eclipse-display`}>
           <span>{item.title[0]}</span>
           <span>{item.title[1]}</span>
@@ -116,13 +116,12 @@ function SystemCard({ item, text, labels }: {
         </div>
       </div>
 
-      {/* PCの紫の縁。画像や文字に隠れないよう、いちばん上に重ねる */}
+      {/* PCの紫の縁 */}
       <svg
         className={styles["edges"]}
         viewBox="0 0 1774 887"
         aria-hidden="true"
       >
-        {/* カードの左辺・下辺・右下の斜めに沿う幅5.5の帯。前半が外側の辺、後半が内側の辺 */}
         <path
           fill="var(--color-purple)"
           d="M75 129V770L95 789H834L887 735H1134V771L1152 789H1527L1705 612H1697.2L1524.7 783.5H1154.3L1139.5 768.7V729.5H884.7L831.7 783.5H97.2L80.5 767.6V134.5Z"

@@ -1,9 +1,9 @@
-// 各セクションの先頭に置く共通の見出し。タイトルの右脇にキャッチコピー、行の右端に操作部品を添えられる
+// 各セクションの先頭に置く共通の見出し
 // 文字色は親から継承するので、黒地のセクションでは親に text-white を付ける
 
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 
-// 帯と斜線の色。Tailwind がクラス名を拾えるよう、色ごとに完成したクラスを持つ
+// 帯と斜線の色
 const accentClasses = {
   lime:   "before:bg-lime/85 after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))]",
   purple: "before:bg-purple/85 after:bg-[color-mix(in_srgb,var(--color-purple)_75%,var(--color-black))]",
@@ -27,7 +27,7 @@ export default function SectionTitle({ id, title, width, accent = "lime", taglin
     <header
       className="relative flex h-[26.16vw] gap-[5.13vw] px-[var(--gutter)] desktop:h-[6.51vw] desktop:gap-[2.34vw]"
     >
-      {/* 見出しの文字。before は後ろを斜めに走る帯、after は右脇の細い斜線。色は accent で決まる */}
+      {/* 見出しの文字 */}
       <div
         className={`relative h-[17.44vw] w-[var(--title-width)] flex-none
           before:absolute before:inset-[1.03vw_0_0_12.82vw] before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)]
@@ -61,9 +61,9 @@ export default function SectionTitle({ id, title, width, accent = "lime", taglin
         </div>
       )}
 
-      {/* 右端の操作部品。タイトルの高さの中央にそろえる */}
+      {/* 右端の操作部品 */}
       {children && (
-        <div className="ml-auto flex h-[17.44vw] flex-none items-center desktop:h-[5.47vw]">
+        <div className="ml-auto flex h-[17.44vw] flex-none items-end pb-[5.05vw] desktop:h-[5.47vw] desktop:pb-[1.61vw]">
           {children}
         </div>
       )}
