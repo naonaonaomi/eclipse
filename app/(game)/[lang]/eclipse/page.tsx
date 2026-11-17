@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import Hero from "@/components/eclipse/0_hero/Hero";
 import News from "@/components/eclipse/1_news/News";
 import System from "@/components/eclipse/2_system/System";
+import Movie from "@/components/eclipse/3_movie/Movie";
 
 export async function generateMetadata(
   props: PageProps<"/[lang]/eclipse">,
@@ -33,6 +34,7 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
       <Hero locale={lang} dict={dict} />
       <News dict={{ news: dict.news }} />
       <System dict={dict} />
+      <Movie />
     </div>
   );
 }
