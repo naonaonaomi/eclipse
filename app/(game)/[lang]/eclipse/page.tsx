@@ -7,6 +7,10 @@ import Hero from "@/components/eclipse/0_hero/Hero";
 import News from "@/components/eclipse/1_news/News";
 import System from "@/components/eclipse/2_system/System";
 import Movie from "@/components/eclipse/3_movie/Movie";
+import Story from "@/components/eclipse/4_story/Story";
+import Characters from "@/components/eclipse/5_characters/Characters";
+import Products from "@/components/eclipse/6_products/Products";
+import Footer from "@/components/eclipse/footer/Footer";
 
 export async function generateMetadata(
   props: PageProps<"/[lang]/eclipse">,
@@ -35,6 +39,10 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
       <News dict={{ news: dict.news }} />
       <System dict={dict} />
       <Movie />
+      <Story />
+      <Characters />
+      <Products />
+      <Footer />
     </div>
   );
 }

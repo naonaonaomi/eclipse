@@ -9,11 +9,12 @@ const accentClasses = {
   purple: "before:bg-purple/85 after:bg-[color-mix(in_srgb,var(--color-purple)_75%,var(--color-black))]",
 } as const;
 
-export default function SectionTitle({ id, title, width, accent = "lime", tagline, children }: {
+export default function SectionTitle({ id, title, width, accent = "lime", compact = false, tagline, children }: {
   id: string;                                  // h2 の id。セクションの aria-labelledby から参照する
   title: string;                               // 見出しの文字（NEWS など）
   width: { mobile: string; desktop: string };  // 見出しと帯の横幅。モックの幅を vw で指定する
   accent?: keyof typeof accentClasses;         // 帯と右脇の斜線の色。省くとライム
+  compact?: boolean;                           // スマホで文字を小さくする。文字数の多い見出しに使う
   tagline?: string[];                          // 右脇に出すキャッチコピー。1 要素が 1 行になる。省くと見出しだけ
   children?: ReactNode;                        // 行の右端に置く操作部品（絞り込みなど）
 }) {
@@ -36,8 +37,8 @@ export default function SectionTitle({ id, title, width, accent = "lime", taglin
         style={titleWidth}
       >
         <h2
-          className="relative mt-[1.54vw] text-[12.82vw] leading-none font-bold tracking-[.38vw]
-            desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]"
+          className={`relative leading-none font-bold ${compact ? "mt-[3.7vw] text-[10.26vw] tracking-[.31vw]" : "mt-[1.54vw] text-[12.82vw] tracking-[.38vw]"}
+            desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]`}
           id={id}
         >
           {title}
