@@ -37,6 +37,7 @@ export default function useSwipe({ onSwipe }: {
   const finishDrag = (event: PointerEvent<HTMLElement>) => {
     const state = drag.current;
     if (state?.pointerId !== event.pointerId) return;
+    if (event.type === "lostpointercapture" && event.target !== event.currentTarget) return;
 
     dragged.current = state.moved;
     drag.current = null;

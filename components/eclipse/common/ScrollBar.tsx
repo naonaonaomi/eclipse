@@ -36,6 +36,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
   const frame = useRef(0);
   const [thumb, setThumb] = useState<Thumb>({ progress: 0, ratio: 1, scrollable: false });
   const [dragging, setDragging] = useState(false);
+  const [pointerFocus, setPointerFocus] = useState(false);
 
   // 今のスクロール位置を読み取り、つまみの幅と位置へ反映する
   const update = useCallback(() => {
@@ -104,6 +105,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     if (event.button !== 0 || maxScroll(target) < 1 || drag.current) return;
 
     event.preventDefault();
+    setPointerFocus(true);
     bar.focus({ preventScroll: true });
     // 進行中のスムーススクロールを止めてから、つまみを直接動かす
     jumpTo(target.scrollLeft);
@@ -138,6 +140,9 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     const target = targetRef.current;
     if (!target) return;
 
+    // キーボードでの操作に切り替わったので、フォーカスの枠を出す
+    setPointerFocus(false);
+
     const step = target.clientWidth / 10;
     const positions: Record<string, number> = {
       ArrowLeft: target.scrollLeft - step,
@@ -161,17 +166,19 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     <div
       ref={barRef}
       className={`group relative h-[13.59vw] cursor-pointer touch-none select-none ${className}
-        aria-disabled:invisible data-[dragging=true]:cursor-grabbing desktop:h-[2.76vw]`}
+        aria-disabled:invisible data-[dragging=true]:cursor-grabbing data-[pointer-focus=true]:outline-none! desktop:h-[2.76vw]`}
       style={{ "--ratio": thumb.ratio, "--progress": thumb.progress } as CSSProperties}
       role="scrollbar"
       tabIndex={0}
       data-dragging={dragging}
+      data-pointer-focus={pointerFocus}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={finishDrag}
       onPointerCancel={finishDrag}
       onLostPointerCapture={finishDrag}
       onKeyDown={handleKeyDown}
+      onBlur={() => setPointerFocus(false)}
       aria-label={label}
       aria-controls={controls}
       aria-orientation="horizontal"
