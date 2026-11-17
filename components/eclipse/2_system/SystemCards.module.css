@@ -1,18 +1,35 @@
 @charset "UTF-8";
 
-/* スマホは中身を縦に並べ、高さが文章の量で変わるので、PCに似せた形を clip-path で作る。
-   PCは幅1774×高さ887のモックに合わせ、枠を SVG で描いて中身を絶対配置する。
-   PCの値はモックの px ÷ 1920 × 100 で vw にしたもの */
-.system-card {
-  position: relative;
-  width: 89.23vw;
-  margin: 0 auto;
-  color: var(--color-black);
-  line-height: normal;
+/* カード一覧。PCのカードは上下に透明な余白を含むので、負の余白で重ねて間隔を詰める */
+.system-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10.26vw;
+  margin-top: 3.08vw;
 
   @media(min-width:761px) {
-    width: 92.4vw;
-    aspect-ratio: 1774 / 887;
+    gap: 0;
+    margin-top: -2.6vw;
+
+    & > li + li {
+      margin-top: -5.31vw;
+    }
+  }
+
+  /* カード1枚。スマホは中身を縦に並べ、高さが文章の量で変わるので、PCに似せた形を clip-path で作る。
+     PCは幅1774×高さ887のモックに合わせ、枠を SVG で描いて中身を絶対配置する。
+     PCの値はモックの px ÷ 1920 × 100 で vw にしたもの */
+  .card {
+    position: relative;
+    width: 89.23vw;
+    margin: 0 auto;
+    color: var(--color-black);
+    line-height: normal;
+
+    @media(min-width:761px) {
+      width: 92.4vw;
+      aspect-ratio: 1774 / 887;
+    }
   }
 
   /* PCの地と紫の縁。frame は白い地と飾りで中身の下、edges は紫の縁で中身の上に置く */

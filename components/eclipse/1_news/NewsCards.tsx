@@ -1,32 +1,21 @@
-// NEWSセクションの見出しとカード一覧。カテゴリで絞り込め、マウスのドラッグ・キーボード・下部のスクロールバーで横に動かせる
+// NEWSセクションのカード一覧。マウスのドラッグ・キーボード・下部のスクロールバーで横に動かせる
 
 "use client";
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowRight } from "react-icons/md";
+import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import ScrollBar from "@/components/eclipse/common/ScrollBar";
-import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import { newsCategoryAccents, newsItems, type NewsCategory } from "@/lib/constants/eclipse-news";
+import { newsCategoryAccents, newsItems } from "@/lib/constants/eclipse-news";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
 import styles from "./NewsCards.module.css";
+import { allCategories, type NewsFilterValue } from "./NewsFilter";
 
 // カードとして並べる記事の件数
 const carouselNewsCount = 45;
-
-// 絞り込みの選択肢。ALL は絞り込まずに全カテゴリを出す
-const allCategories = "ALL";
-const filterOptions = [allCategories, ...Object.keys(newsCategoryAccents) as NewsCategory[]] as const;
-
-// 絞り込みで選択中のボタンの色
-const pressedClasses = { lime: "aria-pressed:bg-lime", purple: "aria-pressed:bg-purple aria-pressed:text-white" } as const;
-
-function filterPressedColor(name: (typeof filterOptions)[number]) {
-  return pressedClasses[name === allCategories ? "lime" : newsCategoryAccents[name]];
-}
 
 // 各カードを左端に合わせるためのスクロール位置
 // 末尾より先や、端数の丸めで末尾と1〜2pxだけずれる位置は、末尾そのものとして扱う
@@ -41,14 +30,14 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-export default function NewsCards({ dict }: {
+export default function NewsCards({ dict, category }: {
   dict: Pick<Dictionary, "news">;
+  category: NewsFilterValue;  // 絞り込みで選択中のカテゴリ
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const requested = useRef<number | null>(null); // 矢印キーで向かっている途中のスクロール位置
   const frame = useRef(0);
   const [current, setCurrent] = useState(0);     // 左端にいちばん近いカードの番号（0始まり）
-  const [category, setCategory] = useState<NewsCategory | typeof allCategories>(allCategories);
 
   // カードとして並べる記事。選んだカテゴリの中から、新しい順に carouselNewsCount 件まで
   const carouselItems = newsItems
@@ -156,138 +145,89 @@ export default function NewsCards({ dict }: {
     .replace("{total}", String(carouselItems.length));
 
   return (
-    <>
-      {/* 見出しと、カテゴリの絞り込み */}
-      <SectionTitle
-        id="news-heading"
-        title="NEWS"
-        width={{ mobile: "42.05vw", desktop: "13.13vw" }}
+    <div className={styles["news-cards"]}>
+      {/* カード一覧 */}
+      <div
+        role="region"
+        aria-roledescription={dict.news.carouselRole}
+        aria-label={dict.news.carouselLabel}
       >
-        {/* スマホの絞り込み。プルダウンで選ぶ */}
-        <label className="relative block desktop:hidden">
-          <span className="sr-only">{dict.news.filterLabel}</span>
-          <select
-            className="h-[9.23vw] w-[30.77vw] cursor-pointer appearance-none rounded-none border-2 border-black bg-white/93 pr-[7.18vw] pl-[2.56vw] text-[3.59vw] font-bold tracking-[.26vw]"
-            value={category}
-            onChange={(event) => setCategory(event.target.value as typeof category)}
-            aria-controls="news-track"
-          >
-            {filterOptions.map((name) => (
-              <option key={name} value={name}>{name}</option>
-            ))}
-          </select>
-          <MdOutlineKeyboardArrowDown
-            className="pointer-events-none absolute top-1/2 right-[1.28vw] h-[5.13vw] w-[5.13vw] flex-none -translate-y-1/2"
-            aria-hidden="true"
-          />
-        </label>
-
-        {/* PCの絞り込み。文字を横に並べ、選択中のものだけ黒枠で囲んでカテゴリの色で塗る */}
         <div
-          className="hidden gap-[.31vw] desktop:flex"
-          role="group"
-          aria-label={dict.news.filterLabel}
+          ref={trackRef}
+          className={styles["track"]}
+          id="news-track"
+          tabIndex={0}
+          onScroll={() => {
+            cancelAnimationFrame(frame.current);
+            frame.current = requestAnimationFrame(updateView);
+          }}
+          onScrollEnd={releaseRequested}
+          {...dragProps}
+          onWheel={interrupt}
+          onKeyDown={handleTrackKeyDown}
+          aria-label={dict.news.trackLabel}
         >
-          {filterOptions.map((name) => (
-            <button
-              key={name}
-              className={`h-[2.5vw] cursor-pointer border-2 border-transparent px-[.83vw] text-[.73vw] font-bold tracking-[.05vw]
-                transition duration-200 hover:border-black/30 aria-pressed:border-black ${filterPressedColor(name)}`}
-              type="button"
-              onClick={() => setCategory(name)}
-              aria-pressed={category === name}
-              aria-controls="news-track"
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </SectionTitle>
+          {carouselItems.map((item) => {
+            const text = dict.news.items[item.slug];
 
-      <div className={styles["news-cards"]}>
-        {/* カード一覧 */}
-        <div
-          role="region"
-          aria-roledescription={dict.news.carouselRole}
-          aria-label={dict.news.carouselLabel}
-        >
-          <div
-            ref={trackRef}
-            className={styles["track"]}
-            id="news-track"
-            tabIndex={0}
-            onScroll={() => {
-              cancelAnimationFrame(frame.current);
-              frame.current = requestAnimationFrame(updateView);
-            }}
-            onScrollEnd={releaseRequested}
-            {...dragProps}
-            onWheel={interrupt}
-            onKeyDown={handleTrackKeyDown}
-            aria-label={dict.news.trackLabel}
-          >
-            {carouselItems.map((item) => {
-              const text = dict.news.items[item.slug];
-
-              return (
-                <article
-                  key={item.slug}
-                  className={styles["card"]}
-                  data-accent={newsCategoryAccents[item.category]}
+            return (
+              <article
+                key={item.slug}
+                className={styles["card"]}
+                data-accent={newsCategoryAccents[item.category]}
+              >
+                {/* カード本体 */}
+                <a
+                  className={styles["shell"]}
+                  href="about:blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  {/* カード本体 */}
-                  <a
-                    className={styles["shell"]}
-                    href="about:blank"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <div className={styles["art"]}>
-                      <Image
-                        src={`/eclipse/news/news-${item.id}.webp`}
-                        alt={text.imageAlt ?? ""}
-                        fill
-                        sizes="(min-width: 761px) 16vw, 51vw"
-                      />
+                  <div className={styles["art"]}>
+                    <Image
+                      src={`/eclipse/news/news-${item.id}.webp`}
+                      alt={text.imageAlt ?? ""}
+                      fill
+                      sizes="(min-width: 761px) 16vw, 51vw"
+                    />
+                  </div>
+                  <div className={styles["content"]}>
+                    {/* 日付とカテゴリ */}
+                    <div className={styles["meta"]}>
+                      <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
+                      <span className={styles["category"]}>{item.category}</span>
                     </div>
-                    <div className={styles["content"]}>
-                      {/* 日付とカテゴリ */}
-                      <div className={styles["meta"]}>
-                        <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
-                        <span className={styles["category"]}>{item.category}</span>
-                      </div>
-                      <h3>{text.title}</h3>
-                      <p>{text.body}</p>
-                    </div>
-                    <span className={styles["view-more"]} aria-hidden="true">
-                      <span className={styles["line"]}>
-                        <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.01vw] h-[3.07vw] w-[3.07vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
-                      </span>
-                      <span>VIEW MORE</span>
-                      <span className={styles["tail"]}></span>
+                    <h3>{text.title}</h3>
+                    <p>{text.body}</p>
+                  </div>
+                  <span className={styles["view-more"]} aria-hidden="true">
+                    <span className={styles["line"]}>
+                      <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.01vw] h-[3.07vw] w-[3.07vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
                     </span>
-                  </a>
-                </article>
-              );
-            })}
-          </div>
+                    <span>VIEW MORE</span>
+                    <span className={styles["tail"]}></span>
+                  </span>
+                </a>
+              </article>
+            );
+          })}
         </div>
-
-        {/* スクロールバー。カードの枚数が変わったら作り直し、つまみの幅を測り直させる */}
-        <div className={styles["footer"]}>
-          <ScrollBar
-            key={category}
-            targetRef={trackRef}
-            controls="news-track"
-            label={dict.news.scrollbarLabel}
-            status={status}
-            onScrub={interrupt}
-            className={styles["scrollbar"]}
-          />
-        </div>
-
-        <p className="sr-only" role="status" aria-live="polite">{status}</p>
       </div>
-    </>
+
+      {/* スクロールバー。カードの枚数が変わったら作り直し、つまみの幅を測り直させる */}
+      <div className={styles["footer"]}>
+        <ScrollBar
+          key={category}
+          targetRef={trackRef}
+          controls="news-track"
+          label={dict.news.scrollbarLabel}
+          status={status}
+          onScrub={interrupt}
+          className={styles["scrollbar"]}
+        />
+      </div>
+
+      <p className="sr-only" role="status" aria-live="polite">{status}</p>
+    </div>
   );
 }

@@ -3,16 +3,18 @@
 
 // カード1枚が持つ項目
 type SystemCardBase = {
+  id: number;
   slug: string;
-  title: readonly [string, string]; // 英字タイトル。カードでは2行に分けて大きく出す
+  title: readonly [string, string];
 };
 
-// カードの一覧。表示順に並べる
+export const systemImageCount = 3;
+
 const cards = [
-  { slug: "network-assault",       title: ["COMBAT", "DRIVE"] },
-  { slug: "ghost-link",            title: ["GHOST", "LINK"] },
-  { slug: "memory-trace",          title: ["MEMORY", "TRACE"] },
-  { slug: "cyberpunk-exploration", title: ["CITY", "DIVE"] },
+  { id: 1, slug: "network-assault",       title: ["COMBAT", "DRIVE"] },
+  { id: 2, slug: "ghost-link",            title: ["GHOST", "LINK"] },
+  { id: 3, slug: "memory-trace",          title: ["MEMORY", "TRACE"] },
+  { id: 4, slug: "cyberpunk-exploration", title: ["CITY", "DIVE"] },
 ] as const satisfies readonly SystemCardBase[];
 
 // カードを特定する名前
@@ -23,7 +25,6 @@ export type SystemCard = SystemCardBase & { slug: SystemSlug };
 
 export const systemCards: readonly SystemCard[] = cards;
 
-// 辞書に持たせる、カード1枚分の翻訳テキスト
 export type SystemCardText = {
   eyebrow: string;     // 左上のタブに出す分類（ACTION / 戦闘 など）
   headline: string;    // 短いキャッチコピー

@@ -31,7 +31,7 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
   return (
     <div className="bg-white">
       <Hero locale={lang} dict={dict} />
-      <News dict={dict} />
+      <News dict={{ news: dict.news }} />
       <System dict={dict} />
     </div>
   );

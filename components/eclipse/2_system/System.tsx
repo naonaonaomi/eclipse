@@ -1,9 +1,8 @@
 // ゲームシステムをカードで紹介するSYSTEMセクション
 
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import { systemCards } from "@/lib/constants/eclipse-system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import SystemCard from "./SystemCard";
+import SystemCards from "./SystemCards";
 
 export default function System({ dict }: {
   dict: Pick<Dictionary, "system">;
@@ -22,19 +21,8 @@ export default function System({ dict }: {
         accent="purple"
       />
 
-      {/* カード一覧。PCのカードは上下に透明な余白を含むので、負の余白で重ねて間隔を詰める */}
-      <ul className="mt-[3.08vw] flex flex-col gap-[10.26vw] desktop:-mt-[2.6vw] desktop:gap-0 desktop:[&>li+li]:-mt-[5.31vw]">
-        {systemCards.map((item, index) => (
-          <li key={item.slug}>
-            <SystemCard
-              item={item}
-              text={dict.system.items[item.slug]}
-              order={index + 1}
-              labels={dict.system}
-            />
-          </li>
-        ))}
-      </ul>
+      {/* カード一覧 */}
+      <SystemCards dict={dict} />
     </section>
   );
 }

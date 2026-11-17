@@ -1,11 +1,19 @@
 // 最新ニュースを横スクロールのカードで見せるNEWSセクション
 
+"use client";
+
+import { useState } from "react";
+import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import NewsCards from "./NewsCards";
+import NewsFilter, { allCategories, type NewsFilterValue } from "./NewsFilter";
 
 export default function News({ dict }: {
-  dict: Dictionary;
+  dict: Pick<Dictionary, "news">;
 }) {
+  // 絞り込みで選択中のカテゴリ。見出しの絞り込みとカード一覧で共有する
+  const [category, setCategory] = useState<NewsFilterValue>(allCategories);
+
   return (
     // 地は白にごく薄く黒を混ぜた紙の色。before は上下の端にだけ見える斜めの縞
     <section
@@ -21,8 +29,25 @@ export default function News({ dict }: {
         aria-hidden="true"
       ></div>
 
-      {/* 見出しとカード一覧。絞り込みの状態を共有するので、見出しも NewsCards の中で出す */}
-      <NewsCards dict={{ news: dict.news }} />
+      {/* 見出しと、カテゴリの絞り込み */}
+      <SectionTitle
+        id="news-heading"
+        title="NEWS"
+        width={{ mobile: "42.05vw", desktop: "13.13vw" }}
+      >
+        <NewsFilter
+          value={category}
+          onChange={setCategory}
+          label={dict.news.filterLabel}
+          controls="news-track"
+        />
+      </SectionTitle>
+
+      {/* カード一覧 */}
+      <NewsCards
+        dict={dict}
+        category={category}
+      />
     </section>
   );
 }
