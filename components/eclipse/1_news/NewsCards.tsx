@@ -25,8 +25,7 @@ const carouselNewsCount = 45;
 const allCategories = "ALL";
 const filterOptions = [allCategories, ...Object.keys(newsCategoryAccents) as NewsCategory[]] as const;
 
-// 絞り込みで選択中のボタンの色。背景はカテゴリのアクセント色で、ALL はライム。紫地のときは文字を白にする
-// Tailwind がクラス名を拾えるよう、色ごとに完成したクラスを持つ
+// 絞り込みで選択中のボタンの色
 const pressedClasses = { lime: "aria-pressed:bg-lime", purple: "aria-pressed:bg-purple aria-pressed:text-white" } as const;
 
 function filterPressedColor(name: (typeof filterOptions)[number]) {
@@ -62,9 +61,8 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-export default function NewsCards({ dict, images }: {
+export default function NewsCards({ dict }: {
   dict: Pick<Dictionary, "news">;
-  images: Record<string, string>; // 画像のファイル名（news-1 など）と、その画像のパス
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const requested = useRef<number | null>(null); // 矢印で向かっている途中のスクロール位置
@@ -269,7 +267,6 @@ export default function NewsCards({ dict, images }: {
           >
             {carouselItems.map((item) => {
               const text = dict.news.items[item.slug];
-              const image = images[`news-${item.id}`];
 
               return (
                 <article
@@ -277,18 +274,21 @@ export default function NewsCards({ dict, images }: {
                   className={styles["card"]}
                   data-accent={newsCategoryAccents[item.category]}
                 >
-                  {/* カード本体。記事詳細ページは作らないので、どこにも遷移しない */}
-                  <div className={styles["shell"]}>
-                    {image && (
-                      <div className={styles["art"]}>
-                        <Image
-                          src={image}
-                          alt={text.imageAlt ?? ""}
-                          fill
-                          sizes="(min-width: 761px) 16vw, 51vw"
-                        />
-                      </div>
-                    )}
+                  {/* カード本体 */}
+                  <a
+                    className={styles["shell"]}
+                    href="about:blank"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div className={styles["art"]}>
+                      <Image
+                        src={`/eclipse/news/news-${item.id}.webp`}
+                        alt={text.imageAlt ?? ""}
+                        fill
+                        sizes="(min-width: 761px) 16vw, 51vw"
+                      />
+                    </div>
                     <div className={styles["content"]}>
                       {/* 日付とカテゴリ */}
                       <div className={styles["meta"]}>
@@ -305,7 +305,7 @@ export default function NewsCards({ dict, images }: {
                       <span>VIEW MORE</span>
                       <span className={styles["tail"]}></span>
                     </span>
-                  </div>
+                  </a>
                 </article>
               );
             })}

@@ -3,9 +3,12 @@
 
 import Link from "next/link";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { heroNewsCount, newsItems } from "@/lib/constants/eclipse-news";
+import { newsItems } from "@/lib/constants/eclipse-news";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+
+// 一覧に出す件数
+const heroNewsCount = 3;
 
 export default function HeroNews({ locale, dict }: {
   locale: Locale;

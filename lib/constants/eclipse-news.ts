@@ -15,9 +15,6 @@ export const newsCategoryAccents = {
 
 export type NewsCategory = keyof typeof newsCategoryAccents;
 
-// トップページのHEROの一覧に出す件数
-export const heroNewsCount = 3;
-
 // 記事1件が持つ項目
 type NewsItemBase = {
   id: number;             // 通し番号。新しい順に 1 から振る

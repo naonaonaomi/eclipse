@@ -74,9 +74,10 @@
     }
   }
 
-  /* カード全体を覆う本体 */
+  /* カード全体を覆う本体。全体がリンクになっている */
   .shell {
     position: relative;
+    display: block;
     flex: 1;
     min-width: 0;
     background: var(--color-black);
@@ -85,6 +86,12 @@
 
     @media(min-width:761px) {
       clip-path: polygon(0 0, calc(100% - 1.15vw) 0, 100% 1.09vw, 100% calc(100% - .83vw), calc(100% - .84vw) 100%, 1.15vw 100%, .31vw calc(100% - .83vw), .31vw 47%, 0 45%);
+    }
+
+    /* キーボードで選んだときの枠。外側に出すと角の切り欠きで切り取られるので、内側に引く */
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
     }
 
     /* 内側の細い枠線 */
@@ -264,7 +271,8 @@
       letter-spacing: .17vw;
     }
 
-    .shell:hover & {
+    .shell:hover &,
+    .shell:focus-visible & {
       color: var(--accent-hover);
     }
 
@@ -282,7 +290,8 @@
     }
 
     /* 右の罫線と同じ長さになるまで伸ばし、間の VIEW MORE がカードの中央に来たところで止める */
-    .shell:hover & .line {
+    .shell:hover & .line,
+    .shell:focus-visible & .line {
       flex: 1 0 0px;
       background: var(--accent-hover);
     }

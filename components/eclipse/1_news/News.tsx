@@ -1,21 +1,11 @@
 // 最新ニュースを横スクロールのカードで見せるNEWSセクション
 
-import { readdirSync } from "node:fs";
-import path from "node:path";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import NewsCards from "./NewsCards";
 
 export default function News({ dict }: {
   dict: Dictionary;
 }) {
-  // public/eclipse/news にある画像の、ファイル名（news-1 など）から画像のパスを引ける表
-  // 「news-記事の id.webp」という名前で置くだけで、カードに出る
-  const images = Object.fromEntries(
-    readdirSync(path.join(process.cwd(), "public/eclipse/news"))
-      .filter((file) => file.endsWith(".webp"))
-      .map((file) => [path.parse(file).name, `/eclipse/news/${file}`]),
-  );
-
   return (
     // 地は白にごく薄く黒を混ぜた紙の色。before は上下の端にだけ見える斜めの縞
     <section
@@ -32,7 +22,7 @@ export default function News({ dict }: {
       ></div>
 
       {/* 見出しとカード一覧。絞り込みの状態を共有するので、見出しも NewsCards の中で出す */}
-      <NewsCards dict={{ news: dict.news }} images={images} />
+      <NewsCards dict={{ news: dict.news }} />
     </section>
   );
 }
