@@ -99,7 +99,7 @@ function SystemCard({ item, text, labels }: {
         </div>
 
         {/* 英字タイトル。2行に分けて大きく出す */}
-        <h3 className={styles["title"]}>
+        <h3 className={`${styles["title"]} font-eclipse-display`}>
           <span>{item.title[0]}</span>
           <span>{item.title[1]}</span>
         </h3>

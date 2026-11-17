@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
-import { Arimo, Gelasio, Geist, Geist_Mono, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+import { Arimo, Gelasio, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import "../../globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 // サイト全体で使う欧文フォント
 const eclipseLatin = Arimo({
@@ -45,6 +35,14 @@ const eclipseSerifJp = Noto_Serif_JP({
   preload: false,
 });
 
+// 大きな英字の見出しに使う欧文の飾り書体
+const eclipseDisplayLatin = Orbitron({
+  variable: "--font-eclipse-display-latin",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
 // 対応ロケール分のページをビルド時に生成する
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -69,7 +67,7 @@ export default async function GameLayout({
     <html
       lang={lang}
       dir={localeMeta[lang].dir}
-      className={`${geistSans.variable} ${geistMono.variable} ${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} h-full antialiased`}
+      className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-eclipse text-black">
         <Header locale={lang} dict={{ common: dict.common }} />

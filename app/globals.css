@@ -39,6 +39,7 @@
   --font-mono: var(--font-geist-mono);
   --font-eclipse: var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
   --font-eclipse-serif: var(--font-eclipse-serif-latin), var(--font-eclipse-serif-jp), serif;
+  --font-eclipse-display: var(--font-eclipse-display-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
 }
 
 @layer base {

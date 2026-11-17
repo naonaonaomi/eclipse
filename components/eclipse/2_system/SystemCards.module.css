@@ -195,9 +195,9 @@
     align-self: flex-start;
     margin: -7.5vw 0 0 5.13vw;
     font-size: 12.82vw;
-    font-weight: 700;
+    font-weight: 800;
     line-height: .95;
-    letter-spacing: -.02em;
+    letter-spacing: .04em;
     text-transform: uppercase;
     transform: scaleX(.6);
     transform-origin: left top;
@@ -231,6 +231,11 @@
 
     & span {
       display: block;
+
+      /* スマホは2行目を上へ寄せて、行の間隔を詰める */
+      &:last-child {
+        margin-top: -1.92vw;
+      }
 
       /* 2行目はモックに合わせて少し低くする */
       @media(min-width:761px) {
