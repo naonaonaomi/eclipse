@@ -1,15 +1,19 @@
 // ヘッダーの言語切り替えモーダル。今のパスの言語部分だけを差し替えたリンクを並べる
 
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 
-export default function LanguageModal({ locale, pathname, label, open, onSelect }: {
+export default function LanguageModal({ locale, label, open, onSelect }: {
   locale: Locale;       // 表示中の言語
-  pathname: string;     // 言語部分を差し替える元のパス
   label: string;        // スクリーンリーダー向けの名前
   open: boolean;        // 開いているか
   onSelect: () => void; // 言語を選んだあとに閉じる
 }) {
+  const pathname = usePathname(); // 今のパス。言語部分を差し替える元になる
+
   return (
     <nav
       id="language-menu"
@@ -22,7 +26,7 @@ export default function LanguageModal({ locale, pathname, label, open, onSelect 
         <Link
           key={target}
           className="flex min-h-[48px] items-center px-[12px] py-[8px] text-[12px] tracking-[.04em]
-            transition-[filter,color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black"
+            transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black"
           href={pathname.replace(/^\/[^/]+/, `/${target}`)}
           lang={target}
           aria-current={target === locale ? "page" : undefined}

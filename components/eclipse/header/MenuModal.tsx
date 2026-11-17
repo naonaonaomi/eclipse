@@ -9,7 +9,7 @@ export default function MenuModal({ label, open }: {
   return (
     <nav
       id="mobile-menu"
-      className="pointer-events-auto absolute top-full right-[var(--gutter)] left-[var(--gutter)] z-[101] grid max-h-[calc(100dvh-88px)] grid-cols-2 gap-px overflow-y-auto p-[8px]
+      className="pointer-events-auto absolute top-full right-[var(--gutter)] left-[var(--gutter)] grid max-h-[calc(100dvh-88px)] grid-cols-2 gap-px overflow-y-auto p-[8px]
         border-t-2 border-t-lime bg-black/95 text-white shadow-[0_16px_48px_color-mix(in_srgb,var(--color-black)_35%,transparent)]"
       aria-label={label}
       hidden={!open}
@@ -19,7 +19,7 @@ export default function MenuModal({ label, open }: {
         <span
           key={item.label}
           className="flex min-h-[48px] items-center px-[12px] py-[8px] text-[13px] font-bold tracking-[.14em]
-            transition-[filter,color,background-color] duration-200 hover:bg-lime-hover hover:text-black motion-reduce:transition-none"
+            transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black motion-reduce:transition-none"
         >
           {item.label}
         </span>
