@@ -17,6 +17,12 @@
 
 :root {
   color-scheme: light;
+  /* ページの左右の余白 */
+  --gutter: 5.38vw;
+
+  @media(min-width:761px) {
+    --gutter: 1.56vw;
+  }
 }
 
 /* ライム色に発光。ホバー中は光の色が lime-hover に変わる。clip-path を使う要素では影が切り取られるので親に付ける */

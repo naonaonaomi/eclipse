@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 .news-cards {
-  --inset: 5.64vw;       /* 先頭カードの左に空ける余白 */
+  --inset: var(--gutter); /* 先頭カードの左に空ける余白 */
   --card-width: 51.28vw;
   --gap: 5.46vw;
   --end: var(--inset);   /* 最後まで送ったとき、末尾のカードの右に残す余白 */
@@ -329,11 +329,10 @@
     display: flex;
     align-items: center;
     height: 24.62vw;
-    padding: 0 6.15vw;
+    padding: 0 var(--gutter);
 
     @media(min-width:761px) {
       height: 7.13vw;
-      padding: 0 1.93vw;
     }
   }
 

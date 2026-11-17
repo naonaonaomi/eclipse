@@ -21,7 +21,7 @@
      PCの値はモックの px ÷ 1920 × 100 で vw にしたもの */
   .card {
     position: relative;
-    width: 89.23vw;
+    width: calc(100% - var(--gutter) * 2);
     margin: 0 auto;
     color: var(--color-black);
     line-height: normal;

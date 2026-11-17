@@ -64,8 +64,8 @@ export default function Header({
   return (
     <header
       ref={headerRef}
-      className="group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[16px] leading-[normal]
-        transition-[height,background-color] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:px-[clamp(16px,2.5vw,48px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px] desktop:data-[scrolled=true]:bg-black/70"
+      className="group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal]
+        transition-[height,background-color] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px] desktop:data-[scrolled=true]:bg-black/70"
       data-scrolled={scrolled}
     >
       {/* 言語選択 */}
@@ -106,15 +106,15 @@ export default function Header({
       {/* デスクトップナビゲーション */}
       <nav
         className="hidden
-          desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:items-center desktop:justify-end desktop:whitespace-nowrap"
+          desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:items-center desktop:justify-end desktop:gap-[clamp(36px,3.2vw,52px)] desktop:whitespace-nowrap"
         aria-label="メインナビゲーション"
       >
         {/* 遷移先のページは未実装なので、リンクにせず項目名だけ並べる */}
         {navigationItems.map((item) => (
           <span
             key={item.label}
-            className="[--nav-pad:clamp(18px,1.6vw,26px)] relative inline-flex min-h-[44px] items-center border border-transparent px-[var(--nav-pad)] text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
-              transition-[background-color,border-color] duration-200 hover:border-lime-hover hover:bg-lime-hover/15 motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]"
+            className="inline-flex min-h-[44px] items-center text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
+              transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]"
           >
             {item.label}
           </span>
