@@ -12,6 +12,8 @@ import {
   type PointerEvent,
   type RefObject,
 } from "react";
+import { clamp } from "@/lib/utils/number";
+import { maxScroll } from "@/lib/utils/scroll";
 
 // スクロール位置から決まるつまみの状態
 type Thumb = {
@@ -19,16 +21,6 @@ type Thumb = {
   ratio: number;       // 全体のうち画面に見えている割合（0〜1）
   scrollable: boolean; // スクロールできる余地があるか
 };
-
-// 値を最小と最大の間に収める
-function clamp(value: number, minimum: number, maximum: number) {
-  return Math.min(maximum, Math.max(minimum, value));
-}
-
-// スクロールできる最大の距離
-function maxScroll(target: HTMLElement) {
-  return Math.max(0, target.scrollWidth - target.clientWidth);
-}
 
 export default function ScrollBar({ targetRef, controls, label, status, onScrub, className = "" }: {
   targetRef: RefObject<HTMLElement | null>; // 横スクロールする要素

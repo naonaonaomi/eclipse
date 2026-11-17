@@ -1,10 +1,12 @@
-// システムカードの画像と、画像を切り替えるドット
+// システムカードの画像と、画像を切り替えるドット。画像は左右のドラッグでも切り替えられる
 
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
+import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { clamp } from "@/lib/utils/number";
 import styles from "./SystemCard.module.css";
 
 export default function SystemCardImages({ images, alt, labels }: {
@@ -14,10 +16,18 @@ export default function SystemCardImages({ images, alt, labels }: {
 }) {
   const [current, setCurrent] = useState(0); // 表示中の画像の番号（0始まり）
 
+  // 左右のドラッグで前後の画像へ切り替える。端の画像では、それより先へは進まない
+  const { props: swipeProps } = useSwipe({
+    onSwipe: (direction) => setCurrent((index) => clamp(index + direction, 0, images.length - 1)),
+  });
+
   return (
     <>
-      {/* 画像。すべて重ねて置き、表示中の1枚だけを見せる */}
-      <div className={styles["art"]}>
+      {/* 画像。すべて重ねて置き、表示中の1枚だけを見せる。ドラッグを受け付けるのは2枚以上あるときだけ */}
+      <div
+        className={styles["art"]}
+        {...(images.length > 1 ? swipeProps : {})}
+      >
         {images.map((image, index) => (
           <Image
             key={image}

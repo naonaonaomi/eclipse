@@ -4,8 +4,6 @@ const messages = {
   newLabel: "NEW",
   carouselLabel: "Latest news",
   carouselRole: "carousel",
-  previous: "Previous news",
-  next: "Next news",
   trackLabel: "News list. Use the left and right arrow keys to move",
   scrollbarLabel: "Horizontal scroll position of the news",
   filterLabel: "Filter by category",

@@ -25,10 +25,6 @@
     }
   }
 
-  .viewport {
-    position: relative;
-  }
-
   /* 横スクロールするカードの列 */
   .track {
     display: flex;
@@ -77,7 +73,6 @@
   /* カード全体を覆う本体。全体がリンクになっている */
   .shell {
     position: relative;
-    display: block;
     flex: 1;
     min-width: 0;
     background: var(--color-black);

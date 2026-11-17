@@ -1,22 +1,18 @@
-// NEWSセクションの見出しとカード一覧。カテゴリで絞り込め、矢印ボタン・キーボード・下部のスクロールバーで横に動かせる
+// NEWSセクションの見出しとカード一覧。カテゴリで絞り込め、マウスのドラッグ・キーボード・下部のスクロールバーで横に動かせる
 
 "use client";
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowLeft, MdOutlineKeyboardArrowRight } from "react-icons/md";
+import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowRight } from "react-icons/md";
 import ScrollBar from "@/components/eclipse/common/ScrollBar";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import { newsCategoryAccents, newsItems, type NewsCategory } from "@/lib/constants/eclipse-news";
+import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { clamp } from "@/lib/utils/number";
+import { maxScroll } from "@/lib/utils/scroll";
 import styles from "./NewsCards.module.css";
-
-// スクロール位置から決まる表示状態
-type View = {
-  current: number;  // 左端にいちばん近いカードの番号（0始まり）
-  atStart: boolean; // 先頭までスクロールしているか
-  atEnd: boolean;   // 末尾までスクロールしているか
-};
 
 // カードとして並べる記事の件数
 const carouselNewsCount = 45;
@@ -30,22 +26,6 @@ const pressedClasses = { lime: "aria-pressed:bg-lime", purple: "aria-pressed:bg-
 
 function filterPressedColor(name: (typeof filterOptions)[number]) {
   return pressedClasses[name === allCategories ? "lime" : newsCategoryAccents[name]];
-}
-
-// 矢印ボタン1回で送るカードの枚数
-const cardsPerClick = 3;
-
-// 前後へ送る丸い矢印ボタンの見た目。PCでだけ、カードの左右に出す
-const arrowButton = "absolute top-[calc(50%-2.29vw)] z-4 hidden size-[4.01vw] min-h-[44px] min-w-[44px] cursor-pointer place-items-center rounded-full border-2 border-black bg-white/93 transition duration-200 hover:enabled:bg-lime-hover disabled:cursor-default disabled:opacity-40 desktop:grid";
-
-// 値を最小と最大の間に収める
-function clamp(value: number, minimum: number, maximum: number) {
-  return Math.min(maximum, Math.max(minimum, value));
-}
-
-// スクロールできる最大の距離
-function maxScroll(track: HTMLElement) {
-  return Math.max(0, track.scrollWidth - track.clientWidth);
 }
 
 // 各カードを左端に合わせるためのスクロール位置
@@ -65,9 +45,9 @@ export default function NewsCards({ dict }: {
   dict: Pick<Dictionary, "news">;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const requested = useRef<number | null>(null); // 矢印で向かっている途中のスクロール位置
+  const requested = useRef<number | null>(null); // 矢印キーで向かっている途中のスクロール位置
   const frame = useRef(0);
-  const [view, setView] = useState<View>({ current: 0, atStart: true, atEnd: false });
+  const [current, setCurrent] = useState(0);     // 左端にいちばん近いカードの番号（0始まり）
   const [category, setCategory] = useState<NewsCategory | typeof allCategories>(allCategories);
 
   // カードとして並べる記事。選んだカテゴリの中から、新しい順に carouselNewsCount 件まで
@@ -75,7 +55,7 @@ export default function NewsCards({ dict }: {
     .filter((item) => category === allCategories || item.category === category)
     .slice(0, carouselNewsCount);
 
-  // 今のスクロール位置を読み取り、矢印・読み上げ用の状態へ反映する
+  // 今のスクロール位置を読み取り、読み上げ用の状態へ反映する
   const updateView = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -83,23 +63,16 @@ export default function NewsCards({ dict }: {
     const maximum = maxScroll(track);
     const position = clamp(track.scrollLeft, 0, maximum);
     const starts = cardStarts(track);
-    let current = 0;
+    let nearest = 0;
     starts.forEach((start, index) => {
-      if (Math.abs(start - position) < Math.abs(starts[current] - position)) current = index;
+      if (Math.abs(start - position) < Math.abs(starts[nearest] - position)) nearest = index;
     });
 
     if (requested.current !== null && Math.abs(position - requested.current) < 1) {
       requested.current = null;
     }
 
-    const next: View = {
-      current,
-      atStart: position < 1,
-      atEnd: maximum - position < 1,
-    };
-    setView((previous) => (
-      Object.entries(next).every(([key, value]) => previous[key as keyof View] === value) ? previous : next
-    ));
+    setCurrent(nearest);
   }, []);
 
   // 表示幅が変わったら状態を取り直す。監視を始めた直後にも1回呼ばれる
@@ -116,27 +89,42 @@ export default function NewsCards({ dict }: {
     };
   }, [updateView]);
 
+  // スクロールが止まったら、矢印キーで向かっていた位置を忘れる
+  const releaseRequested = () => {
+    requested.current = null;
+  };
+
+  // マウスのドラッグと、離したあとの慣性スクロール
+  const { stop: stopGlide, props: dragProps } = useDragScroll({ onStart: releaseRequested });
+
+  // ホイール・スクロールバーの操作が始まったら、進行中の自動スクロールをやめる
+  const interrupt = () => {
+    releaseRequested();
+    stopGlide();
+  };
+
   // カテゴリを切り替えたら先頭へ戻し、並べ直したカードに合わせて状態を取り直す
   useEffect(() => {
     requested.current = null;
+    stopGlide();
     trackRef.current?.scrollTo({ left: 0, behavior: "instant" });
     updateView();
-  }, [category, updateView]);
+  }, [category, updateView, stopGlide]);
 
   // 指定した位置へなめらかにスクロールする。動きを減らす設定のときは即座に動かす
   const scrollToPosition = (position: number) => {
     const track = trackRef.current;
     if (!track) return;
 
+    stopGlide();
     const left = clamp(position, 0, maxScroll(track));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     requested.current = left;
     track.scrollTo({ left, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
-  // カード count 枚分だけ前後へ動かす。連打しても、向かっている途中の位置を起点に次へ進む
-  // 残りが count 枚に満たないときは端まで送る
-  const moveByCard = (direction: 1 | -1, count = 1) => {
+  // カード1枚分だけ前後へ動かす。連打しても、向かっている途中の位置を起点に次へ進む
+  const moveByCard = (direction: 1 | -1) => {
     const track = trackRef.current;
     if (!track) return;
 
@@ -146,13 +134,8 @@ export default function NewsCards({ dict }: {
     const ahead = direction > 0
       ? starts.filter((start) => start > origin + 1)
       : starts.filter((start) => start < origin - 1).reverse();
-    const target = ahead[Math.min(count, ahead.length) - 1] ?? (direction > 0 ? maximum : 0);
+    const target = ahead[0] ?? (direction > 0 ? maximum : 0);
     scrollToPosition(target);
-  };
-
-  // タッチ・ホイール・スクロールバーの操作は、矢印によるスクロールより優先する
-  const releaseRequested = () => {
-    requested.current = null;
   };
 
   const handleTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -169,7 +152,7 @@ export default function NewsCards({ dict }: {
   };
 
   const status = dict.news.status
-    .replace("{current}", String(view.current + 1))
+    .replace("{current}", String(current + 1))
     .replace("{total}", String(carouselItems.length));
 
   return (
@@ -224,32 +207,10 @@ export default function NewsCards({ dict }: {
       <div className={styles["news-cards"]}>
         {/* カード一覧 */}
         <div
-          className={styles["viewport"]}
           role="region"
           aria-roledescription={dict.news.carouselRole}
           aria-label={dict.news.carouselLabel}
         >
-          <button
-            className={`${arrowButton} desktop:left-[1.35vw]`}
-            type="button"
-            onClick={() => moveByCard(-1, cardsPerClick)}
-            disabled={view.atStart}
-            aria-label={dict.news.previous}
-            aria-controls="news-track"
-          >
-            <MdOutlineKeyboardArrowLeft className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
-          </button>
-          <button
-            className={`${arrowButton} desktop:right-[1.35vw]`}
-            type="button"
-            onClick={() => moveByCard(1, cardsPerClick)}
-            disabled={view.atEnd}
-            aria-label={dict.news.next}
-            aria-controls="news-track"
-          >
-            <MdOutlineKeyboardArrowRight className="h-[2.3vw] w-[2.3vw] flex-none" aria-hidden="true" />
-          </button>
-
           <div
             ref={trackRef}
             className={styles["track"]}
@@ -260,8 +221,8 @@ export default function NewsCards({ dict }: {
               frame.current = requestAnimationFrame(updateView);
             }}
             onScrollEnd={releaseRequested}
-            onPointerDown={releaseRequested}
-            onWheel={releaseRequested}
+            {...dragProps}
+            onWheel={interrupt}
             onKeyDown={handleTrackKeyDown}
             aria-label={dict.news.trackLabel}
           >
@@ -320,7 +281,7 @@ export default function NewsCards({ dict }: {
             controls="news-track"
             label={dict.news.scrollbarLabel}
             status={status}
-            onScrub={releaseRequested}
+            onScrub={interrupt}
             className={styles["scrollbar"]}
           />
         </div>
