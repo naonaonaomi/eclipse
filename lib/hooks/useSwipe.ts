@@ -82,11 +82,10 @@ export default function useSwipe({ onSwipe }: {
     // ドラッグさせたい要素に渡す属性。data-dragging はドラッグ中だけ true になり、見た目の切り替えに使える
     props: {
       "data-dragging": dragging,
-      // カーソルを掴む手の形にする。タッチでは縦のスクロールだけをブラウザに任せ、横の動きをここで受け取る
       style: {
         cursor: dragging ? "grabbing" : "grab",
         userSelect: dragging ? "none" : undefined,
-        touchAction: "pan-y",
+        touchAction: "pan-y pinch-zoom",
       } satisfies CSSProperties,
       onPointerDown: handlePointerDown,
       onPointerMove: handlePointerMove,
