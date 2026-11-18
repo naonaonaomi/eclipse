@@ -1,6 +1,6 @@
 // 動画を横並びの枠で見せるMOVIEセクション
 
-import PanelDivider from "@/components/eclipse/decorations/PanelDivider";
+import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import MovieCards from "./MovieCards";
 

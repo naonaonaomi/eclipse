@@ -4,7 +4,7 @@
 
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import Crescent from "@/components/eclipse/decorations/Crescent";
+import Crescent from "@/components/eclipse/common/decorations/Crescent";
 import { systemCards, systemImageCount, type SystemCard as SystemCardItem, type SystemCardText } from "@/lib/constants/eclipse-system";
 import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
