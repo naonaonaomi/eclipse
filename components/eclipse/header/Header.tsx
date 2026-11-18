@@ -65,9 +65,15 @@ export default function Header({ locale, dict }: {
     <header
       ref={headerRef}
       className={`group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal] ${styles["header"]}
-        transition-[height,background-color] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px] desktop:data-[scrolled=true]:bg-black`}
+        transition-[height] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px]`}
       data-scrolled={scrolled}
     >
+      {/* スクロール後の黒い帯 */}
+      <span
+        className={styles["band"]}
+        aria-hidden="true"
+      />
+
       {/* 言語選択 */}
       <div className="pointer-events-auto -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
         <button

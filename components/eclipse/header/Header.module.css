@@ -1,6 +1,62 @@
 @charset "UTF-8";
 
 .header {
+  /* スクロール後に出る黒い帯。clip-path では角を丸められないので、斜めに傾けた左右2枚の板を重ねて作る */
+  .band {
+    display: none;
+
+    @media(min-width:761px) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      transition: none;
+    }
+
+    /* 板どうしは中央で重ね、境目にすき間が出ないようにする */
+    &:before,
+    &:after {
+      @media(min-width:761px) {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: var(--color-black);
+      }
+    }
+
+    &:before {
+      @media(min-width:761px) {
+        right: 40%;
+        left: 0;
+        border-bottom-left-radius: .63vw;
+        transform: skewX(16deg);
+        transform-origin: top left;
+      }
+    }
+
+    &:after {
+      @media(min-width:761px) {
+        right: 0;
+        left: 40%;
+        border-bottom-right-radius: .63vw;
+        transform: skewX(-16deg);
+        transform-origin: top right;
+      }
+    }
+  }
+
+  &[data-scrolled="true"] .band {
+    @media(min-width:761px) {
+      opacity: 1;
+    }
+  }
+
   /* デスクトップナビゲーションの項目。下線はふだん隠しておき、マウスを乗せたときに1回だけ走らせる */
   .nav-link {
     &:after {
