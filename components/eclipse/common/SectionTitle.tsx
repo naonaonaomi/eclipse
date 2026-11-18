@@ -37,7 +37,7 @@ export default function SectionTitle({ id, title, width, compact = false, taglin
   return (
     <header
       ref={headerRef}
-      className="relative flex h-[26.16vw] gap-[5.13vw] px-[var(--gutter)] desktop:h-[6.51vw] desktop:gap-[2.34vw]"
+      className="relative flex h-[26.16vw] gap-[5.13vw] overflow-x-clip px-[var(--gutter)] desktop:h-[6.51vw] desktop:gap-[2.34vw]"
     >
       {/* 見出しの文字 */}
       <div

@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { HiBars3, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
-import Crescent from "@/components/eclipse/common/Crescent";
+import Crescent from "@/components/eclipse/decorations/Crescent";
 import Modal, { modalItemClasses } from "@/components/eclipse/common/Modal";
 import { navigationItems } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";

@@ -1,5 +1,6 @@
 // 動画を横並びの枠で見せるMOVIEセクション
 
+import PanelDivider from "@/components/eclipse/decorations/PanelDivider";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import MovieCards from "./MovieCards";
 
@@ -19,6 +20,9 @@ export default function Movie() {
 
       {/* 動画の一覧 */}
       <MovieCards />
+
+      {/* 下の区切り */}
+      <PanelDivider />
     </section>
   );
 }
