@@ -7,7 +7,7 @@ import { useEffect, useState, type RefObject } from "react";
 
 // 「中央付近」とみなす範囲。画面の上端と下端から、それぞれ何 % を除くか
 const excludeFromTop = 10;
-const excludeFromBottom = 35;
+const excludeFromBottom = 25;
 
 export default function useReveal(ref: RefObject<HTMLElement | null>) {
   const [revealed, setRevealed] = useState(false);

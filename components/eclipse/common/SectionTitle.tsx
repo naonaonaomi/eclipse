@@ -45,13 +45,13 @@ export default function SectionTitle({ id, title, width, compact = false, taglin
           before:absolute before:inset-[1.03vw_0_0_12.82vw] before:bg-lime/85
           after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[30deg] after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))]
           desktop:h-[5.47vw] desktop:w-[var(--title-width-desktop)] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]
-          before:transition-[clip-path] before:duration-200 before:ease-out after:transition-opacity after:delay-300 after:duration-200 motion-reduce:before:transition-none motion-reduce:after:transition-none ${bandClasses[state]}`}
+          before:transition-[clip-path] before:duration-150 before:ease-out after:transition-opacity after:duration-150 motion-reduce:before:transition-none motion-reduce:after:transition-none ${bandClasses[state]}`}
         style={titleWidth}
       >
         <h2
           className={`relative font-eclipse-title leading-none font-bold ${compact ? "mt-[3.7vw] text-[10.26vw] tracking-[.31vw]" : "mt-[1.54vw] text-[12.82vw] tracking-[.38vw]"}
             desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]
-            transition-[opacity,translate] delay-150 duration-500 ease-out motion-reduce:transition-none ${textClasses[state]}`}
+            transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none ${textClasses[state]}`}
           id={id}
         >
           {title}
