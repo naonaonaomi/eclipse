@@ -92,14 +92,15 @@ export default function NewsFilter({ value, onChange, label, controls }: {
         {filterOptions.map((name) => (
           <button
             key={name}
-            className={`h-[2.5vw] cursor-pointer border-2 border-transparent px-[.83vw] text-[.94vw] font-bold tracking-[.05vw]
+            className={`h-[2.5vw] -skew-x-[12deg] cursor-pointer border-2 border-transparent px-[.83vw] text-[.94vw] font-bold tracking-[.05vw]
               transition duration-200 hover:border-black/30 aria-pressed:border-black ${filterPressedColor(name)}`}
             type="button"
             onClick={() => onChange(name)}
             aria-pressed={value === name}
             aria-controls={controls}
           >
-            {name}
+            {/* 枠の傾きを打ち消して、文字はまっすぐに保つ */}
+            <span className="inline-block skew-x-[12deg]">{name}</span>
           </button>
         ))}
       </div>
