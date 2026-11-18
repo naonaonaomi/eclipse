@@ -119,7 +119,7 @@ export default function Hero({ locale, dict }: {
       </nav>
 
       {/* ロゴ */}
-      <h1 className={styles["main-logo"]}>
+      <h1 className={`${styles["main-logo"]} ${styles["fade-in"]}`}>
         <span className={styles["logo-label"]}>ECLIPSE GHOST AWAKENING</span>
         <span
           className={styles["logo-mark"]}
@@ -137,8 +137,8 @@ export default function Hero({ locale, dict }: {
 
       {/* 購入導線と対応プラットフォーム */}
       <div
-        className="absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw]
-          desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]"
+        className={`absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw] ${styles["fade-in"]}
+          desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]`}
       >
         {/* 購入ボタン。光彩は親に置く。clip-path と同じ要素だと影まで切り取られる */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>

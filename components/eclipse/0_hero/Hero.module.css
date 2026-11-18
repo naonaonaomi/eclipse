@@ -65,16 +65,6 @@
     }
   }
 
-  /* スマホでは、背景以外をまとめて同じ動きでふわっと表示する。PCは要素ごとの動きに任せる */
-  /* 終わったあとに重なり順が変わらないよう、動きの終わりの状態は保持しない */
-  & > :not(.scene) {
-    animation: hero-fade-in .6s ease-out;
-
-    @media(min-width:761px) {
-      animation: none;
-    }
-  }
-
   /* 背景のキービジュアル */
   .scene {
     position: absolute;
@@ -207,6 +197,16 @@
       font-size: 1.36vw;
       letter-spacing: .39vw;
       margin: .65vw 0 0 3.2vw;
+    }
+  }
+
+  /* スマホでだけ、少し待ってからふわっと現れる。PCは要素ごとの動きに任せる */
+  /* 待っている間は透明にしておく。終わりの状態は保持しない */
+  .fade-in {
+    animation: hero-fade-in .6s ease-out .4s backwards;
+
+    @media(min-width:761px) {
+      animation: none;
     }
   }
 
@@ -384,11 +384,9 @@
     }
   }
 
-  /* LATEST UPDATE の文字。PCでは点きはじめの明かりのように明滅して現れる */
+  /* LATEST UPDATE の文字。点きはじめの明かりのように明滅して現れる */
   .update-label {
-    @media(min-width:761px) {
-      animation: hero-flicker .7s linear .8s both;
-    }
+    animation: hero-flicker .7s linear .8s both;
   }
 
   /* 画像の仮置きの白枠。PCでは左から走査するように現れる。--i で遅らせる */
@@ -399,16 +397,13 @@
     }
   }
 
-  /* Version表記の1文字。PCではパネルが入ったあと、--i の順に遅れて現れる */
+  /* Version表記の1文字。パネルが入ったあと、--i の順に遅れて現れる */
   .cha {
     display: inline-block;
     transform-origin: bottom;
-
-    @media(min-width:761px) {
-      will-change: transform;
-      animation: version-reveal .75s var(--speed) both;
-      animation-delay: calc(.9s + var(--i) * .06s);
-    }
+    will-change: transform;
+    animation: version-reveal .75s var(--speed) both;
+    animation-delay: calc(.9s + var(--i) * .06s);
 
     @media(prefers-reduced-motion:reduce) {
       will-change: auto;
