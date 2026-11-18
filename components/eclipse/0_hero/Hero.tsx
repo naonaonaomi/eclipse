@@ -79,21 +79,22 @@ export default function Hero({ locale, dict }: {
         aria-labelledby="follow-us"
       >
         <span
-          className="text-[.5vw] font-semibold tracking-[.2vw] [writing-mode:vertical-rl]"
+          className={`text-[.5vw] font-semibold tracking-[.2vw] [writing-mode:vertical-rl] ${styles["sns-label"]}`}
           id="follow-us"
         >
           FOLLOW
         </span>
-        <span className="h-[1.6vw] w-[1px] bg-white/50" aria-hidden="true"></span>
+        <span className={`h-[1.6vw] w-[1px] bg-white/50 ${styles["sns-line"]}`} aria-hidden="true"></span>
         <ul className="flex list-none flex-col items-center gap-[.2vw]">
-          {socialLinks.map((item) => {
+          {socialLinks.map((item, index) => {
             const Icon = socialIcons[item.label];
             const external = item.href.startsWith("http");
 
             return (
               <li
                 key={item.label}
-                className="flex flex-col items-center"
+                className={`flex flex-col items-center ${styles["sns-item"]}`}
+                style={{ "--i": index } as CSSProperties}
               >
                 {/* メール導線の前の区切り線 */}
                 {!external && (
@@ -140,10 +141,10 @@ export default function Hero({ locale, dict }: {
           desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]"
       >
         {/* 購入ボタン。光彩は親に置く。clip-path と同じ要素だと影まで切り取られる */}
-        <div className="glow-lime flex flex-none">
+        <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
           <Link
-            className="relative flex h-[8.7vw] w-auto min-w-[58vw] shrink-0 items-center justify-center bg-lime px-[8vw] text-[3.1vw] font-bold tracking-[.8vw] text-black [clip-path:polygon(10%_0,100%_0,90%_100%,0_100%)]
-              hover:bg-lime-hover desktop:h-[3vw] desktop:min-w-[16vw] desktop:px-[2.8vw] desktop:text-[1.1vw] desktop:tracking-[.23vw]"
+            className={`relative flex h-[8.7vw] w-auto min-w-[58vw] shrink-0 items-center justify-center bg-lime px-[8vw] text-[3.1vw] font-bold tracking-[.8vw] text-black [clip-path:polygon(10%_0,100%_0,90%_100%,0_100%)] ${styles["buy-link"]}
+              desktop:h-[3vw] desktop:min-w-[16vw] desktop:px-[2.8vw] desktop:text-[1.1vw] desktop:tracking-[.23vw]`}
             href={localePath(locale, "/eclipse/products")}
           >
             {dict.hero.buyNow}
@@ -159,21 +160,23 @@ export default function Hero({ locale, dict }: {
           className="flex h-[7.4vw] w-full items-center justify-between px-[5.15vw]
             desktop:h-[2.4vw] desktop:w-auto desktop:shrink-0 desktop:justify-normal desktop:gap-[1.6vw] desktop:px-0"
         >
-          {platformLogos.map((logo) => (
+          {platformLogos.map((logo, index) => (
             <Fragment key={logo.alt}>
               <Image
                 src={`/eclipse/platform-logos/${logo.file}white.svg`}
                 alt={logo.alt}
                 width={logo.width}
                 height={logo.height}
-                className={`${logo.size} w-auto desktop:hidden`}
+                className={`${logo.size} w-auto desktop:hidden ${styles["platform-logo"]}`}
+                style={{ "--i": index } as CSSProperties}
               />
               <Image
                 src={`/eclipse/platform-logos/${logo.file}black.svg`}
                 alt={logo.alt}
                 width={logo.width}
                 height={logo.height}
-                className={`hidden ${logo.size} w-auto desktop:block`}
+                className={`hidden ${logo.size} w-auto desktop:block ${styles["platform-logo"]}`}
+                style={{ "--i": index } as CSSProperties}
               />
             </Fragment>
           ))}
@@ -189,7 +192,7 @@ export default function Hero({ locale, dict }: {
 
         {/* 最新のアップデート情報 */}
         <section className={styles["update"]} aria-labelledby="version">
-          <p className="m-0 mt-[1.54vw] text-[2.82vw] tracking-[.23em] text-lime desktop:mt-0 desktop:text-[.68vw]">
+          <p className={`m-0 mt-[1.54vw] text-[2.82vw] tracking-[.23em] text-lime desktop:mt-0 desktop:text-[.68vw] ${styles["update-label"]}`}>
             LATEST UPDATE
           </p>
           {/* バージョン表記。読み上げ用に、分割前の文字列も置く */}
@@ -209,8 +212,8 @@ export default function Hero({ locale, dict }: {
 
           {/* 画像の仮置きの白枠 */}
           <div
-            className="-ml-[2.82vw] mt-[1.5vw] h-[17.5vw] w-[calc(100%_+_5.6vw)] border border-white bg-white/15
-              desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[3.6vw] desktop:w-[18vw]"
+            className={`-ml-[2.82vw] mt-[1.5vw] h-[17.5vw] w-[calc(100%_+_5.6vw)] border border-white bg-white/15 ${styles["frame"]}
+              desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[3.6vw] desktop:w-[18vw]`}
             aria-hidden="true"
           ></div>
         </section>
@@ -218,8 +221,9 @@ export default function Hero({ locale, dict }: {
 
       {/* 画像の仮置きの白枠 */}
       <div
-        className="absolute right-[6.15vw] bottom-[20.51vw] left-[6.15vw] h-[28.19vw] border border-white bg-white/15
-          desktop:right-[2.5vw] desktop:bottom-[3.5vw] desktop:left-auto desktop:h-[9vw] desktop:w-[28vw]"
+        className={`absolute right-[6.15vw] bottom-[20.51vw] left-[6.15vw] h-[28.19vw] border border-white bg-white/15 ${styles["frame"]}
+          desktop:right-[2.5vw] desktop:bottom-[3.5vw] desktop:left-auto desktop:h-[9vw] desktop:w-[28vw]`}
+        style={{ "--i": 1 } as CSSProperties}
         aria-hidden="true"
       ></div>
 

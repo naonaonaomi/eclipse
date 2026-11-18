@@ -74,7 +74,7 @@ export default function Header({ locale, dict }: {
           aria-controls="language-menu"
         >
           <HiOutlineGlobeAlt
-            className="h-[26px] w-[26px] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
+            className="h-[26px] w-[26px] flex-none transition-[rotate] duration-500 ease-out group-hover/language:rotate-180 motion-reduce:transition-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
             aria-hidden="true"
           />
           <span>{localeMeta[locale].short}</span>
@@ -115,8 +115,8 @@ export default function Header({ locale, dict }: {
           <a
             key={item.label}
             href={`#${item.id}`}
-            className="flex min-h-[44px] items-center text-[.94vw] font-bold tracking-[.21vw] text-white
-              transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]"
+            className="relative flex min-h-[44px] items-center text-[.94vw] font-bold tracking-[.21vw] text-white after:absolute after:top-[calc(50%_+_.78vw)] after:right-[.21vw] after:left-0 after:origin-right after:scale-x-0 after:border-t-[length:var(--line-2)] after:border-lime
+              transition-[color] duration-200 after:transition-[scale] after:duration-300 after:ease-out hover:text-lime hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none group-data-[scrolled=true]:min-h-[36px]"
             onClick={(event) => handleNavigate(event, item.id)}
           >
             {item.label}

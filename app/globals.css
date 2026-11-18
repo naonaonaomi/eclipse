@@ -21,6 +21,8 @@
   --gutter: 5.38vw;
   /* モックで 2px の枠線 */
   --line-2: max(1px, .64vw);
+  /* 登場アニメーションの緩急。勢いよく入って、すっと止まる */
+  --speed: cubic-bezier(.16, 1, .3, 1);
 
   @media(min-width:761px) {
     --gutter: 1.56vw;
@@ -28,7 +30,7 @@
   }
 }
 
-/* ライム色に発光。ホバー中は光の色が lime-hover に変わる。clip-path を使う要素では影が切り取られるので親に付ける */
+/* ライム色に発光。clip-path を使う要素では影が切り取られるので親に付ける */
 @utility glow-lime {
   --glow-color: var(--color-lime);
   filter: drop-shadow(0 0 .6vw color-mix(in srgb, var(--glow-color) 50%, transparent))
@@ -37,9 +39,6 @@
   @media(min-width:761px) {
     filter: drop-shadow(0 0 .2vw color-mix(in srgb, var(--glow-color) 50%, transparent))
       drop-shadow(0 0 .6vw color-mix(in srgb, var(--glow-color) 20%, transparent));
-  }
-  &:hover {
-    --glow-color: var(--color-lime-hover);
   }
 }
 
