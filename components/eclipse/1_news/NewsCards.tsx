@@ -188,7 +188,7 @@ export default function NewsCards({ dict, category }: {
                       src={`/eclipse/news/news-${item.id}.webp`}
                       alt={text.imageAlt ?? ""}
                       fill
-                      sizes="(min-width: 761px) 16vw, 51vw"
+                      sizes="(min-width: 761px) 16vw, 64vw"
                     />
                   </div>
                   <div className={styles["content"]}>
@@ -202,7 +202,7 @@ export default function NewsCards({ dict, category }: {
                   </div>
                   <span className={styles["view-more"]} aria-hidden="true">
                     <span className={styles["line"]}>
-                      <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.01vw] h-[3.07vw] w-[3.07vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
+                      <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.26vw] h-[3.84vw] w-[3.84vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
                     </span>
                     <span>VIEW MORE</span>
                     <span className={styles["tail"]}></span>
