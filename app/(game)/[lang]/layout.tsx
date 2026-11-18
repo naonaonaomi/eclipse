@@ -102,7 +102,7 @@ export default async function GameLayout({
             className="hidden object-cover desktop:block"
           />
           {/* 画像を暗く沈める黒の幕 */}
-          <div className="absolute inset-0 bg-black/90 backdrop-blur-[.21vw]"></div>
+          <div className="absolute inset-0 bg-black/90 backdrop-blur-[.51vw] desktop:backdrop-blur-[.21vw]"></div>
         </div>
         <Header locale={lang} dict={{ common: dict.common }} />
         <main className="flex-1">{children}</main>

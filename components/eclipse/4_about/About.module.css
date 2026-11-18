@@ -1,0 +1,117 @@
+@charset "UTF-8";
+
+.about {
+  /* 画像の枠。左上と右下の外側に、ライムのかぎ形の線を添える */
+  .art {
+    --cut: 6.15vw;   /* 画像の角を切り落とす大きさ */
+    --gap: 2.05vw;   /* 画像からかぎ形の線までの距離 */
+    --arm: 8.21vw;   /* かぎ形の線の長さ */
+    position: relative;
+    margin-top: 8.21vw;
+
+    @media(min-width:761px) {
+      --cut: 2.08vw;
+      --gap: .63vw;
+      --arm: 3.13vw;
+      margin-top: 0;
+    }
+
+    &:before,
+    &:after {
+      content: "";
+      position: absolute;
+      width: var(--arm);
+      height: var(--arm);
+      border: 0 solid var(--color-lime);
+      filter: drop-shadow(0 0 .6vw color-mix(in srgb, var(--color-lime) 50%, transparent));
+
+      @media(min-width:761px) {
+        filter: drop-shadow(0 0 .2vw color-mix(in srgb, var(--color-lime) 50%, transparent));
+      }
+    }
+
+    &:before {
+      top: calc(var(--gap) * -1);
+      left: calc(var(--gap) * -1);
+      border-top-width: var(--line-2);
+      border-left-width: var(--line-2);
+    }
+
+    &:after {
+      right: calc(var(--gap) * -1);
+      bottom: calc(var(--gap) * -1);
+      border-right-width: var(--line-2);
+      border-bottom-width: var(--line-2);
+    }
+  }
+
+  /* 切り落とした角のすき間に置く、紫の三角 */
+  .corners {
+    &:before,
+    &:after {
+      content: "";
+      position: absolute;
+      width: calc(var(--cut) - var(--gap) * 1.4);
+      height: calc(var(--cut) - var(--gap) * 1.4);
+      background: var(--color-purple);
+    }
+
+    &:before {
+      top: 0;
+      right: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+
+    &:after {
+      bottom: 0;
+      left: 0;
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+  }
+
+  /* 画像の上下の外側を走る紫の細い線。かぎ形の線と切り落とした角の間をつなぐ */
+  .rails {
+    &:before,
+    &:after {
+      content: "";
+      position: absolute;
+      border-top: 1px solid var(--color-purple);
+    }
+
+    &:before {
+      top: calc(var(--gap) * -1);
+      right: var(--cut);
+      left: calc(var(--arm) + var(--gap));
+    }
+
+    &:after {
+      right: calc(var(--arm) + var(--gap));
+      bottom: calc(var(--gap) * -1);
+      left: var(--cut);
+    }
+  }
+
+  /* 下の線の左端に添える、ライムの目盛り */
+  .ticks {
+    position: absolute;
+    bottom: calc(var(--gap) * -1 - 2.56vw);
+    left: var(--cut);
+    width: 20.51vw;
+    height: 1.54vw;
+    background: repeating-linear-gradient(90deg, var(--color-lime) 0 1px, transparent 1px 1.54vw);
+
+    @media(min-width:761px) {
+      bottom: calc(var(--gap) * -1 - .73vw);
+      width: 6.25vw;
+      height: .42vw;
+      background: repeating-linear-gradient(90deg, var(--color-lime) 0 1px, transparent 1px .42vw);
+    }
+  }
+
+  /* 画像。右上と左下の角を斜めに切り落とす。まっすぐな辺は1px外側まで残す */
+  .photo {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    clip-path: polygon(-1px -1px, calc(100% - var(--cut)) -1px, calc(100% + 1px) var(--cut), calc(100% + 1px) calc(100% + 1px), var(--cut) calc(100% + 1px), -1px calc(100% - var(--cut)));
+  }
+}

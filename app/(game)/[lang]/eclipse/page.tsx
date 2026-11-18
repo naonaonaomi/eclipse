@@ -40,7 +40,7 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
       <News dict={{ news: dict.news }} />
       <System dict={dict} />
       <Movie />
-      <About />
+      <About dict={{ about: dict.about }} />
       <KeepOutTape />
       <Characters />
       <Products />
