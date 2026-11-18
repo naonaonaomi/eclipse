@@ -11,7 +11,7 @@ export const navigationItems = [
   { label: "NEWS", id: "news" },
   { label: "SYSTEM", id: "system" },
   { label: "MOVIE", id: "movie" },
-  { label: "STORY", id: "story" },
+  { label: "ABOUT", id: "about" },
   { label: "CHARACTERS", id: "characters" },
   { label: "PRODUCTS", id: "products" },
 ] as const;
