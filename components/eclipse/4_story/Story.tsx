@@ -5,7 +5,7 @@ import SectionTitle from "@/components/eclipse/common/SectionTitle";
 export default function Story() {
   return (
     <section
-      className="relative bg-black pt-[15.38vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
+      className="relative pt-[15.38vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
       id="story"
       aria-labelledby="story-heading"
     >
@@ -13,9 +13,7 @@ export default function Story() {
       <SectionTitle
         id="story-heading"
         title="STORY"
-        width={{ mobile: "57.79vw", desktop: "18.05vw" }}
-        accent="purple"
-      />
+        width={{ mobile: "57.79vw", desktop: "18.05vw" }}      />
 
       {/* 仮の本文枠 */}
       <div className="px-[var(--gutter)]">

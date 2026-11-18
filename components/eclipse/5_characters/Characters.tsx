@@ -8,7 +8,7 @@ const placeholders = [1, 2, 3, 4];
 export default function Characters() {
   return (
     <section
-      className="relative bg-black pt-[15.38vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
+      className="relative pt-[15.38vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
       id="characters"
       aria-labelledby="characters-heading"
     >
@@ -16,9 +16,7 @@ export default function Characters() {
       <SectionTitle
         id="characters-heading"
         title="CHARACTERS"
-        width={{ mobile: "89.24vw", desktop: "36.26vw" }}
-        accent="purple"
-        compact
+        width={{ mobile: "89.24vw", desktop: "36.26vw" }}        compact
       />
 
       {/* 仮の人物枠 */}

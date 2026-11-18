@@ -10,6 +10,7 @@ import Movie from "@/components/eclipse/3_movie/Movie";
 import Story from "@/components/eclipse/4_story/Story";
 import Characters from "@/components/eclipse/5_characters/Characters";
 import Products from "@/components/eclipse/6_products/Products";
+import KeepOutTape from "@/components/eclipse/common/KeepOutTape";
 import Footer from "@/components/eclipse/footer/Footer";
 
 export async function generateMetadata(
@@ -34,15 +35,16 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
   const dict = await getDictionary(lang);
 
   return (
-    <div className="bg-white">
+    <>
       <Hero locale={lang} dict={dict} />
       <News dict={{ news: dict.news }} />
       <System dict={dict} />
       <Movie />
       <Story />
+      <KeepOutTape />
       <Characters />
       <Products />
       <Footer />
-    </div>
+    </>
   );
 }

@@ -1,0 +1,48 @@
+@charset "UTF-8";
+
+.header {
+  /* デスクトップナビゲーションの項目。下線はふだん隠しておき、マウスを乗せたときに1回だけ走らせる */
+  .nav-link {
+    &:after {
+      @media(min-width:761px) {
+        content: "";
+        position: absolute;
+        top: calc(50% + .62vw);
+        right: .21vw;
+        left: 0;
+        border-top: 1px solid var(--color-lime);
+        clip-path: inset(-1px 100% -1px 0);
+      }
+    }
+
+    &:hover:after,
+    &:focus-visible:after {
+      @media(min-width:761px) {
+        animation: header-underline-sweep .72s ease-out;
+      }
+
+      /* 動きを減らす設定では、乗せている間ずっと下線を出す */
+      @media(prefers-reduced-motion:reduce) {
+        animation: none;
+        clip-path: none;
+      }
+    }
+  }
+}
+
+/* 下線が左から右へ引かれ、引き終わると同じ向きに消えていく */
+/* 引くのは速く、消えるのはその3倍の時間をかける */
+/* 上下は1px外側まで残し、線の太さが欠けないようにする */
+@keyframes header-underline-sweep {
+  0% {
+    clip-path: inset(-1px 100% -1px 0);
+  }
+
+  25% {
+    clip-path: inset(-1px 0 -1px 0);
+  }
+
+  100% {
+    clip-path: inset(-1px 0 -1px 100%);
+  }
+}

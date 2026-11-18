@@ -14,6 +14,7 @@ import useDismiss from "@/lib/hooks/useDismiss";
 import { scrollToTop } from "@/lib/utils/scroll";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import styles from "./Header.module.css";
 
 type Panel = "language" | "menu";
 
@@ -63,8 +64,8 @@ export default function Header({ locale, dict }: {
   return (
     <header
       ref={headerRef}
-      className="group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal]
-        transition-[height,background-color] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px] desktop:data-[scrolled=true]:bg-black"
+      className={`group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal] ${styles["header"]}
+        transition-[height,background-color] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px] desktop:data-[scrolled=true]:bg-black`}
       data-scrolled={scrolled}
     >
       {/* 言語選択 */}
@@ -120,8 +121,8 @@ export default function Header({ locale, dict }: {
           <a
             key={item.label}
             href={`#${item.id}`}
-            className="relative flex min-h-[44px] items-center text-[.94vw] font-bold tracking-[.21vw] text-white after:absolute after:top-[calc(50%_+_.78vw)] after:right-[.21vw] after:left-0 after:origin-right after:scale-x-0 after:border-t-[length:var(--line-2)] after:border-lime
-              transition-[color] duration-200 after:transition-[scale] after:duration-300 after:ease-out hover:text-lime hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none group-data-[scrolled=true]:min-h-[36px]"
+            className={`relative flex min-h-[44px] items-center text-[.94vw] font-bold tracking-[.21vw] text-white ${styles["nav-link"]}
+              transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]`}
             onClick={(event) => handleNavigate(event, item.id)}
           >
             {item.label}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Arimo, Gelasio, Goldman, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
@@ -79,7 +80,30 @@ export default async function GameLayout({
       className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} ${eclipseTitleLatin.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
       data-scroll-behavior="smooth"
     >
-      <body className="flex min-h-full flex-col bg-white font-eclipse text-black">
+      <body className="flex min-h-full flex-col bg-black font-eclipse text-black">
+        {/* 固定背景 */}
+        <div
+          className="pointer-events-none fixed top-0 left-0 -z-1 h-lvh w-full"
+          aria-hidden="true"
+        >
+          {/* 捜査資料の画像。スマホ用とPC用を画面幅で出し分ける */}
+          <Image
+            src="/eclipse/bg.png"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover desktop:hidden"
+          />
+          <Image
+            src="/eclipse/bg-desktop.png"
+            alt=""
+            fill
+            sizes="100vw"
+            className="hidden object-cover desktop:block"
+          />
+          {/* 画像を暗く沈める黒の幕 */}
+          <div className="absolute inset-0 bg-black/90 backdrop-blur-[1.03vw] desktop:backdrop-blur-[.21vw]"></div>
+        </div>
         <Header locale={lang} dict={{ common: dict.common }} />
         <main className="flex-1">{children}</main>
       </body>
