@@ -5,7 +5,7 @@ import SectionTitle from "@/components/eclipse/common/SectionTitle";
 export default function Story() {
   return (
     <section
-      className="relative bg-black py-[6.15vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
+      className="relative bg-black pt-[15.38vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
       id="story"
       aria-labelledby="story-heading"
     >

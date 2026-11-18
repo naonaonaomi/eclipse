@@ -15,7 +15,7 @@ const notices = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-black/15 bg-white px-[var(--gutter)] py-[10.26vw] leading-[normal] text-black desktop:py-[3.13vw]">
+    <footer className="border-t border-black/15 bg-white px-[var(--gutter)] py-[15.38vw] leading-[normal] text-black desktop:py-[3.13vw]">
       <div className="flex items-start justify-between">
         {/* タイトルロゴ */}
         <p className="text-[8.21vw] leading-none font-bold tracking-[.12em] desktop:text-[2.08vw]">{gameSite.title}</p>

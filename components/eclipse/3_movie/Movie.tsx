@@ -6,7 +6,7 @@ import MovieCards from "./MovieCards";
 export default function Movie() {
   return (
     <section
-      className="relative bg-white py-[6.15vw] leading-[normal] text-black desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
+      className="relative bg-white pt-[15.38vw] pb-[12.82vw] leading-[normal] text-black desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
       id="movie"
       aria-labelledby="movie-heading"
     >

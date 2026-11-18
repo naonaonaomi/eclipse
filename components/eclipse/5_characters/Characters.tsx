@@ -8,7 +8,7 @@ const placeholders = [1, 2, 3, 4];
 export default function Characters() {
   return (
     <section
-      className="relative bg-black py-[6.15vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
+      className="relative bg-black pt-[15.38vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw]"
       id="characters"
       aria-labelledby="characters-heading"
     >

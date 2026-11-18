@@ -79,7 +79,7 @@ export default function Hero({ locale, dict }: {
         aria-labelledby="follow-us"
       >
         <span
-          className={`text-[.5vw] font-semibold tracking-[.2vw] [writing-mode:vertical-rl] ${styles["sns-label"]}`}
+          className="text-[.5vw] font-semibold tracking-[.2vw] [writing-mode:vertical-rl]"
           id="follow-us"
         >
           FOLLOW
