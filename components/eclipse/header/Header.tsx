@@ -43,13 +43,18 @@ export default function Header({ locale, dict }: {
   const toggle = (panel: Panel) => setOpenPanel((current) => (current === panel ? null : panel));
   const close = useCallback(() => setOpenPanel(null), []);
 
-  // TOPだけは、決まった時間で先頭へ戻す。ほかの項目はリンクの移動に任せる
+  // URLに #products などを付けずに、押した項目の場所へ移動する
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     close();
-    if (id !== "top") return;
-
     event.preventDefault();
-    scrollToTop();
+
+    // TOPだけは、決まった時間で先頭へ戻す
+    if (id === "top") {
+      scrollToTop();
+      return;
+    }
+
+    document.getElementById(id)?.scrollIntoView();
   };
 
   // ヘッダー外のクリックとEscapeキーで、開いている一覧を閉じる
