@@ -37,7 +37,7 @@ export default function SectionTitle({ id, title, width, accent = "lime", compac
         style={titleWidth}
       >
         <h2
-          className={`relative leading-none font-bold ${compact ? "mt-[3.7vw] text-[10.26vw] tracking-[.31vw]" : "mt-[1.54vw] text-[12.82vw] tracking-[.38vw]"}
+          className={`relative font-eclipse-title leading-none font-bold${compact ? "mt-[3.7vw] text-[10.26vw] tracking-[.31vw]" : "mt-[1.54vw] text-[12.82vw] tracking-[.38vw]"}
             desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]`}
           id={id}
         >

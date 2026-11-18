@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Arimo, Gelasio, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
+import { Arimo, Gelasio, Goldman, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
 import { gameSite } from "@/lib/constants/eclipse-site";
@@ -43,6 +43,15 @@ const eclipseDisplayLatin = Orbitron({
   preload: false,
 });
 
+// 各セクションの見出しに使う欧文の書体
+const eclipseTitleLatin = Goldman({
+  variable: "--font-eclipse-title-latin",
+  weight: "700",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
 // 対応ロケール分のページをビルド時に生成する
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -67,7 +76,7 @@ export default async function GameLayout({
     <html
       lang={lang}
       dir={localeMeta[lang].dir}
-      className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
+      className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} ${eclipseTitleLatin.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col bg-white font-eclipse text-black">

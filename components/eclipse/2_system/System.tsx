@@ -19,7 +19,7 @@ export default function System({ dict }: {
       <SectionTitle
         id="system-heading"
         title="SYSTEM"
-        width={{ mobile: "63.08vw", desktop: "19.69vw" }}
+        width={{ mobile: "74.05vw", desktop: "23.11vw" }}
         accent="purple"
       />
 

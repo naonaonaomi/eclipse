@@ -31,7 +31,9 @@
 
 - Express sizes, spacing, and font sizes as `vw` so they scale with the viewport width. Do not fix them in `px`.
 - Convert from the design mock with `px ÷ mock width × 100`. The mock is 390px wide for mobile and 1920px for desktop, so `24px` becomes `6.15vw` in the base rules and `1.25vw` inside the `min-width` block.
-- Keep `px` only where a value must not scale: hairline borders and outlines, and the 44px minimum tap target.
+- Scale border widths of 2px or more too, with a 1px floor. Leave a 1px border in `px` (`border`, `1px solid`). Use `border-[length:var(--line-2)]` from `app/globals.css` for a border that is 2px in the mock. Browsers round a border width down to whole pixels, so convert with `(px + 0.5) ÷ mock width × 100`: `2px` becomes `max(1px, .64vw)` in the base rules and `max(1px, .13vw)` inside the `min-width` block.
+- Do not let a `clip-path` edge run along a border. Push the polygon 1px outside the box on the straight sides so it cuts only the corners.
+- Keep `px` only where a value must not scale: 1px borders, focus outlines, and the 44px minimum tap target.
 
 ## Responsive Layout
 

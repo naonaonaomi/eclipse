@@ -43,7 +43,7 @@ export default function NewsFilter({ value, onChange, label, controls }: {
         className="desktop:hidden"
       >
         <button
-          className="group/filter relative flex h-[9.23vw] w-[30.77vw] cursor-pointer items-center border-2 border-black bg-white/93 pr-[7.18vw] pl-[2.56vw] text-[3.08vw] font-bold tracking-[.26vw]"
+          className="group/filter relative flex h-[9.23vw] w-[30.77vw] cursor-pointer items-center border-[length:var(--line-2)] border-black bg-white/93 pr-[7.18vw] pl-[2.56vw] text-[3.08vw] font-bold tracking-[.26vw]"
           type="button"
           onClick={() => setOpen((current) => !current)}
           aria-expanded={open}
@@ -92,7 +92,7 @@ export default function NewsFilter({ value, onChange, label, controls }: {
         {filterOptions.map((name) => (
           <button
             key={name}
-            className={`h-[2.5vw] -skew-x-[12deg] cursor-pointer border-2 border-transparent px-[.83vw] text-[.94vw] font-bold tracking-[.05vw]
+            className={`h-[2.5vw] -skew-x-[12deg] cursor-pointer border-[length:var(--line-2)] border-transparent px-[.83vw] text-[.94vw] font-bold tracking-[.05vw]
               transition duration-200 hover:border-black/30 aria-pressed:border-black ${filterPressedColor(name)}`}
             type="button"
             onClick={() => onChange(name)}

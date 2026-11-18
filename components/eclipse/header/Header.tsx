@@ -59,14 +59,14 @@ export default function Header({ locale, dict }: {
     <header
       ref={headerRef}
       className="group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal]
-        transition-[height,background-color] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px] desktop:data-[scrolled=true]:bg-black/70"
+        transition-[height,background-color] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px] desktop:data-[scrolled=true]:bg-black"
       data-scrolled={scrolled}
     >
       {/* 言語選択 */}
       <div className="pointer-events-auto -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
         <button
           className={`group/language flex min-h-[44px] min-w-[132px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] ${controlClasses}
-            desktop:min-w-[112px] desktop:text-[clamp(14px,1vw,18px)] desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
+            desktop:min-w-[5.83vw] desktop:gap-[.47vw] desktop:text-[.94vw] desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
           type="button"
           onClick={() => toggle("language")}
           aria-label={dict.common.language}
@@ -74,12 +74,12 @@ export default function Header({ locale, dict }: {
           aria-controls="language-menu"
         >
           <HiOutlineGlobeAlt
-            className="h-[26px] w-[26px] flex-none desktop:h-[22px] desktop:w-[22px]"
+            className="h-[26px] w-[26px] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
             aria-hidden="true"
           />
           <span>{localeMeta[locale].short}</span>
           <MdOutlineKeyboardArrowDown
-            className="-ml-[2px] h-[22px] w-[22px] flex-none transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/language:rotate-180 desktop:h-[18px] desktop:w-[18px]"
+            className="-ml-[2px] h-[22px] w-[22px] flex-none transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/language:rotate-180 desktop:-ml-[.1vw] desktop:h-[.94vw] desktop:w-[.94vw]"
             aria-hidden="true"
           />
         </button>
@@ -108,14 +108,14 @@ export default function Header({ locale, dict }: {
 
       {/* デスクトップナビゲーション */}
       <nav
-        className="hidden desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:gap-[clamp(36px,3.2vw,52px)]"
+        className="hidden desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:gap-[3.13vw]"
         aria-label="メインナビゲーション"
       >
         {navigationItems.map((item) => (
           <a
             key={item.label}
             href={`#${item.id}`}
-            className="flex min-h-[44px] items-center text-[clamp(12px,1vw,18px)] font-bold tracking-[.08em] text-white
+            className="flex min-h-[44px] items-center text-[.94vw] font-bold tracking-[.21vw] text-white
               transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]"
             onClick={(event) => handleNavigate(event, item.id)}
           >

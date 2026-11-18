@@ -19,9 +19,12 @@
   color-scheme: light;
   /* ページの左右の余白 */
   --gutter: 5.38vw;
+  /* モックで 2px の枠線 */
+  --line-2: max(1px, .64vw);
 
   @media(min-width:761px) {
     --gutter: 1.56vw;
+    --line-2: max(1px, .13vw);
   }
 }
 
@@ -46,6 +49,7 @@
   --font-eclipse: var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
   --font-eclipse-serif: var(--font-eclipse-serif-latin), var(--font-eclipse-serif-jp), serif;
   --font-eclipse-display: var(--font-eclipse-display-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
+  --font-eclipse-title: var(--font-eclipse-title-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
 }
 
 @layer base {

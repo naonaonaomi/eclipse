@@ -13,7 +13,7 @@ export default function Story() {
       <SectionTitle
         id="story-heading"
         title="STORY"
-        width={{ mobile: "50.47vw", desktop: "15.76vw" }}
+        width={{ mobile: "57.79vw", desktop: "18.05vw" }}
         accent="purple"
       />
 

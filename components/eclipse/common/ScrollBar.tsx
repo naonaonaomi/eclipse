@@ -188,17 +188,17 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
       aria-valuetext={status ? `${percent}%, ${status}` : `${percent}%`}
       aria-disabled={!thumb.scrollable}
     >
-      {/* レール */}
+      {/* レール。切り抜きは箱の 1px 外側に広げ、角だけを落として枠線の直線部分は削らない */}
       <span
-        className="pointer-events-none absolute inset-x-0 top-[4.1vw] h-[5.13vw] border-2 border-black bg-white [clip-path:polygon(0_0,calc(100%_-_1.79vw)_0,100%_1.54vw,100%_100%,1.79vw_100%,0_calc(100%_-_1.54vw))] before:absolute before:inset-x-[1.79vw] before:inset-y-0 before:border-y-[1.38vw] before:border-transparent before:bg-lime/45 before:bg-clip-padding
-          desktop:top-[.83vw] desktop:h-[1.04vw] desktop:[clip-path:polygon(0_0,calc(100%_-_.36vw)_0,100%_.31vw,100%_100%,.36vw_100%,0_calc(100%_-_.31vw))] desktop:before:inset-x-[.36vw] desktop:before:border-y-[.28vw]"
+        className="pointer-events-none absolute inset-x-0 top-[4.1vw] h-[5.13vw] border-[length:var(--line-2)] border-black bg-white [clip-path:polygon(-1px_-1px,calc(100%_-_1.79vw_-_1px)_-1px,calc(100%_+_1px)_calc(1.54vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(1.79vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_1.54vw_-_1px))] before:absolute before:inset-x-[1.79vw] before:inset-y-0 before:border-y-[1.38vw] before:border-transparent before:bg-lime/45 before:bg-clip-padding
+          desktop:top-[.83vw] desktop:h-[1.04vw] desktop:[clip-path:polygon(-1px_-1px,calc(100%_-_.36vw_-_1px)_-1px,calc(100%_+_1px)_calc(.31vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(.36vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_.31vw_-_1px))] desktop:before:inset-x-[.36vw] desktop:before:border-y-[.28vw]"
         aria-hidden="true"
       ></span>
       {/* つまみ */}
       <span
         ref={thumbRef}
-        className="absolute top-[3.08vw] left-[calc(var(--progress)_*_(100%_-_var(--thumb-width)))] grid h-[7.18vw] w-[var(--thumb-width)] cursor-grab place-items-center border-2 border-black bg-lime shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-lime)_45%,var(--color-white))] [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100%))] [clip-path:polygon(0_0,calc(100%_-_1.79vw)_0,100%_1.79vw,100%_100%,1.79vw_100%,0_calc(100%_-_1.79vw))]
-          group-hover:bg-lime-hover group-focus-visible:bg-lime-hover group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing desktop:top-[.63vw] desktop:h-[1.46vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100%))] desktop:[clip-path:polygon(0_0,calc(100%_-_.36vw)_0,100%_.36vw,100%_100%,.36vw_100%,0_calc(100%_-_.36vw))]"
+        className="absolute top-[3.08vw] left-[calc(var(--progress)_*_(100%_-_var(--thumb-width)))] grid h-[7.18vw] w-[var(--thumb-width)] cursor-grab place-items-center border-[length:var(--line-2)] border-black bg-lime shadow-[inset_0_0_0_var(--line-2)_color-mix(in_srgb,var(--color-lime)_45%,var(--color-white))] [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100%))] [clip-path:polygon(-1px_-1px,calc(100%_-_1.79vw_-_1px)_-1px,calc(100%_+_1px)_calc(1.79vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(1.79vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_1.79vw_-_1px))]
+          group-hover:bg-lime-hover group-focus-visible:bg-lime-hover group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing desktop:top-[.63vw] desktop:h-[1.46vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100%))] desktop:[clip-path:polygon(-1px_-1px,calc(100%_-_.36vw_-_1px)_-1px,calc(100%_+_1px)_calc(.36vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(.36vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_.36vw_-_1px))]"
         aria-hidden="true"
       >
         {/* つまみの中央の縦線 */}

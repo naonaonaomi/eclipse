@@ -16,7 +16,7 @@ export default function Characters() {
       <SectionTitle
         id="characters-heading"
         title="CHARACTERS"
-        width={{ mobile: "80vw", desktop: "31vw" }}
+        width={{ mobile: "89.24vw", desktop: "36.26vw" }}
         accent="purple"
         compact
       />

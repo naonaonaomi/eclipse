@@ -33,7 +33,7 @@ export default function News({ dict }: {
       <SectionTitle
         id="news-heading"
         title="NEWS"
-        width={{ mobile: "42.05vw", desktop: "13.13vw" }}
+        width={{ mobile: "50.17vw", desktop: "15.67vw" }}
       >
         <NewsFilter
           value={category}

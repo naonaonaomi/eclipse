@@ -16,7 +16,7 @@ export default function Products() {
       <SectionTitle
         id="products-heading"
         title="PRODUCTS"
-        width={{ mobile: "80vw", desktop: "25.5vw" }}
+        width={{ mobile: "89.24vw", desktop: "29.1vw" }}
       />
 
       {/* 仮の製品枠 */}

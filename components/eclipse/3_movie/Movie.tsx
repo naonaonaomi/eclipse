@@ -14,7 +14,7 @@ export default function Movie() {
       <SectionTitle
         id="movie-heading"
         title="MOVIE"
-        width={{ mobile: "46.27vw", desktop: "14.45vw" }}
+        width={{ mobile: "53.02vw", desktop: "16.56vw" }}
       />
 
       {/* 動画の一覧 */}
