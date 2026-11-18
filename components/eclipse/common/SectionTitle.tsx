@@ -1,12 +1,25 @@
 // 各セクションの先頭に置く共通の見出し
 // 文字色は親から継承するので、黒地のセクションでは親に text-white を付ける
 
-import { Fragment, type CSSProperties, type ReactNode } from "react";
+"use client";
+
+import { Fragment, useRef, type CSSProperties, type ReactNode } from "react";
+import useReveal from "@/lib/hooks/useReveal";
 
 // 帯と斜線の色
 const accentClasses = {
   lime:   "before:bg-lime/85 after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))]",
   purple: "before:bg-purple/85 after:bg-[color-mix(in_srgb,var(--color-purple)_75%,var(--color-black))]",
+} as const;
+
+// 登場アニメーションの前後の見た目
+const bandClasses = {
+  hidden: "before:[clip-path:polygon(75%_0,100%_0,100%_0,75%_0)] after:opacity-0",
+  shown:  "before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] after:opacity-100",
+} as const;
+const textClasses = {
+  hidden: "-translate-x-[4.1vw] opacity-0 desktop:-translate-x-[1.25vw]",
+  shown:  "translate-x-0 opacity-100",
 } as const;
 
 export default function SectionTitle({ id, title, width, accent = "lime", compact = false, tagline, children }: {
@@ -24,21 +37,28 @@ export default function SectionTitle({ id, title, width, accent = "lime", compac
     "--title-width-desktop": width.desktop,
   } as CSSProperties;
 
+  // 見出しが画面の中央付近まで来たら、登場アニメーションを始める
+  const headerRef = useRef<HTMLElement>(null);
+  const state = useReveal(headerRef) ? "shown" : "hidden";
+
   return (
     <header
+      ref={headerRef}
       className="relative flex h-[26.16vw] gap-[5.13vw] px-[var(--gutter)] desktop:h-[6.51vw] desktop:gap-[2.34vw]"
     >
       {/* 見出しの文字 */}
       <div
         className={`relative h-[17.44vw] w-[var(--title-width)] flex-none
-          before:absolute before:inset-[1.03vw_0_0_12.82vw] before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)]
+          before:absolute before:inset-[1.03vw_0_0_12.82vw]
           after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[30deg]
-          desktop:h-[5.47vw] desktop:w-[var(--title-width-desktop)] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw] ${accentClasses[accent]}`}
+          desktop:h-[5.47vw] desktop:w-[var(--title-width-desktop)] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw] ${accentClasses[accent]}
+          before:transition-[clip-path] before:duration-200 before:ease-out after:transition-opacity after:delay-300 after:duration-200 motion-reduce:before:transition-none motion-reduce:after:transition-none ${bandClasses[state]}`}
         style={titleWidth}
       >
         <h2
-          className={`relative font-eclipse-title leading-none font-bold${compact ? "mt-[3.7vw] text-[10.26vw] tracking-[.31vw]" : "mt-[1.54vw] text-[12.82vw] tracking-[.38vw]"}
-            desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]`}
+          className={`relative font-eclipse-title leading-none font-bold ${compact ? "mt-[3.7vw] text-[10.26vw] tracking-[.31vw]" : "mt-[1.54vw] text-[12.82vw] tracking-[.38vw]"}
+            desktop:mt-[.47vw] desktop:text-[4.01vw] desktop:tracking-[.12vw]
+            transition-[opacity,translate] delay-150 duration-500 ease-out motion-reduce:transition-none ${textClasses[state]}`}
           id={id}
         >
           {title}
