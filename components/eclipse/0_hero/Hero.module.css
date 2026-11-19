@@ -2,7 +2,7 @@
 
 .hero {
   width: 100%;
-  min-height: 263.08vw;
+  min-height: 268.21vw;
   height: auto;
   position: relative;
   overflow: hidden;
@@ -14,9 +14,11 @@
 
   @media(min-width:761px) {
     /* デザインは幅16:9基準。ビューポートが浅いときは差分だけ中身を上へ寄せる */
+    /* 寄せられる量には上限がある。高さはそれより低くせず、中身の下が切れないようにする */
     --design-height: 56.3136vw;
-    --hero-height: min(100svh, var(--design-height));
-    --shift: min(calc(var(--design-height) - var(--hero-height)), 12vw);
+    --max-shift: 12vw;
+    --hero-height: clamp(calc(var(--design-height) - var(--max-shift)), 100svh, var(--design-height));
+    --shift: calc(var(--design-height) - var(--hero-height));
     min-height: 0;
     height: var(--hero-height);
   }
@@ -96,17 +98,6 @@
     @media(min-width:761px) {
       object-position: center;
     }
-  }
-
-  /* 公式SNS。線が上から伸び、アイコンが右から順に入る */
-  .sns-line {
-    transform-origin: top;
-    animation: hero-grow-y .4s var(--speed) .9s both;
-  }
-
-  .sns-item {
-    animation: hero-from-right .5s var(--speed) both;
-    animation-delay: calc(1.1s + var(--i) * .07s);
   }
 
   .star {
@@ -389,11 +380,12 @@
     animation: hero-flicker .7s linear .8s both;
   }
 
-  /* 画像の仮置きの白枠。PCでは左から走査するように現れる。--i で遅らせる */
-  .frame {
+  /* 画像の白枠と公式SNS。PCでは、どれも同時にふわっと現れる */
+  /* 白枠の線は、画像に隠されないよう after で画像の上に重ねている */
+  .frame,
+  .sns {
     @media(min-width:761px) {
-      animation: hero-scan-in .5s linear both;
-      animation-delay: calc(1.5s + var(--i, 0) * .15s);
+      animation: hero-fade-in .2s ease-out 1s both;
     }
   }
 
@@ -408,28 +400,6 @@
     @media(prefers-reduced-motion:reduce) {
       will-change: auto;
       animation: none;
-    }
-  }
-
-  /* コーナーマーク。両端を45度に切ったライムの帯に、2本の斜めの切れ目を入れる。大きな白枠の右下に添える */
-  .corner-mark {
-    --cut: 1.25vw; /* 帯の太さ。両端の45度の切り欠きも同じ長さ */
-    position: absolute;
-    right: 6.15vw;
-    bottom: 15.5vw;
-    width: 38vw;
-    height: var(--cut);
-    background: var(--color-lime);
-    clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
-    mask-image: linear-gradient(135deg, var(--color-black) 0 68%, transparent 68% 69.5%, var(--color-black) 69.5% 84%, transparent 84% 85.5%, var(--color-black) 85.5%);
-    transform-origin: right;
-
-    @media(min-width:761px) {
-      animation: hero-grow-x .5s var(--speed) 1.9s both;
-      --cut: .4vw;
-      right: 2.5vw;
-      bottom: 1.9vw;
-      width: 12.15vw;
     }
   }
 }
@@ -474,14 +444,6 @@
   }
 }
 
-/* 右から入る */
-@keyframes hero-from-right {
-  from {
-    opacity: 0;
-    transform: translateX(150%);
-  }
-}
-
 /* 下から浮かび上がる */
 @keyframes hero-rise {
   from {
@@ -495,20 +457,6 @@
   from {
     opacity: 0;
     transform: translateY(-100%);
-  }
-}
-
-/* 縦に伸びる */
-@keyframes hero-grow-y {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-/* 横に伸びる */
-@keyframes hero-grow-x {
-  from {
-    transform: scaleX(0);
   }
 }
 
