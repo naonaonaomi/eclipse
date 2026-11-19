@@ -80,7 +80,7 @@ export default function Hero({ dict, newsItems }: {
 
       {/* 公式SNS */}
       <nav
-        className={`absolute right-[6.15vw] bottom-[5.13vw] left-[6.15vw] flex flex-col items-center gap-[2.05vw] text-white ${styles["sns"]}
+        className={`absolute right-[6.15vw] bottom-[10.26vw] left-[6.15vw] flex flex-col items-center gap-[2.05vw] text-white ${styles["sns"]}
           desktop:top-[8vw] desktop:right-[2.4vw] desktop:bottom-auto desktop:left-auto desktop:gap-[1vw]`}
         aria-labelledby="follow-us"
       >
@@ -91,7 +91,7 @@ export default function Hero({ dict, newsItems }: {
           FOLLOW US
         </span>
         <span className="hidden desktop:block desktop:h-[1.6vw] desktop:w-[1px] desktop:bg-white/50" aria-hidden="true" />
-        <ul className="flex list-none items-center desktop:flex-col desktop:gap-[.2vw]">
+        <ul className={`flex list-none items-center desktop:flex-col desktop:gap-[.2vw] ${styles["sns-frame"]}`}>
           {socialLinks.map((item) => {
             const Icon = socialIcons[item.label];
             const external = item.href.startsWith("http");

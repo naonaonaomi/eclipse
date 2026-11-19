@@ -2,7 +2,7 @@
 
 .hero {
   width: 100%;
-  min-height: 278.46vw;
+  min-height: 297.95vw;
   height: auto;
   position: relative;
   overflow: hidden;
@@ -388,6 +388,46 @@
   .sns {
     @media(min-width:761px) {
       animation: hero-fade-in .2s ease-out 1s both;
+    }
+  }
+
+  /* 公式SNSのアイコンを囲む枠。スマホでだけ、細い線の四角に、四隅のかぎ形を重ねて機械の部品のように見せる */
+  .sns-frame {
+    position: relative;
+    margin: 2.05vw 0 4.1vw;
+    padding: .51vw 4.1vw;
+    border: 1px solid color-mix(in srgb, var(--color-white) 40%, transparent);
+    background: color-mix(in srgb, var(--color-black) 25%, transparent);
+
+    @media(min-width:761px) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    /* 四隅のかぎ形。枠の少し外に1枚重ね、隅ごとに横棒と縦棒を背景で描く */
+    &:before {
+      --bar: linear-gradient(var(--color-white) 0 0);
+      --length: 1.54vw;
+      --weight: max(1px, .38vw);
+      content: "";
+      position: absolute;
+      inset: -1.03vw;
+      background:
+        var(--bar) left top / var(--length) var(--weight) no-repeat,
+        var(--bar) left top / var(--weight) var(--length) no-repeat,
+        var(--bar) right top / var(--length) var(--weight) no-repeat,
+        var(--bar) right top / var(--weight) var(--length) no-repeat,
+        var(--bar) left bottom / var(--length) var(--weight) no-repeat,
+        var(--bar) left bottom / var(--weight) var(--length) no-repeat,
+        var(--bar) right bottom / var(--length) var(--weight) no-repeat,
+        var(--bar) right bottom / var(--weight) var(--length) no-repeat;
+      pointer-events: none;
+
+      @media(min-width:761px) {
+        content: none;
+      }
     }
   }
 
