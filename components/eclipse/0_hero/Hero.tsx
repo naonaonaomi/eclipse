@@ -1,17 +1,16 @@
 // ゲームの世界観と主要な導線を最初に伝えるHEROセクション
 
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
-import { MdOutlineKeyboardArrowRight, MdOutlineMail } from "react-icons/md";
+import { MdOutlineMail } from "react-icons/md";
 import Floppy from "@/components/eclipse/common/Floppy";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
-import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
+import HeroBuyButton from "./HeroBuyButton";
 import HeroNews from "./HeroNews";
 
 // 公式SNSの名前ごとのアイコン
@@ -54,8 +53,7 @@ function revealChars(text: string, offset: number) {
   ));
 }
 
-export default function Hero({ locale, dict, newsItems }: {
-  locale: Locale;
+export default function Hero({ dict, newsItems }: {
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
@@ -140,17 +138,7 @@ export default function Hero({ locale, dict, newsItems }: {
       >
         {/* 購入ボタン。光彩は親に置く。clip-path と同じ要素だと影まで切り取られる */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
-          <Link
-            className={`relative flex h-[8.7vw] min-w-[58vw] shrink-0 items-center justify-center bg-lime px-[8vw] text-[3.1vw] font-bold tracking-[.8vw] text-black [clip-path:polygon(10%_0,100%_0,90%_100%,0_100%)] ${styles["buy-link"]}
-              desktop:h-[3vw] desktop:min-w-[16vw] desktop:px-[2.8vw] desktop:text-[1.1vw] desktop:tracking-[.23vw]`}
-            href={localePath(locale, "/eclipse/products")}
-          >
-            {dict.hero.buyNow}
-            <MdOutlineKeyboardArrowRight
-              className="absolute right-[7vw] h-[5.5vw] w-[5.5vw] desktop:right-[1.6vw] desktop:h-[1.8vw] desktop:w-[1.8vw]"
-              aria-hidden="true"
-            />
-          </Link>
+          <HeroBuyButton label={dict.hero.buyNow} />
         </div>
 
         {/* 対応プラットフォーム */}
@@ -233,7 +221,6 @@ export default function Hero({ locale, dict, newsItems }: {
 
       {/* DLCの最新ニュース */}
       <HeroNews
-        locale={locale}
         dict={dict}
         newsItems={newsItems}
         className={`absolute top-[209.74vw] right-[6.15vw] left-[6.15vw] pt-[5.13vw] text-white ${styles["frame"]}

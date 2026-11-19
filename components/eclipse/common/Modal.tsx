@@ -20,7 +20,7 @@ export default function Modal({ id, label, open, as: Tag = "nav", className = ""
   return (
     <Tag
       id={id}
-      className={`grid grid-cols-2 gap-px overflow-y-auto border-t-2 border-t-lime bg-black/95 p-[8px] text-white shadow-[0_16px_48px_color-mix(in_srgb,var(--color-black)_35%,transparent)] ${className}`}
+      className={`grid grid-cols-2 gap-px overflow-y-auto border-t-2 border-t-lime bg-black p-[8px] text-white shadow-[0_16px_48px_color-mix(in_srgb,var(--color-black)_35%,transparent)] ${className}`}
       role={Tag === "div" ? "group" : undefined}
       aria-label={label}
       hidden={!open}

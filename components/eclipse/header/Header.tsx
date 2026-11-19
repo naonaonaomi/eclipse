@@ -109,7 +109,7 @@ export default function Header({ locale, dict }: {
           id="language-menu"
           label={dict.common.language}
           open={openPanel === "language"}
-          className="absolute top-full left-[var(--gutter)] max-h-[calc(100dvh-88px)] w-[min(360px,calc(100%_-_var(--gutter)_*_2))] desktop:top-[calc(100%+10px)] desktop:left-0 desktop:max-h-[min(68vh,560px)] desktop:w-[360px]"
+          className="absolute top-full left-[var(--gutter)] max-h-[calc(100dvh-88px)] w-[min(360px,calc(100%_-_var(--gutter)_*_2))] desktop:top-[calc(100%+10px)] desktop:left-0 desktop:max-h-[calc(100dvh-96px)] desktop:w-[360px]"
         >
           {locales.map((target) => (
             <Link

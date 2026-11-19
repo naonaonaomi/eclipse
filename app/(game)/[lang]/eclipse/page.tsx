@@ -42,7 +42,6 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
   return (
     <>
       <Hero
-        locale={lang}
         dict={dict}
         newsItems={newsItems}
       />
