@@ -61,11 +61,16 @@ export default function Header({ locale, dict }: {
   // ヘッダー外のクリックとEscapeキーで、開いている一覧を閉じる
   useDismiss(headerRef, openPanel !== null, close);
 
+  // ナビゲーション項目の下線を走らせる。印は走り終わるまで残すので、途中でマウスを離しても最後まで流れる
+  const startSweep = (link: HTMLAnchorElement) => {
+    link.dataset.sweeping = "true";
+  };
+
   return (
     <header
       ref={headerRef}
       className={`group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal] ${styles["header"]}
-        transition-[height] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[36px]`}
+        transition-[height] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[max(38px,1.88vw)]`}
       data-scrolled={scrolled}
     >
       {/* スクロール後の黒い帯 */}
@@ -130,6 +135,11 @@ export default function Header({ locale, dict }: {
             className={`relative flex min-h-[44px] items-center text-[.94vw] font-bold tracking-[.21vw] text-white ${styles["nav-link"]}
               transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]`}
             onClick={(event) => handleNavigate(event, item.id)}
+            onMouseEnter={(event) => startSweep(event.currentTarget)}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) startSweep(event.currentTarget);
+            }}
+            onAnimationEnd={(event) => delete event.currentTarget.dataset.sweeping}
           >
             {item.label}
           </a>

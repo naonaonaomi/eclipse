@@ -1,5 +1,5 @@
 // 各セクションの先頭に置く共通の見出し
-// 文字色は親から継承するので、黒地のセクションでは親に text-white を付ける
+// 文字色は親から継承するので、黒地のセクションでは親に text-white を付け、onDark で帯を紫にする
 
 "use client";
 
@@ -11,16 +11,22 @@ const bandClasses = {
   hidden: "before:[clip-path:polygon(75%_0,100%_0,100%_0,75%_0)] after:opacity-0",
   shown:  "before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] after:opacity-100",
 } as const;
+// 帯と、その右の斜めの細線の色。白い文字はライムの帯に重なると読みにくいので、黒地では紫にする
+const bandColors = {
+  lime:   "before:bg-lime/85 after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))]",
+  purple: "before:bg-purple/85 after:bg-[color-mix(in_srgb,var(--color-purple)_75%,var(--color-black))]",
+} as const;
 const textClasses = {
   hidden: "-translate-x-[4.1vw] opacity-0 desktop:-translate-x-[1.25vw]",
   shown:  "translate-x-0 opacity-100",
 } as const;
 
-export default function SectionTitle({ id, title, width, compact = false, tagline, children }: {
+export default function SectionTitle({ id, title, width, compact = false, onDark = false, tagline, children }: {
   id: string;                                  // h2 の id。セクションの aria-labelledby から参照する
   title: string;                               // 見出しの文字（NEWS など）
   width: { mobile: string; desktop: string };  // 見出しと帯の横幅。モックの幅を vw で指定する
   compact?: boolean;                           // スマホで文字を小さくする。文字数の多い見出しに使う
+  onDark?: boolean;                            // 黒地のセクションに置く。帯をライムから紫に変える
   tagline?: string[];                          // 右脇に出すキャッチコピー。1 要素が 1 行になる。省くと見出しだけ
   children?: ReactNode;                        // 行の右端に置く操作部品（絞り込みなど）
 }) {
@@ -42,8 +48,8 @@ export default function SectionTitle({ id, title, width, compact = false, taglin
       {/* 見出しの文字 */}
       <div
         className={`relative h-[17.44vw] w-[var(--title-width)] flex-none
-          before:absolute before:inset-[1.03vw_0_0_12.82vw] before:bg-lime/85
-          after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[30deg] after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))]
+          before:absolute before:inset-[1.03vw_0_0_12.82vw] ${bandColors[onDark ? "purple" : "lime"]}
+          after:absolute after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[30deg]
           desktop:h-[5.47vw] desktop:w-[var(--title-width-desktop)] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]
           before:transition-[clip-path] before:duration-150 before:ease-out after:transition-opacity after:duration-150 motion-reduce:before:transition-none motion-reduce:after:transition-none ${bandClasses[state]}`}
         style={titleWidth}

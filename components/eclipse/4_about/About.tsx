@@ -22,15 +22,18 @@ export default function About({ dict }: {
       <SectionTitle
         id="about-heading"
         title="ABOUT"
-        width={{ mobile: "58.43vw", desktop: "18.25vw" }}      />
+        width={{ mobile: "58.43vw", desktop: "18.25vw" }}
+        onDark
+      />
 
       <div className="px-[var(--gutter)] pt-[5.13vw] desktop:grid desktop:grid-cols-2 desktop:items-center desktop:gap-[4.69vw] desktop:px-[4.69vw] desktop:pt-[2.08vw]">
         {/* 文章 */}
         <div>
           {/* ジャンル */}
-          <p className="inline-block bg-lime px-[3.08vw] py-[1.03vw] text-[3.59vw] font-bold tracking-[.16em] text-black desktop:px-[.83vw] desktop:py-[.26vw] desktop:text-[1.04vw]">
-            {dict.about.genre}
-          </p>
+          <p className={styles["genre"]}>
+            <span className="bg-lime px-[3.08vw] py-[.51vw] text-[3.59vw] font-bold tracking-[.16em] text-black desktop:px-[.83vw] desktop:py-[.13vw] desktop:text-[1.04vw]">
+              {dict.about.genre}
+            </span>          </p>
 
           {/* 本文 */}
           <div className="mt-[6.15vw] flex flex-col gap-[6.15vw] text-[4.1vw] leading-[2.1] tracking-[.06em] desktop:mt-[2.08vw] desktop:gap-[2.08vw] desktop:text-[1.15vw] desktop:leading-[2.3]">
@@ -63,14 +66,6 @@ export default function About({ dict }: {
           {/* 画像の周りの飾り */}
           <span
             className={styles["corners"]}
-            aria-hidden="true"
-          />
-          <span
-            className={styles["rails"]}
-            aria-hidden="true"
-          />
-          <span
-            className={styles["ticks"]}
             aria-hidden="true"
           />
         </div>

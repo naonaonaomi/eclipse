@@ -1,11 +1,47 @@
 @charset "UTF-8";
 
 .about {
+  /* ジャンルの札。左に縦の棒を添える */
+  .genre {
+    --bevel: 2.05vw; /* 札の角を斜めに切る大きさ */
+    display: flex;
+    align-items: center;
+    gap: 1.54vw;
+
+    @media(min-width:761px) {
+      --bevel: .52vw;
+      gap: .31vw;
+    }
+
+    /* 左の縦の棒 */
+    &:before {
+      content: "";
+      flex: none;
+      align-self: stretch;
+      width: 1.03vw;
+      background: var(--color-lime);
+
+      @media(min-width:761px) {
+        width: .21vw;
+      }
+    }
+
+    /* 札。右上と左下の角を斜めに切り落とす */
+    & > span {
+      flex: none;
+      clip-path: polygon(0 0, calc(100% - var(--bevel)) 0, 100% var(--bevel), 100% 100%, var(--bevel) 100%, 0 calc(100% - var(--bevel)));
+    }
+  }
+
   /* 画像の枠。左上と右下の外側に、ライムのかぎ形の線を添える */
   .art {
     --cut: 6.15vw;   /* 画像の角を切り落とす大きさ */
     --gap: 2.05vw;   /* 画像からかぎ形の線までの距離 */
     --arm: 8.21vw;   /* かぎ形の線の長さ */
+    --weight: 1.03vw; /* かぎ形の線の太さ */
+    --bevel: 3.08vw; /* かぎ形の線の角を斜めに切る大きさ */
+    /* かぎ形の線の内側にくる画像の角を切る大きさ。線との間隔が斜めの所でも変わらない値にする */
+    --notch: calc(var(--bevel) - var(--gap) * .586);
     position: relative;
     margin-top: 8.21vw;
 
@@ -13,16 +49,23 @@
       --cut: 2.08vw;
       --gap: .63vw;
       --arm: 3.13vw;
+      --weight: .21vw;
+      --bevel: 1.04vw;
       margin-top: 0;
     }
 
+    /* 角の斜めの線、横の線、縦の線の3枚を重ねて描く。clip-path で切ると光のにじみまで消えるので使わない */
+    /* .707 と .414 は、斜めの線でも太さをそろえるための係数 */
     &:before,
     &:after {
       content: "";
       position: absolute;
       width: var(--arm);
       height: var(--arm);
-      border: 0 solid var(--color-lime);
+      background:
+        linear-gradient(135deg, transparent calc(var(--bevel) * .707), var(--color-lime) 0 calc(var(--bevel) * .707 + var(--weight)), transparent 0) 0 0 / calc(var(--bevel) + var(--weight) * .414) calc(var(--bevel) + var(--weight) * .414) no-repeat,
+        linear-gradient(var(--color-lime) 0 0) var(--bevel) 0 / calc(var(--arm) - var(--bevel)) var(--weight) no-repeat,
+        linear-gradient(var(--color-lime) 0 0) 0 var(--bevel) / var(--weight) calc(var(--arm) - var(--bevel)) no-repeat;
       filter: drop-shadow(0 0 .6vw color-mix(in srgb, var(--color-lime) 50%, transparent));
 
       @media(min-width:761px) {
@@ -33,15 +76,13 @@
     &:before {
       top: calc(var(--gap) * -1);
       left: calc(var(--gap) * -1);
-      border-top-width: var(--line-2);
-      border-left-width: var(--line-2);
     }
 
+    /* 左上と同じ形を半回転させて、右下に置く */
     &:after {
       right: calc(var(--gap) * -1);
       bottom: calc(var(--gap) * -1);
-      border-right-width: var(--line-2);
-      border-bottom-width: var(--line-2);
+      rotate: 180deg;
     }
   }
 
@@ -69,49 +110,50 @@
     }
   }
 
-  /* 画像の上下の外側を走る紫の細い線。かぎ形の線と切り落とした角の間をつなぐ */
-  .rails {
-    &:before,
-    &:after {
-      content: "";
-      position: absolute;
-      border-top: 1px solid var(--color-purple);
-    }
-
-    &:before {
-      top: calc(var(--gap) * -1);
-      right: var(--cut);
-      left: calc(var(--arm) + var(--gap));
-    }
-
-    &:after {
-      right: calc(var(--arm) + var(--gap));
-      bottom: calc(var(--gap) * -1);
-      left: var(--cut);
-    }
-  }
-
-  /* 下の線の左端に添える、ライムの目盛り */
-  .ticks {
-    position: absolute;
-    bottom: calc(var(--gap) * -1 - 2.56vw);
-    left: var(--cut);
-    width: 20.51vw;
-    height: 1.54vw;
-    background: repeating-linear-gradient(90deg, var(--color-lime) 0 1px, transparent 1px 1.54vw);
-
-    @media(min-width:761px) {
-      bottom: calc(var(--gap) * -1 - .73vw);
-      width: 6.25vw;
-      height: .42vw;
-      background: repeating-linear-gradient(90deg, var(--color-lime) 0 1px, transparent 1px .42vw);
-    }
-  }
-
-  /* 画像。右上と左下の角を斜めに切り落とす。まっすぐな辺は1px外側まで残す */
+  /* 画像。右上と左下の角は大きく、左上と右下の角はかぎ形の線と平行に小さく切り落とす */
+  /* まっすぐな辺は1px外側まで残す */
   .photo {
     position: relative;
     aspect-ratio: 16 / 9;
-    clip-path: polygon(-1px -1px, calc(100% - var(--cut)) -1px, calc(100% + 1px) var(--cut), calc(100% + 1px) calc(100% + 1px), var(--cut) calc(100% + 1px), -1px calc(100% - var(--cut)));
+    clip-path: polygon(
+      -1px var(--notch),
+      var(--notch) -1px,
+      calc(100% - var(--cut)) -1px,
+      calc(100% + 1px) var(--cut),
+      calc(100% + 1px) calc(100% - var(--notch)),
+      calc(100% - var(--notch)) calc(100% + 1px),
+      var(--cut) calc(100% + 1px),
+      -1px calc(100% - var(--cut))
+    );
+
+    /* ライムの枠線。border は斜めの角に沿わないので、画像に重ねた板の内側をくり抜いて枠だけ残す */
+    /* .586 は斜めの辺でも太さをそろえるための係数 */
+    &:after {
+      --frame: 1px;
+      --frame-cut: calc(var(--cut) - var(--frame) * .586);
+      --frame-notch: calc(var(--notch) - var(--frame) * .586);
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-lime);
+      pointer-events: none;
+      clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+        var(--frame) calc(var(--frame) + var(--frame-notch)),
+        calc(var(--frame) + var(--frame-notch)) var(--frame),
+        calc(100% - var(--frame) - var(--frame-cut)) var(--frame),
+        calc(100% - var(--frame)) calc(var(--frame) + var(--frame-cut)),
+        calc(100% - var(--frame)) calc(100% - var(--frame) - var(--frame-notch)),
+        calc(100% - var(--frame) - var(--frame-notch)) calc(100% - var(--frame)),
+        calc(var(--frame) + var(--frame-cut)) calc(100% - var(--frame)),
+        var(--frame) calc(100% - var(--frame) - var(--frame-cut)),
+        var(--frame) calc(var(--frame) + var(--frame-notch))
+      );
+    }
   }
 }

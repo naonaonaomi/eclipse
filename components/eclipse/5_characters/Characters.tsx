@@ -16,7 +16,9 @@ export default function Characters() {
       <SectionTitle
         id="characters-heading"
         title="CHARACTERS"
-        width={{ mobile: "89.24vw", desktop: "36.26vw" }}        compact
+        width={{ mobile: "89.24vw", desktop: "36.26vw" }}
+        compact
+        onDark
       />
 
       {/* 仮の人物枠 */}

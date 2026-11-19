@@ -19,7 +19,8 @@
   --edge: 2.31vw;
   --drop-depth: calc(var(--level-2) - var(--edge));
 
-  /* 2段目の角の内側をくり抜く平行四辺形2つ。輪郭からの距離、長い方と短い方の横幅、高さ */
+  /* 2段目の角の内側をくり抜く平行四辺形。長い方が1つと、短い方を真ん中で切った2つ */
+  /* 輪郭からの距離と平行四辺形どうしの間隔、長い方と短い方の横幅、高さ */
   --slit-gap: 1.03vw;
   --slit-width: 13vw;
   --slit-short-width: 3.08vw;
@@ -45,6 +46,9 @@
   --slit-bottom: calc(var(--slit-gap) + var(--slit-height));
   --slit-short-end: calc(var(--slit-start) - var(--slit-gap));
   --slit-short-start: calc(var(--slit-short-end) - var(--slit-short-width));
+  --slit-piece: calc((var(--slit-short-width) - var(--slit-gap)) / 2);
+  --slit-cut-start: calc(var(--slit-short-start) + var(--slit-piece));
+  --slit-cut-end: calc(var(--slit-short-end) - var(--slit-piece));
   --trace-low: calc(var(--level-2) - var(--trace-gap));
   --trace-high: calc(var(--rise) - var(--trace-gap));
   --trace-bend: calc(var(--step-1) - var(--trace-gap) * .414);
@@ -62,7 +66,7 @@
   background: var(--panel-color);
   pointer-events: none;
   scale: var(--flip-x) var(--flip-y);
-  /* 歯、細線、本体、平行四辺形2つ、全体の四角形の順に一筆でなぞる。evenodd なので重なった所は透明になる */
+  /* 歯、細線、本体、平行四辺形3つ、全体の四角形の順に一筆でなぞる。evenodd なので重なった所は透明になる */
   clip-path: polygon(
     evenodd,
     0 100%,
@@ -121,6 +125,10 @@
     var(--slit-start) var(--slit-gap),
     var(--slit-short-end) var(--slit-gap),
     calc(var(--slit-short-end) + var(--slit-height)) var(--slit-bottom),
+    calc(var(--slit-cut-end) + var(--slit-height)) var(--slit-bottom),
+    var(--slit-cut-end) var(--slit-gap),
+    var(--slit-cut-start) var(--slit-gap),
+    calc(var(--slit-cut-start) + var(--slit-height)) var(--slit-bottom),
     calc(var(--slit-short-start) + var(--slit-height)) var(--slit-bottom),
     var(--slit-short-start) var(--slit-gap),
     var(--slit-start) var(--slit-gap),

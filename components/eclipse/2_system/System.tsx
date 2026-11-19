@@ -17,7 +17,9 @@ export default function System({ dict }: {
       <SectionTitle
         id="system-heading"
         title="SYSTEM"
-        width={{ mobile: "74.05vw", desktop: "23.11vw" }}      />
+        width={{ mobile: "74.05vw", desktop: "23.11vw" }}
+        onDark
+      />
 
       {/* カード一覧 */}
       <SystemCards dict={dict} />

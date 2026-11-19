@@ -57,7 +57,7 @@
     }
   }
 
-  /* デスクトップナビゲーションの項目。下線はふだん隠しておき、マウスを乗せたときに1回だけ走らせる */
+  /* デスクトップナビゲーションの項目。下線はふだん隠しておき、マウスを乗せるかキーボードで選んだときに1回だけ走らせる */
   .nav-link {
     &:after {
       @media(min-width:761px) {
@@ -71,15 +71,21 @@
       }
     }
 
-    &:hover:after,
-    &:focus-visible:after {
+    /* 印は Header.tsx が付け外しする。走り終わるまで残るので、途中でマウスを離しても止まらない */
+    &[data-sweeping]:after {
       @media(min-width:761px) {
-        animation: header-underline-sweep .72s ease-out;
+        animation: header-underline-sweep .6s ease-out;
       }
 
-      /* 動きを減らす設定では、乗せている間ずっと下線を出す */
       @media(prefers-reduced-motion:reduce) {
         animation: none;
+      }
+    }
+
+    /* 動きを減らす設定では、乗せている間ずっと下線を出す */
+    &:hover:after,
+    &:focus-visible:after {
+      @media(prefers-reduced-motion:reduce) {
         clip-path: none;
       }
     }
@@ -87,14 +93,14 @@
 }
 
 /* 下線が左から右へ引かれ、引き終わると同じ向きに消えていく */
-/* 引くのは速く、消えるのはその3倍の時間をかける */
+/* 引くのは速く、消えるのはその2倍あまりの時間をかける */
 /* 上下は1px外側まで残し、線の太さが欠けないようにする */
 @keyframes header-underline-sweep {
   0% {
     clip-path: inset(-1px 100% -1px 0);
   }
 
-  25% {
+  30% {
     clip-path: inset(-1px 0 -1px 0);
   }
 
