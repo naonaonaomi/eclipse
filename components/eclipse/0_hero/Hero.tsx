@@ -106,7 +106,7 @@ export default function Hero({ locale, dict }: {
                   />
                 )}
                 <a
-                  className="flex h-[44px] w-[44px] items-center justify-center transition-colors duration-200 hover:text-lime desktop:h-[2vw] desktop:w-[2vw]"
+                  className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center transition-colors duration-200 hover:text-lime desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
                   href={item.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noreferrer" : undefined}

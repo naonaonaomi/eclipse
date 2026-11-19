@@ -274,13 +274,13 @@
     position: absolute;
     inset: 13.08vw 0 0;
     background: var(--color-black);
-    clip-path: polygon(0 0, 75% 0, 100% 21.79vw, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 75% 0, 100% 21.79vw, 100% calc(100% + 1px), 0 calc(100% + 1px));
     z-index: -1;
 
     @media(min-width:761px) {
       animation: hero-from-left .7s var(--speed) .3s both;
       inset: 1.1vw 0 0;
-      clip-path: polygon(0 0, 35.2% 0, 54.27% 100%, 0 100%);
+      clip-path: polygon(0 0, 35.2% 0, 54.27% 100%, 54.27% calc(100% + 1px), 0 calc(100% + 1px));
     }
   }
 
@@ -290,13 +290,13 @@
     inset: 16.67vw 0 0;
     /* 上は半透明、下へ向かうほど不透明になり黒の面へ溶け込む */
     background: linear-gradient(color-mix(in srgb, var(--color-black) 80%, transparent), var(--color-black));
-    clip-path: polygon(0 0, 86% 0, 100% 12.2vw, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 86% 0, 100% 12.2vw, 100% calc(100% + 1px), 0 calc(100% + 1px));
     z-index: -2;
 
     @media(min-width:761px) {
       animation: hero-from-left .7s var(--speed) .2s both;
       inset: 1.7vw 0 0;
-      clip-path: polygon(0 0, 40.72% 0, 59.15% 100%, 0 100%);
+      clip-path: polygon(0 0, 40.72% 0, 59.15% 100%, 59.15% calc(100% + 1px), 0 calc(100% + 1px));
     }
   }
 

@@ -17,10 +17,12 @@ export default function News({ dict }: {
   const [category, setCategory] = useState<NewsFilterValue>(allCategories);
 
   return (
-    // 地は白にごく薄く黒を混ぜた紙の色。下の区切りを外へ出すので、はみ出しは横方向だけ切る
+    // 地は白にごく薄く黒を混ぜた紙の色
+    // はみ出しは clip-path で切る。上は黒い三角の 1px、下は区切りの高さの分だけ、切らずに外へ出す
+    // overflow-x: clip は使わない。iPhone と iPad では縦方向まで切られ、下の区切りが消える
     <section
-      className="relative isolate overflow-x-clip bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] bg-[radial-gradient(ellipse_at_90%_3%,color-mix(in_srgb,var(--color-white)_60%,transparent),transparent_50%),linear-gradient(113deg,transparent_2%,var(--streak)_2.2%,transparent_2.5%,transparent_48%,var(--streak)_48.2%,transparent_58%)] pt-[43.08vw] pb-[12.82vw] leading-[normal] text-black [--streak:color-mix(in_srgb,var(--color-black)_5%,transparent)]
-        desktop:pt-[18.75vw] desktop:pb-[5.21vw]"
+      className="relative isolate bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] bg-[radial-gradient(ellipse_at_90%_3%,color-mix(in_srgb,var(--color-white)_60%,transparent),transparent_50%),linear-gradient(113deg,transparent_2%,var(--streak)_2.2%,transparent_2.5%,transparent_48%,var(--streak)_48.2%,transparent_58%)] pt-[43.08vw] pb-[12.82vw] leading-[normal] text-black [--streak:color-mix(in_srgb,var(--color-black)_5%,transparent)] [clip-path:inset(-1px_0_-6vw_0)]
+        desktop:pt-[18.75vw] desktop:pb-[5.21vw] desktop:[clip-path:inset(-1px_0_-4vw_0)]"
       id="news"
       aria-labelledby="news-heading"
     >
@@ -40,7 +42,7 @@ export default function News({ dict }: {
 
       {/* 上の黒い三角 */}
       <div
-        className="absolute top-0 right-0 left-0 h-[6.15vw] bg-black [clip-path:polygon(0_0,100%_0,50%_100%)] desktop:hidden"
+        className="absolute -top-[1px] right-0 left-0 h-[calc(6.15vw_+_1px)] bg-black [clip-path:polygon(0_0,100%_0,50%_100%)] desktop:hidden"
         aria-hidden="true"
       ></div>
 
