@@ -7,6 +7,7 @@ import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { MdOutlineKeyboardArrowRight, MdOutlineMail } from "react-icons/md";
 import Floppy from "@/components/eclipse/common/Floppy";
+import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -53,9 +54,10 @@ function revealChars(text: string, offset: number) {
   ));
 }
 
-export default function Hero({ locale, dict }: {
+export default function Hero({ locale, dict, newsItems }: {
   locale: Locale;
   dict: Dictionary;
+  newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
   // Version表記は区切りごとに分けて、先頭から順に1文字ずつ現れるようにする。区切りごとの通し番号のはじまり
   const numberStart = versionLabel.length;
@@ -88,7 +90,7 @@ export default function Hero({ locale, dict }: {
           className="text-[2.56vw] font-semibold tracking-[1.03vw] desktop:text-[.5vw] desktop:tracking-[.2vw] desktop:[writing-mode:vertical-rl]"
           id="follow-us"
         >
-          FOLLOW
+          FOLLOW US
         </span>
         <span className="hidden desktop:block desktop:h-[1.6vw] desktop:w-[1px] desktop:bg-white/50" aria-hidden="true" />
         <ul className="flex list-none items-center desktop:flex-col desktop:gap-[.2vw]">
@@ -233,6 +235,7 @@ export default function Hero({ locale, dict }: {
       <HeroNews
         locale={locale}
         dict={dict}
+        newsItems={newsItems}
         className={`absolute top-[209.74vw] right-[6.15vw] left-[6.15vw] pt-[5.13vw] text-white ${styles["frame"]}
           desktop:top-[calc(44.45vw_-_var(--shift))] desktop:right-[2.5vw] desktop:left-[67.55vw] desktop:min-h-[8.95vw] desktop:border-l desktop:border-l-white/50 desktop:pt-0 desktop:pl-[1.5vw]`}
       />

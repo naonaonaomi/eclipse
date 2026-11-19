@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import ScrollBar from "@/components/eclipse/common/ScrollBar";
-import { newsCategoryAccents, newsItems } from "@/lib/constants/eclipse-news";
+import { newsCategoryAccents, type NewsItem } from "@/lib/constants/eclipse-news";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
@@ -18,7 +18,6 @@ import { allCategories, type NewsFilterValue } from "./NewsFilter";
 const carouselNewsCount = 45;
 
 // 各カードを左端に合わせるためのスクロール位置
-// 末尾より先や、端数の丸めで末尾と1〜2pxだけずれる位置は、末尾そのものとして扱う
 function cardStarts(track: HTMLElement) {
   const cards = Array.from(track.children) as HTMLElement[];
   const maximum = maxScroll(track);
@@ -30,9 +29,10 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-export default function NewsCards({ dict, category }: {
+export default function NewsCards({ dict, newsItems, category }: {
   dict: Pick<Dictionary, "news">;
-  category: NewsFilterValue;  // 絞り込みで選択中のカテゴリ
+  newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
+  category: NewsFilterValue;      // 絞り込みで選択中のカテゴリ
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const requested = useRef<number | null>(null); // 矢印キーで向かっている途中のスクロール位置

@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { newsItems } from "@/lib/constants/eclipse-news";
+import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-// 一覧に出す記事。新しい順に並んだ記事からDLCだけを選び、先頭の3件を取る
-const dlcNews = newsItems.filter((item) => item.category === "DLC").slice(0, 3);
-
-export default function HeroNews({ locale, dict, className = "" }: {
+export default function HeroNews({ locale, dict, newsItems, className = "" }: {
   locale: Locale;
   dict: Dictionary;
-  className?: string; // 置き場所と幅を決めるクラス
+  newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
+  className?: string;             // 置き場所と幅を決めるクラス
 }) {
+  // 一覧に出す記事。新しい順に並んだ記事からDLCだけを選び、先頭の3件を取る
+  const dlcNews = newsItems.filter((item) => item.category === "DLC").slice(0, 3);
+
   return (
     <section
       className={className}

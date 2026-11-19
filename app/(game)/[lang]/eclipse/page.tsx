@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { getNewsItems } from "@/lib/constants/eclipse-news";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -33,11 +35,21 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
   if (!isLocale(lang)) notFound();
 
   const dict = await getDictionary(lang);
+  
+  await connection();
+  const newsItems = getNewsItems();
 
   return (
     <>
-      <Hero locale={lang} dict={dict} />
-      <News dict={{ news: dict.news }} />
+      <Hero
+        locale={lang}
+        dict={dict}
+        newsItems={newsItems}
+      />
+      <News
+        dict={{ news: dict.news }}
+        newsItems={newsItems}
+      />
       <System dict={dict} />
       <Movie />
       <About dict={{ about: dict.about }} />
