@@ -165,7 +165,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     // スクロールできる余地がないときは、場所を残したまま見えなくする
     <div
       ref={barRef}
-      className={`group relative h-[13.59vw] cursor-pointer touch-none select-none ${className}
+      className={`group relative h-[13.59vw] cursor-pointer touch-none select-none [container-type:inline-size] ${className}
         aria-disabled:invisible data-[dragging=true]:cursor-grabbing data-[pointer-focus=true]:outline-none! desktop:h-[2.76vw]`}
       style={{ "--ratio": thumb.ratio, "--progress": thumb.progress } as CSSProperties}
       role="scrollbar"
@@ -197,8 +197,8 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
       {/* つまみ */}
       <span
         ref={thumbRef}
-        className="absolute top-[3.08vw] left-[calc(var(--progress)_*_(100%_-_var(--thumb-width)))] grid h-[7.18vw] w-[var(--thumb-width)] cursor-grab place-items-center border-[length:var(--line-2)] border-black bg-lime shadow-[inset_0_0_0_var(--line-2)_color-mix(in_srgb,var(--color-lime)_45%,var(--color-white))] [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100%))] [clip-path:polygon(-1px_-1px,calc(100%_-_1.79vw_-_1px)_-1px,calc(100%_+_1px)_calc(1.79vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(1.79vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_1.79vw_-_1px))]
-          group-hover:bg-lime-hover group-focus-visible:bg-lime-hover group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing desktop:top-[.63vw] desktop:h-[1.46vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100%))] desktop:[clip-path:polygon(-1px_-1px,calc(100%_-_.36vw_-_1px)_-1px,calc(100%_+_1px)_calc(.36vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(.36vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_.36vw_-_1px))]"
+        className="absolute top-[3.08vw] left-0 grid [transform:translateX(calc(var(--progress)_*_(100cqw_-_var(--thumb-width))))] will-change-transform h-[7.18vw] w-[var(--thumb-width)] cursor-grab place-items-center border-[length:var(--line-2)] border-black bg-lime shadow-[inset_0_0_0_var(--line-2)_color-mix(in_srgb,var(--color-lime)_45%,var(--color-white))] [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100cqw))] [clip-path:polygon(-1px_-1px,calc(100%_-_1.79vw_-_1px)_-1px,calc(100%_+_1px)_calc(1.79vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(1.79vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_1.79vw_-_1px))]
+          group-hover:bg-lime-hover group-focus-visible:bg-lime-hover group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing desktop:top-[.63vw] desktop:h-[1.46vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100cqw))] desktop:[clip-path:polygon(-1px_-1px,calc(100%_-_.36vw_-_1px)_-1px,calc(100%_+_1px)_calc(.36vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(.36vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_.36vw_-_1px))]"
         aria-hidden="true"
       >
         {/* つまみの中央の縦線 */}
