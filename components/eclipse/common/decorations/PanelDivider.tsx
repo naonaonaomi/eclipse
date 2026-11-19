@@ -4,9 +4,9 @@
 import styles from "./PanelDivider.module.css";
 
 export default function PanelDivider({ color = "white", flip = false, inverted = false }: {
-  color?: "white" | "black"; // 区切りの色。付けるセクションの背景色に合わせる
-  flip?: boolean;            // 左右を反転するか。反転しないと段差が右寄りになる
-  inverted?: boolean;        // 凸を凹にするか。出っ張りだった所がセクション側へへこむ
+  color?: "white" | "black" | "paper"; // 区切りの色。付けるセクションの背景色に合わせる。paper は NEWS の紙の色
+  flip?: boolean;                      // 左右を反転するか。反転しないと段差が右寄りになる
+  inverted?: boolean;                  // 凸を凹にするか。出っ張りだった所がセクション側へへこむ
 }) {
   return (
     <div

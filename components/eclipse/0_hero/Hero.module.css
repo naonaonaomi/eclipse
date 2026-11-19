@@ -2,7 +2,7 @@
 
 .hero {
   width: 100%;
-  min-height: 268.21vw;
+  min-height: 278.46vw;
   height: auto;
   position: relative;
   overflow: hidden;
@@ -93,7 +93,7 @@
   /* 横位置の%は、0%で画像の左端、100%で右端を画面に合わせる */
   .sceneImage {
     object-fit: cover;
-    object-position: 85% top;
+    object-position: 75% top;
 
     @media(min-width:761px) {
       object-position: center;

@@ -164,6 +164,11 @@
     --panel-color: var(--color-black);
   }
 
+  /* 白にごく薄く黒を混ぜた紙の色。NEWS セクションの地の色と同じ */
+  &[data-color="paper"] {
+    --panel-color: color-mix(in srgb, var(--color-black) 4%, var(--color-white));
+  }
+
   &[data-flip="true"] {
     --flip-x: -1;
   }
