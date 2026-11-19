@@ -18,8 +18,11 @@ import styles from "./Header.module.css";
 
 type Panel = "language" | "menu";
 
+// 白文字の薄い影
+const whiteTextShadow = "drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]";
+
 // 共通の見た目
-const controlClasses = `cursor-pointer text-white drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
+const controlClasses = `cursor-pointer text-white ${whiteTextShadow}
   transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-expanded:text-lime`;
 
 // スクロール位置の変化を購読する
@@ -132,7 +135,7 @@ export default function Header({ locale, dict }: {
           <a
             key={item.label}
             href={`#${item.id}`}
-            className={`relative flex min-h-[44px] items-center text-[.94vw] font-bold tracking-[.21vw] text-white ${styles["nav-link"]}
+            className={`relative flex min-h-[44px] items-center font-eclipse-menu text-[.94vw] tracking-[.21vw] text-white ${whiteTextShadow} ${styles["nav-link"]}
               transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]`}
             onClick={(event) => handleNavigate(event, item.id)}
             onMouseEnter={(event) => startSweep(event.currentTarget)}
@@ -179,7 +182,7 @@ export default function Header({ locale, dict }: {
           <a
             key={item.label}
             href={`#${item.id}`}
-            className={`text-[13px] font-bold tracking-[.14em] ${modalItemClasses}`}
+            className={`font-eclipse-menu text-[13px] tracking-[.14em] ${modalItemClasses}`}
             onClick={(event) => handleNavigate(event, item.id)}
           >
             {item.label}

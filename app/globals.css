@@ -49,6 +49,7 @@
   --font-eclipse-serif: var(--font-eclipse-serif-latin), var(--font-eclipse-serif-jp), serif;
   --font-eclipse-display: var(--font-eclipse-display-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
   --font-eclipse-title: var(--font-eclipse-title-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
+  --font-eclipse-menu: var(--font-eclipse-menu-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
 }
 
 @layer base {

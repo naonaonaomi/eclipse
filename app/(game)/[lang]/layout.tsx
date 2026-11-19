@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Arimo, Gelasio, Goldman, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
+import { Arimo, Audiowide, Gelasio, Goldman, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
 import { gameSite } from "@/lib/constants/eclipse-site";
@@ -36,14 +36,6 @@ const eclipseSerifJp = Noto_Serif_JP({
   preload: false,
 });
 
-// 大きな英字の見出しに使う欧文の飾り書体
-const eclipseDisplayLatin = Orbitron({
-  variable: "--font-eclipse-display-latin",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-});
-
 // 各セクションの見出しに使う欧文の書体
 const eclipseTitleLatin = Goldman({
   variable: "--font-eclipse-title-latin",
@@ -51,6 +43,22 @@ const eclipseTitleLatin = Goldman({
   subsets: ["latin"],
   display: "swap",
   preload: false,
+});
+
+// システムカードの見出し
+const eclipseDisplayLatin = Orbitron({
+  variable: "--font-eclipse-display-latin",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+// 縦に細長い欧文の書体
+const eclipseMenuLatin = Audiowide({
+  variable: "--font-eclipse-menu-latin",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 // 対応ロケール分のページをビルド時に生成する
@@ -77,7 +85,7 @@ export default async function GameLayout({
     <html
       lang={lang}
       dir={localeMeta[lang].dir}
-      className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} ${eclipseTitleLatin.variable} h-full scroll-smooth antialiased [scrollbar-color:var(--color-lime)_var(--color-black)] motion-reduce:scroll-auto`}
+      className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable} ${eclipseTitleLatin.variable} ${eclipseMenuLatin.variable} h-full scroll-smooth antialiased [scrollbar-color:var(--color-lime)_var(--color-black)] motion-reduce:scroll-auto`}
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col bg-black font-eclipse text-black">

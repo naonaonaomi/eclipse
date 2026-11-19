@@ -85,7 +85,9 @@
       background: linear-gradient(transparent, var(--color-black));
 
       @media(min-width:761px) {
-        content: none;
+        inset: 0;
+        background: linear-gradient(to left, color-mix(in srgb, var(--color-black) 40%, transparent), transparent 12vw);
+        mix-blend-mode: multiply;
       }
     }
   }
