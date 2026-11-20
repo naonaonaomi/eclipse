@@ -6,13 +6,13 @@
   height: auto;
   position: relative;
   overflow: hidden;
-  background: var(--color-white);
   color: var(--color-black);
   color-scheme: dark;
   line-height: normal;
   isolation: isolate;
 
   @media(min-width:761px) {
+    background: var(--color-white);
     /* デザインは幅16:9基準。ビューポートが浅いときは差分だけ中身を上へ寄せる */
     /* 寄せられる量には上限がある。高さはそれより低くせず、中身の下が切れないようにする */
     --design-height: 56.3136vw;
@@ -241,12 +241,18 @@
   }
 
   /* 影とアップデート情報をまとめた1枚のパネル */
+  /* スマホはアップデートの画像の下で終わり、その下はページの背景を透かす。PCは下端まで伸ばす */
   .panel {
     position: absolute;
-    inset: 134.1vw 0 0;
+    top: 134.1vw;
+    right: 0;
+    left: 0;
+    height: 71.79vw;
 
     @media(min-width:761px) {
       top: calc(45.8vw - var(--shift));
+      bottom: 0;
+      height: auto;
     }
   }
 

@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+/* 四隅のかぎ形。隅ごとに横棒と縦棒を背景で描く */
+.brackets {
+  --bar: linear-gradient(color-mix(in srgb, var(--color-black) 28%, transparent) 0 0); /* かぎ形の線 */
+  --length: 4.1vw;                                                                     /* 棒の長さ */
+  --weight: var(--line-2);                                                             /* 棒の太さ */
+  position: absolute;
+  inset: 7.69vw var(--gutter) 8.21vw;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--bar) left top / var(--length) var(--weight) no-repeat,
+    var(--bar) left top / var(--weight) var(--length) no-repeat,
+    var(--bar) right top / var(--length) var(--weight) no-repeat,
+    var(--bar) right top / var(--weight) var(--length) no-repeat,
+    var(--bar) left bottom / var(--length) var(--weight) no-repeat,
+    var(--bar) left bottom / var(--weight) var(--length) no-repeat,
+    var(--bar) right bottom / var(--length) var(--weight) no-repeat,
+    var(--bar) right bottom / var(--weight) var(--length) no-repeat;
+
+  @media(min-width:761px) {
+    --length: 1.25vw;
+    inset: 3.13vw var(--gutter) 3.65vw;
+  }
+}

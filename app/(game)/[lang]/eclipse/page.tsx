@@ -14,6 +14,7 @@ import Characters from "@/components/eclipse/5_characters/Characters";
 import Products from "@/components/eclipse/6_products/Products";
 import KeepOutTape from "@/components/eclipse/common/decorations/KeepOutTape";
 import Footer from "@/components/eclipse/footer/Footer";
+import Intro from "@/components/eclipse/0.5_intro/Intro";
 
 export async function generateMetadata(
   props: PageProps<"/[lang]/eclipse">,
@@ -45,6 +46,7 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
         dict={dict}
         newsItems={newsItems}
       />
+      <Intro />
       <News
         dict={{ news: dict.news }}
         newsItems={newsItems}

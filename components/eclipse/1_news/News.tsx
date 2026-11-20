@@ -3,7 +3,7 @@
 "use client";
 
 import { useState } from "react";
-import { MdOutlineKeyboardArrowDown } from "react-icons/md";
+import CornerBrackets from "@/components/eclipse/common/decorations/CornerBrackets";
 import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
@@ -20,48 +20,21 @@ export default function News({ dict, newsItems }: {
   const [category, setCategory] = useState<NewsFilterValue>(allCategories);
 
   return (
-    // 地は白にごく薄く黒を混ぜた紙の色
+    // 地は白にごく薄く黒を混ぜた紙の色。上の余白は、上の区切りの高さと同じ
     <section
-      className="relative isolate bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[43.08vw] pb-[12.82vw] leading-[normal] text-black [clip-path:inset(-1px_0_-6vw_0)]
-        desktop:pt-[18.75vw] desktop:pb-[5.21vw] desktop:[clip-path:inset(-1px_0_-4vw_0)]"
+      className="relative isolate mt-[5.38vw] bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[20.51vw] pb-[12.82vw] leading-[normal] text-black [clip-path:inset(-6vw_0_-6vw_0)]
+        desktop:mt-[3.44vw] desktop:pt-[8.33vw] desktop:pb-[5.21vw] desktop:[clip-path:inset(-4vw_0_-4vw_0)]"
       id="news"
       aria-labelledby="news-heading"
     >
-      {/* 上の黒い三角 */}
-      <div
-        className="absolute -top-[1px] right-0 left-0 h-[calc(6.15vw_+_1px)] bg-black [clip-path:polygon(0_0,100%_0,50%_100%)] desktop:hidden"
-        aria-hidden="true"
-      ></div>
+      {/* 上の区切り */}
+      <PanelDivider
+        color="paper"
+        flip
+      />
 
-      {/* ABOUTへ移動するリンク。URLに #about を付けずに移動する。文字の左右に細い横線を添える */}
-      <div className="pointer-events-none absolute top-[18.46vw] right-0 left-0 z-[1] flex justify-center desktop:top-[9.38vw]">
-        <a
-          className="group/about pointer-events-auto flex min-h-[44px] items-center gap-[1.03vw] text-[3.08vw] font-bold tracking-[.16em] whitespace-nowrap
-            before:mr-[4.1vw] before:h-[1px] before:w-[8.21vw] before:flex-none before:bg-black after:ml-[2.05vw] after:h-[1px] after:w-[8.21vw] after:flex-none after:bg-black
-            desktop:gap-[.31vw] desktop:text-[1.25vw] desktop:before:mr-[1.46vw] desktop:before:w-[34vw] desktop:after:ml-[.73vw] desktop:after:w-[34vw]"
-          href="#about"
-          onClick={(event) => {
-            event.preventDefault();
-            document.getElementById("about")?.scrollIntoView();
-          }}
-        >
-          <span className="relative transition-colors duration-200 group-hover/about:text-purple">
-            {/* 文字の上の、下向きの三角2つ。セクションの上端から文字までのすき間を、3等分する位置に置く */}
-            <span
-              className="hidden desktop:absolute desktop:bottom-full desktop:left-1/2 desktop:mb-[calc(var(--space)_-_.2vw)] desktop:flex desktop:-translate-x-1/2 desktop:flex-col desktop:gap-[var(--space)] desktop:[--space:calc((7.4vw_+_22px)_/_3)]"
-              aria-hidden="true"
-            >
-              <span className="h-[.73vw] w-[1.25vw] bg-black [clip-path:polygon(0_0,100%_0,50%_100%)]"></span>
-              <span className="h-[.73vw] w-[1.25vw] bg-black [clip-path:polygon(0_0,100%_0,50%_100%)]"></span>
-            </span>
-            What is ECLIPSE?
-          </span>
-          <MdOutlineKeyboardArrowDown
-            className="h-[4.1vw] w-[4.1vw] flex-none transition-colors duration-200 group-hover/about:text-purple desktop:h-[1.67vw] desktop:w-[1.67vw]"
-            aria-hidden="true"
-          />
-        </a>
-      </div>
+      {/* 四隅のかぎ形 */}
+      <CornerBrackets />
 
       {/* 見出しと絞り込み */}
       <SectionTitle
