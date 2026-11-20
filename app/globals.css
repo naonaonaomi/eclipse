@@ -6,7 +6,7 @@
 @custom-variant desktop (@media (min-width: 761px));
 
 @theme {
-  --color-white: #ffffff;
+  --color-white: #F5F5F5;
   --color-black: #252736;
   --color-gray: #a8a9af;
   --color-lime: #c6ff33;

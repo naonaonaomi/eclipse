@@ -22,24 +22,11 @@ export default function News({ dict, newsItems }: {
   return (
     // 地は白にごく薄く黒を混ぜた紙の色
     <section
-      className="relative isolate bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] bg-[radial-gradient(ellipse_at_90%_3%,color-mix(in_srgb,var(--color-white)_60%,transparent),transparent_50%),linear-gradient(113deg,transparent_2%,var(--streak)_2.2%,transparent_2.5%,transparent_48%,var(--streak)_48.2%,transparent_58%)] pt-[43.08vw] pb-[12.82vw] leading-[normal] text-black [--streak:color-mix(in_srgb,var(--color-black)_5%,transparent)] [clip-path:inset(-1px_0_-6vw_0)]
+      className="relative isolate bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[43.08vw] pb-[12.82vw] leading-[normal] text-black [clip-path:inset(-1px_0_-6vw_0)]
         desktop:pt-[18.75vw] desktop:pb-[5.21vw] desktop:[clip-path:inset(-1px_0_-4vw_0)]"
       id="news"
       aria-labelledby="news-heading"
     >
-      {/* 背景の模様。before は上下の端にだけ見える斜めの縞 */}
-      <div
-        className="absolute inset-0 -z-1 overflow-hidden
-          before:absolute before:inset-0 before:bg-[repeating-linear-gradient(107deg,transparent_0_5.9vw,var(--streak)_6.41vw_11.03vw,transparent_11.28vw_17.69vw)] before:opacity-45 before:[mask-image:linear-gradient(transparent_0,var(--color-black)_4%,transparent_21%,transparent_84%,var(--color-black)_100%)] desktop:before:bg-[repeating-linear-gradient(107deg,transparent_0_1.2vw,var(--streak)_1.3vw_2.24vw,transparent_2.29vw_3.59vw)]"
-        aria-hidden="true"
-      >
-        {/* 背景の斜めストライプ */}
-        <div
-          className="absolute -top-[51.28vw] left-[54%] h-[92.31vw] w-[123.08vw] -skew-x-[19deg] bg-[repeating-linear-gradient(90deg,var(--streak)_0_5.38vw,transparent_5.38vw_14.1vw)]
-            desktop:-top-[10.42vw] desktop:h-[18.75vw] desktop:w-[25vw] desktop:bg-[repeating-linear-gradient(90deg,var(--streak)_0_1.09vw,transparent_1.09vw_2.86vw)]"
-        ></div>
-      </div>
-
       {/* 上の黒い三角 */}
       <div
         className="absolute -top-[1px] right-0 left-0 h-[calc(6.15vw_+_1px)] bg-black [clip-path:polygon(0_0,100%_0,50%_100%)] desktop:hidden"

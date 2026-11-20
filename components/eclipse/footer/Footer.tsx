@@ -15,7 +15,7 @@ const notices = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-black/15 bg-white px-[var(--gutter)] py-[15.38vw] leading-[normal] text-black desktop:py-[3.13vw]">
+    <footer className="bg-black px-[var(--gutter)] py-[15.38vw] leading-[normal] text-white desktop:py-[3.13vw]">
       <div className="flex items-start justify-between">
         {/* タイトルロゴ */}
         <p className="text-[8.21vw] leading-none font-bold tracking-[.12em] desktop:text-[2.08vw]">{gameSite.title}</p>
@@ -44,7 +44,7 @@ export default function Footer() {
       </ul>
 
       {/* 著作権表示 */}
-      <p className="mt-[8.21vw] border-t border-black/15 pt-[5.13vw] text-[2.56vw] tracking-[.08em] desktop:mt-[2.08vw] desktop:pt-[1.25vw] desktop:text-[.68vw]">
+      <p className="mt-[8.21vw] border-t border-white/15 pt-[5.13vw] text-[2.56vw] tracking-[.08em] desktop:mt-[2.08vw] desktop:pt-[1.25vw] desktop:text-[.68vw]">
         <small className="text-[length:inherit]">{gameSite.copyright} All Rights Reserved.</small>
       </p>
     </footer>
