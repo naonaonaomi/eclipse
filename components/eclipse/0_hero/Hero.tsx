@@ -6,6 +6,7 @@ import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
 import Floppy from "@/components/eclipse/common/Floppy";
+import RiseIn from "@/components/eclipse/common/RiseIn";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -79,46 +80,51 @@ export default function Hero({ dict, newsItems }: {
       </div>
 
       {/* 公式SNS */}
-      <nav
-        className={`absolute right-[6.15vw] bottom-[10.26vw] left-[6.15vw] flex flex-col items-center gap-[2.05vw] text-white ${styles["sns"]}
-          desktop:top-[8vw] desktop:right-[2.4vw] desktop:bottom-auto desktop:left-auto desktop:gap-[1vw]`}
-        aria-labelledby="follow-us"
+      <RiseIn
+        className={`absolute right-[6.15vw] bottom-[10.26vw] left-[6.15vw] text-white ${styles["sns"]}
+          desktop:top-[8vw] desktop:right-[2.4vw] desktop:bottom-auto desktop:left-auto`}
+        mobileOnly
       >
-        <span
-          className="text-[2.56vw] font-semibold tracking-[1.03vw] desktop:text-[.5vw] desktop:tracking-[.2vw] desktop:[writing-mode:vertical-rl]"
-          id="follow-us"
+        <nav
+          className="flex flex-col items-center gap-[2.05vw] desktop:gap-[1vw]"
+          aria-labelledby="follow-us"
         >
-          FOLLOW US
-        </span>
-        <span className="hidden desktop:block desktop:h-[1.6vw] desktop:w-[1px] desktop:bg-white/50" aria-hidden="true" />
-        <ul className={`flex list-none items-center desktop:flex-col desktop:gap-[.2vw] ${styles["sns-frame"]}`}>
-          {socialLinks.map((item) => {
-            const Icon = socialIcons[item.label];
-            const external = item.href.startsWith("http");
-
-            return (
-              <li key={item.label} className="flex items-center desktop:flex-col">
-                {/* メール導線の前の区切り線 */}
-                {!external && (
-                  <span
-                    className="mx-[2.05vw] h-[4.1vw] w-[1px] flex-none bg-white/50 desktop:mx-0 desktop:my-[.4vw] desktop:h-[1px] desktop:w-[1.2vw]"
-                    aria-hidden="true"
-                  />
-                )}
-                <a
-                  className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center transition-colors duration-200 hover:text-lime desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
-                  href={item.href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noreferrer" : undefined}
-                  aria-label={item.label}
-                >
-                  <Icon className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]" aria-hidden="true" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+          <span
+            className="text-[2.56vw] font-semibold tracking-[1.03vw] desktop:text-[.5vw] desktop:tracking-[.2vw] desktop:[writing-mode:vertical-rl]"
+            id="follow-us"
+          >
+            FOLLOW US
+          </span>
+          <span className="hidden desktop:block desktop:h-[1.6vw] desktop:w-[1px] desktop:bg-white/50" aria-hidden="true" />
+          <ul className={`flex list-none items-center desktop:flex-col desktop:gap-[.2vw] ${styles["sns-frame"]}`}>
+            {socialLinks.map((item) => {
+              const Icon = socialIcons[item.label];
+              const external = item.href.startsWith("http");
+  
+              return (
+                <li key={item.label} className="flex items-center desktop:flex-col">
+                  {/* メール導線の前の区切り線 */}
+                  {!external && (
+                    <span
+                      className="mx-[2.05vw] h-[4.1vw] w-[1px] flex-none bg-white/50 desktop:mx-0 desktop:my-[.4vw] desktop:h-[1px] desktop:w-[1.2vw]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <a
+                    className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center transition-colors duration-200 hover:text-lime desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
+                    href={item.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noreferrer" : undefined}
+                    aria-label={item.label}
+                  >
+                    <Icon className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </RiseIn>
 
       {/* ロゴ */}
       <h1 className={`${styles["main-logo"]} ${styles["fade-in"]}`}>
@@ -220,12 +226,16 @@ export default function Hero({ dict, newsItems }: {
       </div>
 
       {/* DLCの最新ニュース */}
-      <HeroNews
-        dict={dict}
-        newsItems={newsItems}
+      <RiseIn
         className={`absolute top-[209.74vw] right-[6.15vw] left-[6.15vw] pt-[5.13vw] text-white ${styles["frame"]}
           desktop:top-[calc(44.45vw_-_var(--shift))] desktop:right-[2.5vw] desktop:left-[67.55vw] desktop:min-h-[8.95vw] desktop:border-l desktop:border-l-white/50 desktop:pt-0 desktop:pl-[1.5vw]`}
-      />
+        mobileOnly
+      >
+        <HeroNews
+          dict={dict}
+          newsItems={newsItems}
+        />
+      </RiseIn>
 
       {/* ダウンロードコンテンツのフロッピー */}
       <Floppy

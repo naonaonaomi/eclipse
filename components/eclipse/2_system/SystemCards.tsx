@@ -5,6 +5,7 @@
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import Crescent from "@/components/eclipse/common/decorations/Crescent";
+import RiseIn from "@/components/eclipse/common/RiseIn";
 import { systemCards, systemImageCount, type SystemCard as SystemCardItem, type SystemCardText } from "@/lib/constants/eclipse-system";
 import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -30,11 +31,13 @@ export default function SystemCards({ dict }: {
     <ul className={styles["system-cards"]}>
       {systemCards.map((item) => (
         <li key={item.slug}>
-          <SystemCard
-            item={item}
-            text={dict.system.items[item.slug]}
-            labels={dict.system}
-          />
+          <RiseIn>
+            <SystemCard
+              item={item}
+              text={dict.system.items[item.slug]}
+              labels={dict.system}
+            />
+          </RiseIn>
         </li>
       ))}
     </ul>

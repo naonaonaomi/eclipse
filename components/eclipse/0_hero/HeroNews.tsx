@@ -4,19 +4,15 @@ import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-export default function HeroNews({ dict, newsItems, className = "" }: {
+export default function HeroNews({ dict, newsItems }: {
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
-  className?: string;             // 置き場所と幅を決めるクラス
 }) {
   // 一覧に出す記事。新しい順に並んだ記事からDLCだけを選び、先頭の3件を取る
   const dlcNews = newsItems.filter((item) => item.category === "DLC").slice(0, 3);
 
   return (
-    <section
-      className={className}
-      aria-labelledby="dlc-title"
-    >
+    <section aria-labelledby="dlc-title">
       <div className="flex items-center gap-[3.59vw] desktop:gap-[1.1vw]">
         <h2
           className="m-0 text-[3.33vw] font-normal tracking-[1.03vw] desktop:text-[.9vw] desktop:tracking-[.21vw]"

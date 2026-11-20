@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
+import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -90,11 +91,13 @@ export default function News({ dict, newsItems }: {
       </SectionTitle>
 
       {/* カード一覧 */}
-      <NewsCards
-        dict={dict}
-        newsItems={newsItems}
-        category={category}
-      />
+      <RiseIn>
+        <NewsCards
+          dict={dict}
+          newsItems={newsItems}
+          category={category}
+        />
+      </RiseIn>
 
       {/* 下の区切り */}
       <PanelDivider color="paper" />
