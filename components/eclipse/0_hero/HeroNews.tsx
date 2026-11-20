@@ -1,8 +1,13 @@
 // HEROセクションに出す、DLCの最新ニュース3件の一覧
 
+"use client";
+
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import type { NewsItem } from "@/lib/constants/eclipse-news";
+import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+
+// MORE を押したときにNEWSセクションで選ぶカテゴリ
+const moreCategory: NewsCategory = "DLC";
 
 export default function HeroNews({ dict, newsItems }: {
   dict: Dictionary;
@@ -20,11 +25,16 @@ export default function HeroNews({ dict, newsItems }: {
         >
           DLC
         </h2>
+        {/* MORE リンク */}
         <a
           className="ml-auto inline-flex items-center gap-[2.56vw] text-[2.82vw] tracking-[.77vw] desktop:gap-[.5vw] desktop:text-[.85vw] desktop:tracking-[.16vw]"
-          href="about:blank"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#news"
+          onClick={(event) => {
+            // URLに #news を付けずに、NEWSセクションをDLCで絞り込んで移動する
+            event.preventDefault();
+            window.dispatchEvent(new CustomEvent(newsFilterEvent, { detail: moreCategory }));
+            document.getElementById("news")?.scrollIntoView();
+          }}
         >
           MORE
           <MdOutlineKeyboardArrowRight

@@ -2,12 +2,12 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CornerBrackets from "@/components/eclipse/common/decorations/CornerBrackets";
 import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import type { NewsItem } from "@/lib/constants/eclipse-news";
+import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import NewsCards from "./NewsCards";
 import NewsFilter, { allCategories, type NewsFilterValue } from "./NewsFilter";
@@ -18,6 +18,14 @@ export default function News({ dict, newsItems }: {
 }) {
   // 絞り込みで選択中のカテゴリ。見出しの絞り込みとカード一覧で共有する
   const [category, setCategory] = useState<NewsFilterValue>(allCategories);
+
+  // HEROの MORE など、セクションの外から送られたカテゴリに切り替える
+  useEffect(() => {
+    const handleFilter = (event: Event) => setCategory((event as CustomEvent<NewsCategory>).detail);
+
+    window.addEventListener(newsFilterEvent, handleFilter);
+    return () => window.removeEventListener(newsFilterEvent, handleFilter);
+  }, []);
 
   return (
     // 地は白にごく薄く黒を混ぜた紙の色。上の余白は、上の区切りの高さと同じ

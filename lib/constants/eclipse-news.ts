@@ -4,8 +4,8 @@
 
 // カテゴリごとのアクセント色。カードの飾りとカテゴリのラベルに使う
 export const newsCategoryAccents = {
-  UPDATE:   "lime",
-  DLC:      "purple",
+  DLC:      "lime",
+  UPDATE:   "purple",
   EVENT:    "lime",
   MOVIE:    "purple",
   GAME:     "lime",
@@ -15,6 +15,9 @@ export const newsCategoryAccents = {
 } as const;
 
 export type NewsCategory = keyof typeof newsCategoryAccents;
+
+// NEWSセクションの絞り込みを外から切り替えるイベントの名前。detail に選ぶカテゴリを入れて window に送る
+export const newsFilterEvent = "eclipse:news-filter";
 
 // 記事1件が持つ項目
 type NewsItemBase = {

@@ -1,4 +1,4 @@
-// NEWSセクションの見出しの右端に置く、カテゴリの絞り込み。スマホはボタンから開く一覧、PCは横並びのボタン
+// NEWSセクションのカテゴリの絞り込み
 
 "use client";
 
@@ -8,19 +8,32 @@ import Modal, { modalItemClasses } from "@/components/eclipse/common/Modal";
 import { newsCategoryAccents, type NewsCategory } from "@/lib/constants/eclipse-news";
 import useDismiss from "@/lib/hooks/useDismiss";
 
-// 絞り込みの選択肢。ALL は絞り込まずに全カテゴリを出す
+// 絞り込みの選択肢。ALL は全カテゴリを出す
 export const allCategories = "ALL";
 const filterOptions = [allCategories, ...Object.keys(newsCategoryAccents) as NewsCategory[]] as const;
 
 // 絞り込みで選べる値
 export type NewsFilterValue = (typeof filterOptions)[number];
 
-// 絞り込みで選択中のボタンの色
-const pressedClasses = { lime: "aria-pressed:bg-lime", purple: "aria-pressed:bg-purple aria-pressed:text-white" } as const;
+// 左上と右下の角を落とした枠の形
+const frameShape = "[clip-path:polygon(var(--bevel)_0,100%_0,100%_calc(100%_-_var(--bevel)),calc(100%_-_var(--bevel))_100%,0_100%,0_var(--bevel))]";
+
+// 枠の内側を塗る面の角の大きさ
+const fillBevel = "before:[--inner:calc(var(--bevel)_-_var(--line)_*_.59)]";
+
+// 選択中のボタンの色
+const pressedClasses = {
+  lime:   "aria-pressed:bg-lime/80 aria-pressed:text-black",
+  purple: "aria-pressed:bg-purple/80 aria-pressed:text-white",
+} as const;
 
 function filterPressedColor(name: NewsFilterValue) {
   return pressedClasses[name === allCategories ? "lime" : newsCategoryAccents[name]];
 }
+
+// 四隅のL字のかぎ形
+const cornerBrackets = `after:absolute after:inset-y-0 after:right-[calc((var(--thick)_-_1px)_/_-2)] after:left-[calc((var(--thick)_+_1px)_/_-2)] after:border-[length:var(--thick)] after:border-black after:[--thick:var(--line-2)]
+  after:[mask:conic-gradient(at_var(--arm)_var(--arm),transparent_75%,black_0)_0_0/calc(100%_-_var(--arm))_calc(100%_-_var(--arm))]`;
 
 export default function NewsFilter({ value, onChange, label, controls }: {
   value: NewsFilterValue;                      // 選択中のカテゴリ
@@ -32,7 +45,7 @@ export default function NewsFilter({ value, onChange, label, controls }: {
   const mobileRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
 
-  // 外側のクリックと Escape キーで、スマホの一覧を閉じる
+  // 外側のクリックと Escape キーで一覧を閉じる
   useDismiss(mobileRef, open, close);
 
   return (
@@ -43,21 +56,28 @@ export default function NewsFilter({ value, onChange, label, controls }: {
         className="desktop:hidden"
       >
         <button
-          className="group/filter relative flex h-[9.23vw] w-[30.77vw] cursor-pointer items-center border-[length:var(--line-2)] border-black bg-white/93 pr-[7.18vw] pl-[2.56vw] text-[3.08vw] font-bold tracking-[.26vw]"
+          className="group/filter relative block cursor-pointer after:absolute after:inset-x-0 after:top-1/2 after:h-[44px] after:-translate-y-1/2"
           type="button"
           onClick={() => setOpen((current) => !current)}
           aria-expanded={open}
           aria-controls="news-filter-menu"
         >
-          <span className="sr-only">{label}</span>
-          {value}
-          <MdOutlineKeyboardArrowDown
-            className="absolute top-1/2 right-[1.28vw] h-[5.13vw] w-[5.13vw] flex-none -translate-y-1/2 transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/filter:rotate-180"
-            aria-hidden="true"
-          />
+          {/* 角を落とした枠 */}
+          <span
+            className={`relative isolate flex h-[7.18vw] w-[29.74vw] items-center bg-black pr-[8.21vw] pl-[2.56vw] text-[2.82vw] font-bold tracking-[.26vw] [--bevel:1.54vw] [--line:1px] ${frameShape}
+              before:absolute before:inset-y-[var(--line)] before:right-[6.15vw] before:left-[var(--line)] before:-z-[1] before:bg-white ${fillBevel} before:[clip-path:polygon(var(--inner)_0,100%_0,100%_100%,0_100%,0_var(--inner))]`}
+          >
+            <span className="sr-only">{label}</span>
+            {value}
+            <MdOutlineKeyboardArrowDown
+              className="absolute top-1/2 right-[1.03vw] h-[4.1vw] w-[4.1vw] flex-none -translate-y-1/2 text-white
+                transition-[rotate,color] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/filter:rotate-180 group-aria-expanded/filter:text-lime"
+              aria-hidden="true"
+            />
+          </span>
         </button>
 
-        {/* カテゴリの一覧。左右は見出しの枠を基準にするので、間の要素に relative を付けない */}
+        {/* カテゴリの一覧 */}
         <Modal
           id="news-filter-menu"
           label={label}
@@ -85,22 +105,22 @@ export default function NewsFilter({ value, onChange, label, controls }: {
 
       {/* PCの絞り込み */}
       <div
-        className="hidden gap-[.31vw] desktop:flex"
+        className="relative hidden [--arm:.36vw] before:absolute before:inset-y-[var(--arm)] before:-left-px before:w-px before:bg-black/30 desktop:mr-[.42vw] desktop:flex"
         role="group"
         aria-label={label}
       >
+        {/* カテゴリのボタン */}
         {filterOptions.map((name) => (
           <button
             key={name}
-            className={`h-[2.5vw] -skew-x-[12deg] cursor-pointer border-[length:var(--line-2)] border-transparent px-[.83vw] text-[.94vw] font-bold tracking-[.05vw]
-              transition duration-200 hover:border-black/30 aria-pressed:border-black ${filterPressedColor(name)}`}
+            className={`relative h-[2.08vw] cursor-pointer px-[1.67vw] text-[.94vw] font-bold tracking-[.05vw] text-black/50 before:absolute before:inset-y-[var(--arm)] before:right-0 before:w-px before:bg-black/30 ${cornerBrackets} after:opacity-0
+              transition-colors duration-200 after:transition-opacity after:duration-200 hover:after:opacity-100 not-aria-pressed:hover:text-black motion-reduce:transition-none motion-reduce:after:transition-none aria-pressed:after:opacity-100 ${filterPressedColor(name)}`}
             type="button"
             onClick={() => onChange(name)}
             aria-pressed={value === name}
             aria-controls={controls}
           >
-            {/* 枠の傾きを打ち消して、文字はまっすぐに保つ */}
-            <span className="inline-block skew-x-[12deg]">{name}</span>
+            {name}
           </button>
         ))}
       </div>
