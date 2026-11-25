@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { HiBars3, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
-import Crescent from "@/components/eclipse/common/decorations/Crescent";
 import Modal, { modalItemClasses } from "@/components/eclipse/common/Modal";
 import { navigationItems } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";
@@ -158,15 +157,18 @@ export default function Header({ locale, dict }: {
         aria-expanded={openPanel === "menu"}
         aria-controls="mobile-menu"
       >
-        {/* アイコンを囲む三日月 */}
-        <Crescent className="absolute inset-0" />
+        {/* アイコンを囲む機械の輪 */}
+        <span
+          className={styles["menu-ring"]}
+          aria-hidden="true"
+        />
         {/* 三本線と× */}
         <HiBars3
-          className="absolute h-[26px] w-[26px] translate-x-[3px] transition-[opacity,rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
+          className="absolute h-[26px] w-[26px] transition-[opacity,rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
           aria-hidden="true"
         />
         <HiXMark
-          className="absolute h-[26px] w-[26px] translate-x-[3px] -rotate-90 opacity-0 transition-[opacity,rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100"
+          className="absolute h-[26px] w-[26px] -rotate-90 opacity-0 transition-[opacity,rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100"
           aria-hidden="true"
         />
       </button>

@@ -12,7 +12,7 @@ const messages = {
     "ghost-link": {
       eyebrow: "ABILITY / SPECIAL POWERS",
       headline: "Awaken a new power.",
-      description: "Link with a Ghost through a special device. Its reality-defying power opens up new possibilities in investigation and combat.",
+      description: "Link with a Ghost through a special device. Its reality-defying power opens up new possibilities in combat.",
     },
     "memory-trace": {
       eyebrow: "INVESTIGATION / CASEWORK",

@@ -10,7 +10,7 @@ const items: Record<SystemSlug, SystemCardText> = {
   "ghost-link": {
     eyebrow: "ABILITY / 特殊能力",
     headline: "新たな力を呼び覚ます",
-    description: "特殊デバイスを通じてGhostとリンクし、常識を覆す力が、捜査と戦闘に新たな可能性をもたらす。"
+    description: "特殊デバイスを通じてGhostとリンクし、常識を覆す力が、戦闘に新たな可能性をもたらす。"
   },
   "memory-trace": {
     eyebrow: "INVESTIGATION / 捜査",
