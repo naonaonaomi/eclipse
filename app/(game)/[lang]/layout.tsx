@@ -96,21 +96,21 @@ export default async function GameLayout({
         >
           {/* 捜査資料の画像。スマホ用とPC用を画面幅で出し分ける */}
           <Image
-            src="/eclipse/bg.png"
+            src="/eclipse/bg_blur.png"
             alt=""
             fill
             sizes="100vw"
             className="object-cover desktop:hidden"
           />
           <Image
-            src="/eclipse/bg-desktop.png"
+            src="/eclipse/bg-desktop_blur.png"
             alt=""
             fill
             sizes="100vw"
             className="hidden object-cover desktop:block"
           />
           {/* 画像を暗く沈める黒の幕 */}
-          <div className="absolute inset-0 bg-black/90 backdrop-blur-[.51vw] desktop:backdrop-blur-[.21vw]"></div>
+          <div className="absolute inset-0 bg-black/90"></div>
         </div>
         <Header locale={lang} dict={{ common: dict.common }} />
         <main className="flex-1">{children}</main>
