@@ -1,26 +1,40 @@
-// ページの先頭へ戻るボタン
+// ページの先頭へ戻るボタン。フロッピーの形の札に上向きの矢印と TOP の文字を載せる
 
 "use client";
 
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
+import Floppy from "@/components/eclipse/common/Floppy";
 import { scrollToTop } from "@/lib/utils/scroll";
 
 export default function TopButton() {
   return (
     <a
-      className="flex min-h-[44px] min-w-[44px] flex-none flex-col items-center justify-center border border-white px-[2.56vw] py-[1.54vw] text-[2.56vw] leading-none font-bold tracking-[.08em]
-        transition-[background-color,color] duration-200 hover:bg-lime hover:text-black motion-reduce:transition-none desktop:px-[.83vw] desktop:py-[.42vw] desktop:text-[.73vw]"
+      className="group flex min-h-[44px] min-w-[44px] flex-none items-center justify-center"
       href="#top"
+      aria-label="TOP"
       onClick={(event) => {
         event.preventDefault();
         scrollToTop();
       }}
     >
-      <MdOutlineKeyboardArrowUp
-        className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
-        aria-hidden="true"
-      />
-      TOP
+      {/* TOPに戻る */}
+      <Floppy
+        className="relative w-[12.82vw] desktop:w-[4.17vw]
+          transition-[translate] duration-200 ease-out group-hover:-translate-y-[1.03vw] group-focus-visible:-translate-y-[1.03vw] motion-reduce:transition-none desktop:group-hover:-translate-y-[.26vw] desktop:group-focus-visible:-translate-y-[.26vw]"
+        mark={
+          <MdOutlineKeyboardArrowUp
+            className="h-[4.1vw] w-[4.1vw] flex-none desktop:h-[1.43vw] desktop:w-[1.43vw]
+              transition-[color,translate] duration-200 ease-out group-hover:-translate-y-[.51vw] group-hover:text-lime group-focus-visible:-translate-y-[.51vw] group-focus-visible:text-lime motion-reduce:transition-none desktop:group-hover:-translate-y-[.16vw] desktop:group-focus-visible:-translate-y-[.16vw]"
+          />
+        }
+      >
+        <span
+          className="text-[2.82vw] leading-none font-bold tracking-[.08em] desktop:text-[.89vw]
+            transition-[color] duration-200 group-hover:text-lime group-focus-visible:text-lime motion-reduce:transition-none"
+        >
+          TOP
+        </span>
+      </Floppy>
     </a>
   );
 }

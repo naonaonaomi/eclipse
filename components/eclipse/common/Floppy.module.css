@@ -1,14 +1,13 @@
 @charset "UTF-8";
 
-/* 札の形。上の辺の右寄りと、下の辺の中央を台形に切り欠き、上の2つの角を斜めに落とす */
+/* 正方形の札。上と下の辺を切り欠き、上の2つの角を斜めに落とす */
 .floppy {
-  --notch: 3.08vw; /* 上の切り欠きの深さ。斜めの辺は45度なので、横の長さも同じ */
-  --dent: 1.03vw;  /* 下の切り欠きの深さ。上より浅くする */
-  --cut: 6.15vw;   /* 右上の角を斜めに落とす大きさ */
-  --chip: 3.08vw;  /* 左上の角を斜めに落とす大きさ。右上より小さくする */
-  --drop: 1.03vw;  /* 影を右下へずらす量 */
-  /* 切り欠きの位置は幅に対する割合。上は 58%〜86%、下は左右中央の 18%〜82% */
-  --shape: polygon(
+  --notch: .64vw; /* 上の切り欠きの深さ */
+  --dent: .26vw;  /* 下の切り欠きの深さ */
+  --cut: 1.28vw;  /* 右上の角を落とす大きさ */
+  --chip: .64vw;  /* 左上の角を落とす大きさ */
+  /* 札の輪郭の頂点 */
+  --outline:
     0 var(--chip),
     var(--chip) 0,
     58% 0,
@@ -22,95 +21,54 @@
     calc(82% - var(--dent)) calc(100% - var(--dent)),
     calc(18% + var(--dent)) calc(100% - var(--dent)),
     18% 100%,
-    0 100%
-  );
+    0 100%;
+  aspect-ratio: 1 / 1;
 
   @media(min-width:761px) {
-    --notch: .83vw;
-    --dent: .26vw;
-    --cut: 2.08vw;
-    --chip: 1.04vw;
-    --drop: .26vw;
+    --notch: .21vw;
+    --dent: .06vw;
+    --cut: .54vw;
+    --chip: .26vw;
   }
 
-  /* ぼかしのない影。札を右下へずらした形のうち、札からはみ出す部分だけをライムで描く */
-  /* 札より右と下へ影の分だけ大きい箱に描く。--full は、その箱の中での札の幅と高さ */
-  /* 下のへこみの位置（18% と 82%）は --shape と同じ値にする */
+  /* 地と枠線の共通の指定 */
+  &:before,
   &:after {
-    --full: calc(100% - var(--drop));
     content: "";
     position: absolute;
-    inset: 0 calc(var(--drop) * -1) calc(var(--drop) * -1) 0;
-    background: var(--color-lime);
-    pointer-events: none;
-    clip-path: polygon(
-      var(--full) var(--cut),
-      100% calc(var(--cut) + var(--drop)),
-      100% 100%,
-      calc(var(--full) * .82 + var(--drop)) 100%,
-      calc(var(--full) * .82 + var(--drop) - var(--dent)) calc(100% - var(--dent)),
-      calc(var(--full) * .18 + var(--drop) + var(--dent)) calc(100% - var(--dent)),
-      calc(var(--full) * .18 + var(--drop)) 100%,
-      var(--drop) 100%,
-      var(--drop) var(--full),
-      calc(var(--full) * .18) var(--full),
-      calc(var(--full) * .18 + var(--dent)) calc(var(--full) - var(--dent)),
-      calc(var(--full) * .82 - var(--dent)) calc(var(--full) - var(--dent)),
-      calc(var(--full) * .82) var(--full),
-      var(--full) var(--full)
-    );
+    inset: 0;
   }
 
-  /* 札の地。不透明の黒で塗る */
-  .body {
-    position: absolute;
-    inset: 0;
-    background: var(--color-black);
-    clip-path: var(--shape);
+  /* 地 */
+  &:before {
+    background: color-mix(in srgb, var(--color-white) 12%, transparent);
+    clip-path: polygon(var(--outline));
+  }
 
-    /* 白い枠線。札の輪郭と、その 1px 内側の輪郭を続けてなぞり、あいだの細い帯だけを残す */
-    /* 頂点の並びは --shape と同じ。形を変えるときは、ここも合わせて変える */
-    /* --skew は、斜めの辺でも線の太さをそろえるための、頂点のずらし幅 */
-    &:after {
-      --line: 1px;
-      --skew: calc(var(--line) * .414);
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--color-white);
-      clip-path: polygon(
-        evenodd,
-        0 var(--chip),
-        var(--chip) 0,
-        58% 0,
-        calc(58% + var(--notch)) var(--notch),
-        calc(86% - var(--notch)) var(--notch),
-        86% 0,
-        calc(100% - var(--cut)) 0,
-        100% var(--cut),
-        100% 100%,
-        82% 100%,
-        calc(82% - var(--dent)) calc(100% - var(--dent)),
-        calc(18% + var(--dent)) calc(100% - var(--dent)),
-        18% 100%,
-        0 100%,
-        0 var(--chip),
-        var(--line) calc(var(--chip) + var(--skew)),
-        calc(var(--chip) + var(--skew)) var(--line),
-        calc(58% - var(--skew)) var(--line),
-        calc(58% + var(--notch) - var(--skew)) calc(var(--notch) + var(--line)),
-        calc(86% - var(--notch) + var(--skew)) calc(var(--notch) + var(--line)),
-        calc(86% + var(--skew)) var(--line),
-        calc(100% - var(--cut) - var(--skew)) var(--line),
-        calc(100% - var(--line)) calc(var(--cut) + var(--skew)),
-        calc(100% - var(--line)) calc(100% - var(--line)),
-        calc(82% + var(--skew)) calc(100% - var(--line)),
-        calc(82% - var(--dent) + var(--skew)) calc(100% - var(--dent) - var(--line)),
-        calc(18% + var(--dent) - var(--skew)) calc(100% - var(--dent) - var(--line)),
-        calc(18% - var(--skew)) calc(100% - var(--line)),
-        var(--line) calc(100% - var(--line)),
-        var(--line) calc(var(--chip) + var(--skew))
-      );
-    }
+  /* 枠線。輪郭と 1px 内側の輪郭のあいだだけを残す。形を変えるときは内側の頂点も合わせる */
+  &:after {
+    --line: 1px;                      /* 線の太さ */
+    --skew: calc(var(--line) * .414); /* 斜めの辺で太さをそろえるずらし幅 */
+    background: color-mix(in srgb, var(--color-white) 60%, transparent);
+    clip-path: polygon(
+      evenodd,
+      var(--outline),
+      0 var(--chip),
+      var(--line) calc(var(--chip) + var(--skew)),
+      calc(var(--chip) + var(--skew)) var(--line),
+      calc(58% - var(--skew)) var(--line),
+      calc(58% + var(--notch) - var(--skew)) calc(var(--notch) + var(--line)),
+      calc(86% - var(--notch) + var(--skew)) calc(var(--notch) + var(--line)),
+      calc(86% + var(--skew)) var(--line),
+      calc(100% - var(--cut) - var(--skew)) var(--line),
+      calc(100% - var(--line)) calc(var(--cut) + var(--skew)),
+      calc(100% - var(--line)) calc(100% - var(--line)),
+      calc(82% + var(--skew)) calc(100% - var(--line)),
+      calc(82% - var(--dent) + var(--skew)) calc(100% - var(--dent) - var(--line)),
+      calc(18% + var(--dent) - var(--skew)) calc(100% - var(--dent) - var(--line)),
+      calc(18% - var(--skew)) calc(100% - var(--line)),
+      var(--line) calc(100% - var(--line)),
+      var(--line) calc(var(--chip) + var(--skew))
+    );
   }
 }

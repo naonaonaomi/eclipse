@@ -5,7 +5,6 @@ import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
-import Floppy from "@/components/eclipse/common/Floppy";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
@@ -236,14 +235,6 @@ export default function Hero({ dict, newsItems }: {
           newsItems={newsItems}
         />
       </RiseIn>
-
-      {/* ダウンロードコンテンツのフロッピー */}
-      <Floppy
-        label="NEW"
-        title={dict.hero.dlc}
-        className={`hidden absolute right-[6.15vw] bottom-[17.44vw] left-[6.15vw] h-[35.9vw] ${styles["frame"]}
-          desktop:top-[calc(41.4vw_-_var(--shift))] desktop:right-[2.5vw] desktop:bottom-auto desktop:left-auto desktop:h-[12vw] desktop:w-[28vw] desktop:origin-bottom-right desktop:scale-[.8]`}
-      />
     </section>
   );
 }
