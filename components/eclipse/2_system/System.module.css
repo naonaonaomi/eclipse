@@ -178,14 +178,6 @@
       );
     }
 
-    /* 原因切り分け用。縦長の面と枠線の切り抜きを無効にする */
-    clip-path: none;
-
-    &:before {
-      clip-path: none;
-      background: none;
-      border-inline: var(--frame) solid var(--frame-side);
-    }
   }
 
   /* 章の説明と画像。スマホは説明の下に画像、PCは左に説明、右に画像を半分ずつ並べる */

@@ -90,8 +90,9 @@ export default async function GameLayout({
     >
       <body className="flex min-h-full flex-col bg-black font-eclipse text-black">
         {/* 固定背景 */}
+        {/* 原因切り分け用に固定背景の描画を止める */}
         <div
-          className="pointer-events-none fixed top-0 left-0 -z-1 h-lvh w-full"
+          className="pointer-events-none fixed top-0 left-0 -z-1 hidden h-lvh w-full"
           aria-hidden="true"
         >
           {/* 捜査資料の画像。スマホ用とPC用を画面幅で出し分ける */}
