@@ -27,6 +27,7 @@ function beginSectionJump() {
     jumping = false;
     cancelAnimationFrame(watchFrame);
     cancelAnimationFrame(topFrame);
+    topFrame = 0;
     window.removeEventListener("touchstart", finish);
     window.removeEventListener("wheel", finish);
     window.removeEventListener("keydown", finish);
@@ -39,7 +40,7 @@ function beginSectionJump() {
       lastMovement = now;
     }
     // 最後のIntersectionObserverの通知を受けてから抑制を解除する
-    if (now - lastMovement >= 200) {
+    if (topFrame === 0 && now - lastMovement >= 200) {
       finish();
       return;
     }
@@ -68,7 +69,7 @@ export function scrollToTop(duration = 600) {
     const progress = Math.min(1, (now - startTime) / duration);
     const eased = 1 - (1 - progress) ** 3;
     window.scrollTo({ top: start * (1 - eased), behavior: "instant" });
-    if (progress < 1) topFrame = requestAnimationFrame(step);
+    topFrame = progress < 1 ? requestAnimationFrame(step) : 0;
   };
   topFrame = requestAnimationFrame(step);
 }
