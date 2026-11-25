@@ -65,19 +65,6 @@
   color: var(--color-black);
 }
 
-/* ジャンプで表示した要素は、子や装飾も含めて登場アニメーションを省く */
-[data-reveal-without-motion="true"] {
-  &,
-  & *,
-  &::before,
-  &::after,
-  & *::before,
-  & *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
 :focus-visible {
   outline: 2px solid var(--color-purple);
   outline-offset: 4px;

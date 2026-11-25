@@ -10,7 +10,7 @@ import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import Modal, { modalItemClasses } from "@/components/eclipse/common/Modal";
 import { navigationItems } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";
-import { scrollToSection, scrollToTop } from "@/lib/utils/scroll";
+import { scrollToTop } from "@/lib/utils/scroll";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Header.module.css";
@@ -57,7 +57,7 @@ export default function Header({ locale, dict }: {
       return;
     }
 
-    scrollToSection(id);
+    document.getElementById(id)?.scrollIntoView();
   };
 
   // ヘッダー外のクリックとEscapeキーで、開いている一覧を閉じる

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Arimo, Audiowide, Gelasio, Goldman, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
-import FixedBackground from "@/components/eclipse/common/FixedBackground";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -90,7 +90,28 @@ export default async function GameLayout({
     >
       <body className="flex min-h-full flex-col bg-black font-eclipse text-black">
         {/* 固定背景 */}
-        <FixedBackground />
+        <div
+          className="pointer-events-none fixed top-0 left-0 z-[0] h-lvh w-full"
+          aria-hidden="true"
+        >
+          {/* 捜査資料の画像。スマホ用とPC用を画面幅で出し分ける */}
+          <Image
+            src="/eclipse/bg_blur.png"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover desktop:hidden"
+          />
+          <Image
+            src="/eclipse/bg-desktop_blur.png"
+            alt=""
+            fill
+            sizes="100vw"
+            className="hidden object-cover desktop:block"
+          />
+          {/* 画像を暗く沈める黒の幕 */}
+          <div className="absolute inset-0 bg-black/90"></div>
+        </div>
         <Header locale={lang} dict={{ common: dict.common }} />
         <main className="relative z-[1] flex-1">{children}</main>
       </body>
