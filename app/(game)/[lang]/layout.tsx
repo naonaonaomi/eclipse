@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Arimo, Audiowide, Gelasio, Goldman, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
-import BackgroundDiagnostic from "@/components/eclipse/common/BackgroundDiagnostic";
+import FixedBackground from "@/components/eclipse/common/FixedBackground";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -90,9 +90,9 @@ export default async function GameLayout({
     >
       <body className="flex min-h-full flex-col bg-black font-eclipse text-black">
         {/* 固定背景 */}
-        <BackgroundDiagnostic />
+        <FixedBackground />
         <Header locale={lang} dict={{ common: dict.common }} />
-        <main className="flex-1">{children}</main>
+        <main className="relative z-[1] flex-1">{children}</main>
       </body>
     </html>
   );
