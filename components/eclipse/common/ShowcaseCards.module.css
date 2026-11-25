@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 /* カード一覧。PCのカードは上下に透明な余白を含むので、負の余白で重ねて間隔を詰める */
-.system-cards {
+.showcase-cards {
   display: flex;
   flex-direction: column;
   gap: 10.26vw;

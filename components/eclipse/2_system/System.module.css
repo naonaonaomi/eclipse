@@ -1,0 +1,443 @@
+@charset "UTF-8";
+
+.system {
+  --hairline: color-mix(in srgb, var(--color-white) 35%, transparent);        /* フォルダーの中の、区切りの細い線の色 */
+  --cut: 3.28vw;                                                              /* 角を斜めに切り落とす大きさ */
+  --band: max(1px, .9vw);                                                     /* 色の帯の太さ */
+
+  @media(min-width:761px) {
+    --cut: 1.5vw;
+    --band: max(1px, .18vw);
+  }
+
+  /* 見出しより下の中身を入れる枠 */
+  .inner {
+    padding: 3.08vw var(--gutter) 0;
+
+    @media(min-width:761px) {
+      padding: 1.04vw 4.69vw 0;
+    }
+  }
+
+  /* 導入。キャッチコピー・紹介文を中央にそろえて縦に並べる */
+  .intro {
+    text-align: center;
+  }
+
+  .tagline {
+    margin: 6.15vw 0 5.13vw;
+    font-size: 10.44vw;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: .08em;
+
+    @media(min-width:761px) {
+      margin: 3.13vw 0 1.56vw;
+      font-size: 4.02vw;
+    }
+
+    /* 最後の言葉。筆の線を文字の後ろに敷くための土台にする */
+    & > strong {
+      position: relative;
+      display: inline-block;
+      isolation: isolate;
+      font-weight: inherit;
+
+      /* 筆で引いたようなライムの線。白い文字が読めるよう、文字の下半分より低く置く */
+      &:after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: -.04em;
+        bottom: -.04em;
+        left: -.12em;
+        height: .34em;
+        background: var(--color-lime);
+        mask: url("/eclipse/system/brush-stroke.svg") center / 100% 100% no-repeat;
+        transform: rotate(-1deg);
+      }
+    }
+  }
+
+  /* 紹介文。スマホは行が折り返すので左にそろえる */
+  .intro-text {
+    font-size: 4.24vw;
+    line-height: 1.85;
+    text-align: left;
+
+    @media(min-width:761px) {
+      font-size: 1.14vw;
+      text-align: center;
+    }
+  }
+
+  /* 章を入れるフォルダー。戦闘と捜査で1つずつ。上にライムのタブ、その下にライムの枠線を添えた半透明の本体を置く */
+  .folder {
+    margin-top: 14.36vw;
+
+    @media(min-width:761px) {
+      width: 80vw;
+      margin: 5.21vw auto 0;
+    }
+  }
+
+  /* フォルダーのタブ。左上の角を小さく、右の辺を斜めに切る */
+  .folder-tab {
+    --slant: 6.15vw; /* 右の斜めの辺の幅 */
+    --bevel: 2.05vw; /* 左上の角を切り落とす大きさ */
+    display: flex;
+    align-items: baseline;
+    gap: 2.56vw;
+    width: fit-content;
+    max-width: 100%;
+    padding: 2.82vw calc(var(--slant) + 4.1vw) 2.31vw 5.13vw;
+    background: var(--color-lime);
+    color: var(--color-black);
+    clip-path: polygon(0 var(--bevel), var(--bevel) 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%);
+    font-size: 6.2vw;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: .01em;
+
+    @media(min-width:761px) {
+      --slant: 1.88vw;
+      --bevel: .63vw;
+      gap: .73vw;
+      padding: .83vw calc(var(--slant) + 1.56vw) .68vw 2.08vw;
+      font-size: 2.07vw;
+    }
+  }
+
+  /* 英字の題名に添える、表示言語の呼び名 */
+  .label {
+    font-size: 3.39vw;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .075em;
+
+    @media(min-width:761px) {
+      font-size: .86vw;
+    }
+  }
+
+  /* フォルダーの本体。液晶画面のような模様を敷いた、うっすらライムの半透明の面で後ろの背景を透かし、右下と左下の角を切り落とす */
+  .folder-body {
+    --frame: 1px;                                                         /* 枠線の太さ */
+    --frame-side: color-mix(in srgb, var(--color-lime) 40%, transparent); /* 左・右の辺の枠線の色 */
+    --scan: color-mix(in srgb, var(--color-black) 40%, transparent);      /* 横の走査線の色 */
+    position: relative;
+    padding: 9.23vw 5.13vw 10.26vw;
+    /* 液晶画面のような模様。横の走査線を、うっすらライムの面に重ねる */
+    background:
+      repeating-linear-gradient(var(--scan) 0 1px, transparent 1px 4px),
+      color-mix(in srgb, var(--color-white) 5%, transparent);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut))
+    );
+
+    @media(min-width:761px) {
+      padding: 4.17vw 4.69vw 4.69vw;
+      /* 後ろの背景をぼかす。スマホでは縦に長い面をぼかすとメモリが足りずにページが落ちるので、PCだけにする */
+      backdrop-filter: blur(.21vw);
+    }
+
+    /* ライムの枠線。左・右の辺と斜めの角だけに引き、上と下の辺には引かない。左・右の辺は半透明、斜めの角は不透明にする */
+    /* border は斜めの角に沿わないので、本体に重ねたライムの板の内側をくり抜いて枠だけ残す */
+    /* 前半が外側の辺、後半が内側の辺。.414 と 1.414 は斜めの辺でも太さをそろえるための係数 */
+    &:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      /* 斜めの角が始まる高さを境に、上を半透明、下を不透明に塗り分ける */
+      background: linear-gradient(
+        var(--frame-side) calc(100% - var(--cut)),
+        var(--color-lime) calc(100% - var(--cut))
+      );
+      pointer-events: none;
+      clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% calc(100% - var(--cut)),
+        calc(100% - var(--cut)) 100%,
+        var(--cut) 100%,
+        0 calc(100% - var(--cut)),
+        0 0,
+        var(--frame) 0,
+        calc(100% - var(--frame)) 0,
+        calc(100% - var(--frame)) calc(100% - var(--cut) - var(--frame) * .414),
+        calc(100% - var(--cut) - var(--frame) * 1.414) 100%,
+        calc(var(--cut) + var(--frame) * 1.414) 100%,
+        var(--frame) calc(100% - var(--cut) - var(--frame) * .414),
+        var(--frame) 0
+      );
+    }
+  }
+
+  /* 章の説明と画像。スマホは説明の下に画像、PCは左に説明、右に画像を半分ずつ並べる */
+  .chapter-intro {
+    @media(min-width:761px) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 5.21vw;
+    }
+  }
+
+  /* 章の説明 */
+  .lead {
+    margin-bottom: 7.18vw;
+    font-size: 4.24vw;
+    font-weight: 700;
+    line-height: 1.9;
+
+    @media(min-width:761px) {
+      margin-bottom: 0;
+      font-size: 1.14vw;
+    }
+  }
+
+  /* 戦闘の説明の横に出す画像。右下の角を切り落とし、下端にライムと紫の帯を重ねる */
+  .visual {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+
+    @media(min-width:761px) {
+      aspect-ratio: 2 / 1;
+    }
+
+    & img {
+      object-position: 51% 40%;
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: var(--band);
+      background: linear-gradient(110deg, var(--color-lime) 18%, var(--color-purple) 18%);
+    }
+  }
+
+  /* 戦闘の要素の一覧。スマホは縦に1列、PCは横に3列 */
+  .features {
+    display: grid;
+    gap: 11.28vw;
+    margin-top: 12.31vw;
+
+    @media(min-width:761px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4.17vw;
+      margin-top: 5.21vw;
+    }
+  }
+
+  .feature-art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* 要素の名前。下に細い線を引いて、説明文と区切る */
+  .feature-title,
+  .cortex-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1.03vw 2.56vw;
+    margin-top: 5.13vw;
+    padding-bottom: 3.08vw;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 5.36vw;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: .005em;
+
+    @media(min-width:761px) {
+      gap: .21vw .78vw;
+      margin-top: 1.67vw;
+      padding-bottom: .94vw;
+      font-size: 1.43vw;
+    }
+  }
+
+  /* 戦闘の要素と解析AIの紹介に使う説明文 */
+  .text {
+    margin-top: 3.59vw;
+    font-size: 3.66vw;
+    line-height: 1.9;
+
+    @media(min-width:761px) {
+      margin-top: 1.04vw;
+      font-size: .91vw;
+    }
+  }
+
+  /* 都市の風景の切り替え。fieldset は中身より狭くなれないので、最小の幅を外す */
+  .gallery {
+    min-width: 0;
+  }
+
+  /* 上の段に画像を重ねて置き、下の段に場所の名前の札を3つ並べる */
+  .scenes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+
+  /* 切り替えのラジオボタン。見た目は隠し、すぐ後ろの札を押して選ばせる */
+  /* JavaScript なしで動き、キーボードの矢印キーでも切り替えられる */
+  .scene-radio {
+    position: absolute;
+    bottom: 5.64vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+
+    @media(min-width:761px) {
+      bottom: 1.25vw;
+    }
+
+    /* 選ばれた札はライムで塗る */
+    &:checked + .scene-label {
+      background: var(--color-lime);
+      color: var(--color-black);
+
+      &:before {
+        background: currentColor;
+      }
+    }
+
+    &:focus-visible + .scene-label {
+      z-index: 1;
+      outline: 2px solid currentColor;
+      outline-offset: -6px;
+    }
+
+    /* 選ばれた札の画像だけを見せる */
+    &:checked + .scene-label + .scene-image {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  /* 場所の名前の札。押せる高さは 44px を下回らないようにする */
+  .scene-label {
+    grid-row: 2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.54vw;
+    min-height: max(44px, 11.28vw);
+    padding: 0 1.03vw;
+    font-size: 3.39vw;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+
+    @media(min-width:761px) {
+      gap: .52vw;
+      min-height: max(44px, 2.6vw);
+      font-size: .91vw;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      transition: none;
+    }
+
+    /* 名前の左に添える、斜めの小さな四角 */
+    &:before {
+      content: "";
+      flex: none;
+      width: 2.05vw;
+      height: 2.05vw;
+      border: 1px solid currentColor;
+      transform: skewX(-15deg);
+
+      @media(min-width:761px) {
+        width: .42vw;
+        height: .42vw;
+      }
+    }
+
+    &:hover {
+      color: var(--color-lime);
+    }
+  }
+
+  /* 都市の風景の画像。3枚を同じ場所に重ね、選ばれた1枚だけをフェードで見せる */
+  .scene-image {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .3s, visibility .3s;
+
+    @media(min-width:761px) {
+      aspect-ratio: 2 / 1;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      transition: none;
+    }
+
+    & img {
+      object-position: 50% 48%;
+    }
+  }
+
+  /* 解析AIの紹介。上に細い線を引いて、都市の風景と区切る */
+  /* スマホは画像の下に文章、PCは左に画像、右に文章を半分ずつ並べる */
+  .cortex {
+    display: grid;
+    margin-top: 12.31vw;
+    padding-top: 12.31vw;
+    border-top: 1px solid var(--hairline);
+
+    @media(min-width:761px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 5.21vw;
+      margin-top: 5.21vw;
+      padding-top: 5.21vw;
+    }
+  }
+
+  .cortex-art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+
+    & img {
+      object-position: center 44%;
+    }
+  }
+
+  .cortex-title {
+    font-size: 6.77vw;
+
+    @media(min-width:761px) {
+      margin-top: 0;
+      font-size: 2.07vw;
+    }
+  }
+
+  .cortex .text {
+    @media(min-width:761px) {
+      font-size: 1.03vw;
+    }
+  }
+}

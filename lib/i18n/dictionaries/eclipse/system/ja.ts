@@ -1,33 +1,72 @@
-import type { SystemCardText, SystemSlug } from "@/lib/constants/eclipse-system";
+import type { CitySceneSlug, CitySceneText, CombatFeatureText, CombatSlug } from "@/lib/constants/eclipse-system";
 
-// カードごとの分類・キャッチコピー・説明文。並び順は lib/constants/eclipse-system.ts に合わせる
-const items: Record<SystemSlug, SystemCardText> = {
-  "network-assault": {
+// 戦闘の要素ごとの文章。並び順は lib/constants/eclipse-system.ts に合わせる
+const features: Record<CombatSlug, CombatFeatureText> = {
+  weapons: {
+    label: "武器",
+    text: "接近戦ではブレードで斬り込み、離れた敵にはハンドガンで応戦。敵の間合いや動きに合わせて使い分け、流れるように攻撃をつなごう。",
+    imageAlt: "街路を滑りながら、捜査官がドローンにハンドガンを向ける。",
+  },
+  hacking: {
+    label: "ハッキング",
+    text: "周囲の設備や敵の義体へアクセスし、攻撃の好機をつくり出す。狙う対象を見極め、生まれた一瞬の隙を連撃につなげよう。",
+    imageAlt: "捜査官の端末に監視カメラと扉のロックが表示される。",
+  },
+  ghostlink: {
+    label: "ゴーストリンク",
+    text: "特殊デバイスを介してGhostと一時的に接続し、その能力を引き出す。身体能力を超える力を武器と組み合わせ、自分ならではの連携を決めよう。",
+    imageAlt: "Ghostとつながった捜査官の腕に、紫の光が走る。",
+  },
+};
+
+// 都市の風景ごとの文章。並び順は lib/constants/eclipse-system.ts に合わせる
+const scenes: Record<CitySceneSlug, CitySceneText> = {
+  sky: {
+    name: "空中都市",
+    imageAlt: "雲の上に浮かぶ都市を、細い連絡橋が結んでいる。",
+  },
+  canal: {
+    name: "高架下の水路",
+    imageAlt: "いくつもの高架が重なる街の下に、水路と通路が延びている。",
+  },
+  facility: {
+    name: "施設内部",
+    imageAlt: "巨大な柱を囲む施設の内部に、通路と階段が巡らされている。",
+  },
+};
+
+// 文章の中の \n は改行の位置で、PCの幅だけで効く
+const messages = {
+  tagline: ["戦い、捜査し、", "事件の真相へ"], // スマホでは 1 要素が 1 行になる。最後の要素にライムの線を引く
+  intro: "C.S.B.特殊犯罪捜査部の捜査官として、Ghostが関わる事件を追う。\n高速アクションと捜査が交差する、シングルプレイのSFアクションアドベンチャー。",
+  combat: {
+    label: "戦闘",
+    imageAlt: "近未来の都市で、ドローンの追跡をかわしながら足場を飛び越える捜査官。",
+    lead: "斬撃と銃撃をつなぎ、敵の攻撃をかわして追撃。\nハッキングとGhostの能力を駆使し、敵の守りを切り崩そう。",
+    features,
+  },
+  investigation: {
+    label: "捜査",
+    lead: "繁華街から空中都市、廃棄区画、地下ネットワークへ。\n事件の手掛かりを追い、AIに管理された都市を探索する。\n隠された経路や施設、違法ネットワークを発見し、街に残された記憶から真相に近づこう。",
+    scenesLabel: "都市探索の画像を選択",
+    scenes,
+  },
+  cortex: {
+    label: "コーテックス",
+    imageAlt: "捜査官が端末を義体の腕につなぎ、残された記録を調べている。",
+    paragraphs: [
+      "統合解析AI「CORTEX」が、収集した証拠の解析を支援。\n人物の足取りや事件の時系列を可視化する。",
+      "記録の矛盾を追うか、新たに浮かんだ場所へ向かうか。\n解析結果を読み解き、次の捜査対象を見定めよう。",
+    ],
+  },
+  // 仮置きの紹介カード「COMBAT DRIVE」
+  showcase: {
+    imagesLabel: "画像の切り替え",
+    imageLabel: "画像 {current} / {total}", // {current} と {total} は数字に置き換わる
     eyebrow: "ACTION / 戦闘",
     headline: "斬る、撃つ、駆ける、ハックする",
     description: "敵の義体から都市インフラまで、あらゆるシステムをリアルタイムにハックし、立ちはだかる敵を突破する。",
   },
-  "ghost-link": {
-    eyebrow: "ABILITY / 特殊能力",
-    headline: "新たな力を呼び覚ます",
-    description: "特殊デバイスを通じてGhostとリンクし、常識を覆す力が、戦闘に新たな可能性をもたらす。"
-  },
-  "memory-trace": {
-    eyebrow: "INVESTIGATION / 捜査",
-    headline: "ひとつの手掛かりが、次の新たな事件へ",
-    description: "Ghostや事件現場に残された記憶・感情・義体ログを辿り、事件の真相に迫る。",
-  },
-  "cyberpunk-exploration": {
-    eyebrow: "EXPLORATION / 探索",
-    headline: "光に満ちた都市の、その裏側へ",
-    description: "巨大企業都市、空中都市、繁華街、廃棄区画、違法地下ネットワークなど、都市の表と裏を探索する。",
-  },
-};
-
-const messages = {
-  imagesLabel: "画像の切り替え",
-  imageLabel: "画像 {current} / {total}", // {current} と {total} は数字に置き換わる
-  items,
 };
 
 export type SystemMessages = typeof messages;
