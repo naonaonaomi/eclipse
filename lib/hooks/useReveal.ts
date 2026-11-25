@@ -3,6 +3,7 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
+import { isSectionJumping } from "@/lib/utils/scroll";
 
 // 「中央付近」とみなす範囲。画面の上端と下端から、それぞれ何 % を除くか
 const excludeFromTop = 10;
@@ -18,6 +19,8 @@ export default function useReveal(ref: RefObject<HTMLElement | null>) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
 
+      // ジャンプで通過・到着した要素は、動かさず表示済みにする
+      if (isSectionJumping()) element.dataset.revealWithoutMotion = "true";
       setRevealed(true);
       observer.disconnect();
     }, { rootMargin: `-${excludeFromTop}% 0px -${excludeFromBottom}% 0px` });
@@ -26,6 +29,20 @@ export default function useReveal(ref: RefObject<HTMLElement | null>) {
 
     return () => observer.disconnect();
   }, [ref]);
+
+  // 動かさず表示した状態が描画されたら、ホバーなどの通常の動きを戻す
+  useEffect(() => {
+    const element = ref.current;
+    if (!revealed || !element?.dataset.revealWithoutMotion) return;
+
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        delete element.dataset.revealWithoutMotion;
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [revealed, ref]);
 
   return revealed;
 }

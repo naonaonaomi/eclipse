@@ -5,11 +5,60 @@ export function maxScroll(target: HTMLElement) {
   return Math.max(0, target.scrollWidth - target.clientWidth);
 }
 
-// ページの先頭へ、決まった時間で戻る。ブラウザ任せのスクロールは距離が長いほど時間がかかるので、自前で動かす
+// ジャンプ中かどうかと、前の移動を終了する処理を共有する
+let jumping = false;
+let stopJump: (() => void) | undefined;
+let topFrame = 0;
+
+// 登場アニメーションを省略するかを判定する
+export function isSectionJumping() {
+  return jumping;
+}
+
+// 移動が止まるまで登場アニメーションを抑え、手動操作で監視とTOP移動を終了する
+function beginSectionJump() {
+  stopJump?.();
+  jumping = true;
+  let previousY = window.scrollY;
+  let lastMovement = performance.now();
+  let watchFrame = 0;
+
+  const finish = () => {
+    jumping = false;
+    cancelAnimationFrame(watchFrame);
+    cancelAnimationFrame(topFrame);
+    window.removeEventListener("touchstart", finish);
+    window.removeEventListener("wheel", finish);
+    window.removeEventListener("keydown", finish);
+    stopJump = undefined;
+  };
+
+  const watch = (now: number) => {
+    if (window.scrollY !== previousY) {
+      previousY = window.scrollY;
+      lastMovement = now;
+    }
+    // 最後のIntersectionObserverの通知を受けてから抑制を解除する
+    if (now - lastMovement >= 200) {
+      finish();
+      return;
+    }
+    watchFrame = requestAnimationFrame(watch);
+  };
+
+  stopJump = finish;
+  window.addEventListener("touchstart", finish, { passive: true });
+  window.addEventListener("wheel", finish, { passive: true });
+  window.addEventListener("keydown", finish);
+  watchFrame = requestAnimationFrame(watch);
+}
+
+// ページ全体を滑らかに移動し、決まった時間で先頭へ戻る
 export function scrollToTop(duration = 600) {
+  beginSectionJump();
   const start = window.scrollY;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || start <= 0) {
+  if (reduceMotion || start <= 0 || duration <= 0) {
     window.scrollTo({ top: 0, behavior: "instant" });
     return;
   }
@@ -17,10 +66,18 @@ export function scrollToTop(duration = 600) {
   const startTime = performance.now();
   const step = (now: number) => {
     const progress = Math.min(1, (now - startTime) / duration);
-    // 終わりに向けて減速する
     const eased = 1 - (1 - progress) ** 3;
     window.scrollTo({ top: start * (1 - eased), behavior: "instant" });
-    if (progress < 1) requestAnimationFrame(step);
+    if (progress < 1) topFrame = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  topFrame = requestAnimationFrame(step);
+}
+
+// 登場アニメーションを抑え、ブラウザ標準のスクロールでセクションへ移動する
+export function scrollToSection(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  beginSectionJump();
+  target.scrollIntoView();
 }
