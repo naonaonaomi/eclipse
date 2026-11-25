@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import { cityScenes, combatFeatures, combatImage, cortexImage } from "@/lib/constants/eclipse-system";
+import { cityScenes, combatFeatures, cortexImage } from "@/lib/constants/eclipse-system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./System.module.css";
 
@@ -57,24 +57,11 @@ export default function System({ dict }: {
           />
 
           {/* フォルダーの中身 */}
-          <div className={styles["folder-body"]}>
-            {/* 戦闘の説明と画像 */}
-            <div className={styles["chapter-intro"]}>
-              <p className={styles["lead"]}>
-                <Lines text={system.combat.lead} />
-              </p>
-              <RiseIn>
-                <div className={styles["visual"]}>
-                  <Image
-                    src={combatImage}
-                    alt={system.combat.imageAlt}
-                    fill
-                    sizes="(min-width: 761px) 33vw, 90vw"
-                    className="object-cover"
-                  />
-                </div>
-              </RiseIn>
-            </div>
+          <div className={`${styles["folder-body"]} ${styles["combat-body"]}`}>
+            {/* 戦闘のキャッチコピー */}
+            <p className={`${styles["combat-headline"]} font-eclipse`}>
+              {system.combat.headline}
+            </p>
 
             {/* 戦闘の要素 */}
             <ul className={styles["features"]}>
@@ -84,21 +71,23 @@ export default function System({ dict }: {
                 return (
                   <li key={feature.slug}>
                     <RiseIn>
-                      <article>
+                      <article className={styles["feature"]}>
                         <div className={styles["feature-art"]}>
                           <Image
                             src={feature.image}
                             alt={text.imageAlt}
                             fill
-                            sizes="(min-width: 761px) 21vw, 90vw"
+                            sizes="(min-width: 761px) 33vw, 90vw"
                             className="object-cover"
                           />
                         </div>
-                        <h4 className={`${styles["feature-title"]} font-eclipse-display`}>
-                          {feature.name}
-                          <span className={`${styles["label"]} font-eclipse`}>{text.label}</span>
-                        </h4>
-                        <p className={styles["text"]}>{text.text}</p>
+                        <div>
+                          <h4 className={`${styles["feature-title"]} font-eclipse-display`}>
+                            {feature.name}
+                            {text.label && <span className={`${styles["label"]} font-eclipse`}>{text.label}</span>}
+                          </h4>
+                          <p className={styles["text"]}>{text.text}</p>
+                        </div>
                       </article>
                     </RiseIn>
                   </li>
@@ -183,7 +172,9 @@ export default function System({ dict }: {
                 <div>
                   <h4 className={`${styles["cortex-title"]} font-eclipse-display`}>
                     CORTEX
-                    <span className={`${styles["label"]} font-eclipse`}>{system.cortex.label}</span>
+                    {system.cortex.label && (
+                      <span className={`${styles["label"]} font-eclipse`}>{system.cortex.label}</span>
+                    )}
                   </h4>
                   {system.cortex.paragraphs.map((paragraph) => (
                     <p
@@ -215,7 +206,7 @@ function ChapterHead({ id, title, label }: {
       id={id}
     >
       {title}
-      <span className={`${styles["label"]} font-eclipse`}>{label}</span>
+      {label && <span className={`${styles["label"]} font-eclipse`}>{label}</span>}
     </h3>
   );
 }

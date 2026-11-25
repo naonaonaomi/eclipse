@@ -3,11 +3,29 @@
 .system {
   --hairline: color-mix(in srgb, var(--color-white) 35%, transparent);        /* フォルダーの中の、区切りの細い線の色 */
   --cut: 3.28vw;                                                              /* 角を斜めに切り落とす大きさ */
-  --band: max(1px, .9vw);                                                     /* 色の帯の太さ */
+  isolation: isolate;
+
+  /* 背景の方眼を中央から外側へ薄くして、端末の作業領域を表す */
+  &:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-lime) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-lime) 8%, transparent) 1px, transparent 1px);
+    background-size: 6.15vw 6.15vw;
+    mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+    pointer-events: none;
+
+    @media(min-width:761px) {
+      background-size: 2.6vw 2.6vw;
+    }
+  }
+
 
   @media(min-width:761px) {
     --cut: 1.5vw;
-    --band: max(1px, .18vw);
   }
 
   /* 見出しより下の中身を入れる枠 */
@@ -100,11 +118,17 @@
     letter-spacing: .01em;
 
     @media(min-width:761px) {
-      --slant: 1.88vw;
-      --bevel: .63vw;
-      gap: .73vw;
-      padding: .83vw calc(var(--slant) + 1.56vw) .68vw 2.08vw;
-      font-size: 2.07vw;
+      --slant: 2.26vw;
+      --bevel: .76vw;
+      gap: .88vw;
+      padding: 1vw calc(var(--slant) + 1.87vw) .82vw 2.5vw;
+      font-size: 2.48vw;
+    }
+
+    & > .label {
+      @media(min-width:761px) {
+        font-size: 1.03vw;
+      }
     }
   }
 
@@ -127,6 +151,8 @@
     --scan: color-mix(in srgb, var(--color-black) 40%, transparent);      /* 横の走査線の色 */
     position: relative;
     padding: 9.23vw 5.13vw 10.26vw;
+    /* 半透明のパネル越しに見える背景をぼかす */
+    backdrop-filter: blur(.51vw);
     /* 液晶画面のような模様。横の走査線を、うっすらライムの面に重ねる */
     background:
       repeating-linear-gradient(var(--scan) 0 1px, transparent 1px 4px),
@@ -142,7 +168,6 @@
 
     @media(min-width:761px) {
       padding: 4.17vw 4.69vw 4.69vw;
-      /* 後ろの背景をぼかす。スマホでは縦に長い面をぼかすとメモリが足りずにページが落ちるので、PCだけにする */
       backdrop-filter: blur(.21vw);
     }
 
@@ -202,41 +227,85 @@
     }
   }
 
-  /* 戦闘の説明の横に出す画像。右下の角を切り落とし、下端にライムと紫の帯を重ねる */
-  .visual {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
-
-    @media(min-width:761px) {
-      aspect-ratio: 2 / 1;
-    }
-
-    & img {
-      object-position: 51% 40%;
-    }
-
-    &:after {
+  /* 画像の周囲に薄い白枠を置き、外側の四隅にL字のカギを添える */
+  .scene-image,
+  .cortex-art {
+    &:before {
       content: "";
       position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: var(--band);
-      background: linear-gradient(110deg, var(--color-lime) 18%, var(--color-purple) 18%);
+      z-index: 1;
+      inset: 0;
+      border: 1px solid color-mix(in srgb, var(--color-white) 25%, transparent);
+      pointer-events: none;
     }
   }
 
-  /* 戦闘の要素の一覧。スマホは縦に1列、PCは横に3列 */
-  .features {
-    display: grid;
-    gap: 11.28vw;
-    margin-top: 12.31vw;
+  .feature-art,
+  .scene-image,
+  .cortex-art {
+    &:after {
+      --corner-line: round(down, var(--line-2), 1px); /* 枠線の丸めと位置をそろえる */
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--corner-line));
+      box-sizing: border-box;
+      border: var(--corner-line) solid var(--color-lime);
+      mask:
+        linear-gradient(black, black) top left,
+        linear-gradient(black, black) top right,
+        linear-gradient(black, black) bottom left,
+        linear-gradient(black, black) bottom right;
+      mask-size: 3.08vw 3.08vw;
+      mask-repeat: no-repeat;
+      opacity: .4;
+      pointer-events: none;
+
+      @media(min-width:761px) {
+        --corner-line: round(down, max(1px, .2vw), 1px);
+        mask-size: .76vw .76vw;
+      }
+    }
+  }
+
+  /* 戦闘パネルの上下に同じ余白を取る */
+  .combat-body {
+    padding-block: 10.26vw;
 
     @media(min-width:761px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4.17vw;
-      margin-top: 5.21vw;
+      padding-block: 4.69vw;
+    }
+  }
+
+  /* 戦闘のキャッチコピーを中央に大きく置く */
+  .combat-headline {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    margin-bottom: 10.26vw;
+    padding: 3.08vw 3.08vw;
+    border: 1px solid var(--color-lime);
+    font-size: 6.15vw;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .06em;
+    text-align: center;
+    white-space: nowrap;
+
+    @media(min-width:761px) {
+      margin-bottom: 4.17vw;
+      padding: 1.04vw 2.08vw;
+      font-size: 3.33vw;
+    }
+  }
+
+  /* 戦闘の要素を一列に並べる */
+  .features {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16.41vw;
+
+    @media(min-width:761px) {
+      gap: 5.21vw;
     }
   }
 
@@ -400,8 +469,9 @@
     }
   }
 
-  /* 解析AIの紹介。上に細い線を引いて、都市の風景と区切る */
+  /* 戦闘の要素と解析AIの紹介 */
   /* スマホは画像の下に文章、PCは左に画像、右に文章を半分ずつ並べる */
+  .feature,
   .cortex {
     display: grid;
     margin-top: 12.31vw;
@@ -426,6 +496,18 @@
     }
   }
 
+  /* 戦闘の要素は区切り線を使わず、余白で分ける */
+  .feature {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+
+    .feature-title {
+      border-bottom: 0;
+    }
+  }
+
+  .feature-title,
   .cortex-title {
     font-size: 6.77vw;
 
@@ -435,9 +517,62 @@
     }
   }
 
+  .feature .text,
   .cortex .text {
     @media(min-width:761px) {
       font-size: 1.03vw;
+    }
+  }
+
+  /* 戦闘の見出しを大きくし、説明文を端末風の区切り線で分ける */
+  .feature .feature-title {
+    margin-top: 3.08vw;
+    padding-bottom: 0;
+    font-size: 8.72vw;
+    letter-spacing: .06em;
+
+    @media(min-width:761px) {
+      margin-top: 0;
+      font-size: 3.13vw;
+    }
+  }
+
+  .feature .label {
+    font-size: 3.08vw;
+
+    @media(min-width:761px) {
+      font-size: .86vw;
+    }
+  }
+
+  .feature .text {
+    margin-top: 1.03vw;
+    font-size: 3.33vw;
+
+    @media(min-width:761px) {
+      margin-top: .42vw;
+      font-size: 1.03vw;
+    }
+
+    &:before {
+      content: "";
+      display: block;
+      height: 1.54vw;
+      margin-bottom: 3.59vw;
+      opacity: .4;
+      background:
+        linear-gradient(var(--color-lime), var(--color-lime)) left center / 1.54vw 100% no-repeat,
+        linear-gradient(var(--color-lime), var(--color-lime)) left center / 100% 1px no-repeat,
+        linear-gradient(120deg, transparent .77vw, var(--color-lime) .77vw calc(100% - .77vw), transparent calc(100% - .77vw)) 88% center / 26% 100% no-repeat;
+
+      @media(min-width:761px) {
+        height: .42vw;
+        margin-bottom: 1.88vw;
+        background:
+          linear-gradient(var(--color-lime), var(--color-lime)) left center / .42vw 100% no-repeat,
+          linear-gradient(var(--color-lime), var(--color-lime)) left center / 100% 1px no-repeat,
+          linear-gradient(120deg, transparent .21vw, var(--color-lime) .21vw calc(100% - .21vw), transparent calc(100% - .21vw)) 88% center / 26% 100% no-repeat;
+      }
     }
   }
 }
