@@ -9,6 +9,7 @@ import {
   parseBackgroundDiagnosticMode,
   type BackgroundDiagnosticMode,
 } from "@/lib/constants/background-diagnostics";
+import styles from "./BackgroundDiagnostic.module.css";
 
 // 戻る・進む操作でURLの検証条件を読み直す
 function subscribeLocation(onChange: () => void) {
@@ -41,7 +42,7 @@ export default function BackgroundDiagnostic() {
 
   return (
     <div
-      className={`pointer-events-none fixed top-0 left-0 -z-1 w-full ${mode === "off" ? "hidden" : ""} ${mode === "small-viewport" ? "h-svh" : "h-lvh"}`}
+      className={`${styles.background} pointer-events-none fixed top-0 left-0 -z-1 w-full ${mode === "off" ? "hidden" : ""} ${mode === "small-viewport" ? "h-svh" : "h-lvh"}`}
       data-background-test={mode}
       aria-hidden="true"
     >

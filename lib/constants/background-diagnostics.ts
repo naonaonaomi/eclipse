@@ -6,6 +6,9 @@ export const backgroundDiagnosticModes = [
   "no-overlay",
   "isolated",
   "small-viewport",
+  "nonnegative",
+  "promoted",
+  "absolute",
 ] as const;
 
 // URLで選択できる検証条件
