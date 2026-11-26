@@ -4,16 +4,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
-import { HiBars3, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { HiBars3BottomRight, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
-import Modal, { modalItemClasses } from "@/components/eclipse/common/Modal";
 import { navigationItems } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";
 import { scrollToTop } from "@/lib/utils/scroll";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Header.module.css";
+import LanguageMenu, { languageMenuItemClasses } from "./LanguageMenu";
 
 type Panel = "language" | "menu";
 
@@ -45,6 +45,21 @@ export default function Header({ locale, dict }: {
   // 一覧を開閉する
   const toggle = (panel: Panel) => setOpenPanel((current) => (current === panel ? null : panel));
   const close = useCallback(() => setOpenPanel(null), []);
+  const menuOpen = openPanel === "menu";
+
+  // モバイルメニューを開いている間は、後ろのページをスクロールさせない。PCの幅に広がったら閉じる
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 761px)");
+    document.documentElement.style.overflow = "hidden";
+    desktop.addEventListener("change", close);
+
+    return () => {
+      document.documentElement.style.overflow = "";
+      desktop.removeEventListener("change", close);
+    };
+  }, [menuOpen, close]);
 
   // URLに #products などを付けずに、押した項目の場所へ移動する
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -112,7 +127,7 @@ export default function Header({ locale, dict }: {
         </button>
 
         {/* 言語の一覧 */}
-        <Modal
+        <LanguageMenu
           id="language-menu"
           label={dict.common.language}
           open={openPanel === "language"}
@@ -121,7 +136,7 @@ export default function Header({ locale, dict }: {
           {locales.map((target) => (
             <Link
               key={target}
-              className={`text-[12px] tracking-[.04em] ${modalItemClasses}`}
+              className={`text-[12px] tracking-[.04em] ${languageMenuItemClasses}`}
               href={pathname.replace(/^\/[^/]+/,`/${target}`)}
               lang={target}
               aria-current={target === locale ? "page" : undefined}
@@ -130,7 +145,7 @@ export default function Header({ locale, dict }: {
               {localeMeta[target].label}
             </Link>
           ))}
-        </Modal>
+        </LanguageMenu>
       </div>
 
       {/* デスクトップナビゲーション */}
@@ -156,49 +171,70 @@ export default function Header({ locale, dict }: {
         ))}
       </nav>
 
-      {/* モバイルメニュー */}
+      {/* モバイルメニューを開閉するボタン */}
       <button
-        className={`group/menu pointer-events-auto relative -mr-[calc(var(--gutter)_-_16px)] ml-auto flex h-[48px] w-[48px] items-center justify-center ${controlClasses} desktop:hidden`}
+        className={`group/menu pointer-events-auto -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end ${controlClasses} desktop:hidden`}
         type="button"
         onClick={() => toggle("menu")}
-        aria-label={openPanel === "menu" ? dict.common.closeMenu : dict.common.openMenu}
-        aria-expanded={openPanel === "menu"}
+        aria-label={menuOpen ? dict.common.closeMenu : dict.common.openMenu}
+        aria-expanded={menuOpen}
         aria-controls="mobile-menu"
       >
-        {/* アイコンを囲む機械の輪 */}
-        <span
-          className={styles["menu-ring"]}
-          aria-hidden="true"
-        />
-        {/* 三本線と× */}
-        <HiBars3
-          className="absolute h-[26px] w-[26px] transition-[opacity,rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
-          aria-hidden="true"
-        />
-        <HiXMark
-          className="absolute h-[26px] w-[26px] -rotate-90 opacity-0 transition-[opacity,rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100"
-          aria-hidden="true"
-        />
+        {/* 三本線と×。同じ場所に重ね、開閉で回しながら入れ替える */}
+        <span className="relative h-[44px] w-[44px] flex-none">
+          <HiBars3BottomRight
+            className="absolute inset-0 h-full w-full transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
+            aria-hidden="true"
+          />
+          <HiXMark
+            className="absolute inset-0 h-full w-full -rotate-90 opacity-0 transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100"
+            aria-hidden="true"
+          />
+        </span>
       </button>
 
-      {/* モバイルメニューの一覧 */}
-      <Modal
+      {/* モバイルメニュー。画面全体を覆い、ヘッダーのボタンより後ろに敷く */}
+      <nav
         id="mobile-menu"
-        label="モバイルナビゲーション"
-        open={openPanel === "menu"}
-        className="pointer-events-auto absolute top-full right-[var(--gutter)] left-[var(--gutter)] max-h-[calc(100dvh-88px)]"
+        className="group/overlay pointer-events-auto invisible fixed inset-0 -z-[1] flex overflow-y-auto overscroll-contain bg-black/95 px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
+          transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100 desktop:hidden"
+        aria-label="モバイルナビゲーション"
+        data-open={menuOpen}
+        inert={!menuOpen}
+        onClick={(event) => {
+          // 項目のない所を押したら閉じる
+          if (event.target === event.currentTarget) close();
+        }}
       >
-        {navigationItems.map((item) => (
-          <a
-            key={item.label}
-            href={`#${item.id}`}
-            className={`font-eclipse-menu text-[13px] tracking-[.14em] ${modalItemClasses}`}
-            onClick={(event) => handleNavigate(event, item.id)}
-          >
-            {item.label}
-          </a>
-        ))}
-      </Modal>
+        {/* モバイルメニューの一覧 */}
+        <ul className="m-auto flex flex-col gap-[2.05vw]">
+          {navigationItems.map((item, index) => (
+            // 開くと、上の項目から順に浮かび上がる
+            <li
+              key={item.label}
+              className="translate-y-[3.08vw] opacity-0
+                transition-[opacity,translate] duration-300 ease-[var(--speed)] motion-reduce:transition-none group-data-[open=true]/overlay:translate-y-0 group-data-[open=true]/overlay:opacity-100"
+              style={{ transitionDelay: menuOpen ? `${index * 40}ms` : "0ms" }}
+            >
+              <a
+                href={`#${item.id}`}
+                className="flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
+                  transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none"
+                onClick={(event) => handleNavigate(event, item.id)}
+              >
+                {/* 通し番号 */}
+                <span
+                  className="text-[3.08vw] tracking-[.1em] text-lime"
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

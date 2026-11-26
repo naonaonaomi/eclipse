@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 .header {
-  /* スクロール後に出る黒い帯。clip-path では角を丸められないので、斜めに傾けた左右2枚の板を重ねて作る */
+  /* スクロール後に出る黒い帯。角を丸めるため、斜めに傾けた左右2枚の板を重ねて作る */
   .band {
     display: none;
 
@@ -18,7 +18,7 @@
       transition: none;
     }
 
-    /* 板どうしは中央で重ね、境目にすき間が出ないようにする */
+    /* すき間が出ないよう、2枚は中央で重ねる */
     &:before,
     &:after {
       @media(min-width:761px) {
@@ -57,56 +57,7 @@
     }
   }
 
-  /* モバイルメニューのボタンを囲む機械の輪。外側の2本の弧と、目盛り付きの細い円を重ねる */
-  .menu-ring {
-    position: absolute;
-    inset: 0;
-
-    &:before,
-    &:after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      transition: rotate .5s var(--speed);
-      /* 回っている間と止まっている間で描き方が変わらないようにし、止まる瞬間のずれを防ぐ */
-      will-change: rotate;
-
-      @media(prefers-reduced-motion:reduce) {
-        transition: none;
-      }
-    }
-
-    /* 外側の弧。円い枠線のうち上と下の辺だけに色を付け、向かい合う2本にする */
-    /* グラデーションで描いた円は縁がなめらかにならないので、枠線で描く */
-    &:before {
-      inset: 0;
-      border: var(--line-2) solid transparent;
-      border-top-color: currentColor;
-      border-bottom-color: currentColor;
-    }
-
-    /* 内側の細い円と目盛り。目盛りは円から中心へ向かう短い線で、上下左右に1本ずつ置く */
-    &:after {
-      inset: 10%;
-      border: 1px solid currentColor;
-      background:
-        linear-gradient(currentColor 0 0) top / max(1px, .38vw) .77vw no-repeat,
-        linear-gradient(currentColor 0 0) bottom / max(1px, .38vw) .77vw no-repeat,
-        linear-gradient(currentColor 0 0) left / .77vw max(1px, .38vw) no-repeat,
-        linear-gradient(currentColor 0 0) right / .77vw max(1px, .38vw) no-repeat;
-    }
-
-    /* メニューを開くと、弧は左右へ、細い円と目盛りは斜めへ回る */
-    [aria-expanded="true"] > &:before {
-      rotate: 90deg;
-    }
-
-    [aria-expanded="true"] > &:after {
-      rotate: -45deg;
-    }
-  }
-
-  /* デスクトップナビゲーションの項目と、言語選択のボタンの中身。下線はふだん隠しておき、マウスを乗せるかキーボードで選んだときに1回だけ走らせる */
+  /* PCのナビゲーション項目と言語選択の下線。ふだんは隠し、ホバーかキーボードで選んだときに1回走らせる */
   .nav-link,
   .language-line {
     &:after {
@@ -130,7 +81,7 @@
     }
   }
 
-  /* 印は Header.tsx が付け外しする。走り終わるまで残るので、途中でマウスを離しても止まらない */
+  /* 印は Header.tsx が付け外しする。走り終わるまで残すので、途中で離しても止まらない */
   .nav-link[data-sweeping]:after,
   [data-sweeping] > .language-line:after {
     @media(min-width:761px) {
@@ -142,7 +93,7 @@
     }
   }
 
-  /* 動きを減らす設定では、乗せている間ずっと下線を出す */
+  /* 動きを減らす設定では、選んでいる間ずっと下線を出す */
   .nav-link:hover:after,
   .nav-link:focus-visible:after,
   :hover > .language-line:after,
@@ -153,9 +104,7 @@
   }
 }
 
-/* 下線が左から右へ引かれ、引き終わると同じ向きに消えていく */
-/* 引くのは速く、消えるのはその2倍あまりの時間をかける */
-/* 上下は1px外側まで残し、線の太さが欠けないようにする */
+/* 下線を左から右へ速く引き、同じ向きにゆっくり消す。線が欠けないよう、上下は 1px 外側まで残す */
 @keyframes header-underline-sweep {
   0% {
     clip-path: inset(-1px 100% -1px 0);
