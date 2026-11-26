@@ -149,14 +149,15 @@
     --frame: 1px;                                                         /* 枠線の太さ */
     --frame-side: color-mix(in srgb, var(--color-lime) 40%, transparent); /* 左・右の辺の枠線の色 */
     --scan: color-mix(in srgb, var(--color-black) 40%, transparent);      /* 横の走査線の色 */
+    --panel: color-mix(in srgb, var(--color-white) 10%, transparent);     /* 面の色。スマホはPCより白みを強める */
     position: relative;
     padding: 6.15vw 3.08vw 7.18vw;
     /* 半透明のパネル越しに見える背景をぼかす */
     backdrop-filter: blur(.51vw);
-    /* 液晶画面のような模様。横の走査線を、うっすら白い面に重ねる */
+    /* 液晶画面のような模様。横の走査線を、半透明の面に重ねる */
     background:
       repeating-linear-gradient(var(--scan) 0 1px, transparent 1px 4px),
-      color-mix(in srgb, var(--color-white) 5%, transparent);
+      var(--panel);
     clip-path: polygon(
       0 0,
       100% 0,
@@ -167,6 +168,7 @@
     );
 
     @media(min-width:761px) {
+      --panel: color-mix(in srgb, var(--color-white) 5%, transparent);
       padding: 4.17vw 4.69vw 4.69vw;
       backdrop-filter: blur(.21vw);
     }
