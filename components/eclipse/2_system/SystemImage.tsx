@@ -89,9 +89,23 @@ export function SystemImageViewer({ images, labels, children }: {
         <div className="absolute inset-0 flex items-center justify-center">
           {/* 画像と、その下の操作部品。幅は画面の幅と高さの両方に収まる大きさにする */}
           <div
-            className="flex w-[min(91.8vw,calc((100dvh_-_62vw)_*_1672_/_941))] flex-col gap-[4.1vw] desktop:w-[min(88vw,calc((100dvh_-_11vw)_*_1672_/_941))] desktop:gap-[1.25vw]"
+            className="relative flex w-[min(91.8vw,calc((100dvh_-_62vw)_*_1672_/_941))] flex-col gap-[4.1vw] desktop:w-[min(88vw,calc((100dvh_-_13vw)_*_1672_/_941))] desktop:gap-[1.25vw]"
             data-viewer-content
           >
+            {/* 閉じるボタン */}
+            <button
+              className="absolute right-0 bottom-full flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] cursor-pointer items-center justify-end text-white
+                transition-[color] duration-200 hover:text-lime focus-visible:outline-lime! motion-reduce:transition-none desktop:h-[3.13vw] desktop:w-[3.13vw]"
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              aria-label={labels.close}
+            >
+              <HiXMark
+                className="h-[8.21vw] w-[8.21vw] flex-none desktop:h-[2.08vw] desktop:w-[2.08vw]"
+                aria-hidden="true"
+              />
+            </button>
+
             {/* 画像 */}
             <div
               className="relative aspect-[1672/941]"
@@ -149,20 +163,6 @@ export function SystemImageViewer({ images, labels, children }: {
             </div>
           </div>
         </div>
-
-        {/* 閉じるボタン */}
-        <button
-          className="absolute top-[2.05vw] right-[2.05vw] flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] cursor-pointer items-center justify-center text-white
-            transition-[color] duration-200 hover:text-lime focus-visible:outline-lime! motion-reduce:transition-none desktop:top-[.83vw] desktop:right-[.83vw] desktop:h-[2.5vw] desktop:w-[2.5vw]"
-          type="button"
-          onClick={() => dialogRef.current?.close()}
-          aria-label={labels.close}
-        >
-          <HiXMark
-            className="h-[8.21vw] w-[8.21vw] flex-none desktop:h-[2.08vw] desktop:w-[2.08vw]"
-            aria-hidden="true"
-          />
-        </button>
       </dialog>
     </ViewerContext>
   );

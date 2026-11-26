@@ -2,6 +2,7 @@
 
 "use client";
 
+import { useState, type CSSProperties } from "react";
 import { newsCategoryAccents, type NewsCategory } from "@/lib/constants/eclipse-news";
 
 // 絞り込みの選択肢。ALL は全カテゴリを出す
@@ -11,11 +12,25 @@ const filterOptions = [allCategories, ...Object.keys(newsCategoryAccents) as New
 // 絞り込みで選べる値
 export type NewsFilterValue = (typeof filterOptions)[number];
 
-// 選択中のボタンの色
+// 選択中のボタンの色。スマホの塗りは、ボタンの間を滑って動く面が受け持つ
 const pressedClasses = {
-  lime:   "aria-pressed:bg-lime/80 aria-pressed:text-black",
-  purple: "aria-pressed:bg-purple/80 aria-pressed:text-white",
+  lime:   "aria-pressed:text-black desktop:aria-pressed:bg-lime/80",
+  purple: "aria-pressed:text-white desktop:aria-pressed:bg-purple/80",
 } as const;
+
+// 滑って動く面の色
+const sliderColors = {
+  lime:   "bg-lime/80",
+  purple: "bg-purple/80",
+} as const;
+
+// 滑る動きの緩急。目的のボタンを少し行き過ぎてから戻る
+const overshoot = "ease-[cubic-bezier(.34,1.3,.64,1)]";
+
+// 選択肢のアクセント色
+function accentOf(name: NewsFilterValue) {
+  return name === allCategories ? "lime" : newsCategoryAccents[name];
+}
 
 // 各行の左端の区切り線。1行ぶんの線を行の送りごとに繰り返し、2行目より下にも引く
 const rowStartRule = `before:absolute before:inset-y-0 before:-left-px before:w-px [--rule:color-mix(in_srgb,var(--color-black)_30%,transparent)]
@@ -31,6 +46,17 @@ export default function NewsFilter({ value, onChange, label, controls }: {
   label: string;                               // 読み上げ用の名前
   controls: string;                            // 絞り込む対象の要素の id
 }) {
+  // 選択中のボタンが、スマホの3列の並びで何列目・何行目にあるか（0始まり）
+  const selected = filterOptions.indexOf(value);
+  const col = selected % 3;
+  const line = Math.floor(selected / 3);
+
+  // 直前の位置と、そこから列も行も変わったか。両方変わるときは、横へ動いてから直角に曲がって縦へ動く
+  const [last, setLast] = useState({ col, line, bend: false });
+  if (last.col !== col || last.line !== line) {
+    setLast({ col, line, bend: last.col !== col && last.line !== line });
+  }
+
   return (
     // スマホは同じ幅の3列に並べ、PCは1行に並べる。上下の行は、かぎ形の線が重なるよう線の太さだけ重ねる
     // --row は1行の高さ、--arm はかぎ形の腕の長さ、--thick はかぎ形の線の太さ
@@ -40,12 +66,26 @@ export default function NewsFilter({ value, onChange, label, controls }: {
       role="group"
       aria-label={label}
     >
+      {/* スマホで選択中を示す面。選び直すと、前のボタンから次のボタンへ滑る。外側が横、内側が縦の動きを受け持つ */}
+      <span
+        className={`pointer-events-none absolute top-0 left-0 h-[var(--row)] w-1/3 translate-x-[calc(var(--col)_*_100%)]
+          transition-[translate] duration-[160ms] ${last.bend ? "ease-in-out" : overshoot} motion-reduce:transition-none desktop:hidden`}
+        style={{ "--col": col, "--line": line } as CSSProperties}
+        aria-hidden="true"
+      >
+        {/* 塗りと四隅のかぎ形。曲がるときは、横の動きが終わってから縦へ動く */}
+        <span
+          className={`relative block h-full translate-y-[calc(var(--line)_*_(var(--row)_-_var(--thick)))] ${cornerBrackets} ${sliderColors[accentOf(value)]}
+            transition-[translate,background-color] duration-[160ms] ${overshoot} ${last.bend ? "delay-[160ms]" : ""} motion-reduce:transition-none`}
+        />
+      </span>
+
       {/* カテゴリのボタン */}
       {filterOptions.map((name) => (
         <button
           key={name}
           className={`relative h-[var(--row)] cursor-pointer text-[3.08vw] font-bold tracking-[.26vw] text-black/50 before:absolute before:inset-y-[var(--arm)] before:right-0 before:w-px before:bg-black/30 ${cornerBrackets} after:opacity-0
-            transition-colors duration-200 after:transition-opacity after:duration-200 hover:after:opacity-100 not-aria-pressed:hover:text-black motion-reduce:transition-none motion-reduce:after:transition-none aria-pressed:after:opacity-100 desktop:px-[1.67vw] desktop:text-[.94vw] desktop:tracking-[.05vw] ${pressedClasses[name === allCategories ? "lime" : newsCategoryAccents[name]]}`}
+            transition-colors duration-200 after:transition-opacity after:duration-200 hover:after:opacity-100 not-aria-pressed:hover:text-black motion-reduce:transition-none motion-reduce:after:transition-none desktop:px-[1.67vw] desktop:aria-pressed:after:opacity-100 desktop:text-[.94vw] desktop:tracking-[.05vw] ${pressedClasses[accentOf(name)]}`}
           type="button"
           onClick={() => onChange(name)}
           aria-pressed={value === name}
