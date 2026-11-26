@@ -18,6 +18,9 @@ export type NewsCategory = keyof typeof newsCategoryAccents;
 // NEWSセクションの絞り込みを外から切り替えるイベントの名前。detail に選ぶカテゴリを入れて window に送る
 export const newsFilterEvent = "eclipse:news-filter";
 
+// 記事の今の状況。released は予告したものが配信済み、ended は期間が終了。名前は辞書の news.states から引く
+export type NewsState = "released" | "ended";
+
 // 記事1件が持つ項目
 type NewsItemBase = {
   id: number;             // 通し番号。新しい順に 1 から振る。画像のファイル名にも使う
@@ -25,15 +28,16 @@ type NewsItemBase = {
   daysAgo: number;        // 公開日が今日の何日前か。最新の記事は 0
   category: NewsCategory;
   isNew?: boolean;        // HEROの一覧に NEW を付ける
+  state?: NewsState;      // 予告や期間のある記事の、今の状況
 };
 
 // 記事の一覧。新しい順に並べる
 const items = [
   { id:  1, slug: "ver-1-2-echoes",              daysAgo:  0, category: "UPDATE", isNew: true },
   { id:  2, slug: "dlc-fragments-of-you-date",   daysAgo:  5, category: "DLC" },
-  { id:  3, slug: "ver-1-2-announce",            daysAgo: 18, category: "UPDATE" },
+  { id:  3, slug: "ver-1-2-announce",            daysAgo: 18, category: "UPDATE", state: "released" },
   { id:  4, slug: "dlc-fragments-of-you-reveal", daysAgo: 25, category: "DLC" },
-  { id:  5, slug: "event-steam-sale",            daysAgo: 33, category: "EVENT" },
+  { id:  5, slug: "event-steam-sale",            daysAgo: 33, category: "EVENT", state: "ended" },
   { id:  6, slug: "ver-1-1-2",                   daysAgo: 39, category: "UPDATE" },
   { id:  7, slug: "dlc-csb-field-colors",        daysAgo: 41, category: "DLC" },
   { id:  8, slug: "info-cortex-analysis",        daysAgo: 48, category: "INFO" },

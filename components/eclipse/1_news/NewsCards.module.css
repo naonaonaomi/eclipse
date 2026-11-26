@@ -135,6 +135,34 @@
     }
   }
 
+  /* 配信済み・終了など、記事の今の状況を示す札。画像の左上に重ねる */
+  .state {
+    position: absolute;
+    top: 2.26vw;
+    left: 2.26vw;
+    display: flex;
+    align-items: center;
+    height: 4.42vw;
+    padding: 0 1.54vw;
+    border: 1px solid var(--color-white);
+    background: color-mix(in srgb, var(--color-black) 80%, transparent);
+    color: var(--color-white);
+    font-size: 2.6vw;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .17vw;
+    white-space: nowrap;
+
+    @media(min-width:761px) {
+      top: .61vw;
+      left: .61vw;
+      height: 1.2vw;
+      padding: 0 .42vw;
+      font-size: .68vw;
+      letter-spacing: .05vw;
+    }
+  }
+
   /* 日付とカテゴリ・タイトル・本文。上の余白は画像、下の余白は VIEW MORE の置き場所 */
   .content {
     position: relative;
@@ -192,13 +220,14 @@
   /* 日付とカテゴリを横に並べる行 */
   .meta {
     display: flex;
+    flex-wrap: wrap; /* 名前の長いカテゴリは、日付の下の行へ送る */
     align-items: center;
-    gap: 2.02vw;
+    gap: 1.03vw 2.02vw;
     font-size: 2.6vw;
     letter-spacing: .17vw;
 
     @media(min-width:761px) {
-      gap: .57vw;
+      gap: .28vw .57vw;
       font-size: .68vw;
       letter-spacing: .05vw;
     }

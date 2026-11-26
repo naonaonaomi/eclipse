@@ -14,14 +14,18 @@ const messages = {
     DLC:    "DLC",
     EVENT:  "EVENT & CAMPAIGN",
   },
+  states: {
+    released: "RELEASED",
+    ended:    "ENDED",
+  },
   status: "News {current} / {total}",
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2 “ECHOES” Now Available",
-      body: "Added the new area NEXUS-09, new GHOSTLINK abilities, and a photo mode.\nCombat balance and some features have also been adjusted.",
+      body: "Added the new area NEXUS-09, new GHOSTLINK abilities, and a photo mode.\nBlade combo input timing and hacking cooldowns have been adjusted, and lock-on switching has been improved.",
     },
     "dlc-fragments-of-you-date": {
-      title: "“Fragments of You” Arrives {date:+44}, {year:+44}",
+      title: "Story DLC “Fragments of You” Arrives {date:+44}, {year:+44}",
       body: "The release date is set for the story DLC in search of lost memories.\nA new story surrounding the Ghosts begins with a case separate from the main game.",
     },
     "ver-1-2-announce": {
@@ -34,7 +38,7 @@ const messages = {
     },
     "event-steam-sale": {
       title: "Limited-Time Sale on the Steam Digital Edition",
-      body: "The main game on Steam is 20% off the regular price from {date:+0} to {date:+13}.\nDLC is not included in the discount.",
+      body: "The main game on Steam was 20% off the regular price from {date:+0} to {date:+13}.\nThis sale has ended.",
     },
     "ver-1-1-2": {
       title: "Ver.1.1.2 Now Available",

@@ -179,6 +179,8 @@ export default function NewsCards({ dict, newsItems, category }: {
                       fill
                       sizes="(min-width: 761px) 16vw, 64vw"
                     />
+                    {/* 今の状況 */}
+                    {item.state && <span className={styles["state"]}>{dict.news.states[item.state]}</span>}
                   </div>
                   <div className={styles["content"]}>
                     {/* 日付とカテゴリ */}

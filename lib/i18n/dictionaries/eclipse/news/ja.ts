@@ -1,4 +1,4 @@
-import type { NewsCategory, NewsItemText, NewsSlug } from "@/lib/constants/eclipse-news";
+import type { NewsCategory, NewsItemText, NewsSlug, NewsState } from "@/lib/constants/eclipse-news";
 
 // カテゴリの名前。絞り込みのボタンとカードのラベルに出す
 const categories: Record<NewsCategory, string> = {
@@ -8,15 +8,21 @@ const categories: Record<NewsCategory, string> = {
   EVENT:  "イベント・キャンペーン",
 };
 
+// 記事の今の状況の名前。カードの画像の上に出す
+const states: Record<NewsState, string> = {
+  released: "配信済み",
+  ended:    "終了",
+};
+
 // 記事ごとのタイトルと本文。並び順は lib/constants/eclipse-news.ts に合わせる
 // {date:+N} は公開日の N 日後の日付に、{year:+N} はその年に置き換わる
 const items: Record<NewsSlug, NewsItemText> = {
   "ver-1-2-echoes": {
     title: "Ver.1.2「ECHOES」配信開始",
-    body: "新エリア「NEXUS-09」、新たなGHOSTLINK能力、フォトモードを追加しました。\nあわせて戦闘バランスと一部機能を調整しています。",
+    body: "新エリア「NEXUS-09」、新たなGHOSTLINK能力、フォトモードを追加しました。\nブレード連撃の入力受付とハッキングの再使用時間を調整し、ロックオンの切り替えも改善しています。",
   },
   "dlc-fragments-of-you-date": {
-    title: "「Fragments of You」{year:+44}年{date:+44}配信決定",
+    title: "追加ストーリーDLC「Fragments of You」{year:+44}年{date:+44}配信決定",
     body: "失われた記憶を巡る追加ストーリーDLCの配信日が決定しました。\n本編とは異なる事件から、Ghostを巡る新たな物語が始まります。",
   },
   "ver-1-2-announce": {
@@ -29,7 +35,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "event-steam-sale": {
     title: "Steam版ダウンロード販売の期間限定セール",
-    body: "Steam版ゲーム本編を、{date:+0}から{date:+13}まで通常価格の20％OFFで販売します。\n追加DLCは割引対象に含まれません。",
+    body: "{date:+0}から{date:+13}まで、Steam版ゲーム本編を通常価格の20％OFFで販売しました。\n本セールは終了しています。",
   },
   "ver-1-1-2": {
     title: "Ver.1.1.2 配信開始",
@@ -86,6 +92,7 @@ const messages = {
   filterLabel: "カテゴリで絞り込む",
   allCategories: "すべて", // 絞り込みを外すボタンの名前
   categories,
+  states,
   status: "ニュース {current} / {total}", // {current} と {total} は数字に置き換わる
   items,
 };
