@@ -51,6 +51,12 @@ const messages = {
       "Chase a contradiction in the records, or head for a newly surfaced location? \nRead the analysis and decide what to investigate next.",
     ],
   },
+  imageViewer: {
+    open: "Enlarge image",
+    close: "Close",
+    prev: "Previous image",
+    next: "Next image",
+  },
   showcase: {
     imagesLabel: "Switch images",
     imageLabel: "Image {current} / {total}",

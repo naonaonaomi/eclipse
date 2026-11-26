@@ -196,7 +196,7 @@ export default function Header({ locale, dict }: {
       {/* モバイルメニュー。画面全体を覆い、ヘッダーのボタンより後ろに敷く */}
       <nav
         id="mobile-menu"
-        className="group/overlay pointer-events-auto invisible fixed inset-0 -z-[1] flex overflow-y-auto overscroll-contain bg-black/95 px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
+        className="pointer-events-auto invisible fixed inset-0 -z-[1] flex overflow-y-auto overscroll-contain bg-black/95 px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100 desktop:hidden"
         aria-label="モバイルナビゲーション"
         data-open={menuOpen}
@@ -206,16 +206,10 @@ export default function Header({ locale, dict }: {
           if (event.target === event.currentTarget) close();
         }}
       >
-        {/* モバイルメニューの一覧 */}
-        <ul className="m-auto flex flex-col gap-[2.05vw]">
+        {/* モバイルメニューの一覧。右上に寄せる */}
+        <ul className="mt-[4.1vw] mb-auto ml-auto flex flex-col gap-[5.13vw]">
           {navigationItems.map((item, index) => (
-            // 開くと、上の項目から順に浮かび上がる
-            <li
-              key={item.label}
-              className="translate-y-[3.08vw] opacity-0
-                transition-[opacity,translate] duration-300 ease-[var(--speed)] motion-reduce:transition-none group-data-[open=true]/overlay:translate-y-0 group-data-[open=true]/overlay:opacity-100"
-              style={{ transitionDelay: menuOpen ? `${index * 40}ms` : "0ms" }}
-            >
+            <li key={item.label}>
               <a
                 href={`#${item.id}`}
                 className="flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white

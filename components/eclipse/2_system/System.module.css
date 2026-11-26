@@ -1,8 +1,7 @@
 @charset "UTF-8";
 
 .system {
-  --hairline: color-mix(in srgb, var(--color-white) 35%, transparent);        /* フォルダーの中の、区切りの細い線の色 */
-  --cut: 3.28vw;                                                              /* 角を斜めに切り落とす大きさ */
+  --cut: 3.28vw; /* 角を斜めに切り落とす大きさ */
   isolation: isolate;
 
   /* 背景の方眼を中央から外側へ薄くして、端末の作業領域を表す。PCだけに出す */
@@ -230,6 +229,7 @@
   }
 
   /* 画像の周囲に薄い白枠を置き、外側の四隅にL字のカギを添える */
+  .feature-art,
   .scene-image,
   .cortex-art {
     &:before {
@@ -239,6 +239,16 @@
       inset: 0;
       border: 1px solid color-mix(in srgb, var(--color-white) 25%, transparent);
       pointer-events: none;
+    }
+  }
+
+  /* 都市の風景は、画像の少し外側を薄いライムの四角で囲む */
+  .scene-image:before {
+    inset: -1.54vw;
+    border-color: color-mix(in srgb, var(--color-lime) 40%, transparent);
+
+    @media(min-width:761px) {
+      inset: -.42vw;
     }
   }
 
@@ -294,7 +304,7 @@
     aspect-ratio: 16 / 9;
   }
 
-  /* 要素の名前。下に細い線を引いて、説明文と区切る */
+  /* 要素の名前 */
   .feature-title,
   .cortex-title {
     display: flex;
@@ -302,8 +312,6 @@
     align-items: baseline;
     gap: 1.03vw 2.56vw;
     margin-top: 5.13vw;
-    padding-bottom: 3.08vw;
-    border-bottom: 1px solid var(--hairline);
     font-size: 5.36vw;
     font-weight: 800;
     line-height: 1.12;
@@ -312,7 +320,6 @@
     @media(min-width:761px) {
       gap: .21vw .78vw;
       margin-top: 1.67vw;
-      padding-bottom: .94vw;
       font-size: 1.43vw;
     }
   }
@@ -442,10 +449,14 @@
     aspect-ratio: 16 / 10;
     visibility: hidden;
     opacity: 0;
+    /* 四隅のかぎ形のさらに外側を、薄いライムの四角で囲む */
+    outline: 1px solid color-mix(in srgb, var(--color-lime) 40%, transparent);
+    outline-offset: 1.54vw;
     transition: opacity .3s, visibility .3s;
 
     @media(min-width:761px) {
       aspect-ratio: 2 / 1;
+      outline-offset: .42vw;
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -458,28 +469,24 @@
   }
 
   /* 戦闘の要素と解析AIの紹介 */
-  /* スマホは画像の下に文章、PCは左に画像、右に文章を半分ずつ並べる */
+  /* スマホは画像の下に文章、PCは左に画像、右に文章を並べ、画像を広く取る */
   .feature,
   .cortex {
     display: grid;
-    margin-top: 12.31vw;
-    padding-top: 12.31vw;
-    border-top: 1px solid var(--hairline);
 
     @media(min-width:761px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
       align-items: center;
-      gap: 5.21vw;
-      margin-top: 5.21vw;
-      padding-top: 5.21vw;
+      gap: 3.13vw;
     }
   }
 
-  /* 解析AIの紹介も、PCは画像を文章より広く取る */
+  /* 解析AIの紹介は、上の都市の風景から、戦闘の要素どうしと同じ間隔を空ける */
   .cortex {
+    margin-top: 20.51vw;
+
     @media(min-width:761px) {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
-      gap: 3.13vw;
+      margin-top: 7.81vw;
     }
   }
 
@@ -492,20 +499,10 @@
     }
   }
 
-  /* 戦闘の要素は区切り線を使わず、余白で分ける。PCは画像を文章より広く取る */
+  /* 戦闘の要素は、PCで文章を画像の上端にそろえる */
   .feature {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-
     @media(min-width:761px) {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
       align-items: start;
-      gap: 3.13vw;
-    }
-
-    .feature-title {
-      border-bottom: 0;
     }
   }
 
@@ -526,39 +523,13 @@
     }
   }
 
-  /* 戦闘の見出しを大きくし、説明文を端末風の区切り線で分ける */
-  .feature .feature-title {
-    /* 日本語の呼び名は、英字の名前の下の行に置く。行ごとに左端へそろえる */
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 3.08vw;
-    padding-bottom: 0;
-    font-size: 8.72vw;
-    letter-spacing: .06em;
-
-    @media(min-width:761px) {
-      margin-top: 0;
-      font-size: 3.13vw;
-    }
-  }
-
-  .feature .label {
-    margin-left: 1.03vw;
-    font-size: 3.08vw;
-
-    @media(min-width:761px) {
-      margin-left: .26vw;
-      font-size: .86vw;
-    }
-  }
-
-  .feature .text {
+  /* 見出しと説明文を分ける、端末風の区切り線。解析AIは最初の説明文の上だけに引く */
+  .feature .text,
+  .cortex .text:first-of-type {
     margin-top: 1.03vw;
-    font-size: 3.33vw;
 
     @media(min-width:761px) {
       margin-top: .42vw;
-      font-size: 1.03vw;
     }
 
     &:before {

@@ -1,18 +1,32 @@
 // ゲームの遊び方を「戦闘」と「捜査」の2章で紹介するSYSTEMセクション
 
-import Image from "next/image";
 import { Fragment } from "react";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import { combatFeatures, cortexImage } from "@/lib/constants/eclipse-system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./System.module.css";
+import SystemImage, { SystemImageViewer, type SystemViewerImage } from "./SystemImage";
 import SystemScenes from "./SystemScenes";
+
+// 解析AIの名前
+const cortexTitle = "CORTEX";
 
 export default function System({ dict }: {
   dict: Pick<Dictionary, "system">;
 }) {
   const { system } = dict;
+
+  // 押すと拡大できる画像。戦闘の要素3枚と、解析AIの1枚。並び順が、拡大表示で送る順番になる
+  const viewerImages: SystemViewerImage[] = [
+    ...combatFeatures.map((feature) => ({
+      src: feature.image,
+      alt: system.combat.features[feature.slug].imageAlt,
+      title: feature.name,
+      label: system.combat.features[feature.slug].label,
+    })),
+    { src: cortexImage, alt: system.cortex.imageAlt, title: cortexTitle, label: system.cortex.label },
+  ];
 
   return (
     <section
@@ -46,111 +60,107 @@ export default function System({ dict }: {
           </p>
         </RiseIn>
 
-        {/* 戦闘の章 */}
-        <section
-          className={styles["folder"]}
-          aria-labelledby="system-combat-heading"
+        {/* 画像を押すと、4枚を送りながら見られるビューアーが開く */}
+        <SystemImageViewer
+          images={viewerImages}
+          labels={system.imageViewer}
         >
-          <ChapterHead
-            id="system-combat-heading"
-            title="COMBAT"
-            label={system.combat.label}
-          />
+          {/* 戦闘の章 */}
+          <section
+            className={styles["folder"]}
+            aria-labelledby="system-combat-heading"
+          >
+            <ChapterHead
+              id="system-combat-heading"
+              title="COMBAT"
+              label={system.combat.label}
+            />
 
-          {/* フォルダーの中身 */}
-          <div className={`${styles["folder-body"]} ${styles["combat-body"]}`}>
-            {/* 戦闘の要素 */}
-            <ul className={styles["features"]}>
-              {combatFeatures.map((feature) => {
-                const text = system.combat.features[feature.slug];
+            {/* フォルダーの中身 */}
+            <div className={`${styles["folder-body"]} ${styles["combat-body"]}`}>
+              {/* 戦闘の要素 */}
+              <ul className={styles["features"]}>
+                {combatFeatures.map((feature, index) => {
+                  const text = system.combat.features[feature.slug];
 
-                return (
-                  <li key={feature.slug}>
-                    <RiseIn>
-                      <article className={styles["feature"]}>
-                        <div className={styles["feature-art"]}>
-                          <Image
-                            src={feature.image}
-                            alt={text.imageAlt}
-                            fill
-                            sizes="(min-width: 761px) 38vw, 90vw"
-                            className="object-cover"
+                  return (
+                    <li key={feature.slug}>
+                      <RiseIn>
+                        <article className={styles["feature"]}>
+                          <SystemImage
+                            index={index}
+                            className={styles["feature-art"]}
                           />
-                        </div>
-                        <div>
-                          <h4 className={`${styles["feature-title"]} font-eclipse-display`}>
-                            {feature.name}
-                            {text.label && <span className={`${styles["label"]} font-eclipse`}>{text.label}</span>}
-                          </h4>
-                          <p className={styles["text"]}>{text.text}</p>
-                        </div>
-                      </article>
-                    </RiseIn>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+                          <div>
+                            <h4 className={`${styles["feature-title"]} font-eclipse-display`}>
+                              {feature.name}
+                              {text.label && <span className={`${styles["label"]} font-eclipse`}>{text.label}</span>}
+                            </h4>
+                            <p className={styles["text"]}>{text.text}</p>
+                          </div>
+                        </article>
+                      </RiseIn>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
 
-        {/* 捜査の章 */}
-        <section
-          className={styles["folder"]}
-          aria-labelledby="system-investigation-heading"
-        >
-          <ChapterHead
-            id="system-investigation-heading"
-            title="INVESTIGATION"
-            label={system.investigation.label}
-          />
+          {/* 捜査の章 */}
+          <section
+            className={styles["folder"]}
+            aria-labelledby="system-investigation-heading"
+          >
+            <ChapterHead
+              id="system-investigation-heading"
+              title="INVESTIGATION"
+              label={system.investigation.label}
+            />
 
-          {/* フォルダーの中身 */}
-          <div className={styles["folder-body"]}>
-            {/* 捜査の説明と都市の風景 */}
-            <RiseIn className={styles["chapter-intro"]}>
-              <p className={styles["lead"]}>
-                <Lines text={system.investigation.lead} />
-              </p>
+            {/* フォルダーの中身 */}
+            <div className={styles["folder-body"]}>
+              {/* 捜査の説明と都市の風景 */}
+              <RiseIn className={styles["chapter-intro"]}>
+                <p className={styles["lead"]}>
+                  <Lines text={system.investigation.lead} />
+                </p>
 
-              {/* 都市の風景の切り替え */}
-              <SystemScenes
-                label={system.investigation.scenesLabel}
-                scenes={system.investigation.scenes}
-              />
-            </RiseIn>
+                {/* 都市の風景の切り替え */}
+                <SystemScenes
+                  label={system.investigation.scenesLabel}
+                  scenes={system.investigation.scenes}
+                />
+              </RiseIn>
 
-            {/* 解析AIの紹介 */}
-            <RiseIn>
-              <article className={styles["cortex"]}>
-                <div className={styles["cortex-art"]}>
-                  <Image
-                    src={cortexImage}
-                    alt={system.cortex.imageAlt}
-                    fill
-                    sizes="(min-width: 761px) 38vw, 90vw"
-                    className="object-cover"
+              {/* 解析AIの紹介 */}
+              <RiseIn>
+                <article className={styles["cortex"]}>
+                  <SystemImage
+                    index={combatFeatures.length}
+                    className={styles["cortex-art"]}
                   />
-                </div>
-                <div>
-                  <h4 className={`${styles["cortex-title"]} font-eclipse-display`}>
-                    CORTEX
-                    {system.cortex.label && (
-                      <span className={`${styles["label"]} font-eclipse`}>{system.cortex.label}</span>
-                    )}
-                  </h4>
-                  {system.cortex.paragraphs.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className={styles["text"]}
-                    >
-                      <Lines text={paragraph} />
-                    </p>
-                  ))}
-                </div>
-              </article>
-            </RiseIn>
-          </div>
-        </section>
+                  <div>
+                    <h4 className={`${styles["cortex-title"]} font-eclipse-display`}>
+                      {cortexTitle}
+                      {system.cortex.label && (
+                        <span className={`${styles["label"]} font-eclipse`}>{system.cortex.label}</span>
+                      )}
+                    </h4>
+                    {system.cortex.paragraphs.map((paragraph) => (
+                      <p
+                        key={paragraph}
+                        className={styles["text"]}
+                      >
+                        <Lines text={paragraph} />
+                      </p>
+                    ))}
+                  </div>
+                </article>
+              </RiseIn>
+            </div>
+          </section>
+        </SystemImageViewer>
       </div>
     </section>
   );
