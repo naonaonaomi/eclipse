@@ -4,9 +4,10 @@ import Image from "next/image";
 import { Fragment } from "react";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import { cityScenes, combatFeatures, cortexImage } from "@/lib/constants/eclipse-system";
+import { combatFeatures, cortexImage } from "@/lib/constants/eclipse-system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./System.module.css";
+import SystemScenes from "./SystemScenes";
 
 export default function System({ dict }: {
   dict: Pick<Dictionary, "system">;
@@ -112,42 +113,10 @@ export default function System({ dict }: {
               </p>
 
               {/* 都市の風景の切り替え */}
-              <fieldset className={styles["gallery"]}>
-                <legend className="sr-only">{system.investigation.scenesLabel}</legend>
-                <div className={styles["scenes"]}>
-                  {cityScenes.map((scene, index) => {
-                    const text = system.investigation.scenes[scene.slug];
-                    const id = `system-scene-${scene.slug}`;
-
-                    return (
-                      <Fragment key={scene.slug}>
-                        <input
-                          className={styles["scene-radio"]}
-                          type="radio"
-                          name="system-scene"
-                          id={id}
-                          defaultChecked={index === 0}
-                        />
-                        <label
-                          className={styles["scene-label"]}
-                          htmlFor={id}
-                        >
-                          {text.name}
-                        </label>
-                        <div className={styles["scene-image"]}>
-                          <Image
-                            src={scene.image}
-                            alt={text.imageAlt}
-                            fill
-                            sizes="(min-width: 761px) 38vw, 90vw"
-                            className="object-cover"
-                          />
-                        </div>
-                      </Fragment>
-                    );
-                  })}
-                </div>
-              </fieldset>
+              <SystemScenes
+                label={system.investigation.scenesLabel}
+                scenes={system.investigation.scenes}
+              />
             </RiseIn>
 
             {/* 解析AIの紹介 */}

@@ -7,8 +7,8 @@ const art = "/eclipse/system";
 // 戦闘の章で紹介する要素
 export const combatFeatures = [
   { slug: "weapons",   name: "WEAPONS",   image: `${art}/1_weapons/1.webp` },
-  { slug: "hacking",   name: "HACKING",   image: `${art}/2_hacking/1.webp` },
-  { slug: "ghostlink", name: "GHOSTLINK", image: `${art}/3_ghost-link/1.webp` },
+  { slug: "hacking",   name: "HACKING",   image: `${art}/2_hacking/2.webp` },
+  { slug: "ghostlink", name: "GHOSTLINK", image: `${art}/3_ghost-link/3.webp` },
 ] as const;
 
 // 戦闘の要素を特定する名前

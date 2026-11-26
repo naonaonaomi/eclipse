@@ -334,17 +334,23 @@
     min-width: 0;
   }
 
-  /* 上の段に画像を重ねて置き、下の段に場所の名前の札を3つ並べる */
+  /* 上の段に画像を重ねて置き、下の段の中央に、切り替えの印を3つ並べる */
   .scenes {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    background: var(--color-black);
-    color: var(--color-white);
+    grid-template-columns: 1fr repeat(3, auto) 1fr;
+
+    /* 画像の下に敷く黒。切り替えの途中で後ろが透けないようにする */
+    &:before {
+      content: "";
+      grid-row: 1;
+      grid-column: 1 / -1;
+      background: var(--color-black);
+    }
   }
 
-  /* 切り替えのラジオボタン。見た目は隠し、すぐ後ろの札を押して選ばせる */
-  /* JavaScript なしで動き、キーボードの矢印キーでも切り替えられる */
+  /* 切り替えのラジオボタン。見た目は隠し、すぐ後ろの印を押して選ばせる */
+  /* キーボードの矢印キーでも切り替えられる */
   .scene-radio {
     position: absolute;
     bottom: 5.64vw;
@@ -357,72 +363,74 @@
       bottom: 1.25vw;
     }
 
-    /* 選ばれた札はライムで塗る */
-    &:checked + .scene-label {
+    /* 選ばれた印は、ライムで塗って長くする */
+    &:checked + .scene-label:before {
+      width: 100%;
       background: var(--color-lime);
-      color: var(--color-black);
-
-      &:before {
-        background: currentColor;
-      }
     }
 
     &:focus-visible + .scene-label {
-      z-index: 1;
-      outline: 2px solid currentColor;
-      outline-offset: -6px;
+      outline: 2px solid var(--color-lime);
+      outline-offset: -4px;
     }
 
-    /* 選ばれた札の画像だけを見せる */
+    /* 選ばれた印の画像だけを見せる */
     &:checked + .scene-label + .scene-image {
       visibility: visible;
       opacity: 1;
     }
   }
 
-  /* 場所の名前の札。押せる高さは 44px を下回らないようにする */
+  /* 切り替えの印。文字は出さず、斜めの短い棒で表す。押せる高さは 44px を下回らないようにする */
   .scene-label {
     grid-row: 2;
-    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1.54vw;
-    min-height: max(44px, 11.28vw);
-    padding: 0 1.03vw;
-    font-size: 3.39vw;
-    font-weight: 700;
-    text-align: center;
+    width: 14.36vw;
+    height: max(44px, 11.28vw);
+    padding: 0 1.54vw;
     cursor: pointer;
-    transition: background .2s, color .2s;
 
     @media(min-width:761px) {
-      gap: .52vw;
-      min-height: max(44px, 2.6vw);
-      font-size: .91vw;
+      width: 4.17vw;
+      height: max(44px, 2.6vw);
+      padding: 0 .42vw;
     }
 
-    @media(prefers-reduced-motion:reduce) {
-      transition: none;
+    /* 3つの印を、左から順に中央の3列へ置く */
+    &:nth-of-type(1) {
+      grid-column: 2;
     }
 
-    /* 名前の左に添える、斜めの小さな四角 */
+    &:nth-of-type(2) {
+      grid-column: 3;
+    }
+
+    &:nth-of-type(3) {
+      grid-column: 4;
+    }
+
+    /* 斜めの棒 */
     &:before {
       content: "";
-      flex: none;
-      width: 2.05vw;
-      height: 2.05vw;
-      border: 1px solid currentColor;
-      transform: skewX(-15deg);
+      width: 55%;
+      height: 1.28vw;
+      background: color-mix(in srgb, var(--color-white) 40%, transparent);
+      transform: skewX(-30deg);
+      transition: width .2s, background .2s;
 
       @media(min-width:761px) {
-        width: .42vw;
-        height: .42vw;
+        height: .31vw;
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+        transition: none;
       }
     }
 
-    &:hover {
-      color: var(--color-lime);
+    &:hover:before {
+      background: var(--color-white);
     }
   }
 
