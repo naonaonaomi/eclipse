@@ -4,14 +4,11 @@
 // 画像の置き場所
 const art = "/eclipse/system";
 
-// 戦闘の説明の横に出す画像
-export const combatImage = `${art}/1_network-assault/2.webp`;
-
 // 戦闘の章で紹介する要素
 export const combatFeatures = [
-  { slug: "weapons",   name: "WEAPONS",   image: `${art}/1_network-assault/1.webp` },
-  { slug: "hacking",   name: "HACKING",   image: `${art}/1_network-assault/3.webp` },
-  { slug: "ghostlink", name: "GHOSTLINK", image: `${art}/2_ghost-link/1.webp` },
+  { slug: "weapons",   name: "WEAPONS",   image: `${art}/1_weapons/1.webp` },
+  { slug: "hacking",   name: "HACKING",   image: `${art}/2_hacking/1.webp` },
+  { slug: "ghostlink", name: "GHOSTLINK", image: `${art}/3_ghost-link/1.webp` },
 ] as const;
 
 // 戦闘の要素を特定する名前
@@ -26,9 +23,9 @@ export type CombatFeatureText = {
 
 // 捜査の章で切り替えて見せる都市の風景
 export const cityScenes = [
-  { slug: "sky",      image: `${art}/4_cyberpunk-exploration/1.webp` },
-  { slug: "canal",    image: `${art}/4_cyberpunk-exploration/2.webp` },
-  { slug: "facility", image: `${art}/4_cyberpunk-exploration/3.webp` },
+  { slug: "sky",      image: `${art}/4_city/1.webp` },
+  { slug: "canal",    image: `${art}/4_city/2.webp` },
+  { slug: "facility", image: `${art}/4_city/3.webp` },
 ] as const;
 
 // 都市の風景を特定する名前

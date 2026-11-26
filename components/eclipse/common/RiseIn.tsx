@@ -12,13 +12,14 @@ const riseClasses = {
 
 const mobileOnlyClasses = "desktop:translate-y-0 desktop:opacity-100 desktop:transition-none";
 
-export default function RiseIn({ className = "", mobileOnly = false, children }: {
+export default function RiseIn({ className = "", mobileOnly = false, watchId, children }: {
   className?: string;    
   mobileOnly?: boolean;  // スマホだけで動かすか
+  watchId?: string;      // この id の要素と同時に動かす。省くと自分の位置で決める
   children: ReactNode;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const state = useReveal(frameRef) ? "shown" : "hidden";
+  const state = useReveal(frameRef, watchId) ? "shown" : "hidden";
 
   return (
     <div

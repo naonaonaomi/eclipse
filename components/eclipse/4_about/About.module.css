@@ -1,38 +1,6 @@
 @charset "UTF-8";
 
 .about {
-  /* ジャンルの札。左に縦の棒を添える */
-  .genre {
-    --bevel: 2.05vw; /* 札の角を斜めに切る大きさ */
-    display: flex;
-    align-items: center;
-    gap: 1.54vw;
-
-    @media(min-width:761px) {
-      --bevel: .52vw;
-      gap: .31vw;
-    }
-
-    /* 左の縦の棒 */
-    &:before {
-      content: "";
-      flex: none;
-      align-self: stretch;
-      width: 1.03vw;
-      background: var(--color-lime);
-
-      @media(min-width:761px) {
-        width: .21vw;
-      }
-    }
-
-    /* 札。右上と左下の角を斜めに切り落とす */
-    & > span {
-      flex: none;
-      clip-path: polygon(0 0, calc(100% - var(--bevel)) 0, 100% var(--bevel), 100% 100%, var(--bevel) 100%, 0 calc(100% - var(--bevel)));
-    }
-  }
-
   /* 画像の枠。左上と右下の外側に、ライムのかぎ形の線を添える */
   .art {
     --cut: 6.15vw;   /* 画像の角を切り落とす大きさ */

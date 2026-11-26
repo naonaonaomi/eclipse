@@ -6,21 +6,21 @@ import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-// MORE を押したときにNEWSセクションで選ぶカテゴリ
-const moreCategory: NewsCategory = "DLC";
+// 一覧に出すカテゴリ。MORE を押したときも、NEWSセクションをこのカテゴリで絞り込む
+const category: NewsCategory = "DLC";
 
 export default function HeroNews({ dict, newsItems }: {
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
-  // 一覧に出す記事。新しい順に並んだ記事からDLCだけを選び、先頭の3件を取る
-  const dlcNews = newsItems.filter((item) => item.category === "DLC").slice(0, 3);
+  // 新しい順に並んだ記事から、先頭の3件を出す
+  const dlcNews = newsItems.filter((item) => item.category === category).slice(0, 3);
 
   return (
     <section aria-labelledby="dlc-title">
       <div className="flex items-center gap-[3.59vw] desktop:gap-[1.1vw]">
         <h2
-          className="m-0 text-[3.33vw] font-normal tracking-[1.03vw] desktop:text-[.9vw] desktop:tracking-[.21vw]"
+          className="text-[3.33vw] font-normal tracking-[1.03vw] desktop:text-[.9vw] desktop:tracking-[.21vw]"
           id="dlc-title"
         >
           DLC
@@ -30,9 +30,9 @@ export default function HeroNews({ dict, newsItems }: {
           className="ml-auto inline-flex items-center gap-[2.56vw] text-[2.82vw] tracking-[.77vw] desktop:gap-[.5vw] desktop:text-[.85vw] desktop:tracking-[.16vw]"
           href="#news"
           onClick={(event) => {
-            // URLに #news を付けずに、NEWSセクションをDLCで絞り込んで移動する
+            // URLに #news を付けずに、NEWSセクションを絞り込んで移動する
             event.preventDefault();
-            window.dispatchEvent(new CustomEvent(newsFilterEvent, { detail: moreCategory }));
+            window.dispatchEvent(new CustomEvent(newsFilterEvent, { detail: category }));
             document.getElementById("news")?.scrollIntoView();
           }}
         >
@@ -43,7 +43,7 @@ export default function HeroNews({ dict, newsItems }: {
           />
         </a>
       </div>
-      <ul className="mt-[2.56vw] list-none border-t border-t-white/50 pt-[2.05vw] desktop:mt-[.4vw] desktop:pt-[.7vw]">
+      <ul className="mt-[2.56vw] border-t border-t-white/50 pt-[2.05vw] desktop:mt-[.4vw] desktop:pt-[.7vw]">
         {dlcNews.map((item, index) => (
           <li
             key={item.slug}
@@ -51,7 +51,7 @@ export default function HeroNews({ dict, newsItems }: {
           >
             <a
               className="flex items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-[2.56vw] tracking-[0] whitespace-normal
-                transition-[background-color,filter] duration-200 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw] desktop:whitespace-nowrap"
+                hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw] desktop:whitespace-nowrap"
               href="about:blank"
               target="_blank"
               rel="noopener noreferrer"

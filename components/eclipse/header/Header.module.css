@@ -106,8 +106,9 @@
     }
   }
 
-  /* デスクトップナビゲーションの項目。下線はふだん隠しておき、マウスを乗せるかキーボードで選んだときに1回だけ走らせる */
-  .nav-link {
+  /* デスクトップナビゲーションの項目と、言語選択のボタンの中身。下線はふだん隠しておき、マウスを乗せるかキーボードで選んだときに1回だけ走らせる */
+  .nav-link,
+  .language-line {
     &:after {
       @media(min-width:761px) {
         content: "";
@@ -119,24 +120,35 @@
         clip-path: inset(-1px 100% -1px 0);
       }
     }
+  }
 
-    /* 印は Header.tsx が付け外しする。走り終わるまで残るので、途中でマウスを離しても止まらない */
-    &[data-sweeping]:after {
-      @media(min-width:761px) {
-        animation: header-underline-sweep .6s ease-out;
-      }
+  /* 言語選択の下線は右端まで引き、文字と同じ色にする */
+  .language-line:after {
+    @media(min-width:761px) {
+      right: 0;
+      border-top-color: currentColor;
+    }
+  }
 
-      @media(prefers-reduced-motion:reduce) {
-        animation: none;
-      }
+  /* 印は Header.tsx が付け外しする。走り終わるまで残るので、途中でマウスを離しても止まらない */
+  .nav-link[data-sweeping]:after,
+  [data-sweeping] > .language-line:after {
+    @media(min-width:761px) {
+      animation: header-underline-sweep .6s ease-out;
     }
 
-    /* 動きを減らす設定では、乗せている間ずっと下線を出す */
-    &:hover:after,
-    &:focus-visible:after {
-      @media(prefers-reduced-motion:reduce) {
-        clip-path: none;
-      }
+    @media(prefers-reduced-motion:reduce) {
+      animation: none;
+    }
+  }
+
+  /* 動きを減らす設定では、乗せている間ずっと下線を出す */
+  .nav-link:hover:after,
+  .nav-link:focus-visible:after,
+  :hover > .language-line:after,
+  :focus-visible > .language-line:after {
+    @media(prefers-reduced-motion:reduce) {
+      clip-path: none;
     }
   }
 }

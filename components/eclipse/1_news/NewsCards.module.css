@@ -1,22 +1,22 @@
 @charset "UTF-8";
 
 .news-cards {
-  --inset: var(--gutter); /* 先頭カードの左に空ける余白 */
+  --inset: var(--gutter); /* 先頭のカードの左の余白 */
   --card-width: 57.69vw;
   --gap: 5.46vw;
-  --end: var(--inset);   /* 最後まで送ったとき、末尾のカードの右に残す余白 */
+  --end: var(--inset);    /* 最後まで送ったとき、末尾のカードの右に残す余白 */
   position: relative;
-  /* スクロール位置の計算が左から右を前提にしているため、右から左の言語でも向きを固定する */
+  /* スクロール位置を左から右の前提で計算するので、右から左の言語でも向きを固定する */
   direction: ltr;
 
   @media(min-width:761px) {
-    margin-top: 1.56vw;
     --inset: 7.45vw;
     --card-width: 15.68vw;
     --gap: 1.67vw;
-    --visible: 5;        /* 画面に収まるカードの枚数 */
+    --visible: 5;         /* 画面に収まるカードの枚数 */
     /* 末尾の --visible 枚がちょうど収まる位置で止める */
     --end: calc(100% - var(--inset) - var(--visible) * var(--card-width) - (var(--visible) - 1) * var(--gap));
+    margin-top: 1.56vw;
   }
 
   @media(prefers-reduced-motion:reduce) {
@@ -44,11 +44,11 @@
     }
   }
 
-  /* カード。角の切り欠きは shell の clip-path で作り、影は切り取られないよう親に付ける */
-  /* スマホの寸法は、PCの値をカード幅の比（57.69 ÷ 15.68）で拡大したもの。比率を保つため、片方を変えたらもう片方も合わせる */
+  /* カード。影が角の切り欠きで切り取られないよう、shell ではなくここに付ける */
+  /* スマホの寸法は、PCの値をカード幅の比（57.69 ÷ 15.68）で拡大したもの。片方を変えたらもう片方も合わせる */
   .card {
     --accent: var(--color-lime);
-    --accent-hover: var(--color-lime-hover); /* ホバー時のアクセント色 */
+    --accent-hover: var(--color-lime-hover);                               /* ホバー時のアクセント色 */
     --accent-line: color-mix(in srgb, var(--color-lime) 10%, transparent); /* 内側の細い枠線の色 */
     display: flex;
     flex: 0 0 var(--card-width);
@@ -70,7 +70,7 @@
     }
   }
 
-  /* カード全体を覆う本体。全体がリンクになっている */
+  /* カードの本体。全体がリンクになっている */
   .shell {
     position: relative;
     flex: 1;
@@ -83,18 +83,17 @@
       clip-path: polygon(0 0, calc(100% - 1.15vw) 0, 100% 1.09vw, 100% calc(100% - .83vw), calc(100% - .84vw) 100%, 1.15vw 100%, .31vw calc(100% - .83vw), .31vw 47%, 0 45%);
     }
 
-    /* キーボードで選んだときの枠。外側に出すと角の切り欠きで切り取られるので、内側に引く */
+    /* キーボードで選んだときの枠。外側だと角の切り欠きで切り取られるので、内側に引く */
     &:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: -4px;
     }
 
-    /* 内側の細い枠線 */
+    /* 内側の細い枠線。z-index を付けず、画像の下に敷く */
     &:before {
       content: "";
       position: absolute;
       inset: 1.13vw;
-      z-index: 2;
       border: 1px solid var(--accent-line);
       clip-path: polygon(0 0, 100% 0, 100% 34%, 98% 34%, 98% 98%, 0 98%);
       pointer-events: none;
@@ -104,12 +103,11 @@
       }
     }
 
-    /* 右上の角に沿うアクセント色の飾り。外側の斜めの辺は、カード自体の切り欠きで切り取られてできる */
+    /* 右上の角に沿うアクセント色の飾り。外側の斜めの辺は、カードの切り欠きでできる */
     &:after {
       content: "";
       position: absolute;
-      right: 0;
-      top: 0;
+      inset: 0 0 auto auto;
       z-index: 2;
       width: 10.75vw;
       height: 12.47vw;
@@ -137,7 +135,7 @@
     }
   }
 
-  /* 日付とカテゴリ・タイトル・本文。上の余白は画像の高さ、下の余白は VIEW MORE の置き場所 */
+  /* 日付とカテゴリ・タイトル・本文。上の余白は画像、下の余白は VIEW MORE の置き場所 */
   .content {
     position: relative;
     z-index: 2;
@@ -196,23 +194,21 @@
     display: flex;
     align-items: center;
     gap: 2.02vw;
+    font-size: 2.6vw;
+    letter-spacing: .17vw;
 
     @media(min-width:761px) {
       gap: .57vw;
+      font-size: .68vw;
+      letter-spacing: .05vw;
     }
 
     time {
-      font-size: 2.6vw;
-      letter-spacing: .17vw;
       color: var(--color-gray);
-
-      @media(min-width:761px) {
-        font-size: .68vw;
-        letter-spacing: .05vw;
-      }
     }
   }
 
+  /* カテゴリのラベル */
   .category {
     display: flex;
     align-items: center;
@@ -223,18 +219,14 @@
     padding: 0 .77vw;
     background: var(--accent);
     color: var(--color-black);
-    font-size: 2.6vw;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: .17vw;
     clip-path: polygon(.3vw 0, 100% 0, 100% 100%, .49vw 100%, 0 calc(100% - .58vw), 0 .58vw);
 
     @media(min-width:761px) {
       min-width: 3.44vw;
       height: .94vw;
       padding: 0 .21vw;
-      font-size: .68vw;
-      letter-spacing: .05vw;
       clip-path: polygon(.08vw 0, 100% 0, 100% 100%, .13vw 100%, 0 calc(100% - .16vw), 0 .16vw);
     }
   }
@@ -242,9 +234,7 @@
   /* VIEW MORE の飾り。カードのホバーに反応する */
   .view-more {
     position: absolute;
-    left: 4.41vw;
-    right: 4.41vw;
-    bottom: 2.5vw;
+    inset: auto 4.41vw 2.5vw;
     z-index: 3;
     display: flex;
     align-items: center;
@@ -257,9 +247,7 @@
     transition: color .2s;
 
     @media(min-width:761px) {
-      left: 1.2vw;
-      right: 1.2vw;
-      bottom: .68vw;
+      inset: auto 1.2vw .68vw;
       gap: .73vw;
       height: .99vw;
       font-size: .63vw;
@@ -284,7 +272,7 @@
       }
     }
 
-    /* 右の罫線と同じ長さになるまで伸ばし、間の VIEW MORE がカードの中央に来たところで止める */
+    /* 右の罫線と同じ長さまで伸ばし、VIEW MORE をカードの中央に寄せる */
     .shell:hover & .line,
     .shell:focus-visible & .line {
       flex: 1 0 0px;
@@ -293,7 +281,7 @@
 
     /* 右へ伸びる罫線と、その端の斜めの刻み */
     .tail {
-      /* 帯の色。下の罫線が透けないよう、カードの地色と混ぜた不透明な色にする */
+      /* 刻みの色。下の罫線が透けないよう、カードの地色と混ぜた不透明な色にする */
       --stripe-accent: color-mix(in srgb, var(--accent) 80%, var(--color-black));
       --stripe-white: color-mix(in srgb, var(--color-white) 56%, var(--color-black));
       position: relative;
@@ -301,7 +289,7 @@
       height: 1px;
       background: color-mix(in srgb, var(--color-white) 25%, transparent);
 
-      /* 同じ形の斜めの帯を4本、右端にそろえて並べる。1本を描き、残りは影で等間隔に複製する */
+      /* 斜めの刻みを4本、右端にそろえて並べる。1本を描き、残りは影で複製する */
       &:after {
         content: "";
         position: absolute;
@@ -324,19 +312,17 @@
     }
   }
 
+  /* スクロールバーを置く帯 */
   .footer {
     position: relative;
-    display: flex;
-    align-items: center;
     height: 24.62vw;
-    padding: 0 var(--gutter);
 
     @media(min-width:761px) {
       height: 7.13vw;
     }
   }
 
-  /* 共通のスクロールバーの置き場所と幅 */
+  /* スクロールバーの置き場所と幅 */
   .scrollbar {
     position: absolute;
     left: 50%;

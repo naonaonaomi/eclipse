@@ -6,23 +6,20 @@ const messages = {
   intro: "As an investigator with the C.S.B. Special Crimes Investigation Division, pursue cases involving Ghosts. \nA single-player sci-fi action-adventure where high-speed action and investigation intersect.",
   combat: {
     label: "",
-    headline: "Rewrite the battle.",
-    imageAlt: "In a near-future city, an investigator leaps between footholds while evading a pursuing drone.",
-    lead: "Chain slashes and gunfire, dodge enemy attacks, and strike back. \nBreak the enemy’s guard with hacking and the abilities of a Ghost.",
     features: {
       weapons: {
         label: "",
-        text: "Cut in with your blade up close and answer distant enemies with your handgun. Choose between them to match each enemy’s range and movement, and chain your attacks in one fluid motion.",
+        text: "Cut in with your blade up close and answer distant enemies with your handgun. Switch between them to match each enemy’s range and movement, and chain your attacks in one fluid motion.",
         imageAlt: "Sliding down a street, the investigator aims a handgun at a drone.",
       },
       hacking: {
         label: "",
-        text: "Access nearby equipment and enemy cyberbodies to create openings to attack. Pick your target, then turn that brief opening into a combo.",
+        text: "Access nearby equipment and enemy cyberbodies to create openings to attack. Pick your target and turn the split-second opening into a combo.",
         imageAlt: "The investigator’s terminal shows a security camera and a door lock.",
       },
       ghostlink: {
         label: "",
-        text: "Connect with a Ghost for a short time through a special device and draw out its abilities. Combine power beyond the limits of the body with your weapons to build combos of your own.",
+        text: "Connect with a Ghost for a short time through a special device and draw out its abilities. Combine power beyond the limits of the body with your weapons for combos that are yours alone.",
         imageAlt: "Purple light runs along the arm of the investigator linked with a Ghost.",
       },
     },

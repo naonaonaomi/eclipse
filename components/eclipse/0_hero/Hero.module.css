@@ -1,10 +1,9 @@
 @charset "UTF-8";
 
 .hero {
+  position: relative;
   width: 100%;
   min-height: 297.95vw;
-  height: auto;
-  position: relative;
   overflow: hidden;
   color: var(--color-black);
   color-scheme: dark;
@@ -12,50 +11,26 @@
   isolation: isolate;
 
   @media(min-width:761px) {
-    background: var(--color-white);
-    /* デザインは幅16:9基準。ビューポートが浅いときは差分だけ中身を上へ寄せる */
-    /* 寄せられる量には上限がある。高さはそれより低くせず、中身の下が切れないようにする */
+    /* デザインは16:9が基準。画面の高さが足りないときは、差分だけ中身を上へ寄せる */
+    /* 寄せる量には上限を設け、高さがそれより低くならないようにして中身の下が切れるのを防ぐ */
     --design-height: 56.3136vw;
     --max-shift: 12vw;
     --hero-height: clamp(calc(var(--design-height) - var(--max-shift)), 100svh, var(--design-height));
     --shift: calc(var(--design-height) - var(--hero-height));
     min-height: 0;
     height: var(--hero-height);
+    background: var(--color-white);
   }
 
-  &,
-  & * {
-    box-sizing: border-box;
-  }
-
-  /* Keep the sample's typography independent of Tailwind's preflight. */
-  :where(&) button,
+  /* リンクの共通の見た目 */
   :where(&) a {
     -webkit-tap-highlight-color: transparent;
     transition: color .2s;
   }
 
-  :where(&) button {
-    font: inherit;
-    color: inherit;
-    border: 0;
-    background: none;
-    padding: 2px 6px;
-    cursor: pointer;
-  }
-
-  :where(&) a {
-    text-decoration: none;
-  }
-
-  :where(&) button:focus-visible,
   :where(&) a:focus-visible {
     outline: 2px solid var(--color-lime);
     outline-offset: 6px;
-  }
-
-  & small {
-    font-size: smaller;
   }
 
   @media(prefers-reduced-motion:reduce) {
@@ -93,27 +68,12 @@
   }
 
   /* 横位置の%は、0%で画像の左端、100%で右端を画面に合わせる */
-  .sceneImage {
+  .scene-image {
     object-fit: cover;
     object-position: 75% top;
 
     @media(min-width:761px) {
       object-position: center;
-    }
-  }
-
-  .star {
-    display: inline-block;
-    background: currentColor;
-    clip-path: polygon(50% 0, 56% 40%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 40%);
-    width: 1.75vw;
-    height: 2.8vw;
-    margin: -.85vw .13vw;
-    flex: none;
-
-    @media(min-width:761px) {
-      /* 回りながら現れ、そのあとはゆっくり瞬き続ける */
-      animation: hero-star-in .8s var(--speed) .8s both, hero-twinkle 3.2s ease-in-out 1.8s infinite;
     }
   }
 
@@ -123,9 +83,7 @@
     left: 6.15vw;
     top: 71.79vw;
     width: calc(100% - 12.31vw);
-    margin: 0;
     text-align: center;
-    color: var(--color-black);
     text-shadow: 0 1px 15px var(--color-white);
 
     @media(min-width:761px) {
@@ -152,32 +110,26 @@
       }
     }
 
+    /* I の代わりに置く星。PCでは回りながら現れ、そのあとはゆっくり瞬き続ける */
     .star {
+      flex: none;
+      display: inline-block;
       width: 12vw;
       height: 18vw;
-      margin: -3.08vw 0.77vw;
+      margin: -3.08vw .77vw;
+      background: currentColor;
+      clip-path: polygon(50% 0, 56% 40%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 40%);
 
       @media(min-width:761px) {
         width: 5.6vw;
         height: 8.6vw;
         margin: -1vw .7vw;
+        animation: hero-star-in .8s var(--speed) .8s both, hero-twinkle 3.2s ease-in-out 1.8s infinite;
       }
     }
   }
 
-  /* 画面には出さず、スクリーンリーダーにだけ読ませるテキスト */
-  .logo-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
+  /* ロゴの下の副題 */
   .subtitle {
     display: block;
     font-size: 2.7vw;
@@ -194,7 +146,6 @@
   }
 
   /* スマホでだけ、少し待ってからふわっと現れる。PCは要素ごとの動きに任せる */
-  /* 待っている間は透明にしておく。終わりの状態は保持しない */
   .fade-in {
     animation: hero-fade-in .6s ease-out .4s backwards;
 
@@ -214,9 +165,7 @@
     &:after {
       content: "";
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
+      inset: 0 auto 0 0;
       width: 35%;
       background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-white) 70%, transparent), transparent);
       pointer-events: none;
@@ -240,8 +189,7 @@
     }
   }
 
-  /* 影とアップデート情報をまとめた1枚のパネル */
-  /* スマホはアップデートの画像の下で終わり、その下はページの背景を透かす。PCは下端まで伸ばす */
+  /* 影とアップデート情報をまとめたパネル。スマホはアップデートの画像の下で終わり、PCは下端まで伸ばす */
   .panel {
     position: absolute;
     top: 134.1vw;
@@ -277,7 +225,7 @@
     }
   }
 
-  /* パネルの背景の影１ */
+  /* パネルの背景の黒い面 */
   .update-backdrop {
     position: absolute;
     inset: 13.08vw 0 0;
@@ -292,7 +240,7 @@
     }
   }
 
-  /* パネルの背景の影２ */
+  /* 黒い面の後ろに敷く影 */
   .panel-shadow {
     position: absolute;
     inset: 16.67vw 0 0;
@@ -308,8 +256,7 @@
     }
   }
 
-  /* 最新のアップデート情報 */
-  /* スマホは右端も決めて幅を確定させる（中の白枠を左右対称に広げるため）。PCは内容幅 */
+  /* 最新のアップデート情報。スマホは中の白枠を左右対称に広げるため右端も決め、PCは内容の幅にする */
   .update {
     position: absolute;
     left: 8.97vw;
@@ -323,6 +270,7 @@
       top: 2.5vw;
     }
 
+    /* 左肩の紫の飾り */
     &:before {
       content: "";
       position: absolute;
@@ -388,8 +336,7 @@
     animation: hero-flicker .7s linear .8s both;
   }
 
-  /* 画像の白枠と公式SNS。PCでは、どれも同時にふわっと現れる */
-  /* 白枠の線は、画像に隠されないよう after で画像の上に重ねている */
+  /* 画像の白枠・DLCのニュース・公式SNS。PCでは同時にふわっと現れる */
   .frame,
   .sns {
     @media(min-width:761px) {
@@ -397,7 +344,7 @@
     }
   }
 
-  /* 公式SNSのアイコンを囲む枠。スマホでだけ、細い線の四角に、四隅のかぎ形を重ねて機械の部品のように見せる */
+  /* 公式SNSのアイコンを囲む枠。スマホでだけ、細い線の四角に四隅のかぎ形を重ねる */
   .sns-frame {
     position: relative;
     margin: 2.05vw 0 4.1vw;
@@ -447,12 +394,11 @@
 
     @media(prefers-reduced-motion:reduce) {
       will-change: auto;
-      animation: none;
     }
   }
 }
 
-/* 終わりの状態は書かず、要素の本来の見た目へ戻す。光彩などほかの指定を上書きしないため */
+/* 終わりの状態は書かず、要素の本来の見た目へ戻す。光彩などの指定を上書きしないため */
 
 /* ふわっと現れる */
 @keyframes hero-fade-in {
@@ -474,7 +420,7 @@
   }
 }
 
-/* 左から右へ走査するように見せていく。影がはみ出しても切れないよう、範囲は外側へ広げておく */
+/* 左から右へ走査するように現れる。影が切れないよう、範囲は外側へ広げておく */
 @keyframes hero-scan-in {
   from {
     clip-path: inset(-20% 105% -20% -20%);
@@ -538,7 +484,7 @@
   }
 }
 
-/* 光の筋が左から右へ横切る。すぐ見えるよう、ボタンの左端のすぐ外から始める */
+/* 光の筋が左から右へ横切る。すぐ見えるよう、左端のすぐ外から始める */
 @keyframes hero-shine {
   from {
     transform: translateX(-100%) skewX(-20deg);

@@ -23,7 +23,7 @@ const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
   Email: MdOutlineMail,
 };
 
-// 対応プラットフォームのロゴ。fileの後ろに色と .svg を付けて画像を選ぶ
+// 対応プラットフォームのロゴ。file の後ろに色と .svg を付けたものが画像のファイル名
 const platformLogos = [
   { file: "Nintendo_Switch2_", alt: "Nintendo Switch 2", width: 355,  height: 317, size: "h-[84%]" },
   { file: "PlayStation_5_",    alt: "PlayStation 5",     width: 991,  height: 216, size: "h-[58%]" },
@@ -31,7 +31,7 @@ const platformLogos = [
   { file: "steam-",            alt: "Steam",             width: 255,  height: 77,  size: "h-[58%]" },
 ];
 
-// ロゴの色ごとの出し分け。スマホは暗い背景に白、PCは明るい背景に黒を出す
+// ロゴの色の出し分け。スマホは暗い背景に白、PCは明るい背景に黒
 const logoColors = [
   { color: "white", show: "desktop:hidden" },
   { color: "black", show: "hidden desktop:block" },
@@ -40,7 +40,7 @@ const logoColors = [
 // Version表記の先頭の文字
 const versionLabel = "Version ";
 
-// 文字列を1文字ずつのspanに分ける。--i は表示を遅らせる順番で、offsetから通し番号にする
+// 文字列を1文字ずつの span に分ける。--i は現れる順番で、offset からの通し番号
 function revealChars(text: string, offset: number) {
   return Array.from(text).map((char, index) => (
     <span
@@ -57,7 +57,7 @@ export default function Hero({ dict, newsItems }: {
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
-  // Version表記は区切りごとに分けて、先頭から順に1文字ずつ現れるようにする。区切りごとの通し番号のはじまり
+  // Version表記の区切りごとの、通し番号のはじまり
   const numberStart = versionLabel.length;
   const spaceStart = numberStart + gameSite.version.length;
   const availableStart = spaceStart + 1;
@@ -66,7 +66,7 @@ export default function Hero({ dict, newsItems }: {
     <section className={styles["hero"]} id="top">
       {/* 背景のキービジュアル */}
       <div className={styles["scene"]} aria-hidden="true">
-        {/* スマホは縦長の枠を埋めるため画面幅の約3倍に広がる。sizesをその表示幅に合わせて解像度を確保する */}
+        {/* スマホは画像が画面幅の約3倍に広がるので、sizes をその幅に合わせる */}
         <Image
           src="/eclipse/hero/hero.png"
           alt=""
@@ -74,7 +74,7 @@ export default function Hero({ dict, newsItems }: {
           sizes="(min-width: 761px) 100vw, 306vw"
           quality={90}
           preload
-          className={styles["sceneImage"]}
+          className={styles["scene-image"]}
         />
       </div>
 
@@ -86,6 +86,7 @@ export default function Hero({ dict, newsItems }: {
       >
         <nav
           className="flex flex-col items-center gap-[2.05vw] desktop:gap-[1vw]"
+          id="hero-sns"
           aria-labelledby="follow-us"
         >
           <span
@@ -95,14 +96,14 @@ export default function Hero({ dict, newsItems }: {
             FOLLOW US
           </span>
           <span className="hidden desktop:block desktop:h-[1.6vw] desktop:w-[1px] desktop:bg-white/50" aria-hidden="true" />
-          <ul className={`flex list-none items-center desktop:flex-col desktop:gap-[.2vw] ${styles["sns-frame"]}`}>
+          <ul className={`flex items-center desktop:flex-col desktop:gap-[.2vw] ${styles["sns-frame"]}`}>
             {socialLinks.map((item) => {
               const Icon = socialIcons[item.label];
               const external = item.href.startsWith("http");
-  
+
               return (
                 <li key={item.label} className="flex items-center desktop:flex-col">
-                  {/* メール導線の前の区切り線 */}
+                  {/* メールの前の区切り線 */}
                   {!external && (
                     <span
                       className="mx-[2.05vw] h-[4.1vw] w-[1px] flex-none bg-white/50 desktop:mx-0 desktop:my-[.4vw] desktop:h-[1px] desktop:w-[1.2vw]"
@@ -110,7 +111,7 @@ export default function Hero({ dict, newsItems }: {
                     />
                   )}
                   <a
-                    className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center transition-colors duration-200 hover:text-lime desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
+                    className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center hover:text-lime desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
                     href={item.href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
@@ -127,7 +128,7 @@ export default function Hero({ dict, newsItems }: {
 
       {/* ロゴ */}
       <h1 className={`${styles["main-logo"]} ${styles["fade-in"]}`}>
-        <span className={styles["logo-label"]}>ECLIPSE GHOST AWAKENING</span>
+        <span className="sr-only">ECLIPSE GHOST AWAKENING</span>
         <span className={styles["logo-mark"]} aria-hidden="true">
           E C L<span className={styles["star"]} />P S E
         </span>
@@ -141,7 +142,7 @@ export default function Hero({ dict, newsItems }: {
         className={`absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw] ${styles["fade-in"]}
           desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]`}
       >
-        {/* 購入ボタン。光彩は親に置く。clip-path と同じ要素だと影まで切り取られる */}
+        {/* 購入ボタン。光彩が clip-path で切り取られないよう、親に付ける */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
           <HeroBuyButton label={dict.hero.buyNow} />
         </div>
@@ -178,7 +179,7 @@ export default function Hero({ dict, newsItems }: {
             LATEST UPDATE
           </p>
 
-          {/* バージョン表記。読み上げ用に、分割前の文字列も置く */}
+          {/* バージョン表記。読み上げ用に、分ける前の文字列も置く */}
           <h2 id="version">
             <span className="sr-only">
               {versionLabel}{gameSite.version} {dict.hero.available}

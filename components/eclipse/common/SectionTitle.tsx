@@ -21,6 +21,9 @@ const textClasses = {
   shown:  "translate-x-0 opacity-100",
 } as const;
 
+// 操作部品があるときのスマホの並べ方。部品を見出しの下の行へ折り返し、高さは部品の行数に合わせる
+const mobileStackClasses = "flex-wrap gap-y-[3.08vw] pb-[6.15vw] desktop:flex-nowrap desktop:pb-0";
+
 export default function SectionTitle({ id, title, width, compact = false, onDark = false, tagline, children }: {
   id: string;                                  // h2 の id。セクションの aria-labelledby から参照する
   title: string;                               // 見出しの文字（NEWS など）
@@ -28,7 +31,7 @@ export default function SectionTitle({ id, title, width, compact = false, onDark
   compact?: boolean;                           // スマホで文字を小さくする。文字数の多い見出しに使う
   onDark?: boolean;                            // 黒地のセクションに置く。帯をライムから紫に変える
   tagline?: string[];                          // 右脇に出すキャッチコピー。1 要素が 1 行になる。省くと見出しだけ
-  children?: ReactNode;                        // 行の右端に置く操作部品（絞り込みなど）
+  children?: ReactNode;                        // 操作部品（絞り込みなど）。スマホは見出しの下、PCは行の右端に置く
 }) {
   // 帯の幅は文字数で変わるので、CSS 変数で受け取って w- に渡す
   const titleWidth = {
@@ -43,7 +46,7 @@ export default function SectionTitle({ id, title, width, compact = false, onDark
   return (
     <header
       ref={headerRef}
-      className="relative flex h-[26.16vw] gap-[5.13vw] overflow-x-clip px-[var(--gutter)] desktop:h-[6.51vw] desktop:gap-[2.34vw]"
+      className={`relative flex gap-[5.13vw] overflow-x-clip px-[var(--gutter)] desktop:h-[6.51vw] desktop:gap-[2.34vw] ${children ? mobileStackClasses : "h-[26.16vw]"}`}
     >
       {/* 見出しの文字 */}
       <div
@@ -81,9 +84,9 @@ export default function SectionTitle({ id, title, width, compact = false, onDark
         </div>
       )}
 
-      {/* 右端の操作部品 */}
+      {/* 操作部品 */}
       {children && (
-        <div className="ml-auto flex h-[17.44vw] flex-none items-end pb-[5.05vw] desktop:h-[5.47vw] desktop:pb-[1.61vw]">
+        <div className="w-full desktop:ml-auto desktop:flex desktop:h-[5.47vw] desktop:w-auto desktop:flex-none desktop:items-end desktop:pb-[1.61vw]">
           {children}
         </div>
       )}

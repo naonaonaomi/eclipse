@@ -58,11 +58,6 @@ export default function System({ dict }: {
 
           {/* フォルダーの中身 */}
           <div className={`${styles["folder-body"]} ${styles["combat-body"]}`}>
-            {/* 戦闘のキャッチコピー */}
-            <p className={`${styles["combat-headline"]} font-eclipse`}>
-              {system.combat.headline}
-            </p>
-
             {/* 戦闘の要素 */}
             <ul className={styles["features"]}>
               {combatFeatures.map((feature) => {
@@ -77,7 +72,7 @@ export default function System({ dict }: {
                             src={feature.image}
                             alt={text.imageAlt}
                             fill
-                            sizes="(min-width: 761px) 33vw, 90vw"
+                            sizes="(min-width: 761px) 38vw, 90vw"
                             className="object-cover"
                           />
                         </div>
@@ -111,51 +106,49 @@ export default function System({ dict }: {
           {/* フォルダーの中身 */}
           <div className={styles["folder-body"]}>
             {/* 捜査の説明と都市の風景 */}
-            <div className={styles["chapter-intro"]}>
+            <RiseIn className={styles["chapter-intro"]}>
               <p className={styles["lead"]}>
                 <Lines text={system.investigation.lead} />
               </p>
 
               {/* 都市の風景の切り替え */}
-              <RiseIn>
-                <fieldset className={styles["gallery"]}>
-                  <legend className="sr-only">{system.investigation.scenesLabel}</legend>
-                  <div className={styles["scenes"]}>
-                    {cityScenes.map((scene, index) => {
-                      const text = system.investigation.scenes[scene.slug];
-                      const id = `system-scene-${scene.slug}`;
+              <fieldset className={styles["gallery"]}>
+                <legend className="sr-only">{system.investigation.scenesLabel}</legend>
+                <div className={styles["scenes"]}>
+                  {cityScenes.map((scene, index) => {
+                    const text = system.investigation.scenes[scene.slug];
+                    const id = `system-scene-${scene.slug}`;
 
-                      return (
-                        <Fragment key={scene.slug}>
-                          <input
-                            className={styles["scene-radio"]}
-                            type="radio"
-                            name="system-scene"
-                            id={id}
-                            defaultChecked={index === 0}
+                    return (
+                      <Fragment key={scene.slug}>
+                        <input
+                          className={styles["scene-radio"]}
+                          type="radio"
+                          name="system-scene"
+                          id={id}
+                          defaultChecked={index === 0}
+                        />
+                        <label
+                          className={styles["scene-label"]}
+                          htmlFor={id}
+                        >
+                          {text.name}
+                        </label>
+                        <div className={styles["scene-image"]}>
+                          <Image
+                            src={scene.image}
+                            alt={text.imageAlt}
+                            fill
+                            sizes="(min-width: 761px) 38vw, 90vw"
+                            className="object-cover"
                           />
-                          <label
-                            className={styles["scene-label"]}
-                            htmlFor={id}
-                          >
-                            {text.name}
-                          </label>
-                          <div className={styles["scene-image"]}>
-                            <Image
-                              src={scene.image}
-                              alt={text.imageAlt}
-                              fill
-                              sizes="(min-width: 761px) 33vw, 90vw"
-                              className="object-cover"
-                            />
-                          </div>
-                        </Fragment>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-              </RiseIn>
-            </div>
+                        </div>
+                      </Fragment>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </RiseIn>
 
             {/* 解析AIの紹介 */}
             <RiseIn>
@@ -165,7 +158,7 @@ export default function System({ dict }: {
                     src={cortexImage}
                     alt={system.cortex.imageAlt}
                     fill
-                    sizes="(min-width: 761px) 33vw, 90vw"
+                    sizes="(min-width: 761px) 38vw, 90vw"
                     className="object-cover"
                   />
                 </div>

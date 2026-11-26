@@ -63,9 +63,9 @@ export default function Header({ locale, dict }: {
   // ヘッダー外のクリックとEscapeキーで、開いている一覧を閉じる
   useDismiss(headerRef, openPanel !== null, close);
 
-  // ナビゲーション項目の下線を走らせる。印は走り終わるまで残すので、途中でマウスを離しても最後まで流れる
-  const startSweep = (link: HTMLAnchorElement) => {
-    link.dataset.sweeping = "true";
+  // 言語選択とナビゲーション項目の下線を走らせる。印は走り終わるまで残すので、途中でマウスを離しても最後まで流れる
+  const startSweep = (target: HTMLElement) => {
+    target.dataset.sweeping = "true";
   };
 
   return (
@@ -84,23 +84,31 @@ export default function Header({ locale, dict }: {
       {/* 言語選択 */}
       <div className="pointer-events-auto -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
         <button
-          className={`group/language flex min-h-[44px] min-w-[132px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] ${controlClasses}
-            desktop:min-w-[5.83vw] desktop:gap-[.47vw] desktop:text-[.94vw] desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
+          className={`group/language flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] ${controlClasses}
+            desktop:min-w-[5.83vw] desktop:text-[.94vw] desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
           type="button"
           onClick={() => toggle("language")}
           aria-label={dict.common.language}
           aria-expanded={openPanel === "language"}
           aria-controls="language-menu"
+          onMouseEnter={(event) => startSweep(event.currentTarget)}
+          onFocus={(event) => {
+            if (event.currentTarget.matches(":focus-visible")) startSweep(event.currentTarget);
+          }}
+          onAnimationEnd={(event) => delete event.currentTarget.dataset.sweeping}
         >
-          <HiOutlineGlobeAlt
-            className="h-[26px] w-[26px] flex-none transition-[rotate] duration-500 ease-out group-hover/language:rotate-180 motion-reduce:transition-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
-            aria-hidden="true"
-          />
-          <span>{localeMeta[locale].short}</span>
-          <MdOutlineKeyboardArrowDown
-            className="-ml-[2px] h-[22px] w-[22px] flex-none transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/language:rotate-180 desktop:-ml-[.1vw] desktop:h-[.94vw] desktop:w-[.94vw]"
-            aria-hidden="true"
-          />
+          {/* 下線を引く範囲 */}
+          <span className={`relative flex items-center gap-[9px] desktop:gap-[.47vw] ${styles["language-line"]}`}>
+            <HiOutlineGlobeAlt
+              className="h-[26px] w-[26px] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
+              aria-hidden="true"
+            />
+            <span>{localeMeta[locale].short}</span>
+            <MdOutlineKeyboardArrowDown
+              className="-ml-[2px] h-[22px] w-[22px] flex-none transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/language:rotate-180 desktop:-ml-[.1vw] desktop:h-[.94vw] desktop:w-[.94vw]"
+              aria-hidden="true"
+            />
+          </span>
         </button>
 
         {/* 言語の一覧 */}

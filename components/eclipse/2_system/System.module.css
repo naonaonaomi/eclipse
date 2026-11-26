@@ -5,21 +5,22 @@
   --cut: 3.28vw;                                                              /* 角を斜めに切り落とす大きさ */
   isolation: isolate;
 
-  /* 背景の方眼を中央から外側へ薄くして、端末の作業領域を表す */
+  /* 背景の方眼を中央から外側へ薄くして、端末の作業領域を表す。PCだけに出す */
   &:before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--color-lime) 8%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--color-lime) 8%, transparent) 1px, transparent 1px);
-    background-size: 6.15vw 6.15vw;
-    mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
-    pointer-events: none;
+    display: none;
 
     @media(min-width:761px) {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      display: block;
+      background-image:
+        linear-gradient(color-mix(in srgb, var(--color-lime) 8%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--color-lime) 8%, transparent) 1px, transparent 1px);
       background-size: 2.6vw 2.6vw;
+      mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+      pointer-events: none;
     }
   }
 
@@ -43,14 +44,14 @@
   }
 
   .tagline {
-    margin: 6.15vw 0 5.13vw;
+    margin: 2.05vw 0 11.28vw;
     font-size: 10.44vw;
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: .08em;
 
     @media(min-width:761px) {
-      margin: 3.13vw 0 1.56vw;
+      margin: 3.13vw 0 2.6vw;
       font-size: 4.02vw;
     }
 
@@ -79,7 +80,7 @@
 
   /* 紹介文。スマホは行が折り返すので左にそろえる */
   .intro-text {
-    font-size: 4.24vw;
+    font-size: 3.66vw;
     line-height: 1.85;
     text-align: left;
 
@@ -144,16 +145,16 @@
     }
   }
 
-  /* フォルダーの本体。液晶画面のような模様を敷いた、うっすらライムの半透明の面で後ろの背景を透かし、右下と左下の角を切り落とす */
+  /* フォルダーの本体。液晶画面のような模様を敷いた半透明の面で後ろの背景を透かし、右下と左下の角を切り落とす */
   .folder-body {
     --frame: 1px;                                                         /* 枠線の太さ */
     --frame-side: color-mix(in srgb, var(--color-lime) 40%, transparent); /* 左・右の辺の枠線の色 */
     --scan: color-mix(in srgb, var(--color-black) 40%, transparent);      /* 横の走査線の色 */
     position: relative;
-    padding: 9.23vw 5.13vw 10.26vw;
+    padding: 6.15vw 3.08vw 7.18vw;
     /* 半透明のパネル越しに見える背景をぼかす */
     backdrop-filter: blur(.51vw);
-    /* 液晶画面のような模様。横の走査線を、うっすらライムの面に重ねる */
+    /* 液晶画面のような模様。横の走査線を、うっすら白い面に重ねる */
     background:
       repeating-linear-gradient(var(--scan) 0 1px, transparent 1px 4px),
       color-mix(in srgb, var(--color-white) 5%, transparent);
@@ -171,59 +172,60 @@
       backdrop-filter: blur(.21vw);
     }
 
-    /* ライムの枠線。左・右の辺と斜めの角だけに引き、上と下の辺には引かない。左・右の辺は半透明、斜めの角は不透明にする */
+    /* ライムの枠線。PCだけに出す。左・右の辺と斜めの角だけに引き、上と下の辺には引かない。左・右の辺は半透明、斜めの角は不透明にする */
     /* border は斜めの角に沿わないので、本体に重ねたライムの板の内側をくり抜いて枠だけ残す */
     /* 前半が外側の辺、後半が内側の辺。.414 と 1.414 は斜めの辺でも太さをそろえるための係数 */
     &:before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      /* 斜めの角が始まる高さを境に、上を半透明、下を不透明に塗り分ける */
-      background: linear-gradient(
-        var(--frame-side) calc(100% - var(--cut)),
-        var(--color-lime) calc(100% - var(--cut))
-      );
-      pointer-events: none;
-      clip-path: polygon(
-        evenodd,
-        0 0,
-        100% 0,
-        100% calc(100% - var(--cut)),
-        calc(100% - var(--cut)) 100%,
-        var(--cut) 100%,
-        0 calc(100% - var(--cut)),
-        0 0,
-        var(--frame) 0,
-        calc(100% - var(--frame)) 0,
-        calc(100% - var(--frame)) calc(100% - var(--cut) - var(--frame) * .414),
-        calc(100% - var(--cut) - var(--frame) * 1.414) 100%,
-        calc(var(--cut) + var(--frame) * 1.414) 100%,
-        var(--frame) calc(100% - var(--cut) - var(--frame) * .414),
-        var(--frame) 0
-      );
+      @media(min-width:761px) {
+        content: "";
+        position: absolute;
+        inset: 0;
+        /* 斜めの角が始まる高さを境に、上を半透明、下を不透明に塗り分ける */
+        background: linear-gradient(
+          var(--frame-side) calc(100% - var(--cut)),
+          var(--color-lime) calc(100% - var(--cut))
+        );
+        pointer-events: none;
+        clip-path: polygon(
+          evenodd,
+          0 0,
+          100% 0,
+          100% calc(100% - var(--cut)),
+          calc(100% - var(--cut)) 100%,
+          var(--cut) 100%,
+          0 calc(100% - var(--cut)),
+          0 0,
+          var(--frame) 0,
+          calc(100% - var(--frame)) 0,
+          calc(100% - var(--frame)) calc(100% - var(--cut) - var(--frame) * .414),
+          calc(100% - var(--cut) - var(--frame) * 1.414) 100%,
+          calc(var(--cut) + var(--frame) * 1.414) 100%,
+          var(--frame) calc(100% - var(--cut) - var(--frame) * .414),
+          var(--frame) 0
+        );
+      }
     }
   }
 
-  /* 章の説明と画像。スマホは説明の下に画像、PCは左に説明、右に画像を半分ずつ並べる */
+  /* 章の説明と画像。スマホは説明の下に画像、PCは左に説明、右に画像を並べ、画像を広く取る */
   .chapter-intro {
     @media(min-width:761px) {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
       align-items: center;
-      gap: 5.21vw;
+      gap: 3.13vw;
     }
   }
 
   /* 章の説明 */
   .lead {
     margin-bottom: 7.18vw;
-    font-size: 4.24vw;
-    font-weight: 700;
+    font-size: 3.66vw;
     line-height: 1.9;
 
     @media(min-width:761px) {
       margin-bottom: 0;
-      font-size: 1.14vw;
+      font-size: 1.03vw;
     }
   }
 
@@ -269,32 +271,10 @@
 
   /* 戦闘パネルの上下に同じ余白を取る */
   .combat-body {
-    padding-block: 10.26vw;
+    padding-block: 7.18vw;
 
     @media(min-width:761px) {
       padding-block: 4.69vw;
-    }
-  }
-
-  /* 戦闘のキャッチコピーを中央に大きく置く */
-  .combat-headline {
-    width: fit-content;
-    max-width: 100%;
-    margin-inline: auto;
-    margin-bottom: 10.26vw;
-    padding: 3.08vw 3.08vw;
-    border: 1px solid var(--color-lime);
-    font-size: 6.15vw;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: .06em;
-    text-align: center;
-    white-space: nowrap;
-
-    @media(min-width:761px) {
-      margin-bottom: 4.17vw;
-      padding: 1.04vw 2.08vw;
-      font-size: 3.33vw;
     }
   }
 
@@ -302,10 +282,10 @@
   .features {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16.41vw;
+    gap: 20.51vw;
 
     @media(min-width:761px) {
-      gap: 5.21vw;
+      gap: 7.81vw;
     }
   }
 
@@ -487,6 +467,14 @@
     }
   }
 
+  /* 解析AIの紹介も、PCは画像を文章より広く取る */
+  .cortex {
+    @media(min-width:761px) {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+      gap: 3.13vw;
+    }
+  }
+
   .cortex-art {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -496,11 +484,17 @@
     }
   }
 
-  /* 戦闘の要素は区切り線を使わず、余白で分ける */
+  /* 戦闘の要素は区切り線を使わず、余白で分ける。PCは画像を文章より広く取る */
   .feature {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+
+    @media(min-width:761px) {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+      align-items: start;
+      gap: 3.13vw;
+    }
 
     .feature-title {
       border-bottom: 0;
@@ -526,6 +520,9 @@
 
   /* 戦闘の見出しを大きくし、説明文を端末風の区切り線で分ける */
   .feature .feature-title {
+    /* 日本語の呼び名は、英字の名前の下の行に置く。行ごとに左端へそろえる */
+    flex-direction: column;
+    align-items: flex-start;
     margin-top: 3.08vw;
     padding-bottom: 0;
     font-size: 8.72vw;
@@ -538,9 +535,11 @@
   }
 
   .feature .label {
+    margin-left: 1.03vw;
     font-size: 3.08vw;
 
     @media(min-width:761px) {
+      margin-left: .26vw;
       font-size: .86vw;
     }
   }

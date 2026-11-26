@@ -1,4 +1,4 @@
-// NEWSセクションのカード一覧。マウスのドラッグ・キーボード・下部のスクロールバーで横に動かせる
+// NEWSセクションのカード一覧。ドラッグ・キーボード・下のスクロールバーで横に動かせる
 
 "use client";
 
@@ -14,10 +14,10 @@ import { maxScroll } from "@/lib/utils/scroll";
 import styles from "./NewsCards.module.css";
 import { allCategories, type NewsFilterValue } from "./NewsFilter";
 
-// カードとして並べる記事の件数
+// カードとして並べる記事の上限
 const carouselNewsCount = 45;
 
-// 各カードを左端に合わせるためのスクロール位置
+// 各カードを左端に合わせるスクロール位置。末尾まで送っても届かないカードは、末尾の位置にまとめる
 function cardStarts(track: HTMLElement) {
   const cards = Array.from(track.children) as HTMLElement[];
   const maximum = maxScroll(track);
@@ -35,36 +35,46 @@ export default function NewsCards({ dict, newsItems, category }: {
   category: NewsFilterValue;      // 絞り込みで選択中のカテゴリ
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const requested = useRef<number | null>(null); // 矢印キーで向かっている途中のスクロール位置
+  const requested = useRef<number | null>(null); // キー操作で向かっている途中のスクロール位置
   const frame = useRef(0);
   const [current, setCurrent] = useState(0);     // 左端にいちばん近いカードの番号（0始まり）
 
-  // カードとして並べる記事。選んだカテゴリの中から、新しい順に carouselNewsCount 件まで
+  // 選んだカテゴリの記事を、新しい順に上限まで並べる
   const carouselItems = newsItems
     .filter((item) => category === allCategories || item.category === category)
     .slice(0, carouselNewsCount);
 
-  // 今のスクロール位置を読み取り、読み上げ用の状態へ反映する
+  // 向かっていた位置を忘れる
+  const releaseRequested = () => {
+    requested.current = null;
+  };
+
+  // マウスのドラッグと、離したあとの慣性スクロール
+  const { stop: stopGlide, props: dragProps } = useDragScroll({ onStart: releaseRequested });
+
+  // ホイールやスクロールバーの操作が始まったら、進行中の自動スクロールをやめる
+  const interrupt = () => {
+    releaseRequested();
+    stopGlide();
+  };
+
+  // 今のスクロール位置から、左端にいちばん近いカードを求める
   const updateView = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    const maximum = maxScroll(track);
-    const position = clamp(track.scrollLeft, 0, maximum);
+    const position = clamp(track.scrollLeft, 0, maxScroll(track));
     const starts = cardStarts(track);
-    let nearest = 0;
-    starts.forEach((start, index) => {
-      if (Math.abs(start - position) < Math.abs(starts[nearest] - position)) nearest = index;
-    });
 
-    if (requested.current !== null && Math.abs(position - requested.current) < 1) {
-      requested.current = null;
-    }
+    // 向かっていた位置に着いたら忘れる
+    if (requested.current !== null && Math.abs(position - requested.current) < 1) requested.current = null;
 
-    setCurrent(nearest);
+    setCurrent(starts.reduce((nearest, start, index) => (
+      Math.abs(start - position) < Math.abs(starts[nearest] - position) ? index : nearest
+    ), 0));
   }, []);
 
-  // 表示幅が変わったら状態を取り直す。監視を始めた直後にも1回呼ばれる
+  // 表示幅が変わったら求め直す。監視を始めた直後にも1回呼ばれる
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -78,68 +88,47 @@ export default function NewsCards({ dict, newsItems, category }: {
     };
   }, [updateView]);
 
-  // スクロールが止まったら、矢印キーで向かっていた位置を忘れる
-  const releaseRequested = () => {
-    requested.current = null;
-  };
-
-  // マウスのドラッグと、離したあとの慣性スクロール
-  const { stop: stopGlide, props: dragProps } = useDragScroll({ onStart: releaseRequested });
-
-  // ホイール・スクロールバーの操作が始まったら、進行中の自動スクロールをやめる
-  const interrupt = () => {
-    releaseRequested();
-    stopGlide();
-  };
-
-  // カテゴリを切り替えたら先頭へ戻し、並べ直したカードに合わせて状態を取り直す
+  // カテゴリを切り替えたら先頭へ戻す
   useEffect(() => {
     requested.current = null;
     stopGlide();
     trackRef.current?.scrollTo({ left: 0, behavior: "instant" });
-    updateView();
-  }, [category, updateView, stopGlide]);
+  }, [category, stopGlide]);
 
-  // 指定した位置へなめらかにスクロールする。動きを減らす設定のときは即座に動かす
-  const scrollToPosition = (position: number) => {
-    const track = trackRef.current;
-    if (!track) return;
+  // 矢印キーでカード1枚ぶん、Home と End で端まで送る
+  const handleTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const track = event.currentTarget;
+    const maximum = maxScroll(track);
+    // 連打しても次へ進めるよう、向かっている途中の位置を起点にする
+    const origin = requested.current ?? track.scrollLeft;
+    let left: number;
 
+    switch (event.key) {
+      case "ArrowRight":
+        left = cardStarts(track).find((start) => start > origin + 1) ?? maximum;
+        break;
+      case "ArrowLeft":
+        left = cardStarts(track).findLast((start) => start < origin - 1) ?? 0;
+        break;
+      case "Home":
+        left = 0;
+        break;
+      case "End":
+        left = maximum;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
     stopGlide();
-    const left = clamp(position, 0, maxScroll(track));
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     requested.current = left;
+    // 動きを減らす設定のときは即座に動かす
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.scrollTo({ left, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
-  // カード1枚分だけ前後へ動かす。連打しても、向かっている途中の位置を起点に次へ進む
-  const moveByCard = (direction: 1 | -1) => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const maximum = maxScroll(track);
-    const origin = requested.current ?? track.scrollLeft;
-    const starts = cardStarts(track);
-    const ahead = direction > 0
-      ? starts.filter((start) => start > origin + 1)
-      : starts.filter((start) => start < origin - 1).reverse();
-    const target = ahead[0] ?? (direction > 0 ? maximum : 0);
-    scrollToPosition(target);
-  };
-
-  const handleTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      moveByCard(event.key === "ArrowRight" ? 1 : -1);
-    } else if (event.key === "Home" || event.key === "End") {
-      event.preventDefault();
-      scrollToPosition(event.key === "Home" ? 0 : maxScroll(track));
-    }
-  };
-
+  // 読み上げ用の現在位置
   const status = dict.news.status
     .replace("{current}", String(current + 1))
     .replace("{total}", String(carouselItems.length));
@@ -205,7 +194,7 @@ export default function NewsCards({ dict, newsItems, category }: {
                       <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.26vw] h-[3.84vw] w-[3.84vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
                     </span>
                     <span>VIEW MORE</span>
-                    <span className={styles["tail"]}></span>
+                    <span className={styles["tail"]} />
                   </span>
                 </a>
               </article>
@@ -214,7 +203,7 @@ export default function NewsCards({ dict, newsItems, category }: {
         </div>
       </div>
 
-      {/* スクロールバー。カードの枚数が変わったら作り直し、つまみの幅を測り直させる */}
+      {/* スクロールバー。カテゴリが変わったら作り直し、つまみの幅を測り直す */}
       <div className={styles["footer"]}>
         <ScrollBar
           key={category}

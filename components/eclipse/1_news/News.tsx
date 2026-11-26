@@ -16,10 +16,10 @@ export default function News({ dict, newsItems }: {
   dict: Pick<Dictionary, "news">;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
-  // 絞り込みで選択中のカテゴリ。見出しの絞り込みとカード一覧で共有する
+  // 選択中のカテゴリ。絞り込みとカード一覧で共有する
   const [category, setCategory] = useState<NewsFilterValue>(allCategories);
 
-  // HEROの MORE など、セクションの外から送られたカテゴリに切り替える
+  // セクションの外から送られたカテゴリに切り替える
   useEffect(() => {
     const handleFilter = (event: Event) => setCategory((event as CustomEvent<NewsCategory>).detail);
 
@@ -28,7 +28,7 @@ export default function News({ dict, newsItems }: {
   }, []);
 
   return (
-    // 地は白にごく薄く黒を混ぜた紙の色。上の余白は、上の区切りの高さと同じ
+    // 地は白にごく薄く黒を混ぜた紙の色。上の余白は、上の区切りの高さに合わせる
     <section
       className="relative isolate mt-[5.38vw] bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[20.51vw] pb-[12.82vw] leading-[normal] text-black [clip-path:inset(-6vw_0_-6vw_0)]
         desktop:mt-[3.44vw] desktop:pt-[8.33vw] desktop:pb-[5.21vw] desktop:[clip-path:inset(-4vw_0_-4vw_0)]"
@@ -50,16 +50,19 @@ export default function News({ dict, newsItems }: {
         title="NEWS"
         width={{ mobile: "50.17vw", desktop: "15.67vw" }}
       >
-        <NewsFilter
-          value={category}
-          onChange={setCategory}
-          label={dict.news.filterLabel}
-          controls="news-track"
-        />
+        {/* カード一覧と同時に浮かび上がらせる */}
+        <RiseIn watchId="news-track">
+          <NewsFilter
+            value={category}
+            onChange={setCategory}
+            label={dict.news.filterLabel}
+            controls="news-track"
+          />
+        </RiseIn>
       </SectionTitle>
 
       {/* カード一覧 */}
-      <RiseIn>
+      <RiseIn watchId="news-track">
         <NewsCards
           dict={dict}
           newsItems={newsItems}
