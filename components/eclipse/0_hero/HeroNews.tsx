@@ -49,12 +49,10 @@ export default function HeroNews({ dict, newsItems }: {
             key={item.slug}
             className="-ml-[1.03vw] mb-[1.27vw] desktop:mb-[.4vw] desktop:ml-[.3vw]"
           >
+            {/* 記事のページがまだないので href を付けず、押しても何も起きない */}
             <a
               className="flex items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-[2.56vw] tracking-[0] whitespace-normal
                 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw] desktop:whitespace-nowrap"
-              href="about:blank"
-              target="_blank"
-              rel="noopener noreferrer"
             >
               <time
                 className="flex-none tracking-[0]"

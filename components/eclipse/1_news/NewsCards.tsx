@@ -165,13 +165,8 @@ export default function NewsCards({ dict, newsItems, category }: {
                 className={styles["card"]}
                 data-accent={newsCategoryAccents[item.category]}
               >
-                {/* カード本体 */}
-                <a
-                  className={styles["shell"]}
-                  href="about:blank"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                {/* カード本体。記事のページがまだないので href を付けず、押しても何も起きない */}
+                <a className={styles["shell"]}>
                   <div className={styles["art"]}>
                     <Image
                       src={`/eclipse/news/news-${item.id}.webp`}
@@ -186,7 +181,7 @@ export default function NewsCards({ dict, newsItems, category }: {
                     {/* 日付とカテゴリ */}
                     <div className={styles["meta"]}>
                       <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
-                      <span className={styles["category"]}>{dict.news.categories[item.category]}</span>
+                      <span className={styles["category"]}>{item.category}</span>
                     </div>
                     <h3>{text.title}</h3>
                     <p>{text.body}</p>

@@ -4,9 +4,12 @@ import CornerBrackets from "@/components/eclipse/common/decorations/CornerBracke
 import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 import MovieCards from "./MovieCards";
 
-export default function Movie() {
+export default function Movie({ dict }: {
+  dict: Pick<Dictionary, "movie">;
+}) {
   return (
     <RiseIn className="mt-[5.38vw] desktop:mt-[3.44vw]">
       <section
@@ -28,7 +31,7 @@ export default function Movie() {
         />
 
         {/* 動画の一覧 */}
-        <MovieCards />
+        <MovieCards dict={dict} />
 
         {/* 下の区切り */}
         <PanelDivider />

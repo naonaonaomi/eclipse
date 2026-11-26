@@ -5,7 +5,8 @@ import type { BaseLocale } from "@/lib/i18n/config";
 // 公開日は持たず、今日から何日前かだけを持つ。いつ見ても最新の記事が今日の日付になる
 
 // カテゴリごとのアクセント色。カードの飾りとカテゴリのラベルに使う
-// 画面に出すカテゴリの名前は、辞書の news.categories から引く。絞り込みのボタンはこの順に並ぶ
+// カードのラベルにはこの英字の名前をそのまま出し、絞り込みのボタンには辞書の news.categories の名前を出す
+// 絞り込みのボタンはこの順に並ぶ
 export const newsCategoryAccents = {
   UPDATE: "purple", // アップデートの配信と不具合修正
   DLC:    "lime",   // 追加コンテンツの発表と配信

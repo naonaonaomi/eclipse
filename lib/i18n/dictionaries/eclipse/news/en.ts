@@ -21,7 +21,7 @@ const messages = {
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2 “ECHOES” Now Available",
-      body: "Added the new area NEXUS-09, new GHOSTLINK abilities, and a photo mode.\nBlade combo input timing and hacking cooldowns have been adjusted, and lock-on switching has been improved.\nAvailable now on all platforms. The version after updating is 1.2.0. The new area opens after you finish the main story.",
+      body: "Adds a new area, GHOSTLINK abilities, and a photo mode. Combat and controls have also been improved.\nAvailable now on all platforms. The new area opens after you finish the main story.",
     },
     "dlc-fragments-of-you-date": {
       title: "Story DLC “Fragments of You” Arrives {date:+44}, {year:+44}",
@@ -36,8 +36,8 @@ const messages = {
       body: "A new investigation begins, tracing memories that belong to no one.\nThe announcement trailer for the story DLC is out now.",
     },
     "event-steam-sale": {
-      title: "Limited-Time Sale on the Steam Digital Edition",
-      body: "The main game on Steam was 20% off the regular price from {date:+0} to {date:+13}.\nThis sale has ended.",
+      title: "20% Off Sale on the Steam Edition ({date:+0} – {date:+13})",
+      body: "During the sale, the main game on Steam was 20% off the regular price.",
     },
     "ver-1-1-2": {
       title: "Ver.1.1.2 Now Available",

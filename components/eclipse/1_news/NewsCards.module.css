@@ -237,8 +237,9 @@
     }
   }
 
-  /* カテゴリのラベル */
+  /* カテゴリのラベル。四隅を同じ大きさで斜めに欠く */
   .category {
+    --cut: .58vw; /* 欠けの大きさ */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -251,13 +252,13 @@
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
-    clip-path: polygon(.3vw 0, 100% 0, 100% 100%, .49vw 100%, 0 calc(100% - .58vw), 0 .58vw);
+    clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
 
     @media(min-width:761px) {
+      --cut: .16vw;
       min-width: 3.44vw;
       height: .94vw;
       padding: 0 .21vw;
-      clip-path: polygon(.08vw 0, 100% 0, 100% 100%, .13vw 100%, 0 calc(100% - .16vw), 0 .16vw);
     }
   }
 

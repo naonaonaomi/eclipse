@@ -1,6 +1,6 @@
 import type { NewsCategory, NewsItemText, NewsSlug, NewsState } from "@/lib/constants/eclipse-news";
 
-// カテゴリの名前。絞り込みのボタンとカードのラベルに出す
+// カテゴリの名前。絞り込みのボタンとHEROの見出しに出す
 const categories: Record<NewsCategory, string> = {
   UPDATE: "アップデート",
   DLC:    "追加コンテンツ",
@@ -18,7 +18,7 @@ const states: Record<NewsState, string> = {
 const items: Record<NewsSlug, NewsItemText> = {
   "ver-1-2-echoes": {
     title: "Ver.1.2「ECHOES」配信開始",
-    body: "新エリア「NEXUS-09」、新たなGHOSTLINK能力、フォトモードを追加しました。\nブレード連撃の入力受付とハッキングの再使用時間を調整し、ロックオンの切り替えも改善しています。\n全対応機種で配信中。適用後のバージョンは1.2.0です。新エリアは本編クリア後に訪れることができます。",
+    body: "新エリア、GHOSTLINK能力、フォトモードを追加。戦闘と操作性も改善しました。\n全対応機種で配信中。新エリアは本編クリア後に開放されます。",
   },
   "dlc-fragments-of-you-date": {
     title: "追加ストーリーDLC「Fragments of You」{year:+44}年{date:+44}配信決定",
@@ -33,8 +33,8 @@ const items: Record<NewsSlug, NewsItemText> = {
     body: "持ち主のいない記憶を追う、新たな捜査が始まります。\n追加ストーリーDLCの発表にあわせて、アナウンストレーラーを公開しました。",
   },
   "event-steam-sale": {
-    title: "Steam版ダウンロード販売の期間限定セール",
-    body: "{date:+0}から{date:+13}まで、Steam版ゲーム本編を通常価格の20％OFFで販売しました。\n本セールは終了しています。",
+    title: "Steam版ゲーム本編 20％OFFセール（{date:+0}〜{date:+13}）",
+    body: "期間中、Steam版ゲーム本編を通常価格から20％OFFで販売。",
   },
   "ver-1-1-2": {
     title: "Ver.1.1.2 配信開始",
