@@ -7,7 +7,7 @@ import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react
 import { MdOutlineMail } from "react-icons/md";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
-import { gameSite, socialLinks } from "@/lib/constants/eclipse-site";
+import { gameSite, platformLogos, socialLinks } from "@/lib/constants/eclipse-site";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
 import HeroBuyButton from "./HeroBuyButton";
@@ -22,14 +22,6 @@ const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
   TikTok: FaTiktok,
   Email: MdOutlineMail,
 };
-
-// 対応プラットフォームのロゴ。file の後ろに色と .svg を付けたものが画像のファイル名
-const platformLogos = [
-  { file: "Nintendo_Switch2_", alt: "Nintendo Switch 2", width: 355,  height: 317, size: "h-[84%]" },
-  { file: "PlayStation_5_",    alt: "PlayStation 5",     width: 991,  height: 216, size: "h-[58%]" },
-  { file: "Xbox_",             alt: "Xbox Series X|S",   width: 1537, height: 472, size: "h-[58%]" },
-  { file: "steam-",            alt: "Steam",             width: 255,  height: 77,  size: "h-[58%]" },
-];
 
 // ロゴの色の出し分け。スマホは暗い背景に白、PCは明るい背景に黒
 const logoColors = [
@@ -154,9 +146,9 @@ export default function Hero({ dict, newsItems }: {
         >
           {platformLogos.flatMap((logo, index) => logoColors.map(({ color, show }) => (
             <Image
-              key={logo.alt + color}
+              key={logo.name + color}
               src={`/eclipse/platform-logos/${logo.file}${color}.svg`}
-              alt={logo.alt}
+              alt={logo.name}
               width={logo.width}
               height={logo.height}
               className={`${show} ${logo.size} w-auto ${styles["platform-logo"]}`}

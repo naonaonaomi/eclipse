@@ -6,12 +6,14 @@ import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import Floppy from "@/components/eclipse/common/Floppy";
 import { scrollToTop } from "@/lib/utils/scroll";
 
-export default function TopButton() {
+export default function TopButton({ label }: {
+  label: string; // 読み上げ用の名前
+}) {
   return (
     <a
       className="group flex min-h-[44px] min-w-[44px] flex-none items-center justify-center"
       href="#top"
-      aria-label="TOP"
+      aria-label={label}
       onClick={(event) => {
         event.preventDefault();
         scrollToTop();

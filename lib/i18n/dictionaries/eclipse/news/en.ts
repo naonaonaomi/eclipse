@@ -9,9 +9,9 @@ const messages = {
   filterLabel: "Filter by category",
   allCategories: "ALL",
   categories: {
-    INFO:   "INFO",
     UPDATE: "UPDATE",
     DLC:    "DLC",
+    INFO:   "INFO",
     EVENT:  "EVENT & CAMPAIGN",
   },
   states: {

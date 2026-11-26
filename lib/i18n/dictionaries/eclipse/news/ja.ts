@@ -2,9 +2,9 @@ import type { NewsCategory, NewsItemText, NewsSlug, NewsState } from "@/lib/cons
 
 // カテゴリの名前。絞り込みのボタンとカードのラベルに出す
 const categories: Record<NewsCategory, string> = {
-  INFO:   "お知らせ",
   UPDATE: "アップデート",
   DLC:    "追加コンテンツ",
+  INFO:   "お知らせ",
   EVENT:  "イベント・キャンペーン",
 };
 

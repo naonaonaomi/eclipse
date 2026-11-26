@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { fillNewsDates, getNewsItems } from "@/lib/constants/eclipse-news";
+import { fillNewsDates, getNewsItems, getRelease } from "@/lib/constants/eclipse-news";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -63,7 +63,10 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
       <KeepOutTape />
       <Characters />
       <Products />
-      <Footer />
+      <Footer
+        dict={dict}
+        release={getRelease(newsItems, localeMeta[lang].base)}
+      />
     </>
   );
 }

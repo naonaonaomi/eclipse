@@ -5,11 +5,11 @@ import type { BaseLocale } from "@/lib/i18n/config";
 // 公開日は持たず、今日から何日前かだけを持つ。いつ見ても最新の記事が今日の日付になる
 
 // カテゴリごとのアクセント色。カードの飾りとカテゴリのラベルに使う
-// 画面に出すカテゴリの名前は、辞書の news.categories から引く
+// 画面に出すカテゴリの名前は、辞書の news.categories から引く。絞り込みのボタンはこの順に並ぶ
 export const newsCategoryAccents = {
-  INFO:   "lime",   // 発売や重要な変更などのお知らせ
   UPDATE: "purple", // アップデートの配信と不具合修正
   DLC:    "lime",   // 追加コンテンツの発表と配信
+  INFO:   "lime",   // 発売や重要な変更などのお知らせ
   EVENT:  "purple", // 参加できる企画と期間限定セール
 } as const;
 
@@ -75,6 +75,23 @@ export function getNewsItems(): NewsItem[] {
 
     return { ...item, date: `${year}.${month}.${date}` };
   });
+}
+
+// 発売を知らせる記事。この記事の公開日を、サイトに出す発売日として使う
+const launchSlug: NewsSlug = "info-launch";
+
+// 発売日と発売年を返す。記事の公開日と同じく今日から数えた日付になる
+export function getRelease(newsItems: readonly NewsItem[], locale: BaseLocale) {
+  const launch = newsItems.find((item) => item.slug === launchSlug);
+  if (!launch) return { date: "", year: "" };
+
+  const [year, month, date] = launch.date.split(".").map(Number);
+  const format = new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+  return {
+    date: format.format(new Date(Date.UTC(year, month - 1, date))), // その言語の書き方に直した発売日
+    year: String(year),                                             // 著作権表示に使う発売年
+  };
 }
 
 // 辞書に持たせる、ニュース1件分の翻訳テキスト
