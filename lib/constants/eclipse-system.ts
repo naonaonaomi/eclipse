@@ -44,5 +44,5 @@ export const cortexImage = `${art}/5_cortex/1.webp`;
 export const showcaseCard = {
   slug: "network-assault",
   title: ["COMBAT", "DRIVE"],
-  images: [`${art}/1_network-assault/1.webp`, `${art}/1_network-assault/2.webp`, `${art}/1_network-assault/3.webp`],
+  images: combatFeatures.map((feature) => feature.image),
 } as const;

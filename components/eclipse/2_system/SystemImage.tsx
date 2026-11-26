@@ -48,9 +48,11 @@ export function SystemImageViewer({ images, labels, children }: {
   const image = images[current];
 
   // 拡大している間は、後ろのページをスクロールさせない
+  // 開いた直後に閉じるボタンへ枠線が出ないよう、最初のフォーカスはビューアー自体に置く
   const open = (index: number) => {
     setCurrent(index);
     dialogRef.current?.showModal();
+    dialogRef.current?.focus();
     document.documentElement.style.overflow = "hidden";
   };
 
@@ -78,7 +80,8 @@ export function SystemImageViewer({ images, labels, children }: {
       {/* 拡大表示のビューアー。Escape キーでも閉じる */}
       <dialog
         ref={dialogRef}
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-black p-0 leading-[normal] text-white backdrop:bg-transparent"
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-black p-0 leading-[normal] text-white outline-none backdrop:bg-transparent"
+        tabIndex={-1}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         onClose={() => {
