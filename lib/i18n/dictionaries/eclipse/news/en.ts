@@ -15,14 +15,13 @@ const messages = {
     EVENT:  "EVENT & CAMPAIGN",
   },
   states: {
-    released: "RELEASED",
-    ended:    "ENDED",
+    ended: "ENDED",
   },
   status: "News {current} / {total}",
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2 “ECHOES” Now Available",
-      body: "Added the new area NEXUS-09, new GHOSTLINK abilities, and a photo mode.\nBlade combo input timing and hacking cooldowns have been adjusted, and lock-on switching has been improved.",
+      body: "Added the new area NEXUS-09, new GHOSTLINK abilities, and a photo mode.\nBlade combo input timing and hacking cooldowns have been adjusted, and lock-on switching has been improved.\nAvailable now on all platforms. The version after updating is 1.2.0. The new area opens after you finish the main story.",
     },
     "dlc-fragments-of-you-date": {
       title: "Story DLC “Fragments of You” Arrives {date:+44}, {year:+44}",

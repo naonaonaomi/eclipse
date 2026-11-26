@@ -10,8 +10,7 @@ const categories: Record<NewsCategory, string> = {
 
 // 記事の今の状況の名前。カードの画像の上に出す
 const states: Record<NewsState, string> = {
-  released: "配信済み",
-  ended:    "終了",
+  ended: "終了",
 };
 
 // 記事ごとのタイトルと本文。並び順は lib/constants/eclipse-news.ts に合わせる
@@ -19,7 +18,7 @@ const states: Record<NewsState, string> = {
 const items: Record<NewsSlug, NewsItemText> = {
   "ver-1-2-echoes": {
     title: "Ver.1.2「ECHOES」配信開始",
-    body: "新エリア「NEXUS-09」、新たなGHOSTLINK能力、フォトモードを追加しました。\nブレード連撃の入力受付とハッキングの再使用時間を調整し、ロックオンの切り替えも改善しています。",
+    body: "新エリア「NEXUS-09」、新たなGHOSTLINK能力、フォトモードを追加しました。\nブレード連撃の入力受付とハッキングの再使用時間を調整し、ロックオンの切り替えも改善しています。\n全対応機種で配信中。適用後のバージョンは1.2.0です。新エリアは本編クリア後に訪れることができます。",
   },
   "dlc-fragments-of-you-date": {
     title: "追加ストーリーDLC「Fragments of You」{year:+44}年{date:+44}配信決定",
