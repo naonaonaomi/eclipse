@@ -1,14 +1,15 @@
 import type { NewsItemText, NewsSlug } from "@/lib/constants/eclipse-news";
 
 // 記事ごとのタイトルと本文。並び順は lib/constants/eclipse-news.ts に合わせる
+// {date:+N} は公開日の N 日後の日付に、{month:+N} はその月に置き換わる
 const items: Record<NewsSlug, NewsItemText> = {
   "ver-1-2-echoes": {
     title: "アップデート Ver.1.2「ECHOES」配信開始",
-    body: "新エリア「NEXUS-09」、新たなGhost Link、フォトモードなどを追加する大型アップデートを配信しました。",
+    body: "新エリア「NEXUS-09」、新たなGHOSTLINK能力、フォトモードなどを追加する大型アップデートを配信しました。",
   },
   "dlc-fragments-of-you": {
     title: "追加DLC「Fragments of You」配信決定",
-    body: "失われた記憶を巡る、新たな物語。\n追加ストーリーDLC「Fragments of You」が10月24日より配信開始。",
+    body: "失われた記憶を巡る、新たな物語。\n追加ストーリーDLC「Fragments of You」が{date:+44}より配信開始。",
   },
   "event-ghost-signal": {
     title: "期間限定イベント「GHOST SIGNAL」開催",
@@ -16,27 +17,27 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "ver-1-2-patch-notes": {
     title: "Ver.1.2 アップデート内容のお知らせ",
-    body: "新エリア・新アクション・Ghost Linkの追加をはじめ、各種機能改善とバランス調整を実施します。",
+    body: "新エリア・新アクション・GHOSTLINK能力の追加をはじめ、各種機能改善とバランス調整を実施します。",
   },
   "trailer-fragments-of-you": {
     title: "DLC「Fragments of You」アナウンストレーラー公開",
     body: "「その記憶は、本当にあなたのものですか？」\n新たなGhostを巡る物語を描いた最新映像を公開しました。",
   },
   "event-eclipse-transmission": {
-    title: "公式番組「ECLIPSE TRANSMISSION」8月21日配信決定",
-    body: "8月21日20時より、今後の展開をお届けする公式番組を配信します。\n追加ストーリーDLCの初公開映像もお見逃しなく。",
+    title: "公式番組「ECLIPSE TRANSMISSION」{date:+2}配信決定",
+    body: "{date:+2}20時より、今後の展開をお届けする公式番組を配信します。\n追加ストーリーDLCの初公開映像もお見逃しなく。",
   },
   "dlc-story-reveal": {
-    title: "追加ストーリーDLC、8月21日に初公開",
-    body: "都市に残された、持ち主のいない記憶。\nその断片から始まる新たな物語を、8月21日の公式番組で初公開します。",
+    title: "追加ストーリーDLC、{date:+3}に初公開",
+    body: "都市に残された、持ち主のいない記憶。\nその断片から始まる新たな物語を、{date:+3}の公式番組で初公開します。",
   },
   "media-ghost-voice-interview": {
     title: "開発者インタビュー「Ghostの声が生まれるまで」公開",
     body: "記憶の断片から生まれた存在を、どのように音で表現したのか。\nGhostの声と効果音に込めた工夫を、制作陣が語ります。",
   },
-  "campaign-summer-sale": {
-    title: "サマーセール開催。本編ダウンロード版が20％OFF",
-    body: "8月13日から26日まで、本編ダウンロード版が20％OFF。\n対象ストアと商品情報は、詳細ページをご確認ください。",
+  "campaign-limited-sale": {
+    title: "期間限定セール開催。本編ダウンロード版が20％OFF",
+    body: "{date:+0}から{date:+13}まで、本編ダウンロード版が20％OFF。\n対象ストアと商品情報は、詳細ページをご確認ください。",
   },
   "movie-between-human-and-tool": {
     title: "世界観紹介映像「人間と、道具のあいだ」公開",
@@ -44,7 +45,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "ver-1-1-2": {
     title: "アップデート Ver.1.1.2 配信のお知らせ",
-    body: "捜査対象のログを再生できなくなる不具合を修正しました。\nあわせて、一部エリアの動作安定性を改善しています。",
+    body: "CORTEXの解析結果を表示できなくなる不具合を修正しました。\nあわせて、一部エリアの動作安定性を改善しています。",
   },
   "media-concept-art-city": {
     title: "コンセプトアート特集「管理された都市の設計」公開",
@@ -56,23 +57,23 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "goods-artbook-archives-of-eclipse": {
     title: "公式アートブック「ARCHIVES OF ECLIPSE」予約受付開始",
-    body: "都市や義体、Ghostの設定資料を収録した公式アートブックが登場。\n9月30日の発売に向け、本日より予約受付を開始します。",
+    body: "都市や義体、Ghostの設定資料を収録した公式アートブックが登場。\n{date:+57}の発売に向け、本日より予約受付を開始します。",
   },
   "event-lost-frequency": {
     title: "期間限定ミッション「LOST FREQUENCY」配信開始",
-    body: "廃棄区画から届く、差出人不明の救難信号。\n7月31日から8月17日まで、シングルプレイ専用の特別捜査に挑戦できます。",
+    body: "違法廃棄区画から届く、差出人不明の救難信号。\n{date:+0}から{date:+17}まで、シングルプレイ専用の特別捜査に挑戦できます。",
   },
   "goods-csb-apparel": {
     title: "C.S.B.捜査装備をモチーフにしたアパレルが登場",
-    body: "C.S.B.仕様のTシャツとジャケットが登場。\n8月24日まで予約受付中。商品は11月より順次発送予定です。",
+    body: "C.S.B.仕様のTシャツとジャケットが登場。\n{date:+25}まで予約受付中。商品は{month:+100}より順次発送予定です。",
   },
-  "movie-memory-trace": {
-    title: "ゲームプレイ映像「MEMORY TRACE」公開",
-    body: "義体ログ、途切れた記憶、食い違う証言。\n断片的な手掛かりをつなぎ、事件の真相へ近づく捜査パートを紹介します。",
+  "movie-cortex-analysis": {
+    title: "ゲームプレイ映像「CORTEX ANALYSIS」公開",
+    body: "人物の足取り、事件の時系列、記録の矛盾。\n統合解析AI「CORTEX」と証拠を読み解き、真相へ近づく捜査パートを紹介します。",
   },
   "campaign-city-fragments": {
     title: "スクリーンショット投稿企画「CITY FRAGMENTS」開催",
-    body: "捜査の途中で見つけた、忘れられない都市の風景を募集します。\n各機種の撮影機能で参加可能。応募は8月17日まで。",
+    body: "捜査の途中で見つけた、忘れられない都市の風景を募集します。\n各機種の撮影機能で参加可能。応募は{date:+20}まで。",
   },
   "media-battle-designer-interview": {
     title: "バトルデザイナーインタビュー公開",
@@ -92,31 +93,31 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "ver-1-1-1": {
     title: "アップデート Ver.1.1.1 配信のお知らせ",
-    body: "戦闘中にロックオン対象が意図せず切り替わる現象を修正しました。\n捜査記録の表示と、マップの目的地案内も調整しています。",
+    body: "戦闘中にロックオン対象が意図せず切り替わる現象を修正しました。\nCORTEXの解析結果の表示と、マップの目的地案内も調整しています。",
   },
   "campaign-player-survey": {
     title: "プレイヤーアンケート実施のお知らせ",
-    body: "戦闘、捜査、操作性など、プレイヤーの皆さまのご意見を募集します。\n回答期間は7月30日まで。今後の改善に役立ててまいります。",
+    body: "戦闘、捜査、操作性など、プレイヤーの皆さまのご意見を募集します。\n回答期間は{date:+14}まで。今後の改善に役立ててまいります。",
   },
   "dlc-neon-veil-pack-announce": {
-    title: "外観DLC「NEON VEIL PACK」7月22日配信決定",
-    body: "捜査官用の新衣装と武器外観を収録した追加パックを、7月22日に配信します。\n収録内容と着用イメージを公開しました。",
+    title: "外観DLC「NEON VEIL PACK」{date:+7}配信決定",
+    body: "捜査官用の新衣装と武器外観を収録した追加パックを、{date:+7}に配信します。\n収録内容と着用イメージを公開しました。",
   },
   "event-behind-the-city": {
     title: "設定資料展「BEHIND THE CITY」開催決定",
-    body: "都市のコンセプトアートや義体の設計画を展示する設定資料展を開催します。\n開催期間は8月8日から16日まで。",
+    body: "都市のコンセプトアートや義体の設計画を展示する設定資料展を開催します。\n開催期間は{date:+25}から{date:+33}まで。",
   },
-  "game-ghost-link-guide": {
-    title: "Ghost Link活用ガイド「捜査と戦闘をつなぐ力」公開",
-    body: "Ghostとの接続が、捜査や戦闘を切り開く手掛かりに。\n特殊能力の基本と、場面に応じた使い分けを紹介します。",
+  "game-ghostlink-guide": {
+    title: "GHOSTLINK活用ガイド「武器とつなぐ、Ghostの力」公開",
+    body: "特殊デバイスでGhostと接続し、その能力を戦闘に引き出す。\n武器と組み合わせた連携の基本と、場面に応じた使い分けを紹介します。",
   },
   "event-csb-training": {
     title: "タイムアタック企画「C.S.B. TRAINING」開催",
-    body: "指定の訓練ミッションで、自分のベストタイムに挑戦。\n7月9日から23日まで、クリアタイムとプレイ動画を募集します。",
+    body: "指定の訓練ミッションで、自分のベストタイムに挑戦。\n{date:+0}から{date:+14}まで、クリアタイムとプレイ動画を募集します。",
   },
-  "movie-network-assault": {
-    title: "アクション紹介映像「NETWORK ASSAULT」公開",
-    body: "接近戦から射撃、そしてリアルタイムハッキングへ。\n敵の義体や周囲の設備を利用し、戦況を変えるアクションを紹介します。",
+  "movie-weapons-hacking": {
+    title: "アクション紹介映像「WEAPONS & HACKING」公開",
+    body: "ブレードとハンドガンの使い分けから、ハッキングへ。\n周囲の設備や敵の義体へアクセスし、攻撃の好機をつくるアクションを紹介します。",
   },
   "media-scenario-team-talk": {
     title: "シナリオチーム対談「存在を証明するものは何か」公開",
@@ -124,15 +125,15 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "ver-1-1": {
     title: "アップデート Ver.1.1 配信開始",
-    body: "字幕サイズの選択肢や操作設定を拡充しました。\n捜査記録の表示改善など、快適なプレイを支える機能を追加しています。",
+    body: "字幕サイズの選択肢や操作設定を拡充しました。\nCORTEXの時系列表示の改善など、快適なプレイを支える機能を追加しています。",
   },
-  "goods-ghost-link-keyholder": {
-    title: "「Ghost Linkデバイス」アクリルキーホルダー発売",
-    body: "捜査と戦闘を支える特殊デバイスが、アクリルキーホルダーに。\n作中の画面表示を取り入れたデザインで、本日発売。",
+  "goods-ghostlink-keyholder": {
+    title: "「GHOSTLINKデバイス」アクリルキーホルダー発売",
+    body: "Ghostとの接続に使う特殊デバイスが、アクリルキーホルダーに。\n作中の画面表示を取り入れたデザインで、本日発売。",
   },
   "movie-city-exploration": {
-    title: "都市探索映像「光に満ちた都市の、その裏側へ。」公開",
-    body: "華やかな繁華街から、都市の影に沈む廃棄区画まで。\n捜査の舞台となる街並みと、その奥に隠された探索ルートを紹介します。",
+    title: "都市探索映像「AIに管理された都市の、その裏側へ」公開",
+    body: "繁華街から違法廃棄区画、地下ネットワークまで。\n捜査の舞台となる街並みと、その奥に隠された経路や施設を紹介します。",
   },
   "campaign-launch-wallpapers": {
     title: "発売記念デジタル壁紙を無料配布",
@@ -148,7 +149,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "game-beginners-guide": {
     title: "初心者ガイド「捜査官としての第一歩」公開",
-    body: "証拠の探し方から、回避・射撃・ハッキングの基本まで。\n初めてプレイする方に向けて、序盤の捜査に役立つポイントを紹介します。",
+    body: "証拠の探し方から、ブレード・ハンドガン・ハッキングの基本まで。\n初めてプレイする方に向けて、序盤の捜査に役立つポイントを紹介します。",
   },
   "ver-1-0-2": {
     title: "アップデート Ver.1.0.2 配信のお知らせ",
@@ -176,7 +177,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "campaign-launch-giveaway": {
     title: "発売記念プレゼントキャンペーン開催",
-    body: "フォロー＆リポストで、抽選で30名様にオリジナルポスターをプレゼント。\n応募期間は6月12日から26日までです。",
+    body: "フォロー＆リポストで、抽選で30名様にオリジナルポスターをプレゼント。\n応募期間は{date:+0}から{date:+14}までです。",
   },
   "goods-launch-merch": {
     title: "発売記念オフィシャルグッズ販売開始",

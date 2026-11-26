@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getNewsItems } from "@/lib/constants/eclipse-news";
+import { fillNewsDates, getNewsItems } from "@/lib/constants/eclipse-news";
 import { gameSite } from "@/lib/constants/eclipse-site";
-import { isLocale } from "@/lib/i18n/config";
+import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import Hero from "@/components/eclipse/0_hero/Hero";
 import News from "@/components/eclipse/1_news/News";
@@ -11,7 +11,6 @@ import System from "@/components/eclipse/2_system/System";
 import Movie from "@/components/eclipse/3_movie/Movie";
 import About from "@/components/eclipse/4_about/About";
 import Characters from "@/components/eclipse/5_characters/Characters";
-import Showcase from "@/components/eclipse/5.5_showcase/Showcase";
 import Products from "@/components/eclipse/6_products/Products";
 import KeepOutTape from "@/components/eclipse/common/decorations/KeepOutTape";
 import Footer from "@/components/eclipse/footer/Footer";
@@ -36,10 +35,16 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
 
   if (!isLocale(lang)) notFound();
 
-  const dict = await getDictionary(lang);
-  
+  const loaded = await getDictionary(lang);
+
   await connection();
   const newsItems = getNewsItems();
+
+  // ニュースの文章に、今日から数えた日付を入れる
+  const dict = {
+    ...loaded,
+    news: { ...loaded.news, items: fillNewsDates(loaded.news.items, newsItems, localeMeta[lang].base) },
+  };
 
   return (
     <>
@@ -57,7 +62,6 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
       <About dict={{ about: dict.about }} />
       <KeepOutTape />
       <Characters />
-      <Showcase dict={dict} />
       <Products />
       <Footer />
     </>

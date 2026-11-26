@@ -1,3 +1,5 @@
+import type { BaseLocale } from "@/lib/i18n/config";
+
 // ECLIPSE のニュース記事。言語に依存しない項目を持つ
 // タイトルや本文は辞書の news.items から slug で引く
 // 公開日は持たず、今日から何日前かだけを持つ。いつ見ても最新の記事が今日の日付になる
@@ -38,7 +40,7 @@ const items = [
   { id:  6, slug: "event-eclipse-transmission",        daysAgo: 27, category: "EVENT" },
   { id:  7, slug: "dlc-story-reveal",                  daysAgo: 28, category: "DLC" },
   { id:  8, slug: "media-ghost-voice-interview",       daysAgo: 29, category: "MEDIA" },
-  { id:  9, slug: "campaign-summer-sale",              daysAgo: 33, category: "CAMPAIGN" },
+  { id:  9, slug: "campaign-limited-sale",             daysAgo: 33, category: "CAMPAIGN" },
   { id: 10, slug: "movie-between-human-and-tool",      daysAgo: 34, category: "MOVIE" },
   { id: 11, slug: "ver-1-1-2",                         daysAgo: 39, category: "UPDATE" },
   { id: 12, slug: "media-concept-art-city",            daysAgo: 40, category: "MEDIA" },
@@ -46,7 +48,7 @@ const items = [
   { id: 14, slug: "goods-artbook-archives-of-eclipse", daysAgo: 42, category: "GOODS" },
   { id: 15, slug: "event-lost-frequency",              daysAgo: 46, category: "EVENT" },
   { id: 16, slug: "goods-csb-apparel",                 daysAgo: 47, category: "GOODS" },
-  { id: 17, slug: "movie-memory-trace",                daysAgo: 48, category: "MOVIE" },
+  { id: 17, slug: "movie-cortex-analysis",             daysAgo: 48, category: "MOVIE" },
   { id: 18, slug: "campaign-city-fragments",           daysAgo: 49, category: "CAMPAIGN" },
   { id: 19, slug: "media-battle-designer-interview",   daysAgo: 50, category: "MEDIA" },
   { id: 20, slug: "game-world-guide-city-ai",          daysAgo: 53, category: "GAME" },
@@ -56,12 +58,12 @@ const items = [
   { id: 24, slug: "campaign-player-survey",            daysAgo: 61, category: "CAMPAIGN" },
   { id: 25, slug: "dlc-neon-veil-pack-announce",       daysAgo: 62, category: "DLC" },
   { id: 26, slug: "event-behind-the-city",             daysAgo: 63, category: "EVENT" },
-  { id: 27, slug: "game-ghost-link-guide",             daysAgo: 67, category: "GAME" },
+  { id: 27, slug: "game-ghostlink-guide",              daysAgo: 67, category: "GAME" },
   { id: 28, slug: "event-csb-training",                daysAgo: 68, category: "EVENT" },
-  { id: 29, slug: "movie-network-assault",             daysAgo: 69, category: "MOVIE" },
+  { id: 29, slug: "movie-weapons-hacking",             daysAgo: 69, category: "MOVIE" },
   { id: 30, slug: "media-scenario-team-talk",          daysAgo: 71, category: "MEDIA" },
   { id: 31, slug: "ver-1-1",                           daysAgo: 74, category: "UPDATE" },
-  { id: 32, slug: "goods-ghost-link-keyholder",        daysAgo: 75, category: "GOODS" },
+  { id: 32, slug: "goods-ghostlink-keyholder",         daysAgo: 75, category: "GOODS" },
   { id: 33, slug: "movie-city-exploration",            daysAgo: 81, category: "MOVIE" },
   { id: 34, slug: "campaign-launch-wallpapers",        daysAgo: 82, category: "CAMPAIGN" },
   { id: 35, slug: "goods-soundtrack",                  daysAgo: 83, category: "GOODS" },
@@ -109,3 +111,31 @@ export type NewsItemText = {
   body: string;
   imageAlt?: string;
 };
+
+// タイトルと本文の {date:+N} を公開日の N 日後の日付に、{month:+N} をその月に置き換える
+// 文章の中の日付も、記事の公開日と同じく今日から数えた日付になる
+export function fillNewsDates(
+  texts: Record<NewsSlug, NewsItemText>,
+  newsItems: readonly NewsItem[],
+  locale: BaseLocale, // 日付の書き方を決める言語
+): Record<NewsSlug, NewsItemText> {
+  const dateFormat = new Intl.DateTimeFormat(locale, { month: "long", day: "numeric", timeZone: "UTC" });
+  const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+  const filled = { ...texts };
+
+  for (const item of newsItems) {
+    const [year, month, date] = item.date.split(".").map(Number);
+    const published = Date.UTC(year, month - 1, date);
+
+    const fill = (text: string) => text.replace(/\{(date|month):\+(\d+)\}/g, (_, kind: string, days: string) => {
+      const day = new Date(published + Number(days) * dayMs);
+
+      return (kind === "date" ? dateFormat : monthFormat).format(day);
+    });
+
+    const text = texts[item.slug];
+    filled[item.slug] = { ...text, title: fill(text.title), body: fill(text.body) };
+  }
+
+  return filled;
+}

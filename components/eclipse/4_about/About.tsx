@@ -31,7 +31,7 @@ export default function About({ dict }: {
         {/* 文章 */}
         <RiseIn>
           {/* 本文 */}
-          <div className="flex flex-col gap-[6.15vw] text-[4.1vw] leading-[2.1] tracking-[.06em] desktop:gap-[2.08vw] desktop:text-[1.15vw] desktop:leading-[2.3]">
+          <div className="body-text flex flex-col gap-[6.15vw] desktop:gap-[2.08vw]">
             {dict.about.paragraphs.map((paragraph) => (
               <p key={paragraph}>
                 {/* 行の区切りはPCの幅だけで改行にする */}

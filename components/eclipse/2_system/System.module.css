@@ -79,12 +79,9 @@
 
   /* 紹介文。スマホは行が折り返すので左にそろえる */
   .intro-text {
-    font-size: 3.66vw;
-    line-height: 1.85;
     text-align: left;
 
     @media(min-width:761px) {
-      font-size: 1.14vw;
       text-align: center;
     }
   }
@@ -221,12 +218,9 @@
   /* 章の説明 */
   .lead {
     margin-bottom: 7.18vw;
-    font-size: 3.66vw;
-    line-height: 1.9;
 
     @media(min-width:761px) {
       margin-bottom: 0;
-      font-size: 1.03vw;
     }
   }
 
@@ -329,12 +323,9 @@
   /* 戦闘の要素と解析AIの紹介に使う説明文 */
   .text {
     margin-top: 3.59vw;
-    font-size: 3.66vw;
-    line-height: 1.9;
 
     @media(min-width:761px) {
       margin-top: 1.04vw;
-      font-size: .91vw;
     }
   }
 
@@ -515,13 +506,6 @@
     @media(min-width:761px) {
       margin-top: 0;
       font-size: 2.07vw;
-    }
-  }
-
-  .feature .text,
-  .cortex .text {
-    @media(min-width:761px) {
-      font-size: 1.03vw;
     }
   }
 

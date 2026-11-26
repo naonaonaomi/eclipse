@@ -196,7 +196,7 @@ export default function Header({ locale, dict }: {
       {/* モバイルメニュー。画面全体を覆い、ヘッダーのボタンより後ろに敷く */}
       <nav
         id="mobile-menu"
-        className="pointer-events-auto invisible fixed inset-0 -z-[1] flex overflow-y-auto overscroll-contain bg-black/95 px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
+        className="pointer-events-auto invisible fixed inset-0 -z-[1] flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100 desktop:hidden"
         aria-label="モバイルナビゲーション"
         data-open={menuOpen}

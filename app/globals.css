@@ -42,6 +42,18 @@
   }
 }
 
+/* 説明文の文字。大きさ・行間・字間をセクション間でそろえる */
+@utility body-text {
+  font-size: 4.1vw;
+  line-height: 2.1;
+  letter-spacing: .06em;
+
+  @media(min-width:761px) {
+    font-size: 1.15vw;
+    line-height: 2.3;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);

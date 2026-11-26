@@ -55,7 +55,7 @@ export default function System({ dict }: {
             ))}
           </p>
 
-          <p className={styles["intro-text"]}>
+          <p className={`${styles["intro-text"]} body-text`}>
             <Lines text={system.intro} />
           </p>
         </RiseIn>
@@ -96,7 +96,7 @@ export default function System({ dict }: {
                               {feature.name}
                               {text.label && <span className={`${styles["label"]} font-eclipse`}>{text.label}</span>}
                             </h4>
-                            <p className={styles["text"]}>{text.text}</p>
+                            <p className={`${styles["text"]} body-text`}>{text.text}</p>
                           </div>
                         </article>
                       </RiseIn>
@@ -122,7 +122,7 @@ export default function System({ dict }: {
             <div className={styles["folder-body"]}>
               {/* 捜査の説明と都市の風景 */}
               <RiseIn className={styles["chapter-intro"]}>
-                <p className={styles["lead"]}>
+                <p className={`${styles["lead"]} body-text`}>
                   <Lines text={system.investigation.lead} />
                 </p>
 
@@ -150,7 +150,7 @@ export default function System({ dict }: {
                     {system.cortex.paragraphs.map((paragraph) => (
                       <p
                         key={paragraph}
-                        className={styles["text"]}
+                        className={`${styles["text"]} body-text`}
                       >
                         <Lines text={paragraph} />
                       </p>
