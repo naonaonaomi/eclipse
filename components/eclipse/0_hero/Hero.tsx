@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
+import PlayMark from "@/components/eclipse/common/PlayMark";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, platformLogos, socialLinks } from "@/lib/constants/eclipse-site";
@@ -203,9 +204,7 @@ export default function Hero({ dict, newsItems }: {
             {/* 再生ボタンと文字 */}
             <div className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_70%,transparent),transparent_60%)] pl-[4.1vw] text-white desktop:gap-[1.04vw] desktop:pl-[1.04vw]">
               {/* 再生ボタン */}
-              <span className="flex h-[11.28vw] w-[11.28vw] flex-none items-center justify-center rounded-full border border-white desktop:h-[2.4vw] desktop:w-[2.4vw]">
-                <span className="ml-[.72vw] h-[4.1vw] w-[3.33vw] bg-white [clip-path:polygon(0_0,100%_50%,0_100%)] desktop:ml-[.14vw] desktop:h-[.83vw] desktop:w-[.68vw]" />
-              </span>
+              <PlayMark />
 
               {/* 2段の文字 */}
               <span className="flex flex-col gap-[1.03vw] leading-none desktop:gap-[.21vw]">

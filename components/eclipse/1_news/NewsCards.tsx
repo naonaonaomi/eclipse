@@ -143,7 +143,7 @@ export default function NewsCards({ dict, newsItems, category }: {
       >
         <div
           ref={trackRef}
-          className={styles["track"]}
+          className={`scroll-track ${styles["track"]}`}
           id="news-track"
           tabIndex={0}
           onScroll={() => {
@@ -201,7 +201,7 @@ export default function NewsCards({ dict, newsItems, category }: {
       </div>
 
       {/* スクロールバー。カテゴリが変わったら作り直し、つまみの幅を測り直す */}
-      <div className={styles["footer"]}>
+      <div className="scroll-footer">
         <ScrollBar
           key={category}
           targetRef={trackRef}
@@ -209,7 +209,7 @@ export default function NewsCards({ dict, newsItems, category }: {
           label={dict.news.scrollbarLabel}
           status={status}
           onScrub={interrupt}
-          className={styles["scrollbar"]}
+          className="scroll-bar-place! desktop:left-[50.5%]!"
         />
       </div>
 

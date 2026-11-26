@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 .news-cards {
-  --inset: var(--gutter); /* 先頭のカードの左の余白 */
+  --inset: var(--scroll-inset); /* 先頭のカードの左の余白 */
   --card-width: 57.69vw;
   --gap: 5.46vw;
   --end: var(--inset);    /* 最後まで送ったとき、末尾のカードの右に残す余白 */
@@ -10,7 +10,6 @@
   direction: ltr;
 
   @media(min-width:761px) {
-    --inset: 7.45vw;
     --card-width: 15.68vw;
     --gap: 1.67vw;
     --visible: 5;         /* 画面に収まるカードの枚数 */
@@ -25,22 +24,13 @@
     }
   }
 
-  /* 横スクロールするカードの列 */
+  /* 横スクロールするカードの列。共通の見た目は scroll-track が受け持ち、ここは間隔と余白だけを決める */
   .track {
-    display: flex;
     gap: var(--gap);
-    overflow-x: auto;
-    overflow-y: hidden;
     padding: 0 var(--end) 1.54vw var(--inset);
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
 
     @media(min-width:761px) {
       padding-bottom: .21vw;
-    }
-
-    &::-webkit-scrollbar {
-      display: none;
     }
   }
 
@@ -340,31 +330,6 @@
           box-shadow: .36vw 0 var(--stripe-white), .72vw 0 var(--stripe-accent), 1.08vw 0 var(--stripe-white);
         }
       }
-    }
-  }
-
-  /* スクロールバーを置く帯 */
-  .footer {
-    position: relative;
-    height: 24.62vw;
-
-    @media(min-width:761px) {
-      height: 7.13vw;
-    }
-  }
-
-  /* スクロールバーの置き場所と幅 */
-  .scrollbar {
-    position: absolute;
-    left: 50%;
-    top: 4.1vw;
-    width: calc(100% - 44.62vw);
-    transform: translateX(-50%);
-
-    @media(min-width:761px) {
-      left: 50.5%;
-      top: 3.02vw;
-      width: 18.75vw;
     }
   }
 }

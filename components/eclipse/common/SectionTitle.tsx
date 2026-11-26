@@ -22,7 +22,8 @@ const textClasses = {
 } as const;
 
 // 操作部品があるときのスマホの並べ方。部品を見出しの下の行へ折り返し、高さは部品の行数に合わせる
-const mobileStackClasses = "flex-wrap gap-y-[3.08vw] pb-[6.15vw] desktop:flex-nowrap desktop:pb-0";
+// 部品から開く一覧が下の内容に隠れないよう、重なりの順を上げる
+const mobileStackClasses = "z-10 flex-wrap gap-y-[3.08vw] pb-[6.15vw] desktop:flex-nowrap desktop:pb-0";
 
 export default function SectionTitle({ id, title, width, compact = false, onDark = false, tagline, children }: {
   id: string;                                  // h2 の id。セクションの aria-labelledby から参照する
