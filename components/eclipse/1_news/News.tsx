@@ -56,6 +56,7 @@ export default function News({ dict, newsItems }: {
             value={category}
             onChange={setCategory}
             label={dict.news.filterLabel}
+            names={{ [allCategories]: dict.news.allCategories, ...dict.news.categories }}
             controls="news-track"
           />
         </RiseIn>

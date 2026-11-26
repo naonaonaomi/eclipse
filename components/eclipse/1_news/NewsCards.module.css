@@ -221,6 +221,7 @@
     color: var(--color-black);
     font-weight: 700;
     line-height: 1;
+    white-space: nowrap;
     clip-path: polygon(.3vw 0, 100% 0, 100% 100%, .49vw 100%, 0 calc(100% - .58vw), 0 .58vw);
 
     @media(min-width:761px) {

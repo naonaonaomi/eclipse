@@ -1,4 +1,4 @@
-// HEROセクションに出す、DLCの最新ニュース3件の一覧
+// HEROセクションに出す、追加コンテンツの最新ニュース3件の一覧
 
 "use client";
 
@@ -23,7 +23,7 @@ export default function HeroNews({ dict, newsItems }: {
           className="text-[3.33vw] font-normal tracking-[1.03vw] desktop:text-[.9vw] desktop:tracking-[.21vw]"
           id="dlc-title"
         >
-          DLC
+          {dict.news.categories[category]}
         </h2>
         {/* MORE リンク */}
         <a

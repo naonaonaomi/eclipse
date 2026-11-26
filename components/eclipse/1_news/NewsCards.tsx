@@ -184,7 +184,7 @@ export default function NewsCards({ dict, newsItems, category }: {
                     {/* 日付とカテゴリ */}
                     <div className={styles["meta"]}>
                       <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
-                      <span className={styles["category"]}>{item.category}</span>
+                      <span className={styles["category"]}>{dict.news.categories[item.category]}</span>
                     </div>
                     <h3>{text.title}</h3>
                     <p>{text.body}</p>

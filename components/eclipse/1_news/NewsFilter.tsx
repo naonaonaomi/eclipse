@@ -12,6 +12,29 @@ const filterOptions = [allCategories, ...Object.keys(newsCategoryAccents) as New
 // 絞り込みで選べる値
 export type NewsFilterValue = (typeof filterOptions)[number];
 
+// スマホの3列の並びで、2列ぶんの幅を取る選択肢。名前が長く、1列に収まらない
+const wideOptions: readonly NewsFilterValue[] = ["EVENT"];
+
+// スマホの並びでの、選択肢ごとの位置。左上から順に詰め、行に収まらなければ次の行へ送る
+const cells = (() => {
+  let col = 0;
+  let line = 0;
+
+  return filterOptions.map((name) => {
+    const span = wideOptions.includes(name) ? 2 : 1;
+
+    if (col + span > 3) {
+      col = 0;
+      line += 1;
+    }
+
+    const cell = { name, col, line, span }; // col は列、line は行（どちらも0始まり）、span は幅の列数
+    col += span;
+
+    return cell;
+  });
+})();
+
 // 選択中のボタンの色。スマホの塗りは、ボタンの間を滑って動く面が受け持つ
 const pressedClasses = {
   lime:   "aria-pressed:text-black desktop:aria-pressed:bg-lime/80",
@@ -40,16 +63,15 @@ const rowStartRule = `before:absolute before:inset-y-0 before:-left-px before:w-
 const cornerBrackets = `after:absolute after:inset-y-0 after:right-[calc((var(--thick)_-_1px)_/_-2)] after:left-[calc((var(--thick)_+_1px)_/_-2)] after:border-[length:var(--thick)] after:border-black
   after:[mask:conic-gradient(at_var(--arm)_var(--arm),transparent_75%,black_0)_0_0/calc(100%_-_var(--arm))_calc(100%_-_var(--arm))]`;
 
-export default function NewsFilter({ value, onChange, label, controls }: {
+export default function NewsFilter({ value, onChange, label, names, controls }: {
   value: NewsFilterValue;                      // 選択中のカテゴリ
   onChange: (value: NewsFilterValue) => void;  // 選び直したときに呼ぶ
   label: string;                               // 読み上げ用の名前
+  names: Record<NewsFilterValue, string>;      // ボタンに出す、選択肢ごとの名前
   controls: string;                            // 絞り込む対象の要素の id
 }) {
-  // 選択中のボタンが、スマホの3列の並びで何列目・何行目にあるか（0始まり）
-  const selected = filterOptions.indexOf(value);
-  const col = selected % 3;
-  const line = Math.floor(selected / 3);
+  // 選択中のボタンの、スマホの3列の並びでの位置と幅
+  const { col, line, span } = cells[filterOptions.indexOf(value)];
 
   // 直前の位置と、そこから列も行も変わったか。両方変わるときは、横へ動いてから直角に曲がって縦へ動く
   const [last, setLast] = useState({ col, line, bend: false });
@@ -68,9 +90,9 @@ export default function NewsFilter({ value, onChange, label, controls }: {
     >
       {/* スマホで選択中を示す面。選び直すと、前のボタンから次のボタンへ滑る。外側が横、内側が縦の動きを受け持つ */}
       <span
-        className={`pointer-events-none absolute top-0 left-0 h-[var(--row)] w-1/3 translate-x-[calc(var(--col)_*_100%)]
-          transition-[translate] duration-[160ms] ${last.bend ? "ease-in-out" : overshoot} motion-reduce:transition-none desktop:hidden`}
-        style={{ "--col": col, "--line": line } as CSSProperties}
+        className={`pointer-events-none absolute top-0 left-0 h-[var(--row)] w-[calc(var(--span)_*_100%_/_3)] translate-x-[calc(var(--col)_*_100%_/_var(--span))]
+          transition-[translate,width] duration-[160ms] ${last.bend ? "ease-in-out" : overshoot} motion-reduce:transition-none desktop:hidden`}
+        style={{ "--col": col, "--line": line, "--span": span } as CSSProperties}
         aria-hidden="true"
       >
         {/* 塗りと四隅のかぎ形。曲がるときは、横の動きが終わってから縦へ動く */}
@@ -81,17 +103,17 @@ export default function NewsFilter({ value, onChange, label, controls }: {
       </span>
 
       {/* カテゴリのボタン */}
-      {filterOptions.map((name) => (
+      {cells.map(({ name, span }) => (
         <button
           key={name}
-          className={`relative h-[var(--row)] cursor-pointer text-[3.08vw] font-bold tracking-[.26vw] text-black/50 before:absolute before:inset-y-[var(--arm)] before:right-0 before:w-px before:bg-black/30 ${cornerBrackets} after:opacity-0
+          className={`relative ${span === 2 ? "col-span-2" : ""} h-[var(--row)] cursor-pointer whitespace-nowrap text-[3.08vw] font-bold tracking-[.26vw] text-black/50 before:absolute before:inset-y-[var(--arm)] before:right-0 before:w-px before:bg-black/30 ${cornerBrackets} after:opacity-0
             transition-colors duration-200 after:transition-opacity after:duration-200 hover:after:opacity-100 not-aria-pressed:hover:text-black motion-reduce:transition-none motion-reduce:after:transition-none desktop:px-[1.67vw] desktop:aria-pressed:after:opacity-100 desktop:text-[.94vw] desktop:tracking-[.05vw] ${pressedClasses[accentOf(name)]}`}
           type="button"
           onClick={() => onChange(name)}
           aria-pressed={value === name}
           aria-controls={controls}
         >
-          {name}
+          {names[name]}
         </button>
       ))}
     </div>
