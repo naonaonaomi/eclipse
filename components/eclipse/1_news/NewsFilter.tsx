@@ -71,7 +71,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
       >
         {names[value]}
         <MdOutlineKeyboardArrowDown
-          className={`ml-auto h-[6.15vw] w-[6.15vw] flex-none transition-[rotate] duration-200 motion-reduce:transition-none ${expanded ? "rotate-180" : ""}`}
+          className={`ml-auto h-[6.15vw] w-[6.15vw] flex-none ${instant ? "" : "transition-[rotate] duration-200 motion-reduce:transition-none"} ${expanded ? "rotate-180" : ""}`}
           aria-hidden="true"
         />
       </button>
