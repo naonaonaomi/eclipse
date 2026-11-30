@@ -27,7 +27,7 @@ export default function About({ dict }: {
         onDark
       />
 
-      <div className="px-[var(--gutter)] pt-[1.03vw] desktop:grid desktop:grid-cols-2 desktop:items-center desktop:gap-[4.69vw] desktop:px-[4.69vw] desktop:pt-[2.08vw]">
+      <div className="px-[var(--gutter-wide)] pt-[1.03vw] desktop:grid desktop:grid-cols-2 desktop:items-center desktop:gap-[4.69vw] desktop:pt-[2.08vw]">
         {/* 文章 */}
         <RiseIn>
           {/* 本文 */}
@@ -53,7 +53,7 @@ export default function About({ dict }: {
               src={aboutImage}
               alt=""
               fill
-              sizes="(min-width: 761px) 47vw, 90vw"
+              sizes="(min-width: 761px) 38vw, 90vw"
               className="object-cover"
             />
           </div>

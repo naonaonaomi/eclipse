@@ -51,7 +51,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
     // --row はPCの1行の高さ、--arm はかぎ形の腕の長さ、--thick はかぎ形の線の太さ
     <div
       ref={rootRef}
-      className="relative mx-[2.56vw] desktop:mr-[.42vw] desktop:ml-0 desktop:[--arm:.36vw] desktop:[--row:2.08vw] desktop:[--thick:var(--line-2)]"
+      className="relative mx-[2.56vw] desktop:mx-[0] desktop:[--arm:.36vw] desktop:[--row:2.08vw] desktop:[--thick:var(--line-2)]"
     >
       {/* スマホのプルダウンのボタン */}
       <button

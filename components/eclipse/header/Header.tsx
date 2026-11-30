@@ -87,7 +87,7 @@ export default function Header({ locale, dict }: {
     <header
       ref={headerRef}
       className={`group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal] ${styles["header"]}
-        transition-[height] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[max(38px,1.88vw)]`}
+        transition-[height] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:px-[1.56vw] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[max(38px,1.88vw)]`}
       data-scrolled={scrolled}
     >
       {/* スクロール後の黒い帯 */}

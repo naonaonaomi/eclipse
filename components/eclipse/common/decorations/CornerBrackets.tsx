@@ -1,11 +1,23 @@
-// セクションの四隅にかぎ形を置く、明るい地のセクション用の背景の飾り
+// セクションの四隅に置く、かぎ形の飾り
 
-import styles from "./CornerBrackets.module.css";
+// 線の色
+const inkColors = {
+  light: "[--ink:var(--color-black)]",
+  dark:  "[--ink:var(--color-white)]",
+} as const;
 
-export default function CornerBrackets() {
+// 四隅のかぎ形
+const cornerBars = `[background:var(--bar)_left_top/var(--length)_var(--weight)_no-repeat,var(--bar)_left_top/var(--weight)_var(--length)_no-repeat,var(--bar)_right_top/var(--length)_var(--weight)_no-repeat,var(--bar)_right_top/var(--weight)_var(--length)_no-repeat,var(--bar)_left_bottom/var(--length)_var(--weight)_no-repeat,var(--bar)_left_bottom/var(--weight)_var(--length)_no-repeat,var(--bar)_right_bottom/var(--length)_var(--weight)_no-repeat,var(--bar)_right_bottom/var(--weight)_var(--length)_no-repeat]`;
+
+export default function CornerBrackets({ onDark = false, className = "" }: {
+  onDark?: boolean;   // 暗い地に置くか
+  className?: string;
+}) {
   return (
+    // --bar は線、--length は長さ、--weight は太さ
     <span
-      className={styles["brackets"]}
+      className={`pointer-events-none absolute inset-[var(--brackets-top,7.69vw)_var(--gutter)_8.21vw] ${inkColors[onDark ? "dark" : "light"]} [--bar:linear-gradient(color-mix(in_srgb,var(--ink)_28%,transparent)_0_0)] [--length:4.1vw] [--weight:var(--line-2)] ${cornerBars}
+        desktop:inset-[var(--brackets-top,3.13vw)_2.6vw_3.65vw] desktop:[--length:1.25vw] ${className}`}
       aria-hidden="true"
     />
   );

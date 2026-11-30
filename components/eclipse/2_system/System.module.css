@@ -75,7 +75,7 @@
     margin-top: 14.36vw;
 
     @media(min-width:761px) {
-      width: 80vw;
+      width: calc(100vw - var(--gutter-wide) * 2);
       margin: 5.21vw auto 0;
     }
   }
