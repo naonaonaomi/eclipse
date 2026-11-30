@@ -24,9 +24,8 @@ export default function System({ dict }: {
       src: feature.image,
       alt: system.combat.features[feature.slug].imageAlt,
       title: feature.name,
-      label: system.combat.features[feature.slug].label,
     })),
-    { src: cortexImage, alt: system.cortex.imageAlt, title: cortexTitle, label: system.cortex.label },
+    { src: cortexImage, alt: system.cortex.imageAlt, title: cortexTitle },
   ];
 
   return (

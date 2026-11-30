@@ -25,7 +25,7 @@ export default function Products() {
       />
 
       {/* 仮の製品枠 */}
-      <ul className="grid gap-[4.1vw] px-[var(--gutter)] desktop:grid-cols-3 desktop:gap-[1.56vw]">
+      <ul className="grid gap-[4.1vw] px-[var(--gutter-wide)] desktop:grid-cols-3 desktop:gap-[1.56vw]">
         {placeholders.map((number) => (
           <li
             key={number}

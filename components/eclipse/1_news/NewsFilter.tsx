@@ -26,6 +26,9 @@ const revealClasses = {
   closed: "invisible [clip-path:inset(0_-2.56vw_100%)]",
 } as const;
 
+// スマホの一覧の開閉の動き
+const revealMotion = "transition-[clip-path,visibility] duration-200 ease-out motion-reduce:transition-none";
+
 // PCの行の左端の区切り線
 const rowStartRule = `before:hidden before:absolute before:inset-y-[var(--arm)] before:-left-px before:w-px before:bg-black/30 desktop:before:block`;
 
@@ -42,6 +45,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false); // スマホの一覧が開いているか
+  const [instant, setInstant] = useState(false);   // 動きを付けずに閉じるか
 
   // 外側を押すか Escape キーで閉じる
   const collapse = useCallback(() => setExpanded(false), []);
@@ -57,7 +61,10 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
       <button
         className={`flex h-[11.28vw] min-h-[44px] w-full cursor-pointer items-center ${cutPlate} px-[4.1vw] text-[3.59vw] font-bold tracking-[.26vw] desktop:hidden`}
         type="button"
-        onClick={() => setExpanded(!expanded)}
+        onClick={() => {
+          setInstant(false);
+          setExpanded(!expanded);
+        }}
         aria-label={`${label}: ${names[value]}`}
         aria-expanded={expanded}
         aria-controls={listId}
@@ -73,7 +80,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
       <div
         id={listId}
         className={`absolute inset-x-0 top-full z-10 flex flex-col border-x border-b border-lime/50 bg-black py-[1.03vw] ${expanded ? revealClasses.open : revealClasses.closed} ${rowStartRule}
-          transition-[clip-path,visibility] duration-200 ease-out motion-reduce:transition-none
+          ${instant ? "" : revealMotion}
           desktop:visible desktop:relative desktop:inset-x-auto desktop:top-auto desktop:z-auto desktop:flex-row desktop:border-0 desktop:bg-transparent desktop:py-0 desktop:[clip-path:none]`}
         role="group"
         aria-label={label}
@@ -87,6 +94,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
             type="button"
             onClick={() => {
               onChange(name);
+              setInstant(true);
               collapse();
             }}
             aria-pressed={value === name}

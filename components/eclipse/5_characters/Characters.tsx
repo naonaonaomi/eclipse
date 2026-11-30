@@ -22,7 +22,7 @@ export default function Characters() {
       />
 
       {/* 仮の人物枠 */}
-      <ul className="grid grid-cols-2 gap-[4.1vw] px-[var(--gutter)] desktop:grid-cols-4 desktop:gap-[1.56vw]">
+      <ul className="grid grid-cols-2 gap-[4.1vw] px-[var(--gutter-wide)] desktop:grid-cols-4 desktop:gap-[1.56vw]">
         {placeholders.map((number) => (
           <li
             key={number}

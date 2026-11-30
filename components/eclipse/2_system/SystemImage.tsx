@@ -4,7 +4,7 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowLeft, MdOutlineKeyboardArrowRight } from "react-icons/md";
 import useSwipe from "@/lib/hooks/useSwipe";
@@ -14,7 +14,6 @@ export type SystemViewerImage = {
   src: string;   // 画像のパス
   alt: string;   // 画像の代替テキスト
   title: string; // 英字のタイトル（WEAPONS など）
-  label: string; // タイトルに添える短い呼び名
 };
 
 // 読み上げ用の名前
@@ -43,17 +42,45 @@ export function SystemImageViewer({ images, labels, children }: {
   children: ReactNode;                  // SystemImage を含む範囲
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const historyPushedRef = useRef(false);    // 拡大したときの履歴を積んでいるか
   const [current, setCurrent] = useState(0); // 表示中の画像の番号（0始まり）
   const total = images.length;
   const image = images[current];
 
   // 拡大している間は、後ろのページをスクロールさせない
   // 開いた直後に閉じるボタンへ枠線が出ないよう、最初のフォーカスはビューアー自体に置く
+  // 履歴を1つ積み、ブラウザの「戻る」で閉じられるようにする
   const open = (index: number) => {
     setCurrent(index);
+    if (!historyPushedRef.current) {
+      window.history.pushState(null, "", window.location.href);
+      historyPushedRef.current = true;
+    }
     dialogRef.current?.showModal();
     dialogRef.current?.focus();
     document.documentElement.style.overflow = "hidden";
+  };
+
+  // ブラウザの「戻る」で閉じる
+  useEffect(() => {
+    const closeOnBack = () => {
+      if (!historyPushedRef.current) return;
+
+      historyPushedRef.current = false;
+      dialogRef.current?.close();
+    };
+
+    window.addEventListener("popstate", closeOnBack);
+    return () => window.removeEventListener("popstate", closeOnBack);
+  }, []);
+
+  // 閉じたら後ろのページのスクロールを戻す。「戻る」以外で閉じたときは、積んだ履歴も戻す
+  const handleClose = () => {
+    document.documentElement.style.overflow = "";
+    if (!historyPushedRef.current) return;
+
+    historyPushedRef.current = false;
+    window.history.back();
   };
 
   // 前後の画像へ送る。最後の次は最初へ、最初の前は最後へ回る
@@ -84,9 +111,7 @@ export function SystemImageViewer({ images, labels, children }: {
         tabIndex={-1}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
-        onClose={() => {
-          document.documentElement.style.overflow = "";
-        }}
+        onClose={handleClose}
         aria-label={image.alt}
       >
         <div className="absolute inset-0 flex items-center justify-center">
@@ -124,7 +149,7 @@ export function SystemImageViewer({ images, labels, children }: {
               />
             </div>
 
-            {/* 前へ・タイトル・次へ */}
+            {/* 前へ・何枚目か・次へ */}
             <div className="flex items-center justify-between gap-[2.05vw] desktop:gap-[1.04vw]">
               <button
                 className={arrowButtonClasses}
@@ -138,18 +163,12 @@ export function SystemImageViewer({ images, labels, children }: {
                 />
               </button>
 
-              {/* タイトルと、何枚目か */}
+              {/* 何枚目か */}
               <p
-                className="flex min-w-0 flex-col items-center gap-[1.03vw] text-center desktop:gap-[.31vw]"
+                className="font-eclipse-menu text-[2.31vw] tracking-[.2em] text-lime desktop:text-[.63vw]"
                 aria-live="polite"
               >
-                <span className="flex flex-wrap items-baseline justify-center gap-x-[2.56vw] font-eclipse-display text-[4.1vw] font-extrabold desktop:gap-x-[.78vw] desktop:text-[1.25vw]">
-                  {image.title}
-                  {image.label && <span className="font-eclipse text-[2.56vw] font-bold tracking-[.075em] desktop:text-[.73vw]">{image.label}</span>}
-                </span>
-                <span className="font-eclipse-menu text-[2.31vw] tracking-[.2em] text-lime desktop:text-[.63vw]">
-                  {current + 1} / {total}
-                </span>
+                {current + 1} / {total}
               </p>
 
               <button
