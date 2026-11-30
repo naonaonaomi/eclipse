@@ -1,28 +1,51 @@
-// 言語選択と各専用画面への移動を提供する共通固定ヘッダー
+// 言語選択と各セクションへの移動を置く、画面上部に固定したヘッダー
 
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type AnimationEvent, type FocusEvent, type MouseEvent } from "react";
 import { HiBars3BottomRight, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import { navigationItems } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";
-import { scrollToTop } from "@/lib/utils/scroll";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { scrollToTop } from "@/lib/utils/scroll";
 import styles from "./Header.module.css";
 import LanguageMenu, { languageMenuItemClasses } from "./LanguageMenu";
 
+// 開閉する一覧の種類
 type Panel = "language" | "menu";
 
 // 白文字の薄い影
 const whiteTextShadow = "drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]";
 
-// 共通の見た目
+// キーボードで選んだときの枠
+const focusRing = "focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!";
+
+// 言語選択とメニューのボタンに共通の見た目
 const controlClasses = `cursor-pointer text-white ${whiteTextShadow}
-  transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-expanded:text-lime`;
+  transition-[color] duration-200 hover:text-lime ${focusRing} motion-reduce:transition-none aria-expanded:text-lime`;
+
+// スマホの全画面の一覧を、フェードで出し入れする
+const fadeClasses = "invisible opacity-0 transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100";
+
+// 三本線と×に共通の見た目
+const menuIconClasses = "absolute inset-0 h-full w-full transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none";
+
+// 下線を1回走らせる。印は走り終わるまで残す
+const sweepHandlers = {
+  onMouseEnter: (event: MouseEvent<HTMLElement>) => {
+    event.currentTarget.dataset.sweeping = "true";
+  },
+  onFocus: (event: FocusEvent<HTMLElement>) => {
+    if (event.currentTarget.matches(":focus-visible")) event.currentTarget.dataset.sweeping = "true";
+  },
+  onAnimationEnd: (event: AnimationEvent<HTMLElement>) => {
+    delete event.currentTarget.dataset.sweeping;
+  },
+};
 
 // スクロール位置の変化を購読する
 function subscribeScroll(onChange: () => void) {
@@ -35,9 +58,11 @@ export default function Header({ locale, dict }: {
   locale: Locale;
   dict: Pick<Dictionary, "common">;
 }) {
-  const [openPanel, setOpenPanel] = useState<Panel | null>(null); // 開いている一覧。閉じていれば null
   const headerRef = useRef<HTMLElement>(null);
-  const pathname = usePathname(); // 今のパス。言語を切り替えるリンクで、言語部分を差し替える元になる
+  const pathname = usePathname(); // 言語のリンクで、言語部分を差し替える元のパス
+  const [openPanel, setOpenPanel] = useState<Panel | null>(null); // 開いている一覧
+  const languageOpen = openPanel === "language";
+  const menuOpen = openPanel === "menu";
 
   // ページを少しでもスクロールしたか
   const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 0, () => false);
@@ -45,13 +70,17 @@ export default function Header({ locale, dict }: {
   // 一覧を開閉する
   const toggle = (panel: Panel) => setOpenPanel((current) => (current === panel ? null : panel));
   const close = useCallback(() => setOpenPanel(null), []);
-  const menuOpen = openPanel === "menu";
 
-  // モバイルメニューを開いている間は、後ろのページをスクロールさせない。PCの幅に広がったら閉じる
+  // ヘッダーの外のクリックと Escape キーで閉じる
+  useDismiss(headerRef, openPanel !== null, close);
+
+  // スマホで一覧を開いている間は、後ろのページを止める。PCの幅に広がったら閉じる
   useEffect(() => {
-    if (!menuOpen) return;
+    if (openPanel === null) return;
 
     const desktop = window.matchMedia("(min-width: 761px)");
+    if (desktop.matches) return;
+
     document.documentElement.style.overflow = "hidden";
     desktop.addEventListener("change", close);
 
@@ -59,28 +88,15 @@ export default function Header({ locale, dict }: {
       document.documentElement.style.overflow = "";
       desktop.removeEventListener("change", close);
     };
-  }, [menuOpen, close]);
+  }, [openPanel, close]);
 
   // URLに #products などを付けずに、押した項目の場所へ移動する
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    close();
     event.preventDefault();
+    close();
 
-    // TOPだけは、決まった時間で先頭へ戻す
-    if (id === "top") {
-      scrollToTop();
-      return;
-    }
-
-    document.getElementById(id)?.scrollIntoView();
-  };
-
-  // ヘッダー外のクリックとEscapeキーで、開いている一覧を閉じる
-  useDismiss(headerRef, openPanel !== null, close);
-
-  // 言語選択とナビゲーション項目の下線を走らせる。印は走り終わるまで残すので、途中でマウスを離しても最後まで流れる
-  const startSweep = (target: HTMLElement) => {
-    target.dataset.sweeping = "true";
+    if (id === "top") scrollToTop();
+    else document.getElementById(id)?.scrollIntoView();
   };
 
   return (
@@ -96,21 +112,24 @@ export default function Header({ locale, dict }: {
         aria-hidden="true"
       />
 
+      {/* スマホの一覧の後ろに敷く黒 */}
+      <span
+        className={`fixed inset-0 bg-black ${fadeClasses} desktop:hidden`}
+        data-open={openPanel !== null}
+        aria-hidden="true"
+      />
+
       {/* 言語選択 */}
       <div className="pointer-events-auto z-[1] -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
         <button
-          className={`group/language flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] ${controlClasses}
+          className={`group/language relative z-[1] flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] ${controlClasses}
             desktop:min-w-[5.83vw] desktop:text-[.94vw] desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
           type="button"
           onClick={() => toggle("language")}
           aria-label={dict.common.language}
-          aria-expanded={openPanel === "language"}
+          aria-expanded={languageOpen}
           aria-controls="language-menu"
-          onMouseEnter={(event) => startSweep(event.currentTarget)}
-          onFocus={(event) => {
-            if (event.currentTarget.matches(":focus-visible")) startSweep(event.currentTarget);
-          }}
-          onAnimationEnd={(event) => delete event.currentTarget.dataset.sweeping}
+          {...sweepHandlers}
         >
           {/* 下線を引く範囲 */}
           <span className={`relative flex items-center gap-[9px] desktop:gap-[.47vw] ${styles["language-line"]}`}>
@@ -130,14 +149,15 @@ export default function Header({ locale, dict }: {
         <LanguageMenu
           id="language-menu"
           label={dict.common.language}
-          open={openPanel === "language"}
-          className="absolute top-full left-[var(--gutter)] max-h-[calc(100dvh-88px)] w-[min(360px,calc(100%_-_var(--gutter)_*_2))] desktop:top-[calc(100%+10px)] desktop:left-0 desktop:max-h-[calc(100dvh-96px)] desktop:w-[360px]"
+          open={languageOpen}
+          onClose={close}
+          className="desktop:top-[calc(100%+10px)] desktop:left-0 desktop:max-h-[calc(100dvh-96px)] desktop:w-[360px]"
         >
           {locales.map((target) => (
             <Link
               key={target}
-              className={`text-[12px] tracking-[.04em] ${languageMenuItemClasses}`}
-              href={pathname.replace(/^\/[^/]+/,`/${target}`)}
+              className={languageMenuItemClasses}
+              href={pathname.replace(/^\/[^/]+/, `/${target}`)}
               lang={target}
               aria-current={target === locale ? "page" : undefined}
               onClick={close}
@@ -148,7 +168,7 @@ export default function Header({ locale, dict }: {
         </LanguageMenu>
       </div>
 
-      {/* デスクトップナビゲーション */}
+      {/* PCのナビゲーション */}
       <nav
         className="hidden desktop:pointer-events-auto desktop:ml-auto desktop:flex desktop:gap-[3.13vw]"
         aria-label="メインナビゲーション"
@@ -160,18 +180,14 @@ export default function Header({ locale, dict }: {
             className={`relative flex min-h-[44px] items-center font-eclipse-menu text-[.94vw] tracking-[.21vw] text-white ${whiteTextShadow} ${styles["nav-link"]}
               transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]`}
             onClick={(event) => handleNavigate(event, item.id)}
-            onMouseEnter={(event) => startSweep(event.currentTarget)}
-            onFocus={(event) => {
-              if (event.currentTarget.matches(":focus-visible")) startSweep(event.currentTarget);
-            }}
-            onAnimationEnd={(event) => delete event.currentTarget.dataset.sweeping}
+            {...sweepHandlers}
           >
             {item.label}
           </a>
         ))}
       </nav>
 
-      {/* モバイルメニューを開閉するボタン */}
+      {/* スマホのメニューを開閉するボタン */}
       <button
         className={`group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end ${controlClasses} desktop:hidden`}
         type="button"
@@ -180,24 +196,23 @@ export default function Header({ locale, dict }: {
         aria-expanded={menuOpen}
         aria-controls="mobile-menu"
       >
-        {/* 三本線と×。同じ場所に重ね、開閉で回しながら入れ替える */}
+        {/* 三本線と× */}
         <span className="relative h-[44px] w-[44px] flex-none">
           <HiBars3BottomRight
-            className="absolute inset-0 h-full w-full transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
+            className={`${menuIconClasses} group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0`}
             aria-hidden="true"
           />
           <HiXMark
-            className="absolute inset-0 h-full w-full -rotate-90 opacity-0 transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100"
+            className={`${menuIconClasses} -rotate-90 opacity-0 group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100`}
             aria-hidden="true"
           />
         </span>
       </button>
 
-      {/* モバイルメニュー。画面全体を覆い、ヘッダーのボタンより後ろに敷く */}
+      {/* スマホのメニュー */}
       <nav
         id="mobile-menu"
-        className="pointer-events-auto invisible fixed inset-0 flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
-          transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100 desktop:hidden"
+        className={`pointer-events-auto fixed inset-0 flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] ${fadeClasses} desktop:hidden`}
         aria-label="モバイルナビゲーション"
         data-open={menuOpen}
         inert={!menuOpen}
@@ -206,14 +221,13 @@ export default function Header({ locale, dict }: {
           if (event.target === event.currentTarget) close();
         }}
       >
-        {/* モバイルメニューの一覧。右上に寄せる */}
         <ul className="mt-[4.1vw] mb-auto ml-auto flex flex-col gap-[5.13vw]">
           {navigationItems.map((item, index) => (
             <li key={item.label}>
               <a
                 href={`#${item.id}`}
-                className="flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
-                  transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none"
+                className={`flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
+                  transition-[color] duration-200 hover:text-lime ${focusRing} motion-reduce:transition-none`}
                 onClick={(event) => handleNavigate(event, item.id)}
               >
                 {/* 通し番号 */}
