@@ -30,7 +30,7 @@
     --gutter-wide: calc(var(--gutter) + 4.79vw);
     --line-2: max(1px, .13vw);
     --scroll-inset: var(--gutter-wide);
-    --grid-cell: 4.17vw;
+    --grid-cell: 2.65vw;
   }
 }
 
