@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 // 一覧の項目の見た目。ホバーで薄いライム、選択中はライムで塗る
-export const languageMenuItemClasses = `flex min-h-[48px] items-center px-[12px] py-[8px] text-[4.1vw] tracking-[.04em] desktop:text-[12px]
+export const languageMenuItemClasses = `flex min-h-[calc(44px_+_5.13vw)] items-center px-[12px] py-[8px] text-[4.1vw] tracking-[.04em] desktop:min-h-[48px] desktop:text-[12px]
   transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
   motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black aria-pressed:bg-lime aria-pressed:text-black`;
 
@@ -31,7 +31,7 @@ export default function LanguageMenu({ id, label, open, onClose, as: Tag = "nav"
       }}
     >
       {/* 項目の一覧 */}
-      <div className="mt-[4.1vw] grid grid-cols-2 gap-px desktop:mt-[0]">
+      <div className="mt-[1.54vw] grid grid-cols-2 gap-x-px desktop:mt-[0] desktop:gap-y-px">
         {children}
       </div>
     </Tag>
