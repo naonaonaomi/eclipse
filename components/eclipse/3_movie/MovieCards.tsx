@@ -12,13 +12,6 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
 
-// サムネイルの枠の飾り。枠の内側に薄い線を引き、外側の四隅にL字のかぎ形を添える。SYSTEMセクションの戦闘の画像と同じ形
-// --corner はかぎ形の腕の長さ、--corner-line はかぎ形の線の太さ
-const frameDecoration = `[--corner-line:round(down,var(--line-2),1px)] [--corner:3.08vw] desktop:[--corner-line:round(down,max(1px,.2vw),1px)] desktop:[--corner:.76vw]
-  before:pointer-events-none before:absolute before:inset-0 before:border before:border-black/25
-  after:pointer-events-none after:absolute after:inset-[calc(-1_*_var(--corner-line))] after:border-[length:var(--corner-line)] after:border-purple
-  after:[mask:linear-gradient(black,black)_top_left/var(--corner)_var(--corner)_no-repeat,linear-gradient(black,black)_top_right/var(--corner)_var(--corner)_no-repeat,linear-gradient(black,black)_bottom_left/var(--corner)_var(--corner)_no-repeat,linear-gradient(black,black)_bottom_right/var(--corner)_var(--corner)_no-repeat]`;
-
 // サムネイルに重ねる面。細かく薄い横の走査線を敷き、全体を少し暗く、下の端をさらに暗くして、白い印と文字を読みやすくする
 const screenOverlay = `[background:repeating-linear-gradient(color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_1px_2px),linear-gradient(transparent_60%,color-mix(in_srgb,var(--color-black)_60%,transparent)),color-mix(in_srgb,var(--color-black)_10%,transparent)]`;
 
@@ -69,7 +62,7 @@ export default function MovieCards({ dict }: {
       {/* 動画の一覧 */}
       <ul
         ref={trackRef}
-        className="scroll-track gap-[7.18vw] py-[.64vw] desktop:gap-[3.13vw] desktop:py-[.2vw]"
+        className="scroll-track gap-[10.26vw] py-[.64vw] desktop:gap-[5vw] desktop:py-[.2vw]"
         id="movie-track"
         tabIndex={0}
         {...dragProps}
@@ -83,7 +76,10 @@ export default function MovieCards({ dict }: {
             className="w-[71.79vw] flex-none desktop:w-[31.25vw]"
           >
             {/* サムネイル。内容は下のタイトルが伝えるので、代替テキストは空にする */}
-            <div className={`relative aspect-video bg-black/10 ${frameDecoration}`}>
+            <div
+              className="relative aspect-video bg-black/10 outline outline-white/50 before:absolute before:-top-[1px] before:right-[calc(100%_+_1px)] before:h-[12.31vw] before:w-[.77vw] before:bg-lime
+                desktop:before:h-[4.17vw] desktop:before:w-[.21vw]"
+            >
               <Image
                 src={movie.thumbnail}
                 alt=""
@@ -93,7 +89,12 @@ export default function MovieCards({ dict }: {
               />
               {/* 再生ボタン */}
               <span className={`absolute inset-0 flex items-center justify-center ${screenOverlay}`}>
-                <PlayMark large />
+                <span className="rounded-full bg-black/50 p-[1.54vw] desktop:p-[.42vw]">
+                  <PlayMark
+                    large
+                    glow
+                  />
+                </span>
               </span>
 
               {/* 動画の長さ */}
@@ -113,6 +114,7 @@ export default function MovieCards({ dict }: {
           controls="movie-track"
           label={dict.movie.scrollbarLabel}
           onScrub={stopGlide}
+          onDark
           className="scroll-bar-place!"
         />
       </div>

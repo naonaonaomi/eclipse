@@ -23,6 +23,9 @@
   --line-2: max(1px, .64vw);
   /* 横スクロールする列の、先頭の項目の左の余白 */
   --scroll-inset: 10.26vw;
+  /* 背景に敷く方眼の、線の色と1マスの大きさ */
+  --grid-line: color-mix(in srgb, var(--color-black) 6%, transparent);
+  --grid-cell: 6.15vw;
   /* 登場アニメーションの緩急。勢いよく入って、すっと止まる */
   --speed: cubic-bezier(.16, 1, .3, 1);
 
@@ -30,6 +33,7 @@
     --gutter: 1.56vw;
     --line-2: max(1px, .13vw);
     --scroll-inset: 7.45vw;
+    --grid-cell: 4.17vw;
   }
 }
 

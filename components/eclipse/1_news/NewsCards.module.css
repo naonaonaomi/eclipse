@@ -4,9 +4,9 @@
   --inset: var(--scroll-inset); /* 先頭のカードの左の余白 */
   --card-width: 57.69vw;
   --gap: 5.46vw;
-  --end: var(--inset);    /* 最後まで送ったとき、末尾のカードの右に残す余白 */
+  --end: var(--inset);          /* 末尾のカードの右の余白 */
   position: relative;
-  /* スクロール位置を左から右の前提で計算するので、右から左の言語でも向きを固定する */
+  /* スクロール位置の計算が左から右の前提なので、向きを固定する */
   direction: ltr;
 
   @media(min-width:761px) {
@@ -24,7 +24,7 @@
     }
   }
 
-  /* 横スクロールするカードの列。共通の見た目は scroll-track が受け持ち、ここは間隔と余白だけを決める */
+  /* 横スクロールするカードの列 */
   .track {
     gap: var(--gap);
     padding: 0 var(--end) 1.54vw var(--inset);
@@ -34,12 +34,12 @@
     }
   }
 
-  /* カード。影が角の切り欠きで切り取られないよう、shell ではなくここに付ける */
-  /* スマホの寸法は、PCの値をカード幅の比（57.69 ÷ 15.68）で拡大したもの。片方を変えたらもう片方も合わせる */
+  /* カード。影が切り欠きで切り取られないよう、ここに付ける */
+  /* スマホの寸法は、PCの値をカード幅の比（57.69 ÷ 15.68）で拡大した値 */
   .card {
     --accent: var(--color-lime);
-    --accent-hover: var(--color-lime-hover);                               /* ホバー時のアクセント色 */
-    --accent-line: color-mix(in srgb, var(--color-lime) 10%, transparent); /* 内側の細い枠線の色 */
+    --accent-hover: var(--color-lime-hover);                               /* ホバー時の色 */
+    --accent-line: color-mix(in srgb, var(--color-lime) 10%, transparent); /* 内側の枠線の色 */
     display: flex;
     flex: 0 0 var(--card-width);
     min-height: 80.51vw;
@@ -60,7 +60,7 @@
     }
   }
 
-  /* カードの本体。全体がリンクになっている */
+  /* カードの本体。全体がリンク */
   .shell {
     position: relative;
     flex: 1;
@@ -73,13 +73,13 @@
       clip-path: polygon(0 0, calc(100% - 1.15vw) 0, 100% 1.09vw, 100% calc(100% - .83vw), calc(100% - .84vw) 100%, 1.15vw 100%, .31vw calc(100% - .83vw), .31vw 47%, 0 45%);
     }
 
-    /* キーボードで選んだときの枠。外側だと角の切り欠きで切り取られるので、内側に引く */
+    /* フォーカスの枠。外側だと切り欠きで切り取られるので内側に引く */
     &:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: -4px;
     }
 
-    /* 内側の細い枠線。z-index を付けず、画像の下に敷く */
+    /* 内側の細い枠線。画像の下に敷く */
     &:before {
       content: "";
       position: absolute;
@@ -93,7 +93,7 @@
       }
     }
 
-    /* 右上の角に沿うアクセント色の飾り。外側の斜めの辺は、カードの切り欠きでできる */
+    /* 右上の角のアクセント色の飾り */
     &:after {
       content: "";
       position: absolute;
@@ -125,7 +125,7 @@
     }
   }
 
-  /* 終了など、記事の今の状況を示す札。画像の左上に重ねる */
+  /* 記事の状況を示す札 */
   .state {
     position: absolute;
     top: 2.26vw;
@@ -153,7 +153,7 @@
     }
   }
 
-  /* 日付とカテゴリ・タイトル・本文。上の余白は画像、下の余白は VIEW MORE の置き場所 */
+  /* 文字の領域。上の余白は画像、下の余白は VIEW MORE の場所 */
   .content {
     position: relative;
     z-index: 2;
@@ -207,10 +207,10 @@
     }
   }
 
-  /* 日付とカテゴリを横に並べる行 */
+  /* 日付とカテゴリの行 */
   .meta {
     display: flex;
-    flex-wrap: wrap; /* 名前の長いカテゴリは、日付の下の行へ送る */
+    flex-wrap: wrap; /* 長いカテゴリは下の行へ送る */
     align-items: center;
     gap: 1.03vw 2.02vw;
     font-size: 2.6vw;
@@ -227,7 +227,7 @@
     }
   }
 
-  /* カテゴリのラベル。四隅を同じ大きさで斜めに欠く */
+  /* カテゴリのラベル。四隅を斜めに欠く */
   .category {
     --cut: .58vw; /* 欠けの大きさ */
     display: flex;
@@ -252,7 +252,7 @@
     }
   }
 
-  /* VIEW MORE の飾り。カードのホバーに反応する */
+  /* VIEW MORE の飾り */
   .view-more {
     position: absolute;
     inset: auto 4.41vw 2.5vw;
@@ -280,7 +280,7 @@
       color: var(--accent-hover);
     }
 
-    /* 矢印の軸になる横線。ホバーで伸びる */
+    /* 矢印の軸の横線。ホバーで伸びる */
     .line {
       position: relative;
       flex: 0 0 5.18vw;
@@ -293,16 +293,16 @@
       }
     }
 
-    /* 右の罫線と同じ長さまで伸ばし、VIEW MORE をカードの中央に寄せる */
+    /* 右の罫線と同じ長さまで伸ばし、文字を中央に寄せる */
     .shell:hover & .line,
     .shell:focus-visible & .line {
       flex: 1 0 0px;
       background: var(--accent-hover);
     }
 
-    /* 右へ伸びる罫線と、その端の斜めの刻み */
+    /* 右の罫線と、端の斜めの刻み */
     .tail {
-      /* 刻みの色。下の罫線が透けないよう、カードの地色と混ぜた不透明な色にする */
+      /* 刻みの色。罫線が透けないよう不透明にする */
       --stripe-accent: color-mix(in srgb, var(--accent) 80%, var(--color-black));
       --stripe-white: color-mix(in srgb, var(--color-white) 56%, var(--color-black));
       position: relative;
@@ -310,7 +310,7 @@
       height: 1px;
       background: color-mix(in srgb, var(--color-white) 25%, transparent);
 
-      /* 斜めの刻みを4本、右端にそろえて並べる。1本を描き、残りは影で複製する */
+      /* 斜めの刻み4本。1本を描き、残りは影で複製する */
       &:after {
         content: "";
         position: absolute;

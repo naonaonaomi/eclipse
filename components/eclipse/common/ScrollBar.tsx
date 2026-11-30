@@ -15,20 +15,21 @@ import {
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
 
-// スクロール位置から決まるつまみの状態
+// つまみの状態
 type Thumb = {
-  progress: number;    // スクロールの進み具合（0〜1）
-  ratio: number;       // 全体のうち画面に見えている割合（0〜1）
-  scrollable: boolean; // スクロールできる余地があるか
+  progress: number;    // 進み具合（0〜1）
+  ratio: number;       // 見えている割合（0〜1）
+  scrollable: boolean; // スクロールできるか
 };
 
-export default function ScrollBar({ targetRef, controls, label, status, onScrub, className = "" }: {
+export default function ScrollBar({ targetRef, controls, label, status, onScrub, onDark = false, className = "" }: {
   targetRef: RefObject<HTMLElement | null>; // 横スクロールする要素
   controls: string;                         // 横スクロールする要素の id
   label: string;                            // 読み上げ用の名前
-  status?: string;                          // 読み上げ時に進み具合の後へ添える説明
-  onScrub?: () => void;                     // このバーの操作でスクロールさせた直後に呼ぶ
-  className?: string;                       // 置き場所と幅を決めるクラス
+  status?: string;                          // 読み上げで進み具合に添える説明
+  onScrub?: () => void;                     // バーの操作でスクロールした直後に呼ぶ
+  onDark?: boolean;                         // 黒地用の色にするか
+  className?: string;                       // 置き場所と幅のクラス
 }) {
   const barRef = useRef<HTMLDivElement>(null);
   const thumbRef = useRef<HTMLSpanElement>(null);
@@ -38,7 +39,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
   const [dragging, setDragging] = useState(false);
   const [pointerFocus, setPointerFocus] = useState(false);
 
-  // 今のスクロール位置を読み取り、つまみの幅と位置へ反映する
+  // スクロール位置を、つまみの幅と位置へ反映する
   const update = useCallback(() => {
     const target = targetRef.current;
     if (!target) return;
@@ -54,7 +55,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     ));
   }, [targetRef]);
 
-  // スクロールと表示幅の変化を監視する。幅の監視は始めた直後にも1回呼ばれる
+  // スクロールと表示幅の変化を監視する
   useEffect(() => {
     const target = targetRef.current;
     if (!target) return;
@@ -74,7 +75,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     };
   }, [targetRef, update]);
 
-  // 指定した位置へ、アニメーションなしで即座にスクロールする
+  // 指定した位置へ即座にスクロールする
   const jumpTo = (position: number) => {
     const target = targetRef.current;
     if (!target) return;
@@ -84,7 +85,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     update();
   };
 
-  // ドラッグ中のポインター位置に合わせてスクロールする
+  // ドラッグ中のポインター位置へスクロールする
   const scrubTo = (clientX: number) => {
     const target = targetRef.current;
     const bar = barRef.current;
@@ -96,7 +97,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     jumpTo(travel > 0 ? clamp(x / travel, 0, 1) * maxScroll(target) : 0);
   };
 
-  // つまみを掴むとドラッグ開始。レールを押したときは、つまみの中央をその位置へ移す
+  // ドラッグを始める。レールを押したときは、つまみの中央をそこへ移す
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     const target = targetRef.current;
     const bar = barRef.current;
@@ -107,7 +108,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     event.preventDefault();
     setPointerFocus(true);
     bar.focus({ preventScroll: true });
-    // 進行中のスムーススクロールを止めてから、つまみを直接動かす
+    // 進行中のスムーススクロールを止める
     jumpTo(target.scrollLeft);
 
     const box = thumbElement.getBoundingClientRect();
@@ -140,7 +141,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     const target = targetRef.current;
     if (!target) return;
 
-    // キーボードでの操作に切り替わったので、フォーカスの枠を出す
+    // キーボード操作なので、フォーカスの枠を出す
     setPointerFocus(false);
 
     const step = target.clientWidth / 10;
@@ -161,17 +162,18 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
   const percent = Math.round(thumb.progress * 100);
 
   return (
-    // 見た目と高さだけを持つ。置き場所と幅は、使う側が className で渡すクラスで決める
-    // スクロールできる余地がないときは、場所を残したまま見えなくする
+    // 置き場所と幅は className で受け取る。スクロールできないときは、場所を残して見えなくする
+    // --ink はレール、--thumb はつまみ、--thumb-active はホバー中とドラッグ中のつまみ、--grip は縦線の色
     <div
       ref={barRef}
-      className={`group relative h-[13.59vw] cursor-pointer touch-none select-none [container-type:inline-size] ${className}
-        aria-disabled:invisible data-[dragging=true]:cursor-grabbing data-[pointer-focus=true]:outline-none! desktop:h-[2.76vw]`}
+      className={`group relative h-[13.59vw] cursor-pointer touch-none select-none [--grip:var(--color-lime)] [--ink:var(--color-black)] [--thumb-active:var(--color-purple)] [--thumb:var(--color-black)] [container-type:inline-size] ${className}
+        aria-disabled:invisible data-[dragging=true]:cursor-grabbing data-[on-dark=true]:[--grip:var(--color-black)] data-[on-dark=true]:[--ink:var(--color-white)] data-[on-dark=true]:[--thumb-active:var(--color-lime-hover)] data-[on-dark=true]:[--thumb:var(--color-lime)] data-[pointer-focus=true]:outline-none! desktop:h-[2.76vw]`}
       style={{ "--ratio": thumb.ratio, "--progress": thumb.progress } as CSSProperties}
       role="scrollbar"
       tabIndex={0}
       data-dragging={dragging}
       data-pointer-focus={pointerFocus}
+      data-on-dark={onDark}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={finishDrag}
@@ -188,23 +190,24 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
       aria-valuetext={status ? `${percent}%, ${status}` : `${percent}%`}
       aria-disabled={!thumb.scrollable}
     >
-      {/* レール。切り抜きは箱の 1px 外側に広げ、角だけを落として枠線の直線部分は削らない */}
+      {/* レール */}
       <span
-        className="pointer-events-none absolute inset-x-0 top-[4.1vw] h-[5.13vw] border-[length:var(--line-2)] border-black bg-white [clip-path:polygon(-1px_-1px,calc(100%_-_1.79vw_-_1px)_-1px,calc(100%_+_1px)_calc(1.54vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(1.79vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_1.54vw_-_1px))] before:absolute before:inset-x-[1.79vw] before:inset-y-0 before:border-y-[1.38vw] before:border-transparent before:bg-lime/45 before:bg-clip-padding
-          desktop:top-[.83vw] desktop:h-[1.04vw] desktop:[clip-path:polygon(-1px_-1px,calc(100%_-_.36vw_-_1px)_-1px,calc(100%_+_1px)_calc(.31vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(.36vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_.31vw_-_1px))] desktop:before:inset-x-[.36vw] desktop:before:border-y-[.28vw]"
+        className="pointer-events-none absolute inset-x-0 top-[calc(50%_-_2.05vw)] h-[4.1vw] bg-[color:color-mix(in_srgb,var(--ink)_20%,transparent)] [clip-path:polygon(1.54vw_0,100%_0,calc(100%_-_1.54vw)_100%,0_100%)]
+          desktop:top-[calc(50%_-_.42vw)] desktop:h-[.83vw] desktop:[clip-path:polygon(.31vw_0,100%_0,calc(100%_-_.31vw)_100%,0_100%)]"
         aria-hidden="true"
       ></span>
+
       {/* つまみ */}
       <span
         ref={thumbRef}
-        className="absolute top-[3.08vw] left-0 grid [transform:translateX(calc(var(--progress)_*_(100cqw_-_var(--thumb-width))))] will-change-transform h-[7.18vw] w-[var(--thumb-width)] cursor-grab place-items-center border-[length:var(--line-2)] border-black bg-lime shadow-[inset_0_0_0_var(--line-2)_color-mix(in_srgb,var(--color-lime)_45%,var(--color-white))] [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100cqw))] [clip-path:polygon(-1px_-1px,calc(100%_-_1.79vw_-_1px)_-1px,calc(100%_+_1px)_calc(1.79vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(1.79vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_1.79vw_-_1px))]
-          group-hover:bg-lime-hover group-focus-visible:bg-lime-hover group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing desktop:top-[.63vw] desktop:h-[1.46vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100cqw))] desktop:[clip-path:polygon(-1px_-1px,calc(100%_-_.36vw_-_1px)_-1px,calc(100%_+_1px)_calc(.36vw_+_1px),calc(100%_+_1px)_calc(100%_+_1px),calc(.36vw_+_1px)_calc(100%_+_1px),-1px_calc(100%_-_.36vw_-_1px))]"
+        className="absolute top-[calc(50%_-_2.56vw)] left-0 grid h-[5.13vw] w-[var(--thumb-width)] [transform:translateX(calc(var(--progress)_*_(100cqw_-_var(--thumb-width))))] cursor-grab place-items-center bg-[color:var(--thumb)] will-change-transform [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100cqw))] [clip-path:polygon(1.54vw_0,100%_0,calc(100%_-_1.54vw)_100%,0_100%)]
+          group-hover:bg-[color:var(--thumb-active)] group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing group-data-[dragging=true]:bg-[color:var(--thumb-active)] desktop:top-[calc(50%_-_.52vw)] desktop:h-[1.04vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100cqw))] desktop:[clip-path:polygon(.31vw_0,100%_0,calc(100%_-_.31vw)_100%,0_100%)]"
         aria-hidden="true"
       >
         {/* つまみの中央の縦線 */}
         <span
-          className="pointer-events-none h-[3.08vw] w-[4.36vw] [background:repeating-linear-gradient(90deg,var(--color-black)_0_.51vw,transparent_.51vw_1.54vw)]
-            desktop:h-[.63vw] desktop:w-[.89vw] desktop:[background:repeating-linear-gradient(90deg,var(--color-black)_0_.1vw,transparent_.1vw_.31vw)]"
+          className="pointer-events-none h-[2.05vw] w-[4.36vw] [background:repeating-linear-gradient(90deg,var(--grip)_0_.51vw,transparent_.51vw_1.54vw)]
+            desktop:h-[.42vw] desktop:w-[.89vw] desktop:[background:repeating-linear-gradient(90deg,var(--grip)_0_.1vw,transparent_.1vw_.31vw)]"
         ></span>
       </span>
     </div>

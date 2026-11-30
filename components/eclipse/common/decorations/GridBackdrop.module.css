@@ -1,0 +1,74 @@
+@charset "UTF-8";
+
+/* セクション全体に重ねる方眼の面。中身より後ろに置く */
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  /* 方眼を描く面。before は上の端から、after は下の端から線を数える */
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    left: 0;
+  }
+
+  &:before {
+    top: 0;
+    background:
+      linear-gradient(var(--grid-line) 0 1px, transparent 1px) center top / var(--grid-cell) var(--grid-cell),
+      linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px) center top / var(--grid-cell) var(--grid-cell);
+  }
+
+  &:after {
+    bottom: 0;
+    background:
+      linear-gradient(to top, var(--grid-line) 0 1px, transparent 1px) center bottom / var(--grid-cell) var(--grid-cell),
+      linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px) center bottom / var(--grid-cell) var(--grid-cell);
+  }
+
+  /* 黒地用の線の色 */
+  &[data-tone="lime"] {
+    --grid-line: color-mix(in srgb, var(--color-lime) 8%, transparent);
+  }
+
+  /* 上下の端で濃く、中央へ向かって消える */
+  /* 上下の区切りの方眼とつながるよう、上半分と下半分に分けて、それぞれの端から線を数える */
+  &[data-fade="center"] {
+    &:before,
+    &:after {
+      height: 50%;
+    }
+
+    &:before {
+      mask-image: linear-gradient(black, transparent 76%);
+    }
+
+    &:after {
+      mask-image: linear-gradient(to top, black, transparent 76%);
+    }
+  }
+
+  /* 中央で濃く、上下の端へ向かって消える。1枚の面で全体を描く */
+  &[data-fade="edges"] {
+    &:before {
+      height: 100%;
+      mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+    }
+
+    &:after {
+      display: none;
+    }
+  }
+
+  &[data-desktop-only="true"] {
+    display: none;
+
+    @media(min-width:761px) {
+      display: block;
+    }
+  }
+}

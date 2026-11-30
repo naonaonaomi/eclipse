@@ -1,6 +1,7 @@
 // ゲームの遊び方を「戦闘」と「捜査」の2章で紹介するSYSTEMセクション
 
 import { Fragment } from "react";
+import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import { combatFeatures, cortexImage } from "@/lib/constants/eclipse-system";
@@ -30,10 +31,17 @@ export default function System({ dict }: {
 
   return (
     <section
-      className={`relative pt-[15.38vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[5.21vw] ${styles["system"]}`}
+      className={`relative pt-[15.38vw] pb-[16.67vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[6.77vw] ${styles["system"]}`}
       id="system"
       aria-labelledby="system-heading"
     >
+      {/* 背景の方眼 */}
+      <GridBackdrop
+        tone="lime"
+        fade="edges"
+        desktopOnly
+      />
+
       {/* 見出し */}
       <SectionTitle
         id="system-heading"
