@@ -10,6 +10,7 @@
 
   /* 見出しより下の中身を入れる枠 */
   .inner {
+    position: relative;
     padding: 3.08vw var(--gutter) 0;
 
     @media(min-width:761px) {
@@ -38,14 +39,17 @@
     & > strong {
       position: relative;
       display: inline-block;
-      isolation: isolate;
       font-weight: inherit;
 
+      /* 文字 */
+      & > span {
+        position: relative;
+      }
+
       /* 筆で引いたようなライムの線。白い文字が読めるよう、文字の下半分より低く置く */
-      &:after {
+      &:before {
         content: "";
         position: absolute;
-        z-index: -1;
         right: -.04em;
         bottom: -.04em;
         left: -.12em;

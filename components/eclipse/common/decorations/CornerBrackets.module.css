@@ -7,7 +7,6 @@
   --weight: var(--line-2);                                                             /* 棒の太さ */
   position: absolute;
   inset: 7.69vw var(--gutter) 8.21vw;
-  z-index: -1;
   pointer-events: none;
   background:
     var(--bar) left top / var(--length) var(--weight) no-repeat,

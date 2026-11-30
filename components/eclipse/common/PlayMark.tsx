@@ -12,7 +12,7 @@ const sizes = {
   },
 } as const;
 
-// 丸の線の太さと色。glow は線を太くして、外と内へライムの光をにじませる
+// 丸の線の太さと色
 const ringColors = {
   plain: "border border-white",
   glow:  `border-[length:var(--line-2)] border-lime shadow-[0_0_2.05vw_color-mix(in_srgb,var(--color-lime)_60%,transparent),inset_0_0_1.54vw_color-mix(in_srgb,var(--color-lime)_30%,transparent)]
@@ -21,7 +21,7 @@ const ringColors = {
 
 export default function PlayMark({ large = false, glow = false }: {
   large?: boolean; // 大きめに出すか
-  glow?: boolean;  // 丸の線を光るライムにし、三角にもライムの光を付けるか
+  glow?: boolean;  // ライムに光らせるか
 }) {
   const size = sizes[large ? "large" : "normal"];
 
@@ -30,7 +30,7 @@ export default function PlayMark({ large = false, glow = false }: {
       className={`flex flex-none items-center justify-center rounded-full ${ringColors[glow ? "glow" : "plain"]} ${size.ring}`}
       aria-hidden="true"
     >
-      {/* 三角。切り抜いた要素には影が付かないので、光は外側の枠に付ける */}
+      {/* 三角 */}
       <span className={`flex ${glow ? "glow-lime" : ""}`}>
         <span className={`bg-white [clip-path:polygon(0_0,100%_50%,0_100%)] ${size.triangle}`} />
       </span>

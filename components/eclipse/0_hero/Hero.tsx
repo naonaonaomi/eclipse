@@ -162,8 +162,8 @@ export default function Hero({ dict, newsItems }: {
       {/* アップデート情報のパネル */}
       <div className={styles["panel"]}>
         {/* 背景の影 */}
-        <div className={styles["purple-wedge"]} aria-hidden="true" />
         <div className={styles["panel-shadow"]} aria-hidden="true" />
+        <div className={styles["purple-wedge"]} aria-hidden="true" />
         <div className={styles["update-backdrop"]} aria-hidden="true" />
 
         {/* 最新のアップデート情報 */}

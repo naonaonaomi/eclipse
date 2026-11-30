@@ -47,7 +47,6 @@
     position: absolute;
     inset: 0;
     height: 171.79vw;
-    z-index: -3;
 
     @media(min-width:761px) {
       height: auto;
@@ -213,7 +212,6 @@
     height: 14.1vw;
     background: var(--color-purple);
     clip-path: polygon(0 0, 100% 100%, 0 100%);
-    z-index: -1;
 
     @media(min-width:761px) {
       animation: hero-from-left .5s var(--speed) .1s both;
@@ -231,7 +229,6 @@
     inset: 13.08vw 0 0;
     background: var(--color-black);
     clip-path: polygon(0 0, 75% 0, 100% 21.79vw, 100% calc(100% + 1px), 0 calc(100% + 1px));
-    z-index: -1;
 
     @media(min-width:761px) {
       animation: hero-from-left .7s var(--speed) .3s both;
@@ -247,7 +244,6 @@
     /* 上は半透明、下へ向かうほど不透明になり黒の面へ溶け込む */
     background: linear-gradient(color-mix(in srgb, var(--color-black) 80%, transparent), var(--color-black));
     clip-path: polygon(0 0, 86% 0, 100% 12.2vw, 100% calc(100% + 1px), 0 calc(100% + 1px));
-    z-index: -2;
 
     @media(min-width:761px) {
       animation: hero-from-left .7s var(--speed) .2s both;

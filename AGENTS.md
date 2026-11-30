@@ -41,12 +41,18 @@
 - Use `min-width` only. Never add `max-width`.
 - Desktop-only elements: `display: none` in the base rules, the rest inside the `min-width` block.
 
+## Stacking Order
+
+- Never use a negative `z-index` (`z-index: -1`, `-z-10`, `-z-[1]`).
+- To put a layer behind the content, draw it as the element's own `background`, or place it earlier in the DOM and give the content above it `position: relative`.
+
 ## Comments
 
 - Write in the language of the request. Briefly explain what each major type, data definition, or function does, using plain language a beginner can understand. Prefer one line; use up to three when needed.
 - For single-line comments in Japanese, omit the final Japanese full stop (`。`). This rule does not apply to other languages.
 - Use `//` in JS/TS, `{/* ... */}` in JSX, and `/* ... */` in CSS. Do not use JSDoc.
 - Describe the role of the code, not its syntax line by line. Add reasons or pitfalls only when needed. Do not recount history or rejected alternatives, copy design specs, or use references that lack standalone meaning.
+- Do not add a comment each time you fix or change code. Leave existing comments as short as they are; do not lengthen them to explain the change. Explain what you changed in your reply, not in the code.
 - No dividers, emoji, bold, or other decoration. Put any necessary Figma link once at the top of the file.
 
 Use these formats for comments that identify roles:

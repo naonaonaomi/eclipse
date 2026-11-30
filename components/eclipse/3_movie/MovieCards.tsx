@@ -12,8 +12,11 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
 
-// サムネイルに重ねる面。細かく薄い横の走査線を敷き、全体を少し暗く、下の端をさらに暗くして、白い印と文字を読みやすくする
-const screenOverlay = `[background:repeating-linear-gradient(color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_1px_2px),linear-gradient(transparent_60%,color-mix(in_srgb,var(--color-black)_60%,transparent)),color-mix(in_srgb,var(--color-black)_10%,transparent)]`;
+// サムネイルに重ねる走査線
+const scanLines = "[background:repeating-linear-gradient(color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_1px_2px)]";
+
+// サムネイルを暗くして、白い印と文字を読みやすくする面
+const screenShade = "[background:linear-gradient(transparent_60%,color-mix(in_srgb,var(--color-black)_60%,transparent)),color-mix(in_srgb,var(--color-black)_10%,transparent)]";
 
 export default function MovieCards({ dict }: {
   dict: Pick<Dictionary, "movie">;
@@ -73,12 +76,12 @@ export default function MovieCards({ dict }: {
         {movies.map((movie) => (
           <li
             key={movie.slug}
-            className="w-[71.79vw] flex-none desktop:w-[31.25vw]"
+            className="group w-[71.79vw] flex-none desktop:w-[31.25vw]"
           >
             {/* サムネイル。内容は下のタイトルが伝えるので、代替テキストは空にする */}
             <div
-              className="relative aspect-video bg-black/10 outline outline-white/50 before:absolute before:-top-[1px] before:right-[calc(100%_+_1px)] before:h-[12.31vw] before:w-[.77vw] before:bg-lime
-                desktop:before:h-[4.17vw] desktop:before:w-[.21vw]"
+              className="relative aspect-video bg-black/10 outline outline-white/50 before:absolute before:top-0 before:right-[calc(100%_+_1px)] before:h-[12.31vw] before:w-[.77vw] before:bg-lime
+                transition-[outline-color] duration-300 group-hover:outline-lime motion-reduce:transition-none desktop:before:h-[4.17vw] desktop:before:w-[.21vw]"
             >
               <Image
                 src={movie.thumbnail}
@@ -87,8 +90,20 @@ export default function MovieCards({ dict }: {
                 sizes="(min-width: 761px) 32vw, 72vw"
                 className="object-cover"
               />
+              {/* 待機中の暗い幕 */}
+              <span
+                className="pointer-events-none absolute inset-0 bg-black/35 transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+
+              {/* 走査線 */}
+              <span
+                className={`pointer-events-none absolute inset-0 ${scanLines} transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none`}
+                aria-hidden="true"
+              />
+
               {/* 再生ボタン */}
-              <span className={`absolute inset-0 flex items-center justify-center ${screenOverlay}`}>
+              <span className={`absolute inset-0 flex items-center justify-center ${screenShade}`}>
                 <span className="rounded-full bg-black/50 p-[1.54vw] desktop:p-[.42vw]">
                   <PlayMark
                     large

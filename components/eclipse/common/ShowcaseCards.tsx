@@ -90,7 +90,9 @@ function ShowcaseCard({ item, labels }: {
 
       <div className={styles["face"]}>
         {/* 分類 */}
-        <p className={styles["eyebrow"]}>{item.eyebrow}</p>
+        <p className={styles["eyebrow"]}>
+          <span>{item.eyebrow}</span>
+        </p>
 
         {/* 画像 */}
         <div

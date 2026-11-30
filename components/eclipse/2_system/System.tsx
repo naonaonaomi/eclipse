@@ -58,7 +58,7 @@ export default function System({ dict }: {
             {system.tagline.map((line, index) => (
               <Fragment key={line}>
                 {index > 0 && <br className="desktop:hidden" />}
-                {index === system.tagline.length - 1 ? <strong>{line}</strong> : line}
+                {index === system.tagline.length - 1 ? <strong><span>{line}</span></strong> : line}
               </Fragment>
             ))}
           </p>

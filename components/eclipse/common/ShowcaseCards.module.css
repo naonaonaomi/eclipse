@@ -71,7 +71,6 @@
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -1;
       background: var(--color-white);
       clip-path: polygon(0 6.15vw, calc(100% - 2.05vw) 6.15vw, 100% 8.2vw, 100% calc(100% - 10.26vw), calc(100% - 10.26vw) 100%, 2.05vw 100%, 0 calc(100% - 2.05vw));
 
@@ -123,11 +122,15 @@
       letter-spacing: .16vw;
     }
 
+    /* 文字 */
+    & > span {
+      position: relative;
+    }
+
     &:before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -1;
       border-bottom: 1px solid color-mix(in srgb, var(--color-black) 40%, transparent);
       background: var(--color-lime);
       /* 右端は二等辺三角形。底辺はタブの右上の角の真下、頂点は高さの中央で白い斜面の上に置く */
@@ -219,7 +222,6 @@
       top: -5.13vw;
       left: 0;
       right: -16vw;
-      z-index: -1;
       height: 12.63vw;
       background: linear-gradient(transparent, var(--color-white) 75%);
       mask-image: linear-gradient(90deg, var(--color-black) 55%, transparent);
@@ -230,6 +232,7 @@
     }
 
     & span {
+      position: relative;
       display: block;
 
       /* スマホは2行目を上へ寄せて、行の間隔を詰める */
@@ -272,6 +275,7 @@
 
   /* キャッチコピーと説明文の列 */
   .body {
+    position: relative;
     margin: 4.1vw 5.13vw 0;
 
     @media(min-width:761px) {

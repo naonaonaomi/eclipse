@@ -11,17 +11,13 @@ export default function Movie({ dict }: {
 }) {
   return (
     <RiseIn>
+      {/* 背景は、下から上へ消える薄い紫 */}
       <section
-        className="relative isolate pt-[19.49vw] pb-[12.82vw] leading-[normal] text-white desktop:pt-[7.81vw] desktop:pb-[5.21vw]"
+        className="relative [background:linear-gradient(to_top,color-mix(in_srgb,var(--color-purple)_30%,transparent),transparent)_0_7.69vw/100%_calc(100%_-_14.1vw)_no-repeat] pt-[19.49vw] pb-[12.82vw] leading-[normal] text-white
+          desktop:[background:linear-gradient(to_top,color-mix(in_srgb,var(--color-purple)_30%,transparent),transparent)_0_3.13vw/100%_calc(100%_-_5.73vw)_no-repeat] desktop:pt-[7.81vw] desktop:pb-[5.21vw]"
         id="movie"
         aria-labelledby="movie-heading"
       >
-        {/* 背景の幕。上下の飾りの線の間だけを暗くする */}
-        <span
-          className="pointer-events-none absolute inset-x-[var(--gutter)] top-[7.69vw] bottom-[6.41vw] -z-10 bg-black desktop:top-[3.13vw] desktop:bottom-[2.6vw]"
-          aria-hidden="true"
-        />
-
         {/* 上の飾り */}
         <SectionSeam />
 

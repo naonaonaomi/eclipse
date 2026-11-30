@@ -97,7 +97,7 @@ export default function Header({ locale, dict }: {
       />
 
       {/* 言語選択 */}
-      <div className="pointer-events-auto -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
+      <div className="pointer-events-auto z-[1] -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
         <button
           className={`group/language flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] ${controlClasses}
             desktop:min-w-[5.83vw] desktop:text-[.94vw] desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
@@ -173,7 +173,7 @@ export default function Header({ locale, dict }: {
 
       {/* モバイルメニューを開閉するボタン */}
       <button
-        className={`group/menu pointer-events-auto -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end ${controlClasses} desktop:hidden`}
+        className={`group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end ${controlClasses} desktop:hidden`}
         type="button"
         onClick={() => toggle("menu")}
         aria-label={menuOpen ? dict.common.closeMenu : dict.common.openMenu}
@@ -196,7 +196,7 @@ export default function Header({ locale, dict }: {
       {/* モバイルメニュー。画面全体を覆い、ヘッダーのボタンより後ろに敷く */}
       <nav
         id="mobile-menu"
-        className="pointer-events-auto invisible fixed inset-0 -z-[1] flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
+        className="pointer-events-auto invisible fixed inset-0 flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100 desktop:hidden"
         aria-label="モバイルナビゲーション"
         data-open={menuOpen}
