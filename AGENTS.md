@@ -48,17 +48,18 @@
 
 ## Comments
 
-- Write in the language of the request. Briefly explain what each major type, data definition, or function does, using plain language a beginner can understand. Prefer one line; use up to three when needed.
-- For single-line comments in Japanese, omit the final Japanese full stop (`。`). This rule does not apply to other languages.
+- Write in the language of the request, in plain words a beginner can understand.
+- Say what each major type, data definition, or function does. Prefer one line; three at most.
+- Omit the final `。` on a single-line Japanese comment.
 - Use `//` in JS/TS, `{/* ... */}` in JSX, and `/* ... */` in CSS. Do not use JSDoc.
-- Describe the role of the code, not its syntax line by line. Add reasons or pitfalls only when needed. Do not recount history or rejected alternatives, copy design specs, or use references that lack standalone meaning.
-- Do not add a comment each time you fix or change code. Leave existing comments as short as they are; do not lengthen them to explain the change. Explain what you changed in your reply, not in the code.
-- No dividers, emoji, bold, or other decoration. Put any necessary Figma link once at the top of the file.
+- Describe the role of the code only. Do not write syntax walk-throughs, reasons, pitfalls, history, rejected alternatives, design specs, or references that lack standalone meaning.
+- Do not add a comment each time you fix or change code.
+- No dividers, emoji, bold, or other decoration.
 
-Use these formats for comments that identify roles:
+Formats:
 
-- **Component headers:** Describe the component's role in one line at the top, above `"use client"`, followed by one blank line.
-- **JSX blocks:** Add a short name only, such as `{/* News list */}`, to meaningful blocks, not every element. Do not append where the block appears, how it is laid out, or how it behaves: write `{/* モバイルメニューの一覧 */}`, not `{/* モバイルメニューの一覧。ヘッダーのすぐ下に、左右の余白の内側いっぱいで出す */}`.
-- **Member notes:** For types, enums, inline parameter object types, and object constants with one member per line, comment only where needed, at the end of the line. Align `//` within each block. Shorten long notes instead of wrapping them.
+- **Component headers:** One line on the component's role at the top, above `"use client"`, followed by one blank line.
+- **JSX blocks:** A short name only, such as `{/* News list */}`, on meaningful blocks. Do not add position, layout, or behavior.
+- **Member notes:** For members listed one per line (types, enums, parameter object types, object constants), comment only where needed, at the end of the line. Align `//` within each block. Shorten a long note instead of wrapping it.
 
-The locale list and language-addition instructions at the top of `lib/i18n/config.ts` are exempt from the comment line limit.
+The locale list and language-addition instructions at the top of `lib/i18n/config.ts` are exempt from the line limit.

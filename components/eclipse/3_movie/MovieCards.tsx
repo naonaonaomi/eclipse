@@ -92,13 +92,15 @@ export default function MovieCards({ dict }: {
               />
               {/* 待機中の暗い幕 */}
               <span
-                className="pointer-events-none absolute inset-0 bg-black/35 transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none"
+                className="pointer-events-none absolute inset-0 hidden bg-black/35
+                  transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none desktop:block"
                 aria-hidden="true"
               />
 
               {/* 走査線 */}
               <span
-                className={`pointer-events-none absolute inset-0 ${scanLines} transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none`}
+                className={`pointer-events-none absolute inset-0 hidden ${scanLines}
+                  transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none desktop:block`}
                 aria-hidden="true"
               />
 

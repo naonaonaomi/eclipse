@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import ScrollBar from "@/components/eclipse/common/ScrollBar";
-import { newsCategoryAccents, type NewsItem } from "@/lib/constants/eclipse-news";
+import type { NewsItem } from "@/lib/constants/eclipse-news";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
@@ -37,6 +37,7 @@ export default function NewsCards({ dict, newsItems, category }: {
   const trackRef = useRef<HTMLDivElement>(null);
   const requested = useRef<number | null>(null); // キー操作で向かっている途中のスクロール位置
   const frame = useRef(0);
+  const shownCategory = useRef(category);        // いま並べているカードのカテゴリ
   const [current, setCurrent] = useState(0);     // 左端にいちばん近いカードの番号（0始まり）
 
   // 選んだカテゴリの記事を、新しい順に上限まで並べる
@@ -88,11 +89,25 @@ export default function NewsCards({ dict, newsItems, category }: {
     };
   }, [updateView]);
 
-  // カテゴリを切り替えたら先頭へ戻す
+  // カテゴリを切り替えたら先頭へ戻し、カードを下からふわっと出す
   useEffect(() => {
+    const track = trackRef.current;
+
     requested.current = null;
     stopGlide();
-    trackRef.current?.scrollTo({ left: 0, behavior: "instant" });
+    track?.scrollTo({ left: 0, behavior: "instant" });
+
+    // 最初の表示では動かさない
+    if (!track || shownCategory.current === category) return;
+    shownCategory.current = category;
+
+    // 動きを減らす設定のときは動かさない
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    track.animate(
+      [{ opacity: 0, transform: "translateY(3%)" }, { opacity: 1, transform: "none" }],
+      { duration: 300, easing: "ease-out" },
+    );
   }, [category, stopGlide]);
 
   // 矢印キーでカード1枚ぶん、Home と End で端まで送る
@@ -163,7 +178,6 @@ export default function NewsCards({ dict, newsItems, category }: {
               <article
                 key={item.slug}
                 className={styles["card"]}
-                data-accent={newsCategoryAccents[item.category]}
               >
                 {/* カード本体。記事のページがまだないので href を付けず、押しても何も起きない */}
                 <a className={styles["shell"]}>

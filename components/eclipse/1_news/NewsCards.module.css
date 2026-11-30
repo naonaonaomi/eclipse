@@ -48,16 +48,6 @@
     @media(min-width:761px) {
       min-height: 21.88vw;
     }
-
-    &[data-accent="purple"] {
-      --accent: var(--color-purple);
-      --accent-hover: var(--color-purple);
-      --accent-line: color-mix(in srgb, var(--color-purple) 30%, transparent);
-
-      .category {
-        color: var(--color-white);
-      }
-    }
   }
 
   /* カードの本体。全体がリンク */
