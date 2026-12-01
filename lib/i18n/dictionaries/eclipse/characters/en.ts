@@ -1,32 +1,32 @@
 import type { CharactersMessages } from "./ja";
 
 const messages = {
-  listLabel: "Switch character",
+  iconsLabel: "Character list",
   noArt: "Artwork coming soon",
   items: {
     "su-arslan": {
       reading: "",
-      text: "An investigator with the C.S.B. Special Crimes Investigation Division, living in a fully prosthetic body. As the existence of Ghosts comes to light, Su faces cases the law cannot yet define.",
+      text: "A fully prosthetic investigator with the C.S.B. Special Crimes Investigation Division. As the existence of Ghosts comes to light, Su faces cases the law cannot define.",
     },
     "celia-hart": {
       reading: "",
-      text: "An engineer with the C.S.B. She maintains and repairs prosthetic bodies and analyzes control-system anomalies, yet the traces Ghosts leave behind defy every known technology.",
+      text: "A prosthetics physician with the C.S.B. and a biomedical engineering specialist versed in both the human body and machines. Only the traces of Ghosts defy known technology.",
     },
     "norman-keller": {
       reading: "",
-      text: "An operations commander of the Aegis Directorate who sees Ghosts as a threat to national security. A seasoned unit leader who keeps his natural body in an age of prosthetics.",
+      text: "An operations commander of the Aegis Directorate who sees Ghosts as a threat to national security. A unit leader who stays unaugmented in the age of prosthetics.",
     },
-    "fiorella-sweet": {
+    "fiorella-cloud": {
       reading: "",
-      text: "A highly mobile operative of the Aegis Directorate. She crosses paths with Su during operations surrounding Ghosts, and never makes it easy to tell friend from foe.",
+      text: "A highly mobile operative of the Aegis Directorate. She appears before Su during operations surrounding Ghosts, but whether she is friend or foe is not easy to tell.",
     },
-    "ruth-cloud": {
+    "ruth-sweet": {
       reading: "",
-      text: "The leader of ECHO, an underground relief group that shelters androids. Behind the front of a recycling plant for discarded prosthetics, she takes in those with nowhere left to go.",
+      text: "The leader of ECHO, an underground relief organization that shelters androids, who uses a reclamation plant for discarded prosthetics as a front to take in those with nowhere left to go.",
     },
     "miguel-tanner": {
       reading: "",
-      text: "A man living an ordinary life in a quiet corner of the city. In truth he is “ORIGIN”, the first digital persona born from humanity’s collective unconscious, and he tells no one what he is.",
+      text: "A man living as an ordinary human in a quiet corner of the city. In truth he is “ORIGIN”, the first digital persona. He lives without revealing what he is.",
     },
   },
 } satisfies CharactersMessages;

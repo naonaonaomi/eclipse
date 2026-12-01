@@ -4,6 +4,7 @@
   --pad: var(--gutter); /* パネルの内側の余白 */
   --text-left: 38.54vw; /* PCの文字の左の端 */
   --text-h: 5.3vw;      /* PCの紹介文の高さ */
+  --icon: 4.43vw;       /* PCのアイコンの大きさ */
   --slant: 9.81vw;      /* カードの辺を斜めに倒す幅 */
   --figure-h: 150vw;    /* 立ち絵の全身の高さ */
   --dir: 1;             /* 切り替えた向き。次へは 1、前へは -1 */
@@ -191,13 +192,19 @@
     }
   }
 
-  /* ほかの人物のカードの列 */
+  /* ほかの人物のカードの列。PCは右の端のアイコンの手前で切り、アイコンの裏には出さない */
   .cards {
     position: absolute;
     inset: 0;
 
+    @media(min-width:761px) {
+      clip-path: inset(-1px calc(var(--pad) + var(--icon) + 1.04vw) -1px -1px);
+    }
+
     & > li {
       --pitch: 33.33vw; /* カード同士の間隔 */
+      --near: 0vw;      /* 立ち絵の左右で、カードを外へ逃がす量。PCだけ逃がして、板に重ねない */
+      --nudge: 0vw;     /* 列全体の横のずれ。PCで、板の左右のすき間をそろえる */
       --tuck: 15.38vw;  /* 左右の2枚目を内へ寄せる量。スマホだけ寄せて、角をのぞかせる */
       position: absolute;
       top: 27.69vw;
@@ -208,7 +215,8 @@
       opacity: 0;
       filter: brightness(.6);
       /* --slot は列の中の位置。0 が立ち絵、1 が右隣 */
-      translate: calc(-50% + var(--slot) * var(--pitch) + var(--lean) * var(--tuck)) 0;
+      /* --side は立ち絵のどちら側か。右が 1、左が -1 */
+      translate: calc(-50% + var(--nudge) + var(--slot) * var(--pitch) + var(--side) * var(--near) + var(--lean) * var(--tuck)) 0;
       transition:
         translate .5s var(--speed),
         opacity .3s ease-out,
@@ -216,7 +224,10 @@
         visibility 0s .5s;
 
       @media(min-width:761px) {
-        --pitch: 16.15vw;
+        /* 板とカードのすき間が、カード同士のすき間と同じになる値 */
+        --pitch: 11.35vw;
+        --near: 5.12vw;
+        --nudge: -.18vw;
         --tuck: 0vw;
         top: 12.5vw;
         width: 13.54vw;
@@ -605,13 +616,13 @@
     position: relative;
     order: 2;
     margin-top: 3.08vw;
-    padding: 0 var(--pad) var(--pad);
+    padding: 0 var(--pad);
 
     @media(min-width:761px) {
       position: absolute;
       right: var(--pad);
-      bottom: calc(var(--pad) - 1.04vw);
-      left: var(--text-left);
+      bottom: calc(var(--pad) - 1.82vw);
+      left: calc(var(--text-left) - 2.08vw);
       height: var(--text-h);
       margin-top: 0;
       padding: 0;
@@ -630,68 +641,93 @@
     }
   }
 
-  /* 人物を選ぶ点 */
-  .dots {
-    position: absolute;
-    top: 1.03vw;
-    left: calc(var(--pad) - 1.28vw);
+  /* 人物を選ぶアイコンの列。スマホは紹介文の下に横1列、PCはパネルの右の端に縦1列 */
+  .icons {
+    position: relative;
     display: flex;
+    gap: 2.05vw;
+    order: 3;
+    margin-top: 6.15vw;
+    padding: 0 var(--pad) var(--pad);
 
     @media(min-width:761px) {
-      top: .52vw;
-      left: calc(var(--pad) - .57vw);
+      position: absolute;
+      top: var(--pad);
+      right: var(--pad);
+      flex-direction: column;
+      gap: .63vw;
+      width: var(--icon);
+      margin-top: 0;
+      padding: 0;
     }
 
-    /* 押せる範囲 */
-    & button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 4.62vw;
-      height: 11.28vw;
-      min-height: 44px;
-      cursor: pointer;
+    & > li {
+      flex: 1 1 0;
+      aspect-ratio: 1;
 
       @media(min-width:761px) {
-        width: 1.72vw;
-        height: 3.13vw;
+        flex: none;
       }
+    }
+  }
 
-      /* 点 */
-      &:before {
-        content: "";
-        width: 2.05vw;
-        height: 2.05vw;
-        border-radius: 50%;
-        background: color-mix(in srgb, var(--color-white) 40%, var(--color-black));
-        transition: background-color .2s ease-out, scale .2s ease-out;
+  /* アイコン。顔を切り出した四角い枠 */
+  .icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-white) 28%, var(--color-black));
+    background: color-mix(in srgb, var(--color-white) 10%, var(--color-black));
+    color: color-mix(in srgb, var(--color-white) 50%, var(--color-black));
+    cursor: pointer;
+    container-type: size;
+    transition: border-color .2s ease-out, color .2s ease-out, filter .2s ease-out;
 
-        @media(min-width:761px) {
-          width: .57vw;
-          height: .57vw;
-        }
+    @media(prefers-reduced-motion:reduce) {
+      transition: none;
+    }
 
-        @media(prefers-reduced-motion:reduce) {
-          transition: none;
-        }
+    /* カーソルを載せたアイコン。背面カードと同じ割合で、少しだけ明るくする */
+    @media(hover:hover) {
+      &:hover:not([aria-pressed="true"]) {
+        filter: brightness(1.33);
       }
+    }
 
-      @media(hover:hover) {
-        &:hover:before {
-          background: var(--color-white);
-        }
-      }
+    /* 選択中の人物。枠線を組織の色（--tint）にする */
+    &[aria-pressed="true"] {
+      border-color: var(--tint);
+      color: var(--color-lime);
+    }
 
-      /* 選択中の人物の点 */
-      &[aria-current="true"]:before {
-        background: var(--color-lime);
-        scale: 1.3;
-      }
+    &:focus-visible {
+      outline-color: var(--color-lime);
+    }
+  }
 
-      &:focus-visible {
-        outline-color: var(--color-lime);
-        outline-offset: -4px;
-      }
+  /* アイコンの中の顔。選択中以外は少し暗くする */
+  .icon-face {
+    --h: calc(100cqh * 1.05 / var(--head));
+    --w: calc(var(--h) * var(--ratio));
+    position: absolute;
+    top: calc(52cqh - var(--h) * var(--face-y));
+    left: calc(50cqw - var(--w) * var(--face-x));
+    width: var(--w);
+    max-width: none;
+    height: var(--h);
+    opacity: .55;
+    transition: opacity .2s ease-out;
+
+    @media(prefers-reduced-motion:reduce) {
+      transition: none;
+    }
+
+    :where(.icon[aria-pressed="true"]) & {
+      opacity: 1;
     }
   }
 
@@ -782,13 +818,13 @@
 
 @keyframes characters-card-in-a {
   from {
-    translate: calc(-50% + var(--from) * var(--pitch)) 0;
+    translate: calc(-50% + var(--nudge) + var(--from) * var(--pitch) + var(--from-side) * var(--near)) 0;
   }
 }
 
 @keyframes characters-card-in-b {
   from {
-    translate: calc(-50% + var(--from) * var(--pitch)) 0;
+    translate: calc(-50% + var(--nudge) + var(--from) * var(--pitch) + var(--from-side) * var(--near)) 0;
   }
 }
 
@@ -796,13 +832,13 @@
   from {
     visibility: visible;
     opacity: 1;
-    translate: calc(-50% + var(--was) * var(--pitch) + var(--was-lean) * var(--tuck)) 0;
+    translate: calc(-50% + var(--nudge) + var(--was) * var(--pitch) + var(--was-side) * var(--near) + var(--was-lean) * var(--tuck)) 0;
   }
 
   to {
     visibility: visible;
     opacity: 0;
-    translate: calc(-50% + var(--gone) * var(--pitch)) 0;
+    translate: calc(-50% + var(--nudge) + var(--gone) * var(--pitch) + var(--gone-side) * var(--near)) 0;
   }
 }
 
@@ -810,13 +846,13 @@
   from {
     visibility: visible;
     opacity: 1;
-    translate: calc(-50% + var(--was) * var(--pitch) + var(--was-lean) * var(--tuck)) 0;
+    translate: calc(-50% + var(--nudge) + var(--was) * var(--pitch) + var(--was-side) * var(--near) + var(--was-lean) * var(--tuck)) 0;
   }
 
   to {
     visibility: visible;
     opacity: 0;
-    translate: calc(-50% + var(--gone) * var(--pitch)) 0;
+    translate: calc(-50% + var(--nudge) + var(--gone) * var(--pitch) + var(--gone-side) * var(--near)) 0;
   }
 }
 

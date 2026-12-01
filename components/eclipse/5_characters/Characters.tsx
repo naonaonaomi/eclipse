@@ -44,6 +44,11 @@ function leanOf(slot: number) {
   return Math.abs(slot) === 2 ? -Math.sign(slot) : 0;
 }
 
+// 立ち絵のどちら側にいるか。右は 1、左は -1。立ち絵の位置（0）では fallback の側を使う
+function sideOf(slot: number, fallback: number) {
+  return Math.sign(slot) || Math.sign(fallback);
+}
+
 // 列に並ぶ位置かを返す
 function inRow(offset: number) {
   return offset >= -cardBack && offset <= cardAhead;
@@ -190,7 +195,8 @@ export default function Characters({ dict }: {
                 const visible = offset !== 0 && inRow(offset);
 
                 // 隣へずれるだけのカードか。違えば列の端を回り込ませる
-                const slides = before - moved === offset && inRow(before);
+                // 立ち絵の位置から出てくるカードも、出る側の板の脇から滑り出させる
+                const slides = before - moved === offset && inRow(before) && before !== 0;
 
                 // カードを置く位置
                 const slot = inRow(offset) ? offset : before - moved < 0 ? -cardBack - 1 : cardAhead + 1;
@@ -198,7 +204,18 @@ export default function Characters({ dict }: {
                 return (
                   <li
                     key={item.slug}
-                    style={{ "--slot": slot, "--lean": leanOf(slot), "--from": offset + moved, "--was": before, "--was-lean": leanOf(before), "--gone": before - moved } as CSSProperties}
+                    style={{
+                      "--slot": slot,
+                      "--side": sideOf(slot, before),
+                      "--lean": leanOf(slot),
+                      "--from": offset + moved,
+                      "--from-side": sideOf(offset + moved, offset),
+                      "--was": before,
+                      "--was-side": sideOf(before, offset),
+                      "--was-lean": leanOf(before),
+                      "--gone": before - moved,
+                      "--gone-side": sideOf(before - moved, before),
+                    } as CSSProperties}
                     data-slot={visible ? offset : "none"}
                     data-enter={visible && !slides ? enterName : "none"}
                   >
@@ -332,21 +349,42 @@ export default function Characters({ dict }: {
             </div>
           </div>
 
-          {/* 人物を選ぶ点 */}
+          {/* 人物を選ぶアイコン */}
           <ul
-            className={styles["dots"]}
-            aria-label={dict.characters.listLabel}
+            className={styles["icons"]}
+            aria-label={dict.characters.iconsLabel}
           >
             {characters.map((item, index) => (
               <li key={item.slug}>
                 <button
+                  className={styles["icon"]}
                   type="button"
                   onClick={() => select(index)}
                   aria-label={item.name}
-                  aria-current={index === current}
+                  aria-pressed={index === current}
                   aria-controls="character-detail"
-                  data-dot
-                />
+                  style={{ "--tint": item.faction ? factions[item.faction].color : unaffiliatedColor } as CSSProperties}
+                  data-icon
+                >
+                  {/* 顔 */}
+                  {item.art ? (
+                    <Image
+                      src={item.art.src}
+                      alt=""
+                      width={item.art.width}
+                      height={item.art.height}
+                      sizes="(min-width: 761px) 11vw, 32vw"
+                      className={styles["icon-face"]}
+                      style={artVars(item.art)}
+                      draggable={false}
+                    />
+                  ) : (
+                    <MdOutlinePerson
+                      className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[2.4vw] desktop:w-[2.4vw]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
               </li>
             ))}
           </ul>

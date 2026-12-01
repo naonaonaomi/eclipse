@@ -10,32 +10,32 @@ type CharacterItem = {
 const items: Record<CharacterSlug, CharacterItem> = {
   "su-arslan": {
     reading: "スー・アルスラン",
-    text: "全身義体の身体を持つ、C.S.B.特殊犯罪捜査部の捜査官。Ghostの存在が明らかになるにつれ、法ではまだ定義できない事件に直面する。",
+    text: "全身義体のC.S.B.特殊犯罪捜査部捜査官。Ghostの存在が明らかになるにつれ、法では定義できない事件に直面する。",
   },
   "celia-hart": {
     reading: "セリア・ハート",
-    text: "C.S.B.所属の技師。義体の整備・修復に加え、制御系の異常解析を担うが、Ghostに関わる痕跡だけは、既知の技術では説明できない。",
+    text: "C.S.B.所属の義体医。人体と機械に精通する医工学の専門家。Ghostの痕跡だけは既知の技術で説明できない。",
   },
   "norman-keller": {
     reading: "ノーマン・ケラー",
-    text: "Ghostを国家安全保障上の脅威と捉える、Aegis Directorateの作戦指揮官。義体化が進んだ時代に生身の身体を貫く、経験豊富な部隊長。",
+    text: "Ghostを国家安全保障上の脅威と捉えるAegis Directorateの作戦指揮官。義体化時代に生身を貫く部隊長。",
   },
-  "fiorella-sweet": {
-    reading: "フィオレッラ・スウィート",
-    text: "高度な機動力を持つ、Aegis Directorateの隊員。Ghostを巡る作戦でスーの前に現れる彼女は、敵か味方かを簡単には決めさせない。",
+  "fiorella-cloud": {
+    reading: "フィオレッラ・クラウド",
+    text: "高い機動力を持つAegis Directorateの隊員。Ghostを巡る作戦でスーの前に現れるが、敵か味方かは容易に判断できない。",
   },
-  "ruth-cloud": {
-    reading: "ルース・クラウド",
-    text: "アンドロイドを保護する非合法の救済組織ECHOの代表。廃棄義体のリサイクル施設を隠れみのに、行き場を失った者たちを受け入れる。",
+  "ruth-sweet": {
+    reading: "ルース・スウィート",
+    text: "アンドロイドを保護する非合法救済組織ECHOの代表。廃棄義体の再生施設を隠れみのに、行き場を失った者たちを受け入れる。",
   },
   "miguel-tanner": {
     reading: "ミゲル・タナー",
-    text: "街の片隅で、ごく普通の人間として暮らす男。その正体は、人類全体の無意識から生まれた最初のデジタル人格「ORIGIN」。自らが何者であるかを明かさずに生きている。",
+    text: "街の片隅で普通の人間として暮らす男。その正体は最初のデジタル人格「ORIGIN」。自らの正体を明かさずに生きている。",
   },
 };
 
 const messages = {
-  listLabel: "登場人物の切り替え",
+  iconsLabel: "登場人物の一覧",
   noArt: "画像は準備中",
   items,
 };
