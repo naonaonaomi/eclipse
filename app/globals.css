@@ -13,6 +13,11 @@
   --color-lime-hover: #d4ff66;
   --color-purple: #7f3cee;
   --color-purple-hover: #9f6df2;
+
+  /* 組織カラー */
+  --color-csb: #5cc8ff;
+  --color-aegis: #ff4d4d;
+  --color-echo: #ff7ac3;
 }
 
 :root {
