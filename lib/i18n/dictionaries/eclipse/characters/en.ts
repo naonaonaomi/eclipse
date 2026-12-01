@@ -16,7 +16,7 @@ const messages = {
       reading: "",
       text: "An operations commander of the Aegis Directorate who sees Ghosts as a threat to national security. A unit leader who stays unaugmented in the age of prosthetics.",
     },
-    "fiorella-cloud": {
+    "nora-cloud": {
       reading: "",
       text: "A highly mobile operative of the Aegis Directorate. She appears before Su during operations surrounding Ghosts, but whether she is friend or foe is not easy to tell.",
     },

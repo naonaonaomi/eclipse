@@ -20,8 +20,8 @@ const items: Record<CharacterSlug, CharacterItem> = {
     reading: "ノーマン・ケラー",
     text: "Ghostを国家安全保障上の脅威と捉えるAegis Directorateの作戦指揮官。義体化時代に生身を貫く部隊長。",
   },
-  "fiorella-cloud": {
-    reading: "フィオレッラ・クラウド",
+  "nora-cloud": {
+    reading: "ノラ・クラウド",
     text: "高い機動力を持つAegis Directorateの隊員。Ghostを巡る作戦でスーの前に現れるが、敵か味方かは容易に判断できない。",
   },
   "ruth-sweet": {

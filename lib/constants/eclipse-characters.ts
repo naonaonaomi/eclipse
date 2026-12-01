@@ -56,8 +56,8 @@ export const characters = [
     art: { src: `${art}/3/1.png`, width: 1077, height: 3507, faceX: .51, faceY: .08, head: .14 },
   },
   {
-    slug: "fiorella-cloud",
-    name: "Fiorella Cloud",
+    slug: "nora-cloud",
+    name: "Nora Cloud",
     playable: false,
     faction: "aegis",
     banner: undefined,
