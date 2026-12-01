@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { getNewsItems, getRelease } from "@/lib/constants/eclipse-news";
+import { getProducts } from "@/lib/constants/eclipse-products";
+import { gameSite } from "@/lib/constants/eclipse-site";
+import { isLocale, localeMeta } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import Products from "@/components/eclipse/6_products/Products";
+import Footer from "@/components/eclipse/footer/Footer";
+
+export async function generateMetadata(
+  props: PageProps<"/[lang]/eclipse/products">,
+): Promise<Metadata> {
+  const { lang } = await props.params;
+  if (!isLocale(lang)) return {};
+
+  const dict = await getDictionary(lang);
+
+  return {
+    title: `${dict.products.pageTitle} | ${gameSite.title} ${dict.hero.subtitle}`,
+  };
+}
+
+// 架空ゲーム公式サイトの製品ページ。価格と購入先を商品ごとに案内する
+export default async function ProductsPage(props: PageProps<"/[lang]/eclipse/products">) {
+  const { lang } = await props.params;
+
+  if (!isLocale(lang)) notFound();
+
+  const dict = await getDictionary(lang);
+
+  await connection();
+  const newsItems = getNewsItems();
+
+  return (
+    <>
+      {/* ページの見出し */}
+      <h1 className="sr-only">{`${dict.products.pageTitle} | ${gameSite.title} ${dict.hero.subtitle}`}</h1>
+
+      {/* 固定ヘッダーの高さ分の余白 */}
+      <div className="pt-[72px] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)]">
+        <Products
+          locale={lang}
+          dict={{ products: dict.products }}
+          products={getProducts(newsItems, localeMeta[lang].base)}
+        />
+      </div>
+      <Footer
+        locale={lang}
+        dict={dict}
+        release={getRelease(newsItems, localeMeta[lang].base)}
+      />
+    </>
+  );
+}

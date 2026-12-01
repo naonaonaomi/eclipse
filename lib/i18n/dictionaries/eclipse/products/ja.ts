@@ -1,23 +1,48 @@
-import type { ProductSlug } from "@/lib/constants/eclipse-products";
+import type { ProductSlug, StoreId } from "@/lib/constants/eclipse-products";
 
-// 商品ごとの名前。並び順は lib/constants/eclipse-products.ts に合わせる
-const items: Record<ProductSlug, string> = {
-  "base-game":        "ゲーム本編",
-  "fragments-of-you": "Fragments of You",
-  "neon-veil-pack":   "NEON VEIL PACK",
-  "csb-field-colors": "C.S.B. FIELD COLORS",
+// 商品1件分の文言
+type ProductText = {
+  name: string;         // 商品名。\n の位置でカードの見出しを改行する
+  description?: string; // 商品名の下に出す一言。本編にはない
+};
+
+// 商品ごとの文言。並び順は lib/constants/eclipse-products.ts に合わせる
+const items: Record<ProductSlug, ProductText> = {
+  "base-game":        { name: "ECLIPSE:\nGHOST AWAKENING" },
+  "fragments-of-you": { name: "Fragments of You",          description: "持ち主のいない記憶を追う、新たな捜査。" },
+  "neon-veil-pack":   { name: "NEON VEIL PACK",            description: "捜査官の衣装・武器外観" },
+  "csb-field-colors": { name: "C.S.B. FIELD COLORS",       description: "捜査官ジャケットの追加カラー" },
+};
+
+// 購入先のストアの名前
+const stores: Record<StoreId, string> = {
+  nintendo:    "ニンテンドーeショップ",
+  playstation: "PlayStation Store",
+  microsoft:   "Microsoft Store",
+  steam:       "Steam",
 };
 
 const messages = {
+  pageTitle: "商品詳細",
+  teaserLink: "商品詳細はこちら",                   // TOPページのPRODUCTSに置く、製品ページへのリンク
   platformLabel: "プラットフォームを選択",
-  listLabel: "商品の一覧",
-  price: "{price}円",                        // {price} は桁区切りした数字に置き換わる
-  taxIncluded: "税込",
+  game: { subheading: "ゲーム本編" },
+  dlc: { heading: "DLC", subheading: "追加コンテンツ", note: "DLCの利用には対応機種の本編が必要です。" },
+  storyTag: "追加ストーリー",
   free: "無料",
-  buy: "購入する",
-  get: "入手する",
-  buyLabel: "{platform}版の{name}を{action}", // ボタンの読み上げ用の文言
+  onSale: "販売中",
+  upcoming: "配信予定",
+  availableSince: "{date} 配信",                   // {date} は「2026.10.07」の形
+  upcomingOn: "{date} 配信予定",                   // {date} は「2027年1月9日」の形
+  format: "ダウンロード版",
+  physical: "パッケージ版",
+  price: "{price}円",                              // {price} は桁区切りした数字に置き換わる
+  taxIncluded: "税込",
+  actionLabel: "{name}：{store}",                  // 購入ボタンの読み上げ用の文言
+  details: "詳細を見る",
+  trailer: "トレーラーを見る",
   items,
+  stores,
 };
 
 export type ProductsMessages = typeof messages;

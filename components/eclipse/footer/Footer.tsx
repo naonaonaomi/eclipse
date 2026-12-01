@@ -1,11 +1,13 @@
 // サイト最下部の共通フッター
 
 import Image from "next/image";
-import { gameSite, navigationItems, platformLogos } from "@/lib/constants/eclipse-site";
+import { gameSite, navigationItems, platformLogos, productsPath } from "@/lib/constants/eclipse-site";
+import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import TopButton from "./TopButton";
 
-export default function Footer({ dict, release }: {
+export default function Footer({ locale, dict, release }: {
+  locale: Locale;
   dict: Pick<Dictionary, "footer" | "hero">;
   release: { date: string; year: string }; // 発売日と発売年。今日の日付から数えたもの
 }) {
@@ -62,7 +64,7 @@ export default function Footer({ dict, release }: {
         </ul>
       </div>
 
-      {/* セクションへのリンク */}
+      {/* セクションと製品ページへのリンク */}
       <nav
         className="mt-[5.13vw] desktop:mt-[1.25vw]"
         aria-label={footer.navLabel}
@@ -72,7 +74,7 @@ export default function Footer({ dict, release }: {
             <li key={item.id}>
               <a
                 className="flex min-h-[44px] items-center transition-[color] duration-200 hover:text-lime motion-reduce:transition-none"
-                href={`#${item.id}`}
+                href={item.id === "products" ? localePath(locale, productsPath) : `${localePath(locale, "/eclipse")}#${item.id}`}
               >
                 {item.label}
               </a>

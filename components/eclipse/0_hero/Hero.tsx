@@ -9,6 +9,7 @@ import PlayMark from "@/components/eclipse/common/PlayMark";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, platformLogos, socialLinks } from "@/lib/constants/eclipse-site";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
 import HeroBuyButton from "./HeroBuyButton";
@@ -46,7 +47,8 @@ function revealChars(text: string, offset: number) {
   ));
 }
 
-export default function Hero({ dict, newsItems }: {
+export default function Hero({ locale, dict, newsItems }: {
+  locale: Locale;
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
@@ -137,7 +139,10 @@ export default function Hero({ dict, newsItems }: {
       >
         {/* 購入ボタン。光彩が clip-path で切り取られないよう、親に付ける */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
-          <HeroBuyButton label={dict.hero.buyNow} />
+          <HeroBuyButton
+            locale={locale}
+            label={dict.hero.buyNow}
+          />
         </div>
 
         {/* 対応プラットフォーム */}

@@ -7,6 +7,11 @@
   /* 凹用の塗りの上端。100% で塗らない */
   --fill-top: 100%;
 
+  /* 方眼の線を引く向きと、マスを並べはじめる辺 */
+  --grid-x: 90deg;
+  --grid-y: to top;
+  --grid-edge: bottom;
+
   /* 段差の高さと位置 */
   --level-1: 3.33vw;
   --level-2: 5.38vw;
@@ -170,12 +175,23 @@
 
   &[data-flip="true"] {
     --flip-x: -1;
+    --grid-x: 270deg;
   }
 
   /* 凸を凹にする */
   &[data-inverted="true"] {
     --flip-y: -1;
     --fill-top: 0%;
+    --grid-y: to bottom;
+    --grid-edge: top;
+  }
+
+  /* セクションの方眼とつながる方眼を重ねる */
+  &[data-grid="true"] {
+    background:
+      linear-gradient(var(--grid-y), var(--grid-line) 0 1px, transparent 1px) center var(--grid-edge) / var(--grid-cell) var(--grid-cell),
+      linear-gradient(var(--grid-x), var(--grid-line) 0 1px, transparent 1px) center var(--grid-edge) / var(--grid-cell) var(--grid-cell),
+      var(--panel-color);
   }
 
   /* 最後の子は下の縁に付ける */

@@ -125,7 +125,7 @@ export default function Characters({ dict }: {
 
   return (
     <section
-      className={`relative pt-[15.38vw] pb-[15.38vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[6.25vw] ${styles["characters"]}`}
+      className={`relative pt-[15.38vw] pb-[33.33vw] leading-[normal] text-white desktop:pt-[6.25vw] desktop:pb-[13.54vw] ${styles["characters"]}`}
       id="characters"
       aria-labelledby="characters-heading"
       data-shown={shown}

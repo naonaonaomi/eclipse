@@ -18,6 +18,12 @@
   --color-csb: #5cc8ff;
   --color-aegis: #ff4d4d;
   --color-echo: #ff7ac3;
+
+  /* 対応機種のカラー */
+  --color-switch: #e60012;
+  --color-playstation: #0070d1;
+  --color-xbox: #107c10;
+  --color-steam: #2a475e;
 }
 
 :root {

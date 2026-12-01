@@ -7,9 +7,9 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type AnimationEvent, type FocusEvent, type MouseEvent } from "react";
 import { HiBars3BottomRight, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
-import { navigationItems } from "@/lib/constants/eclipse-site";
+import { navigationItems, productsPath } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";
-import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
+import { localePath, locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { scrollToTop } from "@/lib/utils/scroll";
 import styles from "./Header.module.css";
@@ -90,13 +90,36 @@ export default function Header({ locale, dict }: {
     };
   }, [openPanel, close]);
 
-  // URLに #products などを付けずに、押した項目の場所へ移動する
+  // 押した項目がこのページにあれば、URLに #news などを付けずにその場所へ移動する
+  // ない場合は、リンク先のTOPページの該当箇所へ移動する
+  // PRODUCTS は製品ページへ移動する。製品ページで押したら、ページの先頭へ戻る
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    event.preventDefault();
     close();
 
+    if (id === "products") {
+      if (pathname !== products) return;
+
+      event.preventDefault();
+      scrollToTop();
+      return;
+    }
+
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    event.preventDefault();
     if (id === "top") scrollToTop();
-    else document.getElementById(id)?.scrollIntoView();
+    else target.scrollIntoView();
+  };
+
+  // 各項目のリンク先。TOP はTOPページ、PRODUCTS は製品ページ、ほかはTOPページのセクション
+  const home = localePath(locale, "/eclipse");
+  const products = localePath(locale, productsPath);
+  const hrefOf = (id: string) => {
+    if (id === "top") return home;
+    if (id === "products") return products;
+
+    return `${home}#${id}`;
   };
 
   return (
@@ -174,16 +197,16 @@ export default function Header({ locale, dict }: {
         aria-label="メインナビゲーション"
       >
         {navigationItems.map((item) => (
-          <a
+          <Link
             key={item.label}
-            href={`#${item.id}`}
+            href={hrefOf(item.id)}
             className={`relative flex min-h-[44px] items-center font-eclipse-menu text-[.94vw] tracking-[.21vw] text-white ${whiteTextShadow} ${styles["nav-link"]}
               transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]`}
             onClick={(event) => handleNavigate(event, item.id)}
             {...sweepHandlers}
           >
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
 
@@ -224,8 +247,8 @@ export default function Header({ locale, dict }: {
         <ul className="mt-[4.1vw] mb-auto ml-auto flex flex-col gap-[5.13vw]">
           {navigationItems.map((item, index) => (
             <li key={item.label}>
-              <a
-                href={`#${item.id}`}
+              <Link
+                href={hrefOf(item.id)}
                 className={`flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
                   transition-[color] duration-200 hover:text-lime ${focusRing} motion-reduce:transition-none`}
                 onClick={(event) => handleNavigate(event, item.id)}
@@ -238,7 +261,7 @@ export default function Header({ locale, dict }: {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

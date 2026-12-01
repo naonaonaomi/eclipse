@@ -11,7 +11,7 @@ import System from "@/components/eclipse/2_system/System";
 import Movie from "@/components/eclipse/3_movie/Movie";
 import About from "@/components/eclipse/4_about/About";
 import Characters from "@/components/eclipse/5_characters/Characters";
-import Products from "@/components/eclipse/6_products/Products";
+import ProductsTeaser from "@/components/eclipse/6_products/ProductsTeaser";
 import KeepOutTape from "@/components/eclipse/common/decorations/KeepOutTape";
 import Footer from "@/components/eclipse/footer/Footer";
 import Intro from "@/components/eclipse/0.5_intro/Intro";
@@ -49,6 +49,7 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
   return (
     <>
       <Hero
+        locale={lang}
         dict={dict}
         newsItems={newsItems}
       />
@@ -62,8 +63,12 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
       <KeepOutTape />
       <About dict={{ about: dict.about }} />
       <Characters dict={{ characters: dict.characters }} />
-      <Products dict={{ products: dict.products }} />
+      <ProductsTeaser
+        locale={lang}
+        dict={{ products: dict.products }}
+      />
       <Footer
+        locale={lang}
         dict={dict}
         release={getRelease(newsItems, localeMeta[lang].base)}
       />
