@@ -37,7 +37,7 @@
 
   /* 見出しより下の中身 */
   .body {
-    padding: 1.03vw 0 0;
+    padding: 7.18vw 0 0;
 
     @media(min-width:761px) {
       padding: 3.13vw var(--gutter-wide) 0;
@@ -51,6 +51,7 @@
     display: flex;
     flex-direction: column;
     opacity: 0;
+    touch-action: pan-y pinch-zoom;
     translate: 0 6.15vw;
     transition: opacity .7s ease-out, translate .7s var(--speed);
 
@@ -312,15 +313,15 @@
       transition: none;
     }
 
-    /* 内側の枠線。係数は12度の傾きに合わせた値 */
+    /* 枠線。スマホはカードの縁ぴったり、PCは少し内側に引く */
     &:before {
-      --gap: 1.54vw;                                   /* カードの端からの距離 */
+      --gap: 0vw;                                      /* カードの端からの距離 */
       --lean: calc((100cqh - var(--gap) * 2) * .2126); /* 辺を斜めに倒す幅 */
       content: "";
       position: absolute;
       inset: var(--gap) calc(var(--gap) * 1.2349);
       z-index: 1;
-      background: color-mix(in srgb, var(--color-white) 45%, var(--color-black));
+      background: color-mix(in srgb, var(--color-white) 20%, transparent);
       pointer-events: none;
       clip-path: polygon(
         evenodd,
@@ -338,6 +339,7 @@
 
       @media(min-width:761px) {
         --gap: .52vw;
+        background: color-mix(in srgb, var(--color-white) 45%, var(--color-black));
       }
     }
 
@@ -746,10 +748,18 @@
         }
       }
 
+      /* プレイアブルの札。地の色を左から右へ素早く広げ、同時に文字をちらつかせて出す */
+      .tag {
+        animation: characters-tag-in .25s cubic-bezier(.65, 0, .35, 1) .15s backwards;
+
+        & > span {
+          animation: characters-tag-text .36s step-end .15s backwards;
+        }
+      }
+
       .figure[data-active="true"],
       .blank[data-active="true"],
       .ghost,
-      .meta,
       .head,
       .foot {
         animation: characters-fade-in .4s ease-out backwards;
@@ -807,6 +817,59 @@
     visibility: visible;
     opacity: 0;
     translate: calc(-50% + var(--gone) * var(--pitch)) 0;
+  }
+}
+
+/* 札の地の色。左から右へ広げる。まっすぐな辺は1px外側まで残す */
+@keyframes characters-tag-in {
+  from {
+    clip-path: inset(-1px 100% -1px -1px);
+  }
+
+  to {
+    clip-path: inset(-1px);
+  }
+}
+
+/* 札の文字。色のずれた残像を左右に出し、横に裂きながら点滅させて出す */
+@keyframes characters-tag-text {
+  0% {
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+    text-shadow: -.14em 0 var(--color-purple), .14em 0 var(--color-white);
+    clip-path: inset(0 0 55% 0);
+  }
+
+  30% {
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 1;
+    text-shadow: .16em 0 var(--color-purple), -.16em 0 var(--color-white);
+    clip-path: inset(48% 0 0 0);
+  }
+
+  60% {
+    opacity: 1;
+    text-shadow: -.08em 0 var(--color-purple);
+    clip-path: none;
+  }
+
+  75% {
+    opacity: .35;
+    text-shadow: none;
+    clip-path: none;
+  }
+
+  88%,
+  100% {
+    opacity: 1;
+    text-shadow: none;
+    clip-path: none;
   }
 }
 

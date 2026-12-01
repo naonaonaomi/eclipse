@@ -3,7 +3,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { MdOutlinePerson } from "react-icons/md";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import { characters as characterList, factions, unaffiliatedColor, type CharacterArt } from "@/lib/constants/eclipse-characters";
@@ -111,6 +111,12 @@ export default function Characters({ dict }: {
 
   // スワイプで前後の人物へ送る
   const swipe = useSwipe({ onSwipe: step });
+
+  // 紹介の文字の上でも、指のスワイプなら送る。マウスのドラッグでは送らない
+  const textSwipe = useSwipe({ onSwipe: step });
+  const handleTextPointerDown = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") textSwipe.props.onPointerDown(event);
+  };
 
   return (
     <section
@@ -270,6 +276,9 @@ export default function Characters({ dict }: {
             className="contents"
             id="character-detail"
             aria-live="polite"
+            {...textSwipe.props}
+            style={undefined}
+            onPointerDown={handleTextPointerDown}
           >
             {/* プレイアブルの札 */}
             {character.playable && (
