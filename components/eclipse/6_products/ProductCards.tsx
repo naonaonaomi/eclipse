@@ -1,4 +1,4 @@
-// PRODUCTSセクションの中身。機種を選び、本編・追加ストーリー・外観DLCのカードで購入先へ案内する
+// PRODUCTSセクションの中身。機種の選択と商品カード
 
 "use client";
 
@@ -50,7 +50,7 @@ function Price({ price, text }: {
   );
 }
 
-// 商品の画像。画像がまだない商品は、斜線の枠で置き場所だけを示す
+// 商品の画像。ない商品は斜線の枠を出す
 function ProductImage({ src, className }: {
   src?: string;
   className: string; // 大きさと縦横比
@@ -105,8 +105,8 @@ export default function ProductCards({ locale, dict, products }: {
   products: readonly Product[]; // 配信日を付けた商品の一覧
 }) {
   const text = dict.products;
-  const home = localePath(locale, "/eclipse"); // TOPページ。NEWS・MOVIEへのリンクに使う
-  const [platform, setPlatform] = useState<PlatformName>(defaultPlatform); // 選択中の機種。全カードで共有する
+  const home = localePath(locale, "/eclipse"); // TOPページのパス
+  const [platform, setPlatform] = useState<PlatformName>(defaultPlatform); // 選択中の機種
 
   const game = products.filter((product) => product.kind === "game");
   const stories = products.filter((product) => product.kind === "story");
@@ -115,7 +115,7 @@ export default function ProductCards({ locale, dict, products }: {
   // 選択中の機種の色と、カードの背景に敷く濃さ
   const selected = platformLogos.find((logo) => logo.name === platform);
 
-  // 商品ごとの購入ボタン。label を渡すと、ストアの名前の代わりに出す
+  // 商品ごとの購入ボタン
   const buyButton = (product: Product, label?: string) => (
     <BuyButton
       name={text.items[product.slug].name}

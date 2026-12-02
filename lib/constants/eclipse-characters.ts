@@ -1,10 +1,10 @@
-// CHARACTERSセクションに並べる人物。言語に依存しない項目を持つ
-// 読み・役割・紹介文は辞書の characters.items から slug で引く
+// CHARACTERSセクションの人物（言語に依存しない項目）
+// 文章は辞書の characters.items から slug で引く
 
 // 画像の置き場所
 const art = "/eclipse/characters";
 
-// 組織の名前・正式名称・ロゴ・ロゴに付ける色。色は app/globals.css の定義を指す
+// 組織の名前・正式名称・ロゴ・色
 export const factions = {
   csb:   { name: "C.S.B.",            fullName: "Civic Security Bureau",                          logo: `${art}/C.S.B..png`, color: "var(--color-csb)" },
   aegis: { name: "Aegis Directorate", fullName: "Aegis Directorate",                              logo: `${art}/AEGIS.png`,   color: "var(--color-aegis)" },
@@ -17,7 +17,7 @@ export const unaffiliatedColor = "var(--color-white)";
 // 組織を特定する名前
 export type FactionKey = keyof typeof factions;
 
-// 全身の立ち絵。顔の位置は画像の幅と高さに対する割合で持ち、顔の切り出しと立ち位置の調整に使う
+// 全身の立ち絵。顔の位置は画像に対する割合で持つ
 export type CharacterArt = {
   src: string;
   width: number;  // 画像の幅（px）

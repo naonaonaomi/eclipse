@@ -17,7 +17,7 @@ const cornerBars = `[background:var(--bar)_left_top/var(--length)_var(--weight)_
 
 export default function CornerBrackets({ onDark = false, fit = false, className = "" }: {
   onDark?: boolean;   // 暗い地に置くか
-  fit?: boolean;      // 親の四隅ぴったりに置くか。カードなどの小さな枠に使う
+  fit?: boolean;      // 親の四隅ぴったりに置くか
   className?: string;
 }) {
   return (

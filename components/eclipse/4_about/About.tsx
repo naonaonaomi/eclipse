@@ -34,7 +34,7 @@ export default function About({ dict }: {
           <div className="body-text flex flex-col gap-[6.15vw] desktop:gap-[2.08vw]">
             {dict.about.paragraphs.map((paragraph) => (
               <p key={paragraph}>
-                {/* 行の区切りはPCの幅だけで改行にする */}
+                {/* PCだけの改行 */}
                 {paragraph.split("\n").map((line, index) => (
                   <Fragment key={line}>
                     {index > 0 && <br className="hidden desktop:inline" />}

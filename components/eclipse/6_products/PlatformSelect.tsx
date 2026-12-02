@@ -1,4 +1,4 @@
-// PRODUCTSセクションの機種の選択。ロゴのタブを横幅いっぱいに並べる
+// PRODUCTSセクションの機種の選択タブ
 
 "use client";
 
@@ -12,7 +12,7 @@ export type PlatformName = (typeof platformLogos)[number]["name"];
 // 選択欄の見出しの id
 const labelId = "products-platform-label";
 
-// 左上の角を斜めに落としたタブの形と、内側に重ねて枠線だけを残す白い面。--cut は落とす角の大きさ
+// タブの形と、枠線を残す内側の白い面。--cut は落とす角の大きさ
 const tabClasses = `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] outline-none [--cut:2.56vw] [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
   before:absolute before:inset-[1px] before:bottom-0 before:bg-white before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none desktop:h-[3.33vw] desktop:[--cut:.83vw]`;
 

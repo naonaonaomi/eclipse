@@ -1,4 +1,4 @@
-// 中身を下から浮かび上がらせて表示する共通の枠。スクロールして画面の中央付近に入ったら動き出す
+// 画面に入った中身を、下から浮かび上がらせる共通の枠
 
 "use client";
 
@@ -15,7 +15,7 @@ const mobileOnlyClasses = "desktop:translate-y-0 desktop:opacity-100 desktop:tra
 export default function RiseIn({ className = "", mobileOnly = false, watchId, children }: {
   className?: string;    
   mobileOnly?: boolean;  // スマホだけで動かすか
-  watchId?: string;      // この id の要素と同時に動かす。省くと自分の位置で決める
+  watchId?: string;      // この id の要素と同時に動かす
   children: ReactNode;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);

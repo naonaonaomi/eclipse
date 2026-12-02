@@ -1,4 +1,4 @@
-// SYSTEMセクションの捜査の章で、都市の風景を切り替えて見せる画像。下の印か、左右のドラッグで切り替える
+// SYSTEMセクションの、都市の風景を切り替えて見せる画像
 
 "use client";
 
@@ -15,7 +15,7 @@ export default function SystemScenes({ label, scenes }: {
   const [current, setCurrent] = useState(0); // 表示中の風景の番号（0始まり）
   const total = cityScenes.length;
 
-  // 左右のドラッグで前後の風景へ切り替える。最後の次は最初へ、最初の前は最後へ回る
+  // 左右のドラッグで切り替える。端では反対の端へ回る
   const { props: swipeProps } = useSwipe({
     onSwipe: (direction) => setCurrent((index) => (index + direction + total) % total),
   });

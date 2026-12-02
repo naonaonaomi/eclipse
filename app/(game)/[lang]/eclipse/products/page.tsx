@@ -22,7 +22,7 @@ export async function generateMetadata(
   };
 }
 
-// 架空ゲーム公式サイトの製品ページ。価格と購入先を商品ごとに案内する
+// 架空ゲーム公式サイトの製品ページ
 export default async function ProductsPage(props: PageProps<"/[lang]/eclipse/products">) {
   const { lang } = await props.params;
 

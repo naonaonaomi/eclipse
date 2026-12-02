@@ -1,5 +1,5 @@
 // 各セクションの先頭に置く共通の見出し
-// 文字色は親から継承するので、黒地のセクションでは親に text-white を付け、onDark で帯を紫にする
+// 黒地では親に text-white を付け、onDark を渡す
 
 "use client";
 
@@ -11,7 +11,7 @@ const bandClasses = {
   hidden: "before:[clip-path:polygon(75%_0,100%_0,100%_0,75%_0)] after:opacity-0",
   shown:  "before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] after:opacity-100",
 } as const;
-// 帯と、その右の斜めの細線の色。白い文字はライムの帯に重なると読みにくいので、黒地では紫にする
+// 帯と斜めの細線の色。黒地では紫
 const bandColors = {
   lime:   "before:bg-lime/85 after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))]",
   purple: "before:bg-purple/85 after:bg-[color-mix(in_srgb,var(--color-purple)_75%,var(--color-black))]",
@@ -21,26 +21,25 @@ const textClasses = {
   shown:  "translate-x-0 opacity-100",
 } as const;
 
-// 操作部品があるときのスマホの並べ方。部品を見出しの下の行へ折り返し、高さは部品の行数に合わせる
-// 部品から開く一覧が下の内容に隠れないよう、重なりの順を上げる
+// 操作部品があるときのスマホの並べ方。部品は見出しの下の行に置く
 const mobileStackClasses = "z-10 flex-wrap gap-y-[3.08vw] pb-[6.15vw] desktop:flex-nowrap desktop:pb-0";
 
 export default function SectionTitle({ id, title, width, compact = false, onDark = false, tagline, children }: {
-  id: string;                                  // h2 の id。セクションの aria-labelledby から参照する
+  id: string;                                  // h2 の id
   title: string;                               // 見出しの文字（NEWS など）
-  width: { mobile: string; desktop: string };  // 見出しと帯の横幅。モックの幅を vw で指定する
-  compact?: boolean;                           // スマホで文字を小さくする。文字数の多い見出しに使う
-  onDark?: boolean;                            // 黒地のセクションに置く。帯をライムから紫に変える
-  tagline?: string[];                          // 右脇に出すキャッチコピー。1 要素が 1 行になる。省くと見出しだけ
-  children?: ReactNode;                        // 操作部品（絞り込みなど）。スマホは見出しの下、PCは行の右端に置く
+  width: { mobile: string; desktop: string };  // 見出しと帯の横幅（vw）
+  compact?: boolean;                           // スマホで文字を小さくする
+  onDark?: boolean;                            // 黒地用。帯を紫にする
+  tagline?: string[];                          // 右脇のキャッチコピー。1 要素が 1 行
+  children?: ReactNode;                        // 操作部品（絞り込みなど）
 }) {
-  // 帯の幅は文字数で変わるので、CSS 変数で受け取って w- に渡す
+  // 帯の幅を CSS 変数で渡す
   const titleWidth = {
     "--title-width": width.mobile,
     "--title-width-desktop": width.desktop,
   } as CSSProperties;
 
-  // 見出しが画面の中央付近まで来たら、登場アニメーションを始める
+  // 画面に入ったら登場させる
   const headerRef = useRef<HTMLElement>(null);
   const state = useReveal(headerRef) ? "shown" : "hidden";
 

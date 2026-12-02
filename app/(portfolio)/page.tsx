@@ -1,8 +1,7 @@
 import WorkThumbnail from "@/components/portfolio/WorkThumbnail";
 import { defaultLocale, localePath } from "@/lib/i18n/config";
 
-// TOP：架空ゲーム公式サイトのサムネと解説を表示。
-// ポートフォリオ側は日本語のみなので、作品へは既定ロケールのURLで送る
+// TOP：架空ゲーム公式サイトのサムネと解説を表示
 export default function Home() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">

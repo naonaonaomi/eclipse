@@ -1,4 +1,4 @@
-// NEWSセクションのカード一覧。ドラッグ・キーボード・下のスクロールバーで横に動かせる
+// NEWSセクションの横スクロールするカード一覧
 
 "use client";
 
@@ -17,7 +17,7 @@ import { allCategories, type NewsFilterValue } from "./NewsFilter";
 // カードとして並べる記事の上限
 const carouselNewsCount = 45;
 
-// 各カードを左端に合わせるスクロール位置。末尾まで送っても届かないカードは、末尾の位置にまとめる
+// 各カードを左端に合わせるスクロール位置
 function cardStarts(track: HTMLElement) {
   const cards = Array.from(track.children) as HTMLElement[];
   const maximum = maxScroll(track);
@@ -35,7 +35,7 @@ export default function NewsCards({ dict, newsItems, category }: {
   category: NewsFilterValue;      // 絞り込みで選択中のカテゴリ
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const requested = useRef<number | null>(null); // キー操作で向かっている途中のスクロール位置
+  const requested = useRef<number | null>(null); // キー操作で向かう先のスクロール位置
   const frame = useRef(0);
   const shownCategory = useRef(category);        // いま並べているカードのカテゴリ
   const [current, setCurrent] = useState(0);     // 左端にいちばん近いカードの番号（0始まり）
@@ -53,13 +53,13 @@ export default function NewsCards({ dict, newsItems, category }: {
   // マウスのドラッグと、離したあとの慣性スクロール
   const { stop: stopGlide, props: dragProps } = useDragScroll({ onStart: releaseRequested });
 
-  // ホイールやスクロールバーの操作が始まったら、進行中の自動スクロールをやめる
+  // ほかの操作が始まったら、自動スクロールをやめる
   const interrupt = () => {
     releaseRequested();
     stopGlide();
   };
 
-  // 今のスクロール位置から、左端にいちばん近いカードを求める
+  // 左端にいちばん近いカードを求める
   const updateView = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -75,7 +75,7 @@ export default function NewsCards({ dict, newsItems, category }: {
     ), 0));
   }, []);
 
-  // 表示幅が変わったら求め直す。監視を始めた直後にも1回呼ばれる
+  // 表示幅が変わったら求め直す
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -114,7 +114,7 @@ export default function NewsCards({ dict, newsItems, category }: {
   const handleTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const track = event.currentTarget;
     const maximum = maxScroll(track);
-    // 連打しても次へ進めるよう、向かっている途中の位置を起点にする
+    // 向かっている途中の位置を起点にする
     const origin = requested.current ?? track.scrollLeft;
     let left: number;
 
@@ -179,7 +179,7 @@ export default function NewsCards({ dict, newsItems, category }: {
                 key={item.slug}
                 className={styles["card"]}
               >
-                {/* カード本体。記事のページがまだないので href を付けず、押しても何も起きない */}
+                {/* カード本体（記事ページは未作成） */}
                 <a className={styles["shell"]}>
                   <div className={styles["art"]}>
                     <Image
@@ -214,7 +214,7 @@ export default function NewsCards({ dict, newsItems, category }: {
         </div>
       </div>
 
-      {/* スクロールバー。カテゴリが変わったら作り直し、つまみの幅を測り直す */}
+      {/* スクロールバー */}
       <div className="scroll-footer">
         <ScrollBar
           key={category}

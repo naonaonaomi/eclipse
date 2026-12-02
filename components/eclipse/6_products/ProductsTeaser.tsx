@@ -14,7 +14,7 @@ export default function ProductsTeaser({ locale, dict }: {
   dict: Pick<Dictionary, "products">;
 }) {
   return (
-    // 上の余白は、区切りの高さと同じ。下の余白は、区切りの高さに黒い余白を足したもの
+    // 上下の余白は、区切りの高さ分。下は黒い余白を足す
     <section
       className="relative mt-[5.38vw] mb-[25.89vw] bg-white py-[20.51vw] leading-[normal] text-black desktop:mt-[3.44vw] desktop:mb-[11.77vw] desktop:py-[8.33vw]"
       id="products"

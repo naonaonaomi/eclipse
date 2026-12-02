@@ -1,5 +1,5 @@
-// ECLIPSE のSYSTEMセクションで使う、言語に依存しない項目
-// 説明文や代替テキストは辞書の system から slug で引く
+// SYSTEMセクションの、言語に依存しない項目
+// 文章は辞書の system から slug で引く
 
 // 画像の置き場所
 const art = "/eclipse/system";

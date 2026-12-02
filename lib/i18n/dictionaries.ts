@@ -28,7 +28,7 @@ export type Dictionary = {
 // 指定された言語の辞書を読み込んで返す（en-US は英語の辞書を使う）
 export async function getDictionary(locale: Locale): Promise<Dictionary> {
 
-  // 日本語・英語それぞれの翻訳ファイルを読み込む処理を登録する
+  // 言語ごとの翻訳ファイルの読み込み
   const bases: Record<BaseLocale, () => Promise<Dictionary>> = {
     ja: async () => {
       const [common, hero, news, system, about, characters, footer, movie, products] = await Promise.all([

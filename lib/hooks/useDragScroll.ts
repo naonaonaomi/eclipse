@@ -1,5 +1,5 @@
-// 横スクロールする要素を、マウスのドラッグでも動かせるようにするフック。離したあとは慣性で少し流れる
-// 返ってくる props を、横スクロールする要素にそのまま渡して使う
+// 横スクロールする要素を、マウスのドラッグと慣性で動かすフック
+// 返る props を、横スクロールする要素に渡す
 
 "use client";
 
@@ -12,32 +12,32 @@ type Drag = {
   pointerId: number;
   startX: number;    // 押した時点のポインターの横位置
   startLeft: number; // 押した時点のスクロール位置
-  moved: boolean;    // クリックではなくドラッグと見なす距離まで動いたか
+  moved: boolean;    // ドラッグと見なす距離まで動いたか
   lastX: number;     // 直前に受け取ったポインターの横位置
   lastTime: number;  // そのときの時刻（ミリ秒）
   velocity: number;  // スクロールの速さ（px/ミリ秒）。右へ進む向きが正
 };
 
-// ドラッグと見なす移動距離（px）。これより小さい動きはクリックとして扱う
+// ドラッグと見なす移動距離（px）
 const dragThreshold = 5;
 
 // ドラッグを離したあとの慣性スクロールの設定
 const glide = {
-  decay: 325,      // 速さが約3分の1に落ちるまでの時間（ミリ秒）。大きいほど長く流れる
+  decay: 325,      // 速さが約3分の1に落ちるまでの時間（ミリ秒）
   minSpeed: 0.02,  // これより遅くなったら止める（px/ミリ秒）
-  startSpeed: 0.1, // 離した時点でこれより遅ければ、流さずその場で止める（px/ミリ秒）
+  startSpeed: 0.1, // 離した時点でこれより遅ければ流さない（px/ミリ秒）
   pause: 50,       // 離す直前にこの時間（ミリ秒）以上止まっていたら、流さない
 };
 
 export default function useDragScroll({ onStart }: {
-  onStart?: () => void; // 要素を押した直後に呼ぶ。タッチやマウスの種類を問わない
+  onStart?: () => void; // 要素を押した直後に呼ぶ
 } = {}) {
   const drag = useRef<Drag | null>(null);
-  const dragged = useRef(false); // 直前の操作がドラッグだったか。直後のクリックを無効にするために使う
+  const dragged = useRef(false); // 直前の操作がドラッグだったか
   const glideFrame = useRef(0);  // 慣性スクロール中のアニメーションの番号
   const [dragging, setDragging] = useState(false);
 
-  // 慣性スクロールを止める。別の方法でスクロールさせる前に呼ぶ
+  // 慣性スクロールを止める
   const stop = useCallback(() => {
     cancelAnimationFrame(glideFrame.current);
   }, []);
@@ -45,7 +45,7 @@ export default function useDragScroll({ onStart }: {
   // 画面から外れるときに、慣性スクロールを止める
   useEffect(() => stop, [stop]);
 
-  // ドラッグを離したときの速さを引き継ぎ、少しずつ減速しながら止まるまでスクロールする
+  // 離したときの速さから、減速しながらスクロールする
   const startGlide = (target: HTMLElement, velocity: number) => {
     let speed = velocity;
     let position = target.scrollLeft;
@@ -65,7 +65,7 @@ export default function useDragScroll({ onStart }: {
     glideFrame.current = requestAnimationFrame(step);
   };
 
-  // マウスの左ボタンを押したら、ドラッグの起点を覚える。タッチはブラウザ標準のスクロールに任せる
+  // マウスの左ボタンを押したら、ドラッグの起点を覚える
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
     stop();
     onStart?.();
@@ -107,13 +107,13 @@ export default function useDragScroll({ onStart }: {
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const state = drag.current;
     if (state?.pointerId !== event.pointerId) return;
-    // 要素の外でボタンを離したときは、離したことが伝わらないのでここで終える
+    // 要素の外でボタンを離していたら、ここで終える
     if (event.buttons === 0) {
       finishDrag(event);
       return;
     }
 
-    // 直近の動きから速さを測る。1回ごとのばらつきをならすため、前の値と混ぜる
+    // 直近の動きから速さを測り、前の値と混ぜてならす
     const elapsed = event.timeStamp - state.lastTime;
     if (elapsed > 0) {
       state.velocity = .8 * (state.lastX - event.clientX) / elapsed + .2 * state.velocity;
@@ -132,7 +132,7 @@ export default function useDragScroll({ onStart }: {
     event.currentTarget.scrollLeft = state.startLeft - distance;
   };
 
-  // ドラッグの終わりに出るクリックでは、中のリンクやボタンを反応させない
+  // ドラッグ直後のクリックを無効にする
   const handleClickCapture = (event: MouseEvent<HTMLElement>) => {
     if (!dragged.current) return;
 
@@ -143,10 +143,10 @@ export default function useDragScroll({ onStart }: {
 
   return {
     stop,
-    // 横スクロールする要素に渡す属性。data-dragging はドラッグ中だけ true になり、見た目の切り替えに使える
+    // 横スクロールする要素に渡す属性。data-dragging はドラッグ中だけ true
     props: {
       "data-dragging": dragging,
-      // カーソルを掴む手の形にする。ドラッグ中は握った形に変え、文字が選択されないようにする
+      // カーソルを手の形にする。ドラッグ中は文字を選択させない
       style: {
         cursor: dragging ? "grabbing" : "grab",
         userSelect: dragging ? "none" : undefined,
@@ -157,7 +157,7 @@ export default function useDragScroll({ onStart }: {
       onPointerCancel: finishDrag,
       onLostPointerCapture: finishDrag,
       onClickCapture: handleClickCapture,
-      // リンクや画像をつかんで持ち出す、ブラウザ標準のドラッグを止める
+      // ブラウザ標準のドラッグを止める
       onDragStart: (event: MouseEvent<HTMLElement>) => event.preventDefault(),
     },
   };

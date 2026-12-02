@@ -22,10 +22,10 @@ const characters = characterList.map((item) => {
 // 流れる文字を帯の半分に並べる回数
 const ghostRepeat = 4;
 
-// 流れる文字の速さ。1秒に進む量を、文字の大きさの倍数で持つ
+// 流れる文字の速さ（文字の大きさの倍数／秒）
 const ghostSpeed = .15;
 
-// 列に並べる人数。選択中の人物の左と右。どこまで見せるかは CSS で画面幅ごとに決める
+// 選択中の人物の左右に並べる人数
 const cardBack = 2;
 const cardAhead = 3;
 
@@ -39,12 +39,12 @@ function artVars(art: CharacterArt) {
   } as CSSProperties;
 }
 
-// 左右の2枚目を内へ寄せる向き。右の2枚目は -1、左の2枚目は 1、ほかは 0
+// 左右の2枚目を内へ寄せる向き。右は -1、左は 1、ほかは 0
 function leanOf(slot: number) {
   return Math.abs(slot) === 2 ? -Math.sign(slot) : 0;
 }
 
-// 立ち絵のどちら側にいるか。右は 1、左は -1。立ち絵の位置（0）では fallback の側を使う
+// 立ち絵のどちら側か。右は 1、左は -1、立ち絵の位置では fallback
 function sideOf(slot: number, fallback: number) {
   return Math.sign(slot) || Math.sign(fallback);
 }
@@ -117,7 +117,7 @@ export default function Characters({ dict }: {
   // スワイプで前後の人物へ送る
   const swipe = useSwipe({ onSwipe: step });
 
-  // 紹介の文字の上でも、指のスワイプなら送る。マウスのドラッグでは送らない
+  // 紹介の文字の上は、指のスワイプだけで送る
   const textSwipe = useSwipe({ onSwipe: step });
   const handleTextPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== "mouse") textSwipe.props.onPointerDown(event);

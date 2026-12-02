@@ -9,7 +9,7 @@ import TopButton from "./TopButton";
 export default function Footer({ locale, dict, release }: {
   locale: Locale;
   dict: Pick<Dictionary, "footer" | "hero">;
-  release: { date: string; year: string }; // 発売日と発売年。今日の日付から数えたもの
+  release: { date: string; year: string }; // 発売日と発売年
 }) {
   const { footer } = dict;
 

@@ -17,7 +17,7 @@ export type NewsFilterValue = (typeof filterOptions)[number];
 // スマホの一覧の id
 const listId = "news-filter-list";
 
-// スマホのボタンの地。右上の角を切ったライムの板
+// スマホのボタンの地
 const cutPlate = "[background:linear-gradient(-135deg,transparent_2.18vw,color-mix(in_srgb,var(--color-lime)_80%,var(--color-white))_0)]";
 
 // スマホの一覧の開閉
@@ -52,7 +52,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
   useDismiss(rootRef, expanded, collapse);
 
   return (
-    // --row はPCの1行の高さ、--arm はかぎ形の腕の長さ、--thick はかぎ形の線の太さ
+    // --row は1行の高さ、--arm はかぎ形の長さ、--thick は線の太さ
     <div
       ref={rootRef}
       className="relative mx-[2.56vw] desktop:mx-[0] desktop:[--arm:.36vw] desktop:[--row:2.08vw] desktop:[--thick:var(--line-2)]"

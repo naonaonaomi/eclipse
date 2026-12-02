@@ -5,7 +5,7 @@ export function maxScroll(target: HTMLElement) {
   return Math.max(0, target.scrollWidth - target.clientWidth);
 }
 
-// ページの先頭へ、決まった時間で戻る。ブラウザ任せのスクロールは距離が長いほど時間がかかるので、自前で動かす
+// ページの先頭へ、決まった時間で戻る
 export function scrollToTop(duration = 600) {
   const start = window.scrollY;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

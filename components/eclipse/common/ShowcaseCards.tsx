@@ -1,4 +1,4 @@
-// 紹介カードの一覧。1枚ごとに、左に分類・タイトル・説明、右に切り替えできる画像を置く
+// 紹介カードの一覧。文章と、切り替えできる画像を並べる
 
 "use client";
 
@@ -56,7 +56,7 @@ export default function ShowcaseCards({ items, labels }: {
   );
 }
 
-// カード1枚。表示中の画像の番号をカードごとに持ち、ドットと左右のドラッグで切り替える
+// カード1枚。ドットと左右のドラッグで画像を切り替える
 function ShowcaseCard({ item, labels }: {
   item: ShowcaseCardItem;     // カードの内容
   labels: ShowcaseCardLabels; // ドットの読み上げ用の文言
@@ -65,7 +65,7 @@ function ShowcaseCard({ item, labels }: {
   const [missing, setMissing] = useState<string[]>([]); // 読み込めなかった画像のパス
   const total = item.images.length;
 
-  // 左右のドラッグで前後の画像へ切り替える。最後の画像の次は最初へ、最初の画像の前は最後へ回る
+  // 左右のドラッグで切り替える。端では反対の端へ回る
   const { props: swipeProps } = useSwipe({
     onSwipe: (direction) => setCurrent((index) => (index + direction + total) % total),
   });
@@ -84,7 +84,6 @@ function ShowcaseCard({ item, labels }: {
         viewBox="0 0 1774 887"
         aria-hidden="true"
       >
-        {/* 左上のタブは幅が文字数で変わるので、分類の側で描く */}
         <path d="M75 168H1684L1705 189V612L1527 789H1152L1134 771V735H887L834 789H95L75 770Z" fill="var(--color-white)" />
       </svg>
 
@@ -129,7 +128,7 @@ function ShowcaseCard({ item, labels }: {
                 .replace("{current}", String(index + 1))
                 .replace("{total}", String(total))}
             >
-              {/* 表示中のドットに重ねる三日月 */}
+              {/* 三日月 */}
               {index === current && <Crescent className="absolute inset-[14%]" />}
             </button>
           ))}

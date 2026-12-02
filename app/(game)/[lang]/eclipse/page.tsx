@@ -29,7 +29,7 @@ export async function generateMetadata(
   };
 }
 
-// 架空ゲーム公式サイトのトップ。各セクションは components/eclipse 配下に置いている
+// 架空ゲーム公式サイトのTOPページ
 export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
   const { lang } = await props.params;
 

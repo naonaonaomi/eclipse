@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 .header {
-  /* スクロール後に出る黒い帯。角を丸めるため、斜めに傾けた左右2枚の板を重ねて作る */
+  /* スクロール後に出る黒い帯。左右2枚の板を重ねて作る */
   .band {
     display: none;
 
@@ -17,7 +17,7 @@
       transition: none;
     }
 
-    /* すき間が出ないよう、2枚は中央で重ねる */
+    /* 2枚は中央で重ねる */
     &:before,
     &:after {
       @media(min-width:761px) {
@@ -56,7 +56,7 @@
     }
   }
 
-  /* PCのナビゲーション項目と言語選択の下線。ふだんは隠し、ホバーかキーボードで選んだときに1回走らせる */
+  /* PCのナビゲーションと言語選択の下線。選んだときに1回走らせる */
   .nav-link,
   .language-line {
     &:after {
@@ -80,7 +80,7 @@
     }
   }
 
-  /* 印は Header.tsx が付け外しする。走り終わるまで残すので、途中で離しても止まらない */
+  /* Header.tsx が付け外しする印で走らせる */
   .nav-link[data-sweeping]:after,
   [data-sweeping] > .language-line:after {
     @media(min-width:761px) {
@@ -103,7 +103,7 @@
   }
 }
 
-/* 下線を左から右へ速く引き、同じ向きにゆっくり消す。線が欠けないよう、上下は 1px 外側まで残す */
+/* 下線を左から右へ速く引き、同じ向きにゆっくり消す */
 @keyframes header-underline-sweep {
   0% {
     clip-path: inset(-1px 100% -1px 0);

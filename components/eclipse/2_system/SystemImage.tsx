@@ -1,5 +1,5 @@
-// SYSTEMセクションの画像と、押したときに画面いっぱいへ拡大して見せるビューアー
-// SystemImageViewer で囲んだ範囲の SystemImage が、1つのビューアーを共有する
+// SYSTEMセクションの画像と、押すと拡大して見せるビューアー
+// SystemImageViewer で囲んだ SystemImage が、1つのビューアーを共有する
 
 "use client";
 
@@ -24,7 +24,7 @@ type ViewerLabels = {
   next: string;  // 次の画像
 };
 
-// 囲んだ範囲の画像が使う、画像の一覧と、拡大する関数
+// 囲んだ画像に渡す、画像の一覧と拡大する関数
 const ViewerContext = createContext<{
   images: readonly SystemViewerImage[];
   labels: ViewerLabels;
@@ -37,7 +37,7 @@ const arrowButtonClasses = `flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44p
 const arrowIconClasses = "h-[9.23vw] w-[9.23vw] flex-none desktop:h-[2.6vw] desktop:w-[2.6vw]";
 
 export function SystemImageViewer({ images, labels, children }: {
-  images: readonly SystemViewerImage[]; // 拡大して見せる画像。並び順が、送る順番になる
+  images: readonly SystemViewerImage[]; // 拡大して見せる画像。並び順に送る
   labels: ViewerLabels;                 // 読み上げ用の名前
   children: ReactNode;                  // SystemImage を含む範囲
 }) {
@@ -47,9 +47,7 @@ export function SystemImageViewer({ images, labels, children }: {
   const total = images.length;
   const image = images[current];
 
-  // 拡大している間は、後ろのページをスクロールさせない
-  // 開いた直後に閉じるボタンへ枠線が出ないよう、最初のフォーカスはビューアー自体に置く
-  // 履歴を1つ積み、ブラウザの「戻る」で閉じられるようにする
+  // 開いたら後ろのページを止め、フォーカスを移し、履歴を1つ積む
   const open = (index: number) => {
     setCurrent(index);
     if (!historyPushedRef.current) {
@@ -74,7 +72,7 @@ export function SystemImageViewer({ images, labels, children }: {
     return () => window.removeEventListener("popstate", closeOnBack);
   }, []);
 
-  // 閉じたら後ろのページのスクロールを戻す。「戻る」以外で閉じたときは、積んだ履歴も戻す
+  // 閉じたらスクロールと、積んだ履歴を戻す
   const handleClose = () => {
     document.documentElement.style.overflow = "";
     if (!historyPushedRef.current) return;
@@ -83,7 +81,7 @@ export function SystemImageViewer({ images, labels, children }: {
     window.history.back();
   };
 
-  // 前後の画像へ送る。最後の次は最初へ、最初の前は最後へ回る
+  // 前後の画像へ送る。端では反対の端へ回る
   const move = (direction: 1 | -1) => setCurrent((index) => (index + direction + total) % total);
 
   // 画像を左右にドラッグしても送れる
@@ -104,7 +102,7 @@ export function SystemImageViewer({ images, labels, children }: {
     <ViewerContext value={{ images, labels, open }}>
       {children}
 
-      {/* 拡大表示のビューアー。Escape キーでも閉じる */}
+      {/* 拡大表示のビューアー */}
       <dialog
         ref={dialogRef}
         className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-black p-0 leading-[normal] text-white outline-none backdrop:bg-transparent"
@@ -115,7 +113,7 @@ export function SystemImageViewer({ images, labels, children }: {
         aria-label={image.alt}
       >
         <div className="absolute inset-0 flex items-center justify-center">
-          {/* 画像と、その下の操作部品。幅は画面の幅と高さの両方に収まる大きさにする */}
+          {/* 画像と操作部品 */}
           <div
             className="relative flex w-[min(91.8vw,calc((100dvh_-_62vw)_*_1672_/_941))] flex-col gap-[4.1vw] desktop:w-[min(88vw,calc((100dvh_-_13vw)_*_1672_/_941))] desktop:gap-[1.25vw]"
             data-viewer-content
@@ -190,9 +188,9 @@ export function SystemImageViewer({ images, labels, children }: {
   );
 }
 
-// 画像1枚。押すと、ビューアーでその画像を拡大する
+// 画像1枚。押すとビューアーで拡大する
 export default function SystemImage({ index, className }: {
-  index: number;     // ビューアーに渡した画像の一覧での番号（0始まり）
+  index: number;     // 画像の一覧での番号（0始まり）
   className: string; // 画像の枠の形と飾り
 }) {
   const viewer = useContext(ViewerContext);

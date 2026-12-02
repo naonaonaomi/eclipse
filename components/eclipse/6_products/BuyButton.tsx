@@ -1,4 +1,4 @@
-// 商品カードの購入ボタン。選択中の機種の色で、ストアの名前か販売の形を出す
+// 商品カードの購入ボタン。選択中の機種の色で出す
 
 import type { CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";

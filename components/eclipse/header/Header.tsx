@@ -1,4 +1,4 @@
-// 言語選択と各セクションへの移動を置く、画面上部に固定したヘッダー
+// 言語選択とナビゲーションを置く固定ヘッダー
 
 "use client";
 
@@ -59,7 +59,7 @@ export default function Header({ locale, dict }: {
   dict: Pick<Dictionary, "common">;
 }) {
   const headerRef = useRef<HTMLElement>(null);
-  const pathname = usePathname(); // 言語のリンクで、言語部分を差し替える元のパス
+  const pathname = usePathname(); // 今のパス。言語のリンクに使う
   const [openPanel, setOpenPanel] = useState<Panel | null>(null); // 開いている一覧
   const languageOpen = openPanel === "language";
   const menuOpen = openPanel === "menu";
@@ -90,9 +90,8 @@ export default function Header({ locale, dict }: {
     };
   }, [openPanel, close]);
 
-  // 押した項目がこのページにあれば、URLに #news などを付けずにその場所へ移動する
-  // ない場合は、リンク先のTOPページの該当箇所へ移動する
-  // PRODUCTS は製品ページへ移動する。製品ページで押したら、ページの先頭へ戻る
+  // 押した項目がこのページにあれば、URLを変えずにそこへ移動する
+  // 製品ページで PRODUCTS を押したら、ページの先頭へ戻る
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     close();
 
@@ -112,7 +111,7 @@ export default function Header({ locale, dict }: {
     else target.scrollIntoView();
   };
 
-  // 各項目のリンク先。TOP はTOPページ、PRODUCTS は製品ページ、ほかはTOPページのセクション
+  // 各項目のリンク先
   const home = localePath(locale, "/eclipse");
   const products = localePath(locale, productsPath);
   const hrefOf = (id: string) => {

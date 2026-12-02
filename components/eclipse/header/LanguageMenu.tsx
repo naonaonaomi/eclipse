@@ -1,8 +1,8 @@
-// ヘッダーの言語選択で開く、言語を2列に並べる一覧。スマホは画面全体を覆い、PCは小窓で出す
+// ヘッダーの言語の一覧。スマホは全画面、PCは小窓で出す
 
 import type { ReactNode } from "react";
 
-// 一覧の項目の見た目。ホバーで薄いライム、選択中はライムで塗る
+// 一覧の項目の見た目
 export const languageMenuItemClasses = `flex min-h-[calc(44px_+_5.13vw)] items-center px-[12px] py-[8px] text-[4.1vw] tracking-[.04em] desktop:min-h-[48px] desktop:text-[12px]
   transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
   motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black aria-pressed:bg-lime aria-pressed:text-black`;

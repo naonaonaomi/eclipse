@@ -18,7 +18,7 @@
     }
   }
 
-  /* 導入。キャッチコピー・紹介文を中央にそろえて縦に並べる */
+  /* 導入。キャッチコピーと紹介文 */
   .intro {
     text-align: center;
   }
@@ -35,7 +35,7 @@
       font-size: 4.02vw;
     }
 
-    /* 最後の言葉。筆の線を文字の後ろに敷くための土台にする */
+    /* 最後の言葉 */
     & > strong {
       position: relative;
       display: inline-block;
@@ -46,7 +46,7 @@
         position: relative;
       }
 
-      /* 筆で引いたようなライムの線。白い文字が読めるよう、文字の下半分より低く置く */
+      /* 筆で引いたようなライムの線 */
       &:before {
         content: "";
         position: absolute;
@@ -61,7 +61,7 @@
     }
   }
 
-  /* 紹介文。スマホは行が折り返すので左にそろえる */
+  /* 紹介文 */
   .intro-text {
     text-align: left;
 
@@ -70,7 +70,7 @@
     }
   }
 
-  /* 章を入れるフォルダー。戦闘と捜査で1つずつ。上にライムのタブ、その下にライムの枠線を添えた半透明の本体を置く */
+  /* 章を入れるフォルダー。上にタブ、下に本体を置く */
   .folder {
     margin-top: 14.36vw;
 
@@ -80,7 +80,7 @@
     }
   }
 
-  /* フォルダーのタブ。左上の角を小さく、右の辺を斜めに切る */
+  /* フォルダーのタブ */
   .folder-tab {
     --slant: 6.15vw; /* 右の斜めの辺の幅 */
     --bevel: 2.05vw; /* 左上の角を切り落とす大きさ */
@@ -125,17 +125,17 @@
     }
   }
 
-  /* フォルダーの本体。液晶画面のような模様を敷いた半透明の面で後ろの背景を透かし、右下と左下の角を切り落とす */
+  /* フォルダーの本体。半透明の面で、下の2つの角を切り落とす */
   .folder-body {
     --frame: 1px;                                                         /* 枠線の太さ */
-    --frame-side: color-mix(in srgb, var(--color-lime) 40%, transparent); /* 左・右の辺の枠線の色 */
+    --frame-side: color-mix(in srgb, var(--color-lime) 40%, transparent); /* 左右の枠線の色 */
     --scan: color-mix(in srgb, var(--color-black) 40%, transparent);      /* 横の走査線の色 */
-    --panel: color-mix(in srgb, var(--color-white) 10%, transparent);     /* 面の色。スマホはPCより白みを強める */
+    --panel: color-mix(in srgb, var(--color-white) 10%, transparent);     /* 面の色 */
     position: relative;
     padding: 6.15vw 3.08vw 7.18vw;
-    /* 半透明のパネル越しに見える背景をぼかす */
+    /* 後ろの背景をぼかす */
     backdrop-filter: blur(.51vw);
-    /* 液晶画面のような模様。横の走査線を、半透明の面に重ねる */
+    /* 液晶画面のような横の走査線 */
     background:
       repeating-linear-gradient(var(--scan) 0 1px, transparent 1px 4px),
       var(--panel);
@@ -154,15 +154,14 @@
       backdrop-filter: blur(.21vw);
     }
 
-    /* ライムの枠線。PCだけに出す。左・右の辺と斜めの角だけに引き、上と下の辺には引かない。左・右の辺は半透明、斜めの角は不透明にする */
-    /* border は斜めの角に沿わないので、本体に重ねたライムの板の内側をくり抜いて枠だけ残す */
-    /* 前半が外側の辺、後半が内側の辺。.414 と 1.414 は斜めの辺でも太さをそろえるための係数 */
+    /* ライムの枠線。PCだけ、左右の辺と斜めの角に引く */
+    /* 板の内側をくり抜いて描く。.414 と 1.414 は斜めの辺の太さをそろえる係数 */
     &:before {
       @media(min-width:761px) {
         content: "";
         position: absolute;
         inset: 0;
-        /* 斜めの角が始まる高さを境に、上を半透明、下を不透明に塗り分ける */
+        /* 上を半透明、下を不透明に塗り分ける */
         background: linear-gradient(
           var(--frame-side) calc(100% - var(--cut)),
           var(--color-lime) calc(100% - var(--cut))
@@ -189,7 +188,7 @@
     }
   }
 
-  /* 章の説明と画像。スマホは説明の下に画像、PCは左に説明、右に画像を並べ、画像を広く取る */
+  /* 章の説明と画像。スマホは縦、PCは横に並べる */
   .chapter-intro {
     @media(min-width:761px) {
       display: grid;
@@ -208,7 +207,7 @@
     }
   }
 
-  /* 画像の周囲に薄い白枠を置き、外側の四隅にL字のカギを添える */
+  /* 画像の白枠と、四隅のかぎ形 */
   .feature-art,
   .scene-image,
   .cortex-art {
@@ -222,7 +221,7 @@
     }
   }
 
-  /* 都市の風景は、画像の少し外側を薄いライムの四角で囲む */
+  /* 都市の風景は、外側を薄いライムの四角で囲む */
   .scene-image:before {
     inset: -1.54vw;
     border-color: color-mix(in srgb, var(--color-lime) 40%, transparent);
@@ -313,18 +312,18 @@
     }
   }
 
-  /* 都市の風景の切り替え。fieldset は中身より狭くなれないので、最小の幅を外す */
+  /* 都市の風景の切り替え */
   .gallery {
     min-width: 0;
   }
 
-  /* 上の段に画像を重ねて置き、下の段の中央に、切り替えの印を3つ並べる */
+  /* 上の段に画像、下の段に切り替えの印を並べる */
   .scenes {
     position: relative;
     display: grid;
     grid-template-columns: 1fr repeat(3, auto) 1fr;
 
-    /* 画像の下に敷く黒。切り替えの途中で後ろが透けないようにする */
+    /* 画像の下に敷く黒 */
     &:before {
       content: "";
       grid-row: 1;
@@ -333,8 +332,7 @@
     }
   }
 
-  /* 切り替えのラジオボタン。見た目は隠し、すぐ後ろの印を押して選ばせる */
-  /* キーボードの矢印キーでも切り替えられる */
+  /* 切り替えのラジオボタン。見た目は隠す */
   .scene-radio {
     position: absolute;
     bottom: 5.64vw;
@@ -347,7 +345,7 @@
       bottom: 1.25vw;
     }
 
-    /* 選ばれた印は、ライムで塗って長くする */
+    /* 選ばれた印 */
     &:checked + .scene-label:before {
       width: 100%;
       background: var(--color-lime);
@@ -365,7 +363,7 @@
     }
   }
 
-  /* 切り替えの印。文字は出さず、斜めの短い棒で表す。押せる高さは 44px を下回らないようにする */
+  /* 切り替えの印。斜めの短い棒で表す */
   .scene-label {
     grid-row: 2;
     display: flex;
@@ -418,7 +416,7 @@
     }
   }
 
-  /* 都市の風景の画像。3枚を同じ場所に重ね、選ばれた1枚だけをフェードで見せる */
+  /* 都市の風景の画像。重ねて置き、選ばれた1枚だけを見せる */
   .scene-image {
     grid-row: 1;
     grid-column: 1 / -1;
@@ -426,7 +424,7 @@
     aspect-ratio: 16 / 10;
     visibility: hidden;
     opacity: 0;
-    /* 四隅のかぎ形のさらに外側を、薄いライムの四角で囲む */
+    /* 外側を囲む薄いライムの四角 */
     outline: 1px solid color-mix(in srgb, var(--color-lime) 40%, transparent);
     outline-offset: 1.54vw;
     transition: opacity .3s, visibility .3s;
@@ -445,8 +443,7 @@
     }
   }
 
-  /* 戦闘の要素と解析AIの紹介 */
-  /* スマホは画像の下に文章、PCは左に画像、右に文章を並べ、画像を広く取る */
+  /* 戦闘の要素と解析AIの紹介。スマホは縦、PCは横に並べる */
   .feature,
   .cortex {
     display: grid;
@@ -458,7 +455,7 @@
     }
   }
 
-  /* 解析AIの紹介は、上の都市の風景から、戦闘の要素どうしと同じ間隔を空ける */
+  /* 解析AIの紹介の上の間隔 */
   .cortex {
     margin-top: 20.51vw;
 
@@ -493,7 +490,7 @@
     }
   }
 
-  /* 見出しと説明文を分ける、端末風の区切り線。解析AIは最初の説明文の上だけに引く */
+  /* 見出しと説明文を分ける区切り線 */
   .feature .text,
   .cortex .text:first-of-type {
     margin-top: 1.03vw;

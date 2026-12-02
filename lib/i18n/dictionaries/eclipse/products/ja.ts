@@ -24,7 +24,7 @@ const stores: Record<StoreId, string> = {
 
 const messages = {
   pageTitle: "商品詳細",
-  teaserLink: "商品詳細はこちら",                   // TOPページのPRODUCTSに置く、製品ページへのリンク
+  teaserLink: "商品詳細はこちら",                   // TOPページから製品ページへのリンク
   platformLabel: "プラットフォームを選択",
   game: { subheading: "ゲーム本編" },
   dlc: { heading: "DLC", subheading: "追加コンテンツ", note: "DLCの利用には対応機種の本編が必要です。" },

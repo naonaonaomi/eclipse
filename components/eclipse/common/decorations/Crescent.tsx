@@ -1,4 +1,4 @@
-// 日食のような三日月の飾り。左が太く、右へ向かって細くなる
+// 日食のような三日月の飾り
 
 export default function Crescent({ className = "" }: {
   className?: string; // 大きさ・位置・色のクラス

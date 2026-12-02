@@ -1,6 +1,6 @@
 import type { AboutMessages } from "./ja";
 
-// スマホでは改行が消えて前後の行がつながるので、改行の前に空白を入れておく
+// スマホでは改行が消えるので、改行の前に空白を入れる
 const messages = {
   paragraphs: [
     "A near future where humans and androids coexist.",

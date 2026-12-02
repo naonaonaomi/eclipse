@@ -1,6 +1,6 @@
 import type { SystemMessages } from "./ja";
 
-// スマホでは改行が消えて前後の行がつながるので、改行の前に空白を入れておく
+// スマホでは改行が消えるので、改行の前に空白を入れる
 const messages = {
   tagline: ["Fight. Investigate. ", "Solve the case."],
   intro: "As an investigator with the C.S.B. Special Crimes Investigation Division, pursue cases involving Ghosts. \nA single-player sci-fi action-adventure where high-speed action and investigation intersect.",

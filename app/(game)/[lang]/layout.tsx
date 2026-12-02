@@ -8,35 +8,35 @@ import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import "../../globals.css";
 
-// サイト全体で使う欧文フォント
+// 欧文フォント
 const eclipseLatin = Arimo({
   variable: "--font-eclipse-latin",
   subsets: ["latin"],
   display: "swap",
 });
 
-// サイト全体で使う和文フォント
+// 和文フォント
 const eclipseJp = Noto_Sans_JP({
   variable: "--font-eclipse-jp",
   display: "swap",
   preload: false,
 });
 
-// サイト全体で使う欧文の明朝系フォント
+// 欧文の明朝系フォント
 const eclipseSerifLatin = Gelasio({
   variable: "--font-eclipse-serif-latin",
   subsets: ["latin"],
   display: "swap",
 });
 
-// サイト全体で使う和文の明朝体
+// 和文の明朝体
 const eclipseSerifJp = Noto_Serif_JP({
   variable: "--font-eclipse-serif-jp",
   display: "swap",
   preload: false,
 });
 
-// 各セクションの見出しに使う欧文の書体
+// セクション見出しの欧文の書体
 const eclipseTitleLatin = Goldman({
   variable: "--font-eclipse-title-latin",
   weight: "700",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   title: gameSite.title,
 };
 
-// 架空ゲーム世界のルートレイアウト。<html lang> と dir をロケールで切り替える
+// ゲーム側のルートレイアウト。lang と dir をロケールで切り替える
 export default async function GameLayout({
   children,
   params,
@@ -94,7 +94,7 @@ export default async function GameLayout({
           className="pointer-events-none fixed top-0 left-0 z-[0] h-lvh w-full"
           aria-hidden="true"
         >
-          {/* 捜査資料の画像。スマホ用とPC用を画面幅で出し分ける */}
+          {/* 捜査資料の画像 */}
           <Image
             src="/eclipse/bg_blur.png"
             alt=""
@@ -109,7 +109,7 @@ export default async function GameLayout({
             sizes="100vw"
             className="hidden object-cover desktop:block"
           />
-          {/* 画像を暗く沈める黒の幕 */}
+          {/* 黒の幕 */}
           <div className="absolute inset-0 bg-black/90"></div>
         </div>
         <Header locale={lang} dict={{ common: dict.common }} />

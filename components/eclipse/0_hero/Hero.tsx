@@ -25,7 +25,7 @@ const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
   Email: MdOutlineMail,
 };
 
-// ロゴの色の出し分け。スマホは暗い背景に白、PCは明るい背景に黒
+// ロゴの色。スマホは白、PCは黒
 const logoColors = [
   { color: "white", show: "desktop:hidden" },
   { color: "black", show: "hidden desktop:block" },
@@ -34,7 +34,7 @@ const logoColors = [
 // Version表記の先頭の文字
 const versionLabel = "Version ";
 
-// 文字列を1文字ずつの span に分ける。--i は現れる順番で、offset からの通し番号
+// 文字列を1文字ずつの span に分ける。--i は現れる順番
 function revealChars(text: string, offset: number) {
   return Array.from(text).map((char, index) => (
     <span
@@ -61,7 +61,6 @@ export default function Hero({ locale, dict, newsItems }: {
     <section className={styles["hero"]} id="top">
       {/* 背景のキービジュアル */}
       <div className={styles["scene"]} aria-hidden="true">
-        {/* スマホは画像が画面幅の約3倍に広がるので、sizes をその幅に合わせる */}
         <Image
           src="/eclipse/hero/hero.png"
           alt=""
@@ -98,7 +97,7 @@ export default function Hero({ locale, dict, newsItems }: {
 
               return (
                 <li key={item.label} className="flex items-center desktop:flex-col">
-                  {/* メールの前の区切り線 */}
+                  {/* 区切り線 */}
                   {!external && (
                     <span
                       className="mx-[2.05vw] h-[4.1vw] w-[1px] flex-none bg-white/50 desktop:mx-0 desktop:my-[.4vw] desktop:h-[1px] desktop:w-[1.2vw]"
@@ -137,7 +136,7 @@ export default function Hero({ locale, dict, newsItems }: {
         className={`absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw] ${styles["fade-in"]}
           desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]`}
       >
-        {/* 購入ボタン。光彩が clip-path で切り取られないよう、親に付ける */}
+        {/* 購入ボタン */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
           <HeroBuyButton
             locale={locale}
@@ -177,7 +176,7 @@ export default function Hero({ locale, dict, newsItems }: {
             LATEST UPDATE
           </p>
 
-          {/* バージョン表記。読み上げ用に、分ける前の文字列も置く */}
+          {/* バージョン表記 */}
           <h2 id="version">
             <span className="sr-only">
               {versionLabel}{gameSite.version} {dict.hero.available}

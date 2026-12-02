@@ -13,7 +13,7 @@ export default function Products({ locale, dict, products }: {
   products: readonly Product[]; // 配信日を付けた商品の一覧
 }) {
   return (
-    // 上の余白は、上の区切りの高さと同じ。区切りを前のセクションに重ねず、このセクションの上部として置く
+    // 上の余白は、上の区切りの高さ分
     <section
       className="relative mt-[5.38vw] bg-white pt-[10.26vw] pb-[12.82vw] leading-[normal] text-black desktop:mt-[3.44vw] desktop:pt-[4.17vw] desktop:pb-[5.21vw]"
       id="products"

@@ -6,7 +6,7 @@
   --gap: 5.46vw;
   --end: var(--inset);          /* 末尾のカードの右の余白 */
   position: relative;
-  /* スクロール位置の計算が左から右の前提なので、向きを固定する */
+  /* 向きを左から右に固定する */
   direction: ltr;
 
   @media(min-width:761px) {
@@ -34,8 +34,8 @@
     }
   }
 
-  /* カード。影が切り欠きで切り取られないよう、ここに付ける */
-  /* スマホの寸法は、PCの値をカード幅の比（57.69 ÷ 15.68）で拡大した値 */
+  /* カード。影はここに付ける */
+  /* スマホの寸法は、PCの値 ×（57.69 ÷ 15.68） */
   .card {
     --accent: var(--color-lime);
     --accent-hover: var(--color-lime-hover);                               /* ホバー時の色 */
@@ -63,13 +63,13 @@
       clip-path: polygon(0 0, calc(100% - 1.15vw) 0, 100% 1.09vw, 100% calc(100% - .83vw), calc(100% - .84vw) 100%, 1.15vw 100%, .31vw calc(100% - .83vw), .31vw 47%, 0 45%);
     }
 
-    /* フォーカスの枠。外側だと切り欠きで切り取られるので内側に引く */
+    /* フォーカスの枠。内側に引く */
     &:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: -4px;
     }
 
-    /* 内側の細い枠線。画像の下に敷く */
+    /* 内側の細い枠線 */
     &:before {
       content: "";
       position: absolute;
@@ -83,7 +83,7 @@
       }
     }
 
-    /* 右上の角のアクセント色の飾り */
+    /* 右上の角の飾り */
     &:after {
       content: "";
       position: absolute;
@@ -292,7 +292,7 @@
 
     /* 右の罫線と、端の斜めの刻み */
     .tail {
-      /* 刻みの色。罫線が透けないよう不透明にする */
+      /* 刻みの色 */
       --stripe-accent: color-mix(in srgb, var(--accent) 80%, var(--color-black));
       --stripe-white: color-mix(in srgb, var(--color-white) 56%, var(--color-black));
       position: relative;
@@ -300,7 +300,7 @@
       height: 1px;
       background: color-mix(in srgb, var(--color-white) 25%, transparent);
 
-      /* 斜めの刻み4本。1本を描き、残りは影で複製する */
+      /* 斜めの刻み4本。残りの3本は影で複製する */
       &:after {
         content: "";
         position: absolute;

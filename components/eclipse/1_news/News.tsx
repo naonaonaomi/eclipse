@@ -16,7 +16,7 @@ export default function News({ dict, newsItems }: {
   dict: Pick<Dictionary, "news">;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
-  // 選択中のカテゴリ。絞り込みとカード一覧で共有する
+  // 選択中のカテゴリ
   const [category, setCategory] = useState<NewsFilterValue>(allCategories);
 
   // セクションの外から送られたカテゴリに切り替える
@@ -28,7 +28,7 @@ export default function News({ dict, newsItems }: {
   }, []);
 
   return (
-    // 地は白にごく薄く黒を混ぜた紙の色。上の余白は、上の区切りの高さに合わせる
+    // 地は紙の色。上の余白は区切りの高さ分
     <section
       className="relative isolate mt-[5.38vw] bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[20.51vw] pb-[12.82vw] leading-[normal] text-black [clip-path:inset(-6vw_0_-6vw_0)]
         desktop:mt-[3.44vw] desktop:pt-[8.33vw] desktop:pb-[5.21vw] desktop:[clip-path:inset(-4vw_0_-4vw_0)]"

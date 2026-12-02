@@ -1,4 +1,4 @@
-// HEROセクションに出す、追加コンテンツの最新ニュース3件の一覧
+// HEROセクションに出す、DLCの最新ニュース3件
 
 "use client";
 
@@ -6,13 +6,13 @@ import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-// 一覧に出すカテゴリ。MORE を押したときも、NEWSセクションをこのカテゴリで絞り込む
+// 一覧に出すカテゴリ。MORE の絞り込みにも使う
 const category: NewsCategory = "DLC";
 
-// 文章の中の日付（1月8日、2027年1月8日、January 8, 2027 など）を見つける
+// 文章の中の日付（1月8日、January 8, 2027 など）を見つける
 const datePattern = /((?:\d{4}年)?\d{1,2}月\d{1,2}日|[A-Z][a-z]+ \d{1,2}(?:, \d{4})?)/;
 
-// 文章を日付とそれ以外に分け、日付は途中で折り返さない span で包む
+// 日付を、途中で折り返さない span で包む
 function keepDates(text: string) {
   return text.split(datePattern).map((part, index) => (
     index % 2 === 1
@@ -25,7 +25,7 @@ export default function HeroNews({ dict, newsItems }: {
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
-  // 新しい順に並んだ記事から、先頭の3件を出す
+  // 最新の3件
   const dlcNews = newsItems.filter((item) => item.category === category).slice(0, 3);
 
   return (
@@ -42,7 +42,7 @@ export default function HeroNews({ dict, newsItems }: {
           className="ml-auto inline-flex items-center gap-[2.56vw] text-[2.82vw] tracking-[.77vw] desktop:gap-[.5vw] desktop:text-[.85vw] desktop:tracking-[.16vw]"
           href="#news"
           onClick={(event) => {
-            // URLに #news を付けずに、NEWSセクションを絞り込んで移動する
+            // NEWSセクションを絞り込んで移動する
             event.preventDefault();
             window.dispatchEvent(new CustomEvent(newsFilterEvent, { detail: category }));
             document.getElementById("news")?.scrollIntoView();
@@ -61,7 +61,7 @@ export default function HeroNews({ dict, newsItems }: {
             key={item.slug}
             className="-ml-[1.03vw] mb-[1.27vw] desktop:mb-[.4vw] desktop:ml-[.3vw]"
           >
-            {/* 記事のページがまだないので href を付けず、押しても何も起きない */}
+            {/* 記事（ページは未作成） */}
             <a
               className="flex items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-[2.56vw] tracking-[0] whitespace-normal
                 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw]"

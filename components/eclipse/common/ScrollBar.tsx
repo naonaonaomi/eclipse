@@ -141,7 +141,7 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     const target = targetRef.current;
     if (!target) return;
 
-    // キーボード操作なので、フォーカスの枠を出す
+    // フォーカスの枠を出す
     setPointerFocus(false);
 
     const step = target.clientWidth / 10;
@@ -162,8 +162,8 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
   const percent = Math.round(thumb.progress * 100);
 
   return (
-    // 置き場所と幅は className で受け取る。スクロールできないときは、場所を残して見えなくする
-    // --ink はレール、--thumb はつまみ、--thumb-active はホバー中とドラッグ中のつまみ、--grip は縦線の色
+    // スクロールできないときは、場所を残して隠す
+    // --ink はレール、--thumb はつまみ、--thumb-active は操作中のつまみ、--grip は縦線の色
     <div
       ref={barRef}
       className={`group relative h-[13.59vw] cursor-pointer touch-none select-none [--grip:var(--color-lime)] [--ink:var(--color-black)] [--thumb-active:var(--color-purple)] [--thumb:var(--color-black)] [container-type:inline-size] ${className}

@@ -72,7 +72,7 @@
       transition: none;
     }
 
-    /* 右の区画。下へ向かって消し、下3分の1は透明にする。PCだけに出す */
+    /* 右の区画。PCだけに出す */
     &:before {
       display: none;
 
@@ -105,7 +105,7 @@
       --dir: -1;
     }
 
-    /* 下の端にかける黒のぼかし。板と立ち絵を地の黒へなじませる。スマホだけに出す */
+    /* 下の端の黒のぼかし。スマホだけに出す */
     &:after {
       content: "";
       position: absolute;
@@ -192,7 +192,7 @@
     }
   }
 
-  /* ほかの人物のカードの列。PCは右の端のアイコンの手前で切り、アイコンの裏には出さない */
+  /* ほかの人物のカードの列 */
   .cards {
     position: absolute;
     inset: 0;
@@ -203,9 +203,9 @@
 
     & > li {
       --pitch: 33.33vw; /* カード同士の間隔 */
-      --near: 0vw;      /* 立ち絵の左右で、カードを外へ逃がす量。PCだけ逃がして、板に重ねない */
-      --nudge: 0vw;     /* 列全体の横のずれ。PCで、板の左右のすき間をそろえる */
-      --tuck: 15.38vw;  /* 左右の2枚目を内へ寄せる量。スマホだけ寄せて、角をのぞかせる */
+      --near: 0vw;      /* 立ち絵の左右で、カードを外へ逃がす量。PCだけ */
+      --nudge: 0vw;     /* 列全体の横のずれ。PCだけ */
+      --tuck: 15.38vw;  /* 左右の2枚目を内へ寄せる量。スマホだけ */
       position: absolute;
       top: 27.69vw;
       left: var(--origin);
@@ -502,7 +502,7 @@
     }
   }
 
-  /* プレイアブルの札の置き場所。スマホは舞台の右上、PCはパネルの左上で点の下 */
+  /* プレイアブルの札の置き場所 */
   .meta {
     position: absolute;
     top: 4.1vw;
@@ -558,7 +558,7 @@
     }
   }
 
-  /* 組織のロゴ。白い画像を枠の外へずらし、--tint の色の影だけを枠の中に見せる */
+  /* 組織のロゴ。--tint の色の影で描く */
   .logo {
     --size: 20.51vw; /* ロゴの大きさ */
     position: relative;
@@ -641,7 +641,7 @@
     }
   }
 
-  /* 人物を選ぶアイコンの列。スマホは紹介文の下に横1列、PCはパネルの右の端に縦1列 */
+  /* 人物を選ぶアイコンの列。スマホは横1列、PCは縦1列 */
   .icons {
     position: relative;
     display: flex;
@@ -691,7 +691,7 @@
       transition: none;
     }
 
-    /* カーソルを載せたアイコン。背面カードと同じ割合で、少しだけ明るくする */
+    /* カーソルを載せたアイコン */
     @media(hover:hover) {
       &:hover:not([aria-pressed="true"]) {
         filter: brightness(1.33);
@@ -747,7 +747,7 @@
 
     @media(prefers-reduced-motion:no-preference) {
       /* 列の端を回り込むカード。a と b は同じ動き */
-      /* 移った先が見える位置なら滑り込ませ、隠れる位置なら元の側で滑り出させる */
+      /* 見える位置へは滑り込ませ、隠れる位置へは滑り出させる */
       .cards > li[data-enter="a"] {
         animation: characters-card-in-a .5s var(--speed) backwards;
       }
@@ -784,7 +784,7 @@
         }
       }
 
-      /* プレイアブルの札。地の色を左から右へ素早く広げ、同時に文字をちらつかせて出す */
+      /* プレイアブルの札の登場 */
       .tag {
         animation: characters-tag-in .25s cubic-bezier(.65, 0, .35, 1) .15s backwards;
 
@@ -856,7 +856,7 @@
   }
 }
 
-/* 札の地の色。左から右へ広げる。まっすぐな辺は1px外側まで残す */
+/* 札の地の色。左から右へ広げる */
 @keyframes characters-tag-in {
   from {
     clip-path: inset(-1px 100% -1px -1px);
@@ -867,7 +867,7 @@
   }
 }
 
-/* 札の文字。色のずれた残像を左右に出し、横に裂きながら点滅させて出す */
+/* 札の文字。残像を出し、点滅させて出す */
 @keyframes characters-tag-text {
   0% {
     opacity: 0;

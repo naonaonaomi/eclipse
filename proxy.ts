@@ -1,8 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, localeMeta, locales } from "@/lib/i18n/config";
 
-// ロケールの付いていない /eclipse/... へのアクセスを /ja/eclipse/... などへ寄せる。
-// ポートフォリオ入口(/)は日本語のみなので対象外
+// ロケールのない /eclipse/... へのアクセスを /ja/eclipse/... などへ送る
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const [, firstSegment] = pathname.split("/");
@@ -16,8 +15,7 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(request.nextUrl);
 }
 
-// Accept-Language を q 値の高い順に見て、対応しているロケールを選ぶ。
-// 完全一致（en-US）がなければ言語だけ一致（en → en-US）で拾う
+// Accept-Language から対応ロケールを選ぶ。完全一致がなければ言語だけの一致で選ぶ
 function pickLocale(acceptLanguage: string | null) {
   if (!acceptLanguage) return defaultLocale;
 
@@ -50,6 +48,6 @@ function pickLocale(acceptLanguage: string | null) {
 }
 
 export const config = {
-  // public/eclipse 配下の画像などはロケールのリダイレクト対象外。
+  // public/eclipse 配下の画像などは対象外
   matcher: ["/eclipse", "/eclipse/((?!.*\\.).*)"],
 };

@@ -1,4 +1,4 @@
-// ヒーローとNEWSの間で、ABOUTへ誘導する「What is ECLIPSE?」のセクション
+// ABOUTへ誘導する「What is ECLIPSE?」のセクション
 
 "use client";
 
@@ -23,12 +23,12 @@ export default function Intro() {
     >
       <style>{floatKeyframes}</style>
 
-      {/* スマホでだけ、HEROの公式SNSと同時に下から浮かび上がらせる */}
+      {/* スマホだけ、HEROの公式SNSと同時に浮かび上がらせる */}
       <RiseIn
         mobileOnly
         watchId="hero-sns"
       >
-        {/* ABOUTへ移動するリンク */}
+        {/* ABOUTへのリンク */}
         <a
           className="flex min-h-[44px] items-center font-eclipse-title text-[4.1vw] font-bold tracking-[.16em] whitespace-nowrap text-lime opacity-50
             transition-opacity duration-200 hover:opacity-100 focus-visible:outline-lime! motion-reduce:transition-none desktop:min-h-0 desktop:text-[1.25vw]"

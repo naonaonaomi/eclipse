@@ -1,14 +1,14 @@
-// 立入禁止テープのように、KEEP OUT の文字を並べたライムの帯を2本、斜めに交差させて張る
+// KEEP OUT の文字を並べた、立入禁止テープ風の2本の帯
 
 "use client";
 
 import { useRef } from "react";
 import useReveal from "@/lib/hooks/useReveal";
 
-// 帯の幅を埋めきるための文字の繰り返し回数
+// 文字を繰り返す回数
 const repeatCount = 20;
 
-// 帯ごとの傾きと、登場前の隠し方。1本目は左から右へ、2本目は右から左へ現れる
+// 帯ごとの傾きと、登場前の隠し方
 const tapes = [
   { tilt: "rotate-[10deg] desktop:rotate-[5deg]",   hidden: "[clip-path:inset(-1px_100%_-1px_-1px)]" },
   { tilt: "-rotate-[10deg] desktop:-rotate-[5deg]", hidden: "[clip-path:inset(-1px_-1px_-1px_100%)]" },
@@ -18,7 +18,7 @@ const tapes = [
 const shownClass = "[clip-path:inset(-1px)]";
 
 export default function KeepOutTape() {
-  // 帯が画面の中央付近まで来たら、登場アニメーションを始める
+  // 画面に入ったら登場させる
   const tapeRef = useRef<HTMLDivElement>(null);
   const shown = useReveal(tapeRef);
 

@@ -1,4 +1,4 @@
-// MOVIEセクションの動画一覧。ドラッグ・キーボード・下のスクロールバーで横に動かせる
+// MOVIEセクションの横スクロールする動画一覧
 
 "use client";
 
@@ -15,7 +15,7 @@ import { maxScroll } from "@/lib/utils/scroll";
 // サムネイルに重ねる走査線
 const scanLines = "[background:repeating-linear-gradient(color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_1px_2px)]";
 
-// サムネイルを暗くして、白い印と文字を読みやすくする面
+// サムネイルを暗くする面
 const screenShade = "[background:linear-gradient(transparent_60%,color-mix(in_srgb,var(--color-black)_60%,transparent)),color-mix(in_srgb,var(--color-black)_10%,transparent)]";
 
 export default function MovieCards({ dict }: {
@@ -78,7 +78,7 @@ export default function MovieCards({ dict }: {
             key={movie.slug}
             className="group w-[71.79vw] flex-none desktop:w-[31.25vw]"
           >
-            {/* サムネイル。内容は下のタイトルが伝えるので、代替テキストは空にする */}
+            {/* サムネイル */}
             <div
               className="relative aspect-video bg-black/10 outline outline-white/50 before:absolute before:top-0 before:right-[calc(100%_+_1px)] before:h-[12.31vw] before:w-[.77vw] before:bg-lime
                 transition-[outline-color] duration-300 group-hover:outline-lime motion-reduce:transition-none desktop:before:h-[4.17vw] desktop:before:w-[.21vw]"

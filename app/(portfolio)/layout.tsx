@@ -4,9 +4,7 @@ import PortfolioHeader from "@/components/portfolio/Header";
 import PortfolioFooter from "@/components/portfolio/Footer";
 import "../globals.css";
 
-// ポートフォリオ世界のルートレイアウト。
-// ゲーム側は <html lang> をロケールで切り替える必要があるため、
-// ルートレイアウトを2つに分けている（app/(game)/[lang]/layout.tsx 参照）
+// ポートフォリオ側のルートレイアウト
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

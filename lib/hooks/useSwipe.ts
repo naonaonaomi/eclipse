@@ -1,4 +1,4 @@
-// 要素を左右にドラッグ（タッチではスワイプ）したとき、その向きを知らせるフック
+// 要素の左右のドラッグ（スワイプ）の向きを知らせるフック
 
 "use client";
 
@@ -8,20 +8,20 @@ import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEven
 type Drag = {
   pointerId: number;
   startX: number; // 押した時点のポインターの横位置
-  moved: boolean; // クリックではなくドラッグと見なす距離まで動いたか
+  moved: boolean; // ドラッグと見なす距離まで動いたか
 };
 
-// ドラッグと見なす移動距離（px）。これより小さい動きはクリックとして扱う
+// ドラッグと見なす移動距離（px）
 const dragThreshold = 5;
 
-// 切り替えと見なす移動距離（px）。離した時点でこれより短ければ、何もしない
+// 切り替えと見なす移動距離（px）
 const swipeDistance = 30;
 
 export default function useSwipe({ onSwipe }: {
   onSwipe: (direction: 1 | -1) => void; // 左へ動かすと 1（次へ）、右へ動かすと -1（前へ）で呼ぶ
 }) {
   const drag = useRef<Drag | null>(null);
-  const dragged = useRef(false); // 直前の操作がドラッグだったか。直後のクリックを無効にするために使う
+  const dragged = useRef(false); // 直前の操作がドラッグだったか
   const [dragging, setDragging] = useState(false);
 
   // 左ボタンか指で押したら、ドラッグの起点を覚える
@@ -32,7 +32,7 @@ export default function useSwipe({ onSwipe }: {
     drag.current = { pointerId: event.pointerId, startX: event.clientX, moved: false };
   };
 
-  // ドラッグを終える。離したときに十分動いていれば、その向きを知らせる
+  // ドラッグを終える。十分動いていれば向きを知らせる
   const finishDrag = (event: PointerEvent<HTMLElement>) => {
     const state = drag.current;
     if (state?.pointerId !== event.pointerId) return;
@@ -45,7 +45,7 @@ export default function useSwipe({ onSwipe }: {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
 
-    // 縦スクロールに切り替わったときなど、途中で打ち切られた操作では切り替えない
+    // 途中で打ち切られた操作では切り替えない
     const distance = event.clientX - state.startX;
     if (event.type === "pointerup" && Math.abs(distance) >= swipeDistance) {
       onSwipe(distance < 0 ? 1 : -1);
@@ -55,20 +55,20 @@ export default function useSwipe({ onSwipe }: {
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const state = drag.current;
     if (state?.pointerId !== event.pointerId || state.moved) return;
-    // 要素の外でボタンを離したときは、離したことが伝わらないのでここで終える
+    // 要素の外でボタンを離していたら、ここで終える
     if (event.pointerType === "mouse" && event.buttons === 0) {
       drag.current = null;
       return;
     }
     if (Math.abs(event.clientX - state.startX) < dragThreshold) return;
 
-    // ここからドラッグ。要素の外へ出ても、離したことを受け取れるようにする
+    // ここからドラッグ。要素の外へ出ても受け取り続ける
     state.moved = true;
     event.currentTarget.setPointerCapture(event.pointerId);
     setDragging(true);
   };
 
-  // ドラッグの終わりに出るクリックでは、中のリンクやボタンを反応させない
+  // ドラッグ直後のクリックを無効にする
   const handleClickCapture = (event: MouseEvent<HTMLElement>) => {
     if (!dragged.current) return;
 
@@ -78,7 +78,7 @@ export default function useSwipe({ onSwipe }: {
   };
 
   return {
-    // ドラッグさせたい要素に渡す属性。data-dragging はドラッグ中だけ true になり、見た目の切り替えに使える
+    // ドラッグさせる要素に渡す属性。data-dragging はドラッグ中だけ true
     props: {
       "data-dragging": dragging,
       style: {
@@ -92,7 +92,7 @@ export default function useSwipe({ onSwipe }: {
       onPointerCancel: finishDrag,
       onLostPointerCapture: finishDrag,
       onClickCapture: handleClickCapture,
-      // リンクや画像をつかんで持ち出す、ブラウザ標準のドラッグを止める
+      // ブラウザ標準のドラッグを止める
       onDragStart: (event: MouseEvent<HTMLElement>) => event.preventDefault(),
     },
   };

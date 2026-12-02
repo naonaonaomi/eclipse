@@ -18,7 +18,7 @@ export default function System({ dict }: {
 }) {
   const { system } = dict;
 
-  // 押すと拡大できる画像。戦闘の要素3枚と、解析AIの1枚。並び順が、拡大表示で送る順番になる
+  // 拡大できる画像。並び順が送る順番になる
   const viewerImages: SystemViewerImage[] = [
     ...combatFeatures.map((feature) => ({
       src: feature.image,
@@ -67,7 +67,7 @@ export default function System({ dict }: {
           </p>
         </RiseIn>
 
-        {/* 画像を押すと、4枚を送りながら見られるビューアーが開く */}
+        {/* 画像のビューアー */}
         <SystemImageViewer
           images={viewerImages}
           labels={system.imageViewer}
@@ -173,9 +173,9 @@ export default function System({ dict }: {
   );
 }
 
-// 章の見出し。フォルダーのタブとして、英字の題名に表示言語の呼び名を添えて出す
+// 章の見出し。フォルダーのタブとして出す
 function ChapterHead({ id, title, label }: {
-  id: string;    // h3 の id。章の aria-labelledby から参照する
+  id: string;    // h3 の id
   title: string; // 英字の題名（COMBAT など）
   label: string; // 題名に添える短い呼び名
 }) {
@@ -190,7 +190,7 @@ function ChapterHead({ id, title, label }: {
   );
 }
 
-// 辞書の文章を出す。\n は改行の位置で、PCの幅だけで改行にする
+// 辞書の文章を出す。\n はPCの幅だけで改行にする
 function Lines({ text }: {
   text: string; // 辞書の文章
 }) {

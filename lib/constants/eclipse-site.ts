@@ -2,12 +2,12 @@
 export const gameSite = {
   title: "ECLIPSE",
   version: "1.2",
-  copyrightHolder: "［制作者名・制作チーム名］", // 著作権表示の名前。年は発売年を前に付ける
+  copyrightHolder: "［制作者名・制作チーム名］", // 著作権表示の名前
 } as const;
 
-// 対応機種のロゴ。file の後ろに色（white か black）と .svg を付けたものが画像のファイル名
-// size はロゴを並べる行の高さに対する割合。縦長のロゴは大きめにして、見た目の大きさを揃える
-// color は機種を連想する色。app/globals.css で決めている。wash は商品カードの背景に敷くときの濃さ
+// 対応機種のロゴ。画像は file + 色（white か black）+ .svg
+// size は行の高さに対する割合
+// color は機種の色。wash は商品カードの背景に敷く濃さ
 export const platformLogos = [
   { name: "Nintendo Switch 2", file: "Nintendo_Switch2_", width: 355,  height: 317, size: "h-[84%]", color: "var(--color-switch)",      wash: "5%" },
   { name: "PlayStation 5",     file: "PlayStation_5_",    width: 991,  height: 216, size: "h-[58%]", color: "var(--color-playstation)", wash: "10%" },
@@ -18,8 +18,8 @@ export const platformLogos = [
 // 製品ページのパス。言語の部分は含まない
 export const productsPath = "/eclipse/products";
 
-// ヘッダーのPCナビとモバイルメニューで共通して使う項目。id は移動先のセクションの id
-// PRODUCTS だけは、セクションではなく製品ページへ移動する
+// ヘッダーのナビゲーション項目。id は移動先のセクションの id
+// PRODUCTS だけは製品ページへ移動する
 export const navigationItems = [
   { label: "TOP", id: "top" },
   { label: "NEWS", id: "news" },
@@ -30,7 +30,7 @@ export const navigationItems = [
   { label: "PRODUCTS", id: "products" },
 ] as const;
 
-// HEROの右端に縦並びで出す公式SNS
+// HEROに出す公式SNS
 export const socialLinks = [
   { label: "X", href: "https://x.com/" },
   { label: "YouTube", href: "https://www.youtube.com/" },

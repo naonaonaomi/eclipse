@@ -11,8 +11,7 @@
   isolation: isolate;
 
   @media(min-width:761px) {
-    /* デザインは16:9が基準。画面の高さが足りないときは、差分だけ中身を上へ寄せる */
-    /* 寄せる量には上限を設け、高さがそれより低くならないようにして中身の下が切れるのを防ぐ */
+    /* 画面の高さが足りないときは、中身を上へ寄せる */
     --design-height: 56.3136vw;
     --max-shift: 12vw;
     --hero-height: clamp(calc(var(--design-height) - var(--max-shift)), 100svh, var(--design-height));
@@ -66,7 +65,7 @@
     }
   }
 
-  /* 横位置の%は、0%で画像の左端、100%で右端を画面に合わせる */
+  /* 画像。横位置は 0% で左端、100% で右端を合わせる */
   .scene-image {
     object-fit: cover;
     object-position: 75% top;
@@ -109,7 +108,7 @@
       }
     }
 
-    /* I の代わりに置く星。PCでは回りながら現れ、そのあとはゆっくり瞬き続ける */
+    /* I の代わりに置く星 */
     .star {
       flex: none;
       display: inline-block;
@@ -144,7 +143,7 @@
     }
   }
 
-  /* スマホでだけ、少し待ってからふわっと現れる。PCは要素ごとの動きに任せる */
+  /* スマホだけ、少し待ってふわっと現れる */
   .fade-in {
     animation: hero-fade-in .6s ease-out .4s backwards;
 
@@ -153,7 +152,7 @@
     }
   }
 
-  /* 購入ボタン。PCでは左から滑り込む。マウスを乗せると光の筋が1回横切る */
+  /* 購入ボタン */
   .buy {
     @media(min-width:761px) {
       animation: hero-speed-in .7s var(--speed) 1.1s both;
@@ -180,7 +179,7 @@
     }
   }
 
-  /* 対応プラットフォームのロゴ。PCでは --i の順に下から浮かび上がる */
+  /* 対応プラットフォームのロゴ。--i は現れる順番 */
   .platform-logo {
     @media(min-width:761px) {
       animation: hero-rise .5s var(--speed) both;
@@ -188,7 +187,7 @@
     }
   }
 
-  /* 影とアップデート情報をまとめたパネル。スマホはアップデートの画像の下で終わり、PCは下端まで伸ばす */
+  /* 影とアップデート情報のパネル */
   .panel {
     position: absolute;
     top: 134.1vw;
@@ -241,7 +240,7 @@
   .panel-shadow {
     position: absolute;
     inset: 16.67vw 0 0;
-    /* 上は半透明、下へ向かうほど不透明になり黒の面へ溶け込む */
+    /* 下へ向かうほど不透明にする */
     background: linear-gradient(color-mix(in srgb, var(--color-black) 80%, transparent), var(--color-black));
     clip-path: polygon(0 0, 86% 0, 100% 12.2vw, 100% calc(100% + 1px), 0 calc(100% + 1px));
 
@@ -252,7 +251,7 @@
     }
   }
 
-  /* 最新のアップデート情報。スマホは中の白枠を左右対称に広げるため右端も決め、PCは内容の幅にする */
+  /* 最新のアップデート情報 */
   .update {
     position: absolute;
     left: 8.97vw;
@@ -327,7 +326,7 @@
     }
   }
 
-  /* LATEST UPDATE の文字。点きはじめの明かりのように明滅して現れる */
+  /* LATEST UPDATE の文字。明滅して現れる */
   .update-label {
     animation: hero-flicker .7s linear .8s both;
   }
@@ -340,7 +339,7 @@
     }
   }
 
-  /* 公式SNSのアイコンを囲む枠。スマホでだけ、細い線の四角に四隅のかぎ形を重ねる */
+  /* 公式SNSのアイコンを囲む枠 */
   .sns-frame {
     position: relative;
     margin: 2.05vw 0 4.1vw;
@@ -355,7 +354,7 @@
       background: none;
     }
 
-    /* 四隅のかぎ形。枠の少し外に1枚重ね、隅ごとに横棒と縦棒を背景で描く */
+    /* 四隅のかぎ形 */
     &:before {
       --bar: linear-gradient(var(--color-white) 0 0);
       --length: 1.54vw;
@@ -380,7 +379,7 @@
     }
   }
 
-  /* Version表記の1文字。パネルが入ったあと、--i の順に遅れて現れる */
+  /* Version表記の1文字。--i の順に現れる */
   .cha {
     display: inline-block;
     transform-origin: bottom;
@@ -394,7 +393,7 @@
   }
 }
 
-/* 終わりの状態は書かず、要素の本来の見た目へ戻す。光彩などの指定を上書きしないため */
+/* 登場アニメーション。終わりは要素の本来の見た目に戻す */
 
 /* ふわっと現れる */
 @keyframes hero-fade-in {
@@ -416,7 +415,7 @@
   }
 }
 
-/* 左から右へ走査するように現れる。影が切れないよう、範囲は外側へ広げておく */
+/* 左から右へ走査するように現れる */
 @keyframes hero-scan-in {
   from {
     clip-path: inset(-20% 105% -20% -20%);
@@ -480,7 +479,7 @@
   }
 }
 
-/* 光の筋が左から右へ横切る。すぐ見えるよう、左端のすぐ外から始める */
+/* 光の筋が左から右へ横切る */
 @keyframes hero-shine {
   from {
     transform: translateX(-100%) skewX(-20deg);

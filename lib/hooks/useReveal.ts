@@ -1,11 +1,11 @@
 // スクロールして要素が画面の中央付近に入ったら true を返すフック
-// watchId を渡すと、その id の要素が入ったときに true を返す。別の要素と同時に動かすときに使う
+// watchId を渡すと、その id の要素が入ったときに true を返す
 
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
 
-// 「中央付近」とみなす範囲。画面の上端と下端から、それぞれ何 % を除くか
+// 中央付近とみなす範囲。画面の上下の端から除く割合（%）
 const excludeFromTop = 10;
 const excludeFromBottom = 25;
 
