@@ -5,8 +5,9 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { MdOutlinePerson } from "react-icons/md";
+import ImageViewer, { ImageViewerButton } from "@/components/eclipse/common/ImageViewer";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import { characters as characterList, factions, unaffiliatedColor, type CharacterArt } from "@/lib/constants/eclipse-characters";
+import { artSize, characters as characterList, factions, unaffiliatedColor, type CharacterArt } from "@/lib/constants/eclipse-characters";
 import useReveal from "@/lib/hooks/useReveal";
 import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -19,6 +20,11 @@ const characters = characterList.map((item) => {
 
   return { ...item, firstName, lastName };
 });
+
+// ビューアーで拡大する立ち絵。立ち絵がない人物は飛ばす
+const viewerImages = characters.flatMap((item) => (
+  item.art ? [{ slug: item.slug, src: item.art.src, alt: item.name, title: item.name }] : []
+));
 
 // 流れる文字を帯の半分に並べる回数
 const ghostRepeat = 4;
@@ -46,7 +52,7 @@ const cardMaxSpeed = 12;
 // 立ち絵の縦横比と顔の位置を CSS に渡す
 function artVars(art: CharacterArt) {
   return {
-    "--ratio": art.width / art.height,
+    "--ratio": artSize.width / artSize.height,
     "--face-x": art.faceX,
     "--face-y": art.faceY,
     "--head": art.head,
@@ -80,11 +86,12 @@ function placeCard(card: HTMLElement, x: number, row: Row) {
 }
 
 export default function Characters({ dict }: {
-  dict: Pick<Dictionary, "characters">;
+  dict: Pick<Dictionary, "characters" | "common">;
 }) {
   const [current, setCurrent] = useState(0);             // 選択中の人物
   const [direction, setDirection] = useState<1 | -1>(1); // 切り替えた向き
   const character = characters[current];
+  const viewerIndex = viewerImages.findIndex((image) => image.slug === character.slug);
   const faction = character.faction ? factions[character.faction] : undefined;
   const messages = dict.characters.items[character.slug];
 
@@ -215,226 +222,241 @@ export default function Characters({ dict }: {
         ref={bodyRef}
         className={styles["body"]}
       >
-        {/* 人物のパネル */}
-        <div className={styles["panel"]}>
-          {/* 立ち絵の舞台 */}
-          <div
-            ref={stageRef}
-            className={styles["stage"]}
-            data-direction={direction}
-            {...swipe.props}
-            style={{ ...swipe.props.style, "--faction": faction?.color ?? unaffiliatedColor } as CSSProperties}
-          >
-            {/* 流れる名前 */}
+        {/* 立ち絵のビューアー */}
+        <ImageViewer
+          images={viewerImages}
+          labels={dict.common.imageViewer}
+          ratio={artSize.width / artSize.height}
+          sizes="(min-width: 761px) 30vw, 92vw"
+        >
+          {/* 人物のパネル */}
+          <div className={styles["panel"]}>
+            {/* 立ち絵の舞台 */}
             <div
-              key={character.slug}
-              className={`font-eclipse-title ${styles["ghost"]}`}
-              aria-hidden="true"
+              ref={stageRef}
+              className={styles["stage"]}
+              data-direction={direction}
+              {...swipe.props}
+              style={{ ...swipe.props.style, "--faction": faction?.color ?? unaffiliatedColor } as CSSProperties}
             >
-              <p data-marquee>
-                {Array.from({ length: ghostRepeat * 2 }, (_, index) => (
-                  <span key={index}>{character.name}</span>
+              {/* 流れる名前 */}
+              <div
+                key={character.slug}
+                className={`font-eclipse-title ${styles["ghost"]}`}
+                aria-hidden="true"
+              >
+                <p data-marquee>
+                  {Array.from({ length: ghostRepeat * 2 }, (_, index) => (
+                    <span key={index}>{character.name}</span>
+                  ))}
+                </p>
+              </div>
+
+              {/* 流れる組織名 */}
+              <div
+                key={`filled-${character.slug}`}
+                className={`font-eclipse-title ${styles["ghost"]}`}
+                data-filled="true"
+                aria-hidden="true"
+              >
+                <p data-marquee>
+                  {Array.from({ length: ghostRepeat * 2 }, (_, index) => (
+                    <span key={index}>{character.banner ?? faction?.fullName}</span>
+                  ))}
+                </p>
+              </div>
+
+              {/* 組織の色の板。立ち絵がある人物では、押すと立ち絵を拡大する */}
+              {viewerIndex >= 0 ? (
+                <ImageViewerButton
+                  index={viewerIndex}
+                  className={styles["slab"]}
+                />
+              ) : (
+                <span
+                  className={styles["slab"]}
+                  aria-hidden="true"
+                />
+              )}
+
+              {/* ほかの人物のカード */}
+              <ul className={styles["cards"]}>
+                {characters.map((item, index) => (
+                  <li
+                    key={item.slug}
+                    ref={(card) => {
+                      cardRefs.current[index] = card;
+                    }}
+                  >
+                    <button
+                      className={styles["card"]}
+                      type="button"
+                      onClick={() => select(index)}
+                      aria-label={item.name}
+                      aria-controls="character-detail"
+                      data-pick
+                    >
+                      {/* 上半身 */}
+                      {item.art ? (
+                        <Image
+                          src={item.art.src}
+                          alt=""
+                          width={artSize.width}
+                          height={artSize.height}
+                          sizes="(min-width: 761px) 20vw, 50vw"
+                          className={styles["card-art"]}
+                          style={artVars(item.art)}
+                          draggable={false}
+                        />
+                      ) : (
+                        <MdOutlinePerson
+                          className={styles["card-icon"]}
+                          aria-hidden="true"
+                        />
+                      )}
+
+                      {/* 姓 */}
+                      <span className={`font-eclipse-display ${styles["card-label"]}`}>{item.lastName}</span>
+                    </button>
+                  </li>
                 ))}
-              </p>
+              </ul>
+
+              {/* 立ち絵 */}
+              <div className={styles["figures"]}>
+                {characters.map((item, index) => (item.art ? (
+                  <Image
+                    key={item.slug}
+                    src={item.art.src}
+                    alt={index === current ? item.name : ""}
+                    width={artSize.width}
+                    height={artSize.height}
+                    sizes="(min-width: 761px) 26vw, 62vw"
+                    className={styles["figure"]}
+                    style={artVars(item.art)}
+                    data-active={index === current}
+                    draggable={false}
+                  />
+                ) : (
+                  // 仮の枠
+                  <div
+                    key={item.slug}
+                    className={styles["blank"]}
+                    data-active={index === current}
+                  >
+                    <MdOutlinePerson
+                      className="h-[20.51vw] w-[20.51vw] flex-none desktop:h-[6.25vw] desktop:w-[6.25vw]"
+                      aria-hidden="true"
+                    />
+                    <p className="font-eclipse-display">NO IMAGE</p>
+                    <p>{dict.characters.noArt}</p>
+                  </div>
+                )))}
+              </div>
             </div>
 
-            {/* 流れる組織名 */}
+            {/* 人物の紹介 */}
             <div
-              key={`filled-${character.slug}`}
-              className={`font-eclipse-title ${styles["ghost"]}`}
-              data-filled="true"
-              aria-hidden="true"
+              className="contents"
+              id="character-detail"
+              aria-live="polite"
+              {...textSwipe.props}
+              style={undefined}
+              onPointerDown={handleTextPointerDown}
             >
-              <p data-marquee>
-                {Array.from({ length: ghostRepeat * 2 }, (_, index) => (
-                  <span key={index}>{character.banner ?? faction?.fullName}</span>
-                ))}
-              </p>
-            </div>
-
-            {/* 組織の色の板 */}
-            <span
-              className={styles["slab"]}
-              aria-hidden="true"
-            />
-
-            {/* ほかの人物のカード */}
-            <ul className={styles["cards"]}>
-              {characters.map((item, index) => (
-                <li
-                  key={item.slug}
-                  ref={(card) => {
-                    cardRefs.current[index] = card;
-                  }}
+              {/* プレイアブルの札 */}
+              {character.playable && (
+                <div
+                  key={`meta-${character.slug}`}
+                  className={styles["meta"]}
                 >
+                  <p className={`font-eclipse-display ${styles["tag"]}`}>
+                    <span>PLAYABLE</span>
+                  </p>
+                </div>
+              )}
+
+              {/* ロゴと名前 */}
+              <div
+                key={`head-${character.slug}`}
+                className={styles["head"]}
+              >
+                {faction && (
+                  <div
+                    className={styles["logo"]}
+                    style={{ "--tint": faction.color } as CSSProperties}
+                  >
+                    <Image
+                      src={faction.logo}
+                      alt={faction.name}
+                      fill
+                      sizes="(min-width: 761px) 8vw, 21vw"
+                      className="object-contain"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <h3 className={`font-eclipse-display ${styles["name"]}`}>
+                    <span>{character.firstName}</span>
+                    <span>{character.lastName}</span>
+                  </h3>
+
+                  {/* 名前の読み */}
+                  {messages.reading && <p className={styles["reading"]}>{messages.reading}</p>}
+                </div>
+              </div>
+
+              {/* 紹介文 */}
+              <div
+                key={`foot-${character.slug}`}
+                className={styles["foot"]}
+              >
+                <p className={styles["text"]}>{messages.text}</p>
+              </div>
+            </div>
+
+            {/* 人物を選ぶアイコン */}
+            <ul
+              className={styles["icons"]}
+              aria-label={dict.characters.iconsLabel}
+            >
+              {characters.map((item, index) => (
+                <li key={item.slug}>
                   <button
-                    className={styles["card"]}
+                    className={styles["icon"]}
                     type="button"
                     onClick={() => select(index)}
                     aria-label={item.name}
+                    aria-pressed={index === current}
                     aria-controls="character-detail"
-                    data-pick
+                    style={{ "--tint": item.faction ? factions[item.faction].color : unaffiliatedColor } as CSSProperties}
+                    data-icon
                   >
-                    {/* 上半身 */}
+                    {/* 顔 */}
                     {item.art ? (
                       <Image
                         src={item.art.src}
                         alt=""
-                        width={item.art.width}
-                        height={item.art.height}
-                        sizes="(min-width: 761px) 20vw, 50vw"
-                        className={styles["card-art"]}
+                        width={artSize.width}
+                        height={artSize.height}
+                        sizes="(min-width: 761px) 11vw, 32vw"
+                        className={styles["icon-face"]}
                         style={artVars(item.art)}
                         draggable={false}
                       />
                     ) : (
                       <MdOutlinePerson
-                        className={styles["card-icon"]}
+                        className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[2.4vw] desktop:w-[2.4vw]"
                         aria-hidden="true"
                       />
                     )}
-
-                    {/* 姓 */}
-                    <span className={`font-eclipse-display ${styles["card-label"]}`}>{item.lastName}</span>
                   </button>
                 </li>
               ))}
             </ul>
-
-            {/* 立ち絵 */}
-            <div className={styles["figures"]}>
-              {characters.map((item, index) => (item.art ? (
-                <Image
-                  key={item.slug}
-                  src={item.art.src}
-                  alt={index === current ? item.name : ""}
-                  width={item.art.width}
-                  height={item.art.height}
-                  sizes="(min-width: 761px) 26vw, 62vw"
-                  className={styles["figure"]}
-                  style={artVars(item.art)}
-                  data-active={index === current}
-                  draggable={false}
-                />
-              ) : (
-                // 仮の枠
-                <div
-                  key={item.slug}
-                  className={styles["blank"]}
-                  data-active={index === current}
-                >
-                  <MdOutlinePerson
-                    className="h-[20.51vw] w-[20.51vw] flex-none desktop:h-[6.25vw] desktop:w-[6.25vw]"
-                    aria-hidden="true"
-                  />
-                  <p className="font-eclipse-display">NO IMAGE</p>
-                  <p>{dict.characters.noArt}</p>
-                </div>
-              )))}
-            </div>
           </div>
-
-          {/* 人物の紹介 */}
-          <div
-            className="contents"
-            id="character-detail"
-            aria-live="polite"
-            {...textSwipe.props}
-            style={undefined}
-            onPointerDown={handleTextPointerDown}
-          >
-            {/* プレイアブルの札 */}
-            {character.playable && (
-              <div
-                key={`meta-${character.slug}`}
-                className={styles["meta"]}
-              >
-                <p className={`font-eclipse-display ${styles["tag"]}`}>
-                  <span>PLAYABLE</span>
-                </p>
-              </div>
-            )}
-
-            {/* ロゴと名前 */}
-            <div
-              key={`head-${character.slug}`}
-              className={styles["head"]}
-            >
-              {faction && (
-                <div
-                  className={styles["logo"]}
-                  style={{ "--tint": faction.color } as CSSProperties}
-                >
-                  <Image
-                    src={faction.logo}
-                    alt={faction.name}
-                    fill
-                    sizes="(min-width: 761px) 8vw, 21vw"
-                    className="object-contain"
-                  />
-                </div>
-              )}
-
-              <div>
-                <h3 className={`font-eclipse-display ${styles["name"]}`}>
-                  <span>{character.firstName}</span>
-                  <span>{character.lastName}</span>
-                </h3>
-
-                {/* 名前の読み */}
-                {messages.reading && <p className={styles["reading"]}>{messages.reading}</p>}
-              </div>
-            </div>
-
-            {/* 紹介文 */}
-            <div
-              key={`foot-${character.slug}`}
-              className={styles["foot"]}
-            >
-              <p className={styles["text"]}>{messages.text}</p>
-            </div>
-          </div>
-
-          {/* 人物を選ぶアイコン */}
-          <ul
-            className={styles["icons"]}
-            aria-label={dict.characters.iconsLabel}
-          >
-            {characters.map((item, index) => (
-              <li key={item.slug}>
-                <button
-                  className={styles["icon"]}
-                  type="button"
-                  onClick={() => select(index)}
-                  aria-label={item.name}
-                  aria-pressed={index === current}
-                  aria-controls="character-detail"
-                  style={{ "--tint": item.faction ? factions[item.faction].color : unaffiliatedColor } as CSSProperties}
-                  data-icon
-                >
-                  {/* 顔 */}
-                  {item.art ? (
-                    <Image
-                      src={item.art.src}
-                      alt=""
-                      width={item.art.width}
-                      height={item.art.height}
-                      sizes="(min-width: 761px) 11vw, 32vw"
-                      className={styles["icon-face"]}
-                      style={artVars(item.art)}
-                      draggable={false}
-                    />
-                  ) : (
-                    <MdOutlinePerson
-                      className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[2.4vw] desktop:w-[2.4vw]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ImageViewer>
       </div>
     </section>
   );

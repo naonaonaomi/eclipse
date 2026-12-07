@@ -2,24 +2,25 @@
 
 import { Fragment } from "react";
 import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
+import ImageViewer, { type ViewerImage } from "@/components/eclipse/common/ImageViewer";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
-import { combatFeatures, cortexImage } from "@/lib/constants/eclipse-system";
+import { combatFeatures, cortexImage, featureImageRatio } from "@/lib/constants/eclipse-system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./System.module.css";
-import SystemImage, { SystemImageViewer, type SystemViewerImage } from "./SystemImage";
+import SystemImage from "./SystemImage";
 import SystemScenes from "./SystemScenes";
 
 // 解析AIの名前
 const cortexTitle = "CORTEX";
 
 export default function System({ dict }: {
-  dict: Pick<Dictionary, "system">;
+  dict: Pick<Dictionary, "system" | "common">;
 }) {
   const { system } = dict;
 
   // 拡大できる画像。並び順が送る順番になる
-  const viewerImages: SystemViewerImage[] = [
+  const viewerImages: ViewerImage[] = [
     ...combatFeatures.map((feature) => ({
       src: feature.image,
       alt: system.combat.features[feature.slug].imageAlt,
@@ -68,9 +69,11 @@ export default function System({ dict }: {
         </RiseIn>
 
         {/* 画像のビューアー */}
-        <SystemImageViewer
+        <ImageViewer
           images={viewerImages}
-          labels={system.imageViewer}
+          labels={dict.common.imageViewer}
+          ratio={featureImageRatio}
+          sizes="(min-width: 761px) 88vw, 92vw"
         >
           {/* 戦闘の章 */}
           <section
@@ -167,7 +170,7 @@ export default function System({ dict }: {
               </RiseIn>
             </div>
           </section>
-        </SystemImageViewer>
+        </ImageViewer>
       </div>
     </section>
   );

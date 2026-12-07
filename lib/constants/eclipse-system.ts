@@ -4,6 +4,9 @@
 // 画像の置き場所
 const art = "/eclipse/system";
 
+// 戦闘と解析AIの画像の縦横比（幅 ÷ 高さ）
+export const featureImageRatio = 1672 / 941;
+
 // 戦闘の章で紹介する要素
 export const combatFeatures = [
   { slug: "weapons",   name: "WEAPONS",   image: `${art}/1_weapons/1.webp` },

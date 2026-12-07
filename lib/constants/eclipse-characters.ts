@@ -17,14 +17,15 @@ export const unaffiliatedColor = "var(--color-white)";
 // 組織を特定する名前
 export type FactionKey = keyof typeof factions;
 
+// 立ち絵の画像の大きさ（px）。全員同じ大きさの画像を使う
+export const artSize = { width: 1900, height: 3643 };
+
 // 全身の立ち絵。顔の位置は画像に対する割合で持つ
 export type CharacterArt = {
   src: string;
-  width: number;  // 画像の幅（px）
-  height: number; // 画像の高さ（px）
-  faceX: number;  // 顔の中心の横位置
-  faceY: number;  // 顔の中心の縦位置
-  head: number;   // 頭の高さ
+  faceX: number; // 顔の中心の横位置
+  faceY: number; // 顔の中心の縦位置
+  head: number;  // 頭の高さ
 };
 
 // 人物。faction と art は、ない人物では undefined
@@ -37,7 +38,7 @@ export const characters = [
     playable: true,
     faction: "csb",
     banner: undefined,
-    art: { src: `${art}/1.png`, width: 1900, height: 3643, faceX: .501, faceY: .107, head: .144 },
+    art: { src: `${art}/1.png`, faceX: .501, faceY: .107, head: .144 },
   },
   {
     slug: "celia-hart",
@@ -45,7 +46,7 @@ export const characters = [
     playable: false,
     faction: "csb",
     banner: undefined,
-    art: { src: `${art}/2.png`, width: 1900, height: 3643, faceX: .517, faceY: .141, head: .151 },
+    art: { src: `${art}/2.png`, faceX: .517, faceY: .141, head: .151 },
   },
   {
     slug: "norman-keller",
@@ -53,7 +54,7 @@ export const characters = [
     playable: false,
     faction: "aegis",
     banner: undefined,
-    art: { src: `${art}/3.png`, width: 1900, height: 3643, faceX: .51, faceY: .109, head: .135 },
+    art: { src: `${art}/3.png`, faceX: .51, faceY: .109, head: .135 },
   },
   {
     slug: "nora-cloud",
@@ -61,7 +62,7 @@ export const characters = [
     playable: false,
     faction: "aegis",
     banner: undefined,
-    art: { src: `${art}/4.png`, width: 1900, height: 3643, faceX: .465, faceY: .147, head: .127 },
+    art: { src: `${art}/4.png`, faceX: .465, faceY: .147, head: .127 },
   },
   {
     slug: "ruth-sweet",
@@ -69,7 +70,7 @@ export const characters = [
     playable: false,
     faction: "echo",
     banner: undefined,
-    art: { src: `${art}/5.png`, width: 1900, height: 3643, faceX: .5, faceY: .146, head: .128 },
+    art: { src: `${art}/5.png`, faceX: .5, faceY: .146, head: .128 },
   },
   {
     slug: "miguel-tanner",

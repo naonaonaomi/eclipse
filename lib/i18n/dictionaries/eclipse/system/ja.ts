@@ -57,13 +57,6 @@ const messages = {
       "記録の矛盾を追うか、新たに浮かんだ場所へ向かうか。\n解析結果を読み解き、次の捜査対象を見定めよう。",
     ],
   },
-  // 画像ビューアーの読み上げ用の名前
-  imageViewer: {
-    open: "画像を拡大する",
-    close: "閉じる",
-    prev: "前の画像",
-    next: "次の画像",
-  },
   // 仮置きの紹介カード「COMBAT DRIVE」
   showcase: {
     imagesLabel: "画像の切り替え",

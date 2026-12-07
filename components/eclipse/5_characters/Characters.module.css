@@ -196,6 +196,7 @@
   .cards {
     position: absolute;
     inset: 0;
+    pointer-events: none;
 
     @media(min-width:761px) {
       clip-path: inset(-1px calc(var(--pad) + var(--icon) + 1.04vw) -1px -1px);
@@ -214,6 +215,7 @@
       visibility: hidden;
       opacity: 0;
       filter: brightness(.6);
+      pointer-events: auto;
       /* --x は列の中の位置。0 が立ち絵、1 が右隣 */
       /* --side は立ち絵のどちら側か。右が 1、左が -1 */
       /* --lean は左右の2枚目を内へ寄せる割合 */
