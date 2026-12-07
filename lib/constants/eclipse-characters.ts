@@ -37,7 +37,7 @@ export const characters = [
     playable: true,
     faction: "csb",
     banner: undefined,
-    art: { src: `${art}/1/1.png`, width: 1390, height: 3508, faceX: .575, faceY: .085, head: .15 },
+    art: { src: `${art}/1.png`, width: 1900, height: 3643, faceX: .501, faceY: .107, head: .144 },
   },
   {
     slug: "celia-hart",
@@ -45,7 +45,7 @@ export const characters = [
     playable: false,
     faction: "csb",
     banner: undefined,
-    art: { src: `${art}/2/1.png`, width: 1175, height: 3191, faceX: .5, faceY: .105, head: .16 },
+    art: { src: `${art}/2.png`, width: 1900, height: 3643, faceX: .517, faceY: .141, head: .151 },
   },
   {
     slug: "norman-keller",
@@ -53,7 +53,7 @@ export const characters = [
     playable: false,
     faction: "aegis",
     banner: undefined,
-    art: { src: `${art}/3/1.png`, width: 1077, height: 3507, faceX: .51, faceY: .08, head: .14 },
+    art: { src: `${art}/3.png`, width: 1900, height: 3643, faceX: .51, faceY: .109, head: .135 },
   },
   {
     slug: "nora-cloud",
@@ -61,7 +61,7 @@ export const characters = [
     playable: false,
     faction: "aegis",
     banner: undefined,
-    art: { src: `${art}/4/1.png`, width: 1271, height: 3438, faceX: .44, faceY: .08, head: .145 },
+    art: { src: `${art}/4.png`, width: 1900, height: 3643, faceX: .465, faceY: .147, head: .127 },
   },
   {
     slug: "ruth-sweet",
@@ -69,7 +69,7 @@ export const characters = [
     playable: false,
     faction: "echo",
     banner: undefined,
-    art: undefined,
+    art: { src: `${art}/5.png`, width: 1900, height: 3643, faceX: .5, faceY: .146, head: .128 },
   },
   {
     slug: "miguel-tanner",
