@@ -214,14 +214,12 @@
       visibility: hidden;
       opacity: 0;
       filter: brightness(.6);
-      /* --slot は列の中の位置。0 が立ち絵、1 が右隣 */
+      /* --x は列の中の位置。0 が立ち絵、1 が右隣 */
       /* --side は立ち絵のどちら側か。右が 1、左が -1 */
-      translate: calc(-50% + var(--nudge) + var(--slot) * var(--pitch) + var(--side) * var(--near) + var(--lean) * var(--tuck)) 0;
-      transition:
-        translate .5s var(--speed),
-        opacity .3s ease-out,
-        filter .2s ease-out,
-        visibility 0s .5s;
+      /* --lean は左右の2枚目を内へ寄せる割合 */
+      translate: calc(-50% + var(--nudge) + var(--x, 0) * var(--pitch) + var(--side, 0) * var(--near) + var(--lean, 0) * var(--tuck)) 0;
+      transition: filter .2s ease-out;
+      will-change: translate, opacity;
 
       @media(min-width:761px) {
         /* 板とカードのすき間が、カード同士のすき間と同じになる値 */
@@ -236,56 +234,6 @@
 
       @media(prefers-reduced-motion:reduce) {
         transition: none;
-      }
-
-      /* 見せるカード。スマホは左右に2枚ずつ、PCは左に1枚と右に3枚 */
-      &[data-slot="-2"],
-      &[data-slot="-1"],
-      &[data-slot="1"],
-      &[data-slot="2"] {
-        visibility: visible;
-        opacity: 1;
-        transition:
-          translate .5s var(--speed),
-          opacity .3s ease-out,
-          filter .2s ease-out;
-
-        @media(prefers-reduced-motion:reduce) {
-          transition: none;
-        }
-      }
-
-      /* 左の2枚目はPCでは隠す */
-      &[data-slot="-2"] {
-        @media(min-width:761px) {
-          visibility: hidden;
-          opacity: 0;
-          transition:
-            translate .5s var(--speed),
-            opacity .3s ease-out,
-            filter .2s ease-out,
-            visibility 0s .5s;
-        }
-
-        @media(min-width:761px) and (prefers-reduced-motion:reduce) {
-          transition: none;
-        }
-      }
-
-      /* 右の3枚目はPCだけに出す */
-      &[data-slot="3"] {
-        @media(min-width:761px) {
-          visibility: visible;
-          opacity: 1;
-          transition:
-            translate .5s var(--speed),
-            opacity .3s ease-out,
-            filter .2s ease-out;
-        }
-
-        @media(min-width:761px) and (prefers-reduced-motion:reduce) {
-          transition: none;
-        }
       }
 
       /* カーソルを載せたカード */
@@ -746,44 +694,6 @@
     }
 
     @media(prefers-reduced-motion:no-preference) {
-      /* 列の端を回り込むカード。a と b は同じ動き */
-      /* 見える位置へは滑り込ませ、隠れる位置へは滑り出させる */
-      .cards > li[data-enter="a"] {
-        animation: characters-card-in-a .5s var(--speed) backwards;
-      }
-
-      .cards > li[data-enter="b"] {
-        animation: characters-card-in-b .5s var(--speed) backwards;
-      }
-
-      .cards > li[data-enter="a"][data-slot="3"] {
-        animation-name: characters-card-out-a;
-
-        @media(min-width:761px) {
-          animation-name: characters-card-in-a;
-        }
-      }
-
-      .cards > li[data-enter="b"][data-slot="3"] {
-        animation-name: characters-card-out-b;
-
-        @media(min-width:761px) {
-          animation-name: characters-card-in-b;
-        }
-      }
-
-      .cards > li[data-enter="a"][data-slot="-2"] {
-        @media(min-width:761px) {
-          animation-name: characters-card-out-a;
-        }
-      }
-
-      .cards > li[data-enter="b"][data-slot="-2"] {
-        @media(min-width:761px) {
-          animation-name: characters-card-out-b;
-        }
-      }
-
       /* プレイアブルの札の登場 */
       .tag {
         animation: characters-tag-in .25s cubic-bezier(.65, 0, .35, 1) .15s backwards;
@@ -813,46 +723,6 @@
   from {
     opacity: 0;
     translate: calc(var(--dir) * 1.5vw) 0;
-  }
-}
-
-@keyframes characters-card-in-a {
-  from {
-    translate: calc(-50% + var(--nudge) + var(--from) * var(--pitch) + var(--from-side) * var(--near)) 0;
-  }
-}
-
-@keyframes characters-card-in-b {
-  from {
-    translate: calc(-50% + var(--nudge) + var(--from) * var(--pitch) + var(--from-side) * var(--near)) 0;
-  }
-}
-
-@keyframes characters-card-out-a {
-  from {
-    visibility: visible;
-    opacity: 1;
-    translate: calc(-50% + var(--nudge) + var(--was) * var(--pitch) + var(--was-side) * var(--near) + var(--was-lean) * var(--tuck)) 0;
-  }
-
-  to {
-    visibility: visible;
-    opacity: 0;
-    translate: calc(-50% + var(--nudge) + var(--gone) * var(--pitch) + var(--gone-side) * var(--near)) 0;
-  }
-}
-
-@keyframes characters-card-out-b {
-  from {
-    visibility: visible;
-    opacity: 1;
-    translate: calc(-50% + var(--nudge) + var(--was) * var(--pitch) + var(--was-side) * var(--near) + var(--was-lean) * var(--tuck)) 0;
-  }
-
-  to {
-    visibility: visible;
-    opacity: 0;
-    translate: calc(-50% + var(--nudge) + var(--gone) * var(--pitch) + var(--gone-side) * var(--near)) 0;
   }
 }
 

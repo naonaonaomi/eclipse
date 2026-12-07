@@ -3,13 +3,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { MdOutlinePerson } from "react-icons/md";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import { characters as characterList, factions, unaffiliatedColor, type CharacterArt } from "@/lib/constants/eclipse-characters";
 import useReveal from "@/lib/hooks/useReveal";
 import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { clamp } from "@/lib/utils/number";
 import styles from "./Characters.module.css";
 
 // 人物。名前を名と姓に分ける
@@ -25,9 +26,22 @@ const ghostRepeat = 4;
 // 流れる文字の速さ（文字の大きさの倍数／秒）
 const ghostSpeed = .15;
 
-// 選択中の人物の左右に並べる人数
-const cardBack = 2;
-const cardAhead = 3;
+// PCの画面幅
+const wideQuery = "(min-width: 761px)";
+
+// カードを見せる列の範囲。0 が立ち絵の位置、1 が右隣
+const narrowRow = { back: -2, ahead: 2 };
+const wideRow = { back: -1, ahead: 3 };
+
+// 列の範囲
+type Row = typeof narrowRow;
+
+// カードが列の端から反対の端へ回り込む位置
+const wrapStart = narrowRow.back - .5;
+
+// カードの動き。残りの距離が半分になる時間（ms）と、速さの上限（枚／秒）
+const cardHalfLife = 50;
+const cardMaxSpeed = 12;
 
 // 立ち絵の縦横比と顔の位置を CSS に渡す
 function artVars(art: CharacterArt) {
@@ -39,35 +53,36 @@ function artVars(art: CharacterArt) {
   } as CSSProperties;
 }
 
-// 左右の2枚目を内へ寄せる向き。右は -1、左は 1、ほかは 0
-function leanOf(slot: number) {
-  return Math.abs(slot) === 2 ? -Math.sign(slot) : 0;
-}
+// 人数で割った余り。負の数でも 0 以上にする
+function wrapIndex(value: number) {
+  const count = characters.length;
 
-// 立ち絵のどちら側か。右は 1、左は -1、立ち絵の位置では fallback
-function sideOf(slot: number, fallback: number) {
-  return Math.sign(slot) || Math.sign(fallback);
-}
-
-// 列に並ぶ位置かを返す
-function inRow(offset: number) {
-  return offset >= -cardBack && offset <= cardAhead;
+  return ((value % count) + count) % count;
 }
 
 // 選択中の人物から数えた位置。次は 1、前は -1
 function offsetFrom(current: number, index: number) {
-  const count = characters.length;
-  const ahead = (index - current + count) % count;
+  const ahead = wrapIndex(index - current);
 
-  return ahead > cardAhead ? ahead - count : ahead;
+  return ahead > wideRow.ahead ? ahead - characters.length : ahead;
+}
+
+// 列の位置 x にカードを置く。端と立ち絵の位置へ近づくほど薄くする
+function placeCard(card: HTMLElement, x: number, row: Row) {
+  const edge = Math.min(x - row.back, row.ahead - x) * 2 + 1;
+  const opacity = clamp(Math.min(edge, Math.abs(x)), 0, 1);
+
+  card.style.setProperty("--x", String(x));
+  card.style.setProperty("--side", String(clamp(x * 4, -1, 1)));
+  card.style.setProperty("--lean", String(clamp(-x - 1, 0, 1) - clamp(x - 1, 0, 1)));
+  card.style.opacity = String(opacity);
+  card.style.visibility = opacity > 0 ? "visible" : "hidden";
 }
 
 export default function Characters({ dict }: {
   dict: Pick<Dictionary, "characters">;
 }) {
   const [current, setCurrent] = useState(0);             // 選択中の人物
-  const [previous, setPrevious] = useState(0);           // 直前の人物
-  const [moves, setMoves] = useState(0);                 // 切り替えた回数
   const [direction, setDirection] = useState<1 | -1>(1); // 切り替えた向き
   const character = characters[current];
   const faction = character.faction ? factions[character.faction] : undefined;
@@ -93,32 +108,89 @@ export default function Characters({ dict }: {
     document.fonts.ready.then(pace);
   }, [current]);
 
+  // カードの列。位置は送った枚数の合計で、target へ向けて position を動かす
+  const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const target = useRef(0);
+  const position = useRef(0);
+  const frame = useRef(0);
+  const row = useRef(narrowRow);
+
+  // いまの位置に合わせて全部のカードを置く
+  const placeCards = useCallback(() => {
+    cardRefs.current.forEach((card, index) => {
+      if (!card) return;
+
+      const x = wrapIndex(index - position.current - wrapStart) + wrapStart;
+      placeCard(card, x, row.current);
+    });
+  }, []);
+
+  // 最初に並べ、PCとスマホが切り替わったら並べ直す
+  useEffect(() => {
+    const query = window.matchMedia(wideQuery);
+    const fit = () => {
+      row.current = query.matches ? wideRow : narrowRow;
+      placeCards();
+    };
+
+    fit();
+    query.addEventListener("change", fit);
+
+    return () => {
+      query.removeEventListener("change", fit);
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    };
+  }, [placeCards]);
+
+  // カードを target まで動かす。途中で target が変わってもいまの位置から続ける
+  const glide = () => {
+    if (frame.current) return;
+
+    let last: number | null = null;
+    const tick = (now: number) => {
+      const elapsed = last === null ? 0 : now - last;
+      const left = target.current - position.current;
+      const eased = left * (1 - .5 ** (elapsed / cardHalfLife));
+      const limit = cardMaxSpeed * elapsed / 1000;
+      last = now;
+
+      position.current += clamp(eased, -limit, limit);
+      if (Math.abs(target.current - position.current) < .001) position.current = target.current;
+      placeCards();
+
+      frame.current = position.current === target.current ? 0 : requestAnimationFrame(tick);
+    };
+
+    frame.current = requestAnimationFrame(tick);
+  };
+
+  // 列を move 枚ぶん送る。次へは正、前へは負
+  const shift = (move: number) => {
+    if (move === 0) return;
+
+    target.current += move;
+    setCurrent(wrapIndex(target.current));
+    setDirection(move > 0 ? 1 : -1);
+
+    // 動きを減らす設定のときは即座に動かす
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      position.current = target.current;
+      placeCards();
+      return;
+    }
+
+    glide();
+  };
+
   // 人物を選ぶ
-  const select = (index: number) => {
-    if (index === current) return;
-
-    setDirection(offsetFrom(current, index) > 0 ? 1 : -1);
-    setPrevious(current);
-    setMoves(moves + 1);
-    setCurrent(index);
-  };
-
-  // 前後の人物へ送る
-  const step = (move: 1 | -1) => {
-    setDirection(move);
-    setPrevious(current);
-    setMoves(moves + 1);
-    setCurrent((current + move + characters.length) % characters.length);
-  };
-
-  // 回ってきたカードに付ける動きの名前
-  const enterName = moves % 2 === 0 ? "a" : "b";
+  const select = (index: number) => shift(offsetFrom(wrapIndex(target.current), index));
 
   // スワイプで前後の人物へ送る
-  const swipe = useSwipe({ onSwipe: step });
+  const swipe = useSwipe({ onSwipe: shift });
 
   // 紹介の文字の上は、指のスワイプだけで送る
-  const textSwipe = useSwipe({ onSwipe: step });
+  const textSwipe = useSwipe({ onSwipe: shift });
   const handleTextPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== "mouse") textSwipe.props.onPointerDown(event);
   };
@@ -188,71 +260,45 @@ export default function Characters({ dict }: {
 
             {/* ほかの人物のカード */}
             <ul className={styles["cards"]}>
-              {characters.map((item, index) => {
-                const offset = offsetFrom(current, index);
-                const moved = offsetFrom(previous, current); // 送った枚数
-                const before = offsetFrom(previous, index);  // 送る前の位置
-                const visible = offset !== 0 && inRow(offset);
-
-                // 隣へずれるだけのカードか。違えば列の端を回り込ませる
-                // 立ち絵の位置から出てくるカードも、出る側の板の脇から滑り出させる
-                const slides = before - moved === offset && inRow(before) && before !== 0;
-
-                // カードを置く位置
-                const slot = inRow(offset) ? offset : before - moved < 0 ? -cardBack - 1 : cardAhead + 1;
-
-                return (
-                  <li
-                    key={item.slug}
-                    style={{
-                      "--slot": slot,
-                      "--side": sideOf(slot, before),
-                      "--lean": leanOf(slot),
-                      "--from": offset + moved,
-                      "--from-side": sideOf(offset + moved, offset),
-                      "--was": before,
-                      "--was-side": sideOf(before, offset),
-                      "--was-lean": leanOf(before),
-                      "--gone": before - moved,
-                      "--gone-side": sideOf(before - moved, before),
-                    } as CSSProperties}
-                    data-slot={visible ? offset : "none"}
-                    data-enter={visible && !slides ? enterName : "none"}
+              {characters.map((item, index) => (
+                <li
+                  key={item.slug}
+                  ref={(card) => {
+                    cardRefs.current[index] = card;
+                  }}
+                >
+                  <button
+                    className={styles["card"]}
+                    type="button"
+                    onClick={() => select(index)}
+                    aria-label={item.name}
+                    aria-controls="character-detail"
+                    data-pick
                   >
-                    <button
-                      className={styles["card"]}
-                      type="button"
-                      onClick={() => select(index)}
-                      aria-label={item.name}
-                      aria-controls="character-detail"
-                      tabIndex={visible ? 0 : -1}
-                      data-pick
-                    >
-                      {/* 上半身 */}
-                      {item.art ? (
-                        <Image
-                          src={item.art.src}
-                          alt=""
-                          width={item.art.width}
-                          height={item.art.height}
-                          sizes="(min-width: 761px) 20vw, 50vw"
-                          className={styles["card-art"]}
-                          style={artVars(item.art)}
-                          draggable={false}
-                        />
-                      ) : (
-                        <MdOutlinePerson
-                          className={styles["card-icon"]}
-                          aria-hidden="true"
-                        />
-                      )}
+                    {/* 上半身 */}
+                    {item.art ? (
+                      <Image
+                        src={item.art.src}
+                        alt=""
+                        width={item.art.width}
+                        height={item.art.height}
+                        sizes="(min-width: 761px) 20vw, 50vw"
+                        className={styles["card-art"]}
+                        style={artVars(item.art)}
+                        draggable={false}
+                      />
+                    ) : (
+                      <MdOutlinePerson
+                        className={styles["card-icon"]}
+                        aria-hidden="true"
+                      />
+                    )}
 
-                      {/* 姓 */}
-                      <span className={`font-eclipse-display ${styles["card-label"]}`}>{item.lastName}</span>
-                    </button>
-                  </li>
-                );
-              })}
+                    {/* 姓 */}
+                    <span className={`font-eclipse-display ${styles["card-label"]}`}>{item.lastName}</span>
+                  </button>
+                </li>
+              ))}
             </ul>
 
             {/* 立ち絵 */}
