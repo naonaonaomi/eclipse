@@ -25,7 +25,7 @@ export default function KeepOutTape() {
   return (
     <div
       ref={tapeRef}
-      className="relative my-[10.26vw] h-[32vw] overflow-x-clip desktop:my-[4.17vw] desktop:h-[14vw]"
+      className="relative mt-[15.38vw] mb-[5.13vw] h-[32vw] overflow-x-clip desktop:mt-[6.25vw] desktop:mb-[2.08vw] desktop:h-[14vw]"
       aria-hidden="true"
     >
       {tapes.map(({ tilt, hidden }) => (
