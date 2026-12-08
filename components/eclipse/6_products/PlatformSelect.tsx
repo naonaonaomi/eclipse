@@ -27,21 +27,33 @@ export default function PlatformSelect({ value, onChange, label }: {
     <div className="desktop:-mx-[2.4vw]">
       {/* 見出し */}
       <p
-        className={`flex items-center text-[5.13vw] font-bold tracking-[.08em] desktop:text-[1.46vw] ${value ? "hidden" : ""}`}
+        className={`flex items-center justify-center gap-[3.08vw] text-[4.1vw] font-bold tracking-[.08em] desktop:gap-[1.25vw] desktop:text-[1.46vw] ${value ? "hidden" : ""}`}
         id={labelId}
       >
-        {label}
+        {/* 左の線 */}
+        <span
+          className="h-px min-w-0 flex-1 bg-black"
+          aria-hidden="true"
+        />
+
+        <span className="flex-none">{label}</span>
         {/* 下向きの三角 */}
         <MdArrowDropDown
-          className="-my-[1.28vw] -ml-[.51vw] h-[8.97vw] w-[8.97vw] flex-none animate-float motion-reduce:animate-none desktop:-my-[.49vw] desktop:-ml-[.16vw] desktop:h-[2.56vw] desktop:w-[2.56vw]"
+          className="-my-[1.03vw] -ml-[2.87vw] h-[7.18vw] w-[7.18vw] flex-none animate-float motion-reduce:animate-none desktop:-my-[.49vw] desktop:-ml-[1.41vw] desktop:h-[2.56vw] desktop:w-[2.56vw]"
+          aria-hidden="true"
+        />
+
+        {/* 右の線 */}
+        <span
+          className="h-px min-w-0 flex-1 bg-black"
           aria-hidden="true"
         />
       </p>
 
-      {/* ロゴのボタン。選ぶ前は2列、選んだあとは横1列のタブ */}
+      {/* ロゴのボタン。選ぶ前はスマホで2列・PCで横1列、選んだあとは横1列のタブ */}
       <div
         className={`border-b-[length:var(--line-2)] border-[var(--tint)] transition-colors duration-200 motion-reduce:transition-none
-          ${value === null ? "my-[8.21vw] grid grid-cols-2 gap-[6.15vw] desktop:my-[3.33vw] desktop:gap-[2.5vw]" : "flex gap-[1.03vw] desktop:gap-[.42vw]"}`}
+          ${value === null ? "my-[8.21vw] grid grid-cols-2 gap-[6.15vw] desktop:my-[3.33vw] desktop:grid-cols-4 desktop:gap-[2.5vw]" : "flex gap-[1.03vw] desktop:gap-[.42vw]"}`}
         style={{ "--tint": tint } as CSSProperties}
         role="group"
         aria-labelledby={labelId}

@@ -12,12 +12,9 @@
 
   @media(min-width:761px) {
     /* 画面の高さが足りないときは、中身を上へ寄せる */
-    --design-height: 56.3136vw;
-    --max-shift: 12vw;
-    --hero-height: clamp(calc(var(--design-height) - var(--max-shift)), 100svh, var(--design-height));
-    --shift: calc(var(--design-height) - var(--hero-height));
+    --shift: calc(56.3136vw - var(--first-view-height));
     min-height: 0;
-    height: var(--hero-height);
+    height: var(--first-view-height);
     background: var(--color-white);
   }
 

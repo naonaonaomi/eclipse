@@ -6,6 +6,7 @@ const messages = {
   platformLabel: "Select a platform",
   game: { heading: "BASE GAME", subheading: "Full Game" },
   dlc: { heading: "DLC", subheading: "Downloadable Content", note: "DLC requires the base game on the same platform." },
+  comingSoon: { heading: "UPCOMING", subheading: "Future Releases" },
   free: "FREE",
   onSale: "ON SALE",
   upcoming: "COMING SOON",

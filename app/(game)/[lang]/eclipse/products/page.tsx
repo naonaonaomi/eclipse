@@ -38,8 +38,8 @@ export default async function ProductsPage(props: PageProps<"/[lang]/eclipse/pro
       {/* ページの見出し */}
       <h1 className="sr-only">{`${dict.products.pageTitle} | ${gameSite.title} ${dict.hero.subtitle}`}</h1>
 
-      {/* 固定ヘッダーの高さ分の余白 */}
-      <div className="bg-black pt-[72px] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)]">
+      {/* 固定ヘッダーの高さ分の余白。PCではヒーローと同じ高さを確保する */}
+      <div className="bg-black pt-[72px] desktop:flex desktop:min-h-[var(--first-view-height)] desktop:flex-col desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)]">
         <Products
           locale={lang}
           dict={{ products: dict.products }}

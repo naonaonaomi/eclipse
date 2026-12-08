@@ -50,6 +50,9 @@
     --line-2: max(1px, .13vw);
     --scroll-inset: var(--gutter-wide);
     --grid-cell: 2.65vw;
+
+    /* 最初の1画面に収めるための高さ */
+    --first-view-height: clamp(44.3136vw, 100svh, 56.3136vw);
   }
 }
 

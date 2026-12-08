@@ -16,7 +16,7 @@ export default function ProductsTeaser({ locale, dict }: {
   return (
     // 上下の余白は、区切りの高さ分。下は黒い余白を足す
     <section
-      className="relative mt-[5.38vw] mb-[25.89vw] bg-white py-[20.51vw] leading-[normal] text-black desktop:mt-[3.44vw] desktop:mb-[11.77vw] desktop:py-[8.33vw]"
+      className="relative mt-[5.38vw] mb-[15.64vw] bg-white py-[20.51vw] leading-[normal] text-black desktop:mt-[3.44vw] desktop:mb-[6.77vw] desktop:py-[8.33vw]"
       id="products"
       aria-label="PRODUCTS"
     >
@@ -73,7 +73,7 @@ export default function ProductsTeaser({ locale, dict }: {
 
       {/* 下の区切りの背景と、その下の黒い余白 */}
       <div
-        className="absolute inset-x-0 top-full h-[25.89vw] bg-black desktop:h-[11.77vw]"
+        className="absolute inset-x-0 top-full h-[15.64vw] bg-black desktop:h-[6.77vw]"
         aria-hidden="true"
       />
 

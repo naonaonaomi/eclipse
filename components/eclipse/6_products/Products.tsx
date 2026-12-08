@@ -21,7 +21,7 @@ import PlatformSelect, { type PlatformName } from "./PlatformSelect";
 const tintedCard = "relative bg-[color-mix(in_srgb,var(--tint)_var(--wash),transparent)] transition-colors duration-200 motion-reduce:transition-none";
 
 // 小さな札の形
-const tagBase = "inline-flex h-[6.67vw] items-center border px-[2.56vw] text-[3.08vw] font-bold tracking-[.06em] desktop:h-[1.81vw] desktop:px-[.69vw] desktop:text-[.83vw]";
+const tagBase = "inline-flex h-[6.67vw] items-center text-[3.08vw] font-bold tracking-[.06em] desktop:h-[1.81vw] desktop:text-[.83vw]";
 
 // 価格の数字と「税込」
 function Price({ price, text }: {
@@ -76,13 +76,19 @@ function GroupHeading({ id, heading, subheading, children }: {
   children?: ReactNode; // 右端に添える注意書き
 }) {
   return (
-    <div className="flex flex-col gap-[2.05vw] desktop:flex-row desktop:items-end desktop:justify-between">
+    <div className="-mx-[2.56vw] flex flex-col gap-[2.05vw] desktop:mr-0 desktop:-ml-[1.25vw] desktop:flex-row desktop:items-end desktop:justify-between">
       <h3
         className="flex flex-col desktop:flex-row desktop:items-baseline desktop:gap-[.97vw]"
         id={id}
       >
-        <span className="font-eclipse-title text-[8.72vw] leading-none font-bold tracking-[.04em] desktop:text-[1.94vw]">{heading}</span>
-        <span className="mt-[1.03vw] text-[3.59vw] font-bold tracking-[.08em] desktop:mt-0 desktop:text-[1.11vw]">{subheading}</span>
+        {/* 英字の見出しと、右下へずらしたマーカー */}
+        <span
+          className="self-start bg-[linear-gradient(var(--color-lime),var(--color-lime))] bg-[length:calc(100%_-_2.05vw)_65%] bg-[position:2.05vw_100%] bg-no-repeat pr-[2.05vw] font-eclipse-title text-[7.18vw] leading-none font-bold tracking-[.04em]
+            desktop:self-auto desktop:bg-[length:calc(100%_-_.56vw)_65%] desktop:bg-[position:.56vw_100%] desktop:pr-[.56vw] desktop:text-[1.94vw]"
+        >
+          {heading}
+        </span>
+        <span className="mt-[1.03vw] ml-[2.05vw] text-[3.08vw] font-bold tracking-[.08em] desktop:mt-0 desktop:ml-0 desktop:text-[.83vw]">{subheading}</span>
       </h3>
       {children}
     </div>
@@ -100,6 +106,8 @@ export default function Products({ locale, dict, products }: {
 
   const game = products.filter((product) => product.kind === "game");
   const stories = products.filter((product) => product.kind === "story");
+  const releasedStories = stories.filter((product) => product.released);  // 配信済みの追加ストーリー
+  const upcomingStories = stories.filter((product) => !product.released); // 配信予定の追加ストーリー
   const cosmetics = products.filter((product) => product.kind === "cosmetic");
 
   // 選択中の機種の色と、カードの背景に敷く濃さ
@@ -115,22 +123,106 @@ export default function Products({ locale, dict, products }: {
     />
   );
 
-  // 商品の種類の札と販売中の札。配信前は配信予定の札
+  // 商品の種類の札。黒い平行四辺形
+  const typeTag = (label: string) => (
+    <span
+      className={`${tagBase} bg-black px-[4.1vw] text-lime [--cut:2.05vw] [clip-path:polygon(var(--cut)_0,100%_0,calc(100%_-_var(--cut))_100%,0_100%)]
+        desktop:px-[1.11vw] desktop:[--cut:.56vw]`}
+    >
+      {label}
+    </span>
+  );
+
+  // 商品の種類の札と販売中の札。配信前は配信予定の札。状態の札は下線だけで示す
   const statusTag = (product: Product) => {
-    if (!product.released) return <span className={`${tagBase} border-dashed border-black`}>{text.upcoming}</span>;
+    if (!product.released) return <span className={`${tagBase} border-b border-dashed border-black`}>{text.upcoming}</span>;
 
     return (
       <>
-        <span className={`${tagBase} border-lime bg-lime`}>{product.kind === "game" ? text.game.subheading : text.dlc.heading}</span>
-        <span className={`${tagBase} border-black bg-white`}>{text.onSale}</span>
+        {typeTag(product.kind === "game" ? text.game.subheading : text.dlc.heading)}
+        <span className={`${tagBase} border-b-[length:var(--line-2)] border-black`}>{text.onSale}</span>
       </>
     );
   };
 
+  // 追加ストーリーのカード
+  const storyCard = (product: Product) => (
+    <article
+      key={product.slug}
+      className={`desktop:flex desktop:gap-[2.5vw] ${product.released ? `p-[4.1vw] desktop:p-[1.67vw] ${tintedCard}` : "-mx-[2.56vw] desktop:mx-0"}`}
+    >
+      {/* 四隅のかぎ形 */}
+      {product.released && <CornerBrackets fit />}
+
+      {/* キービジュアル */}
+      <ProductImage
+        src={product.image}
+        className="aspect-[350/218] desktop:aspect-auto desktop:min-h-[16.25vw] desktop:w-[32.64vw] desktop:flex-none"
+      />
+
+      <div className="mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
+        {/* 商品の種類 */}
+        <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">
+          {!product.released && typeTag(text.dlc.heading)}
+          {statusTag(product)}
+        </p>
+
+        {/* 商品名とひとこと */}
+        <h4 className="mt-[4.1vw] font-eclipse-title text-[8.72vw] leading-[1.15] font-bold tracking-[.02em] desktop:mt-[1.25vw] desktop:text-[2.36vw]">
+          {text.items[product.slug].name}
+        </h4>
+        <p className="mt-[2.05vw] text-[4.1vw] leading-[1.7] desktop:mt-[.56vw] desktop:text-[1.18vw]">{text.items[product.slug].description}</p>
+
+        {/* 配信日 */}
+        <p className="mt-[3.08vw] text-[4.87vw] font-bold tracking-[.04em] desktop:mt-[.83vw] desktop:text-[1.32vw]">
+          {(product.released ? text.availableSince : text.upcomingOn).replace("{date}", product.released ? product.date : product.longDate)}
+        </p>
+
+        {/* 価格と案内 */}
+        <div className="mt-[6.15vw] flex flex-col gap-[4.1vw] desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]">
+          <Price
+            price={product.price}
+            text={text}
+          />
+          <div className="flex flex-col gap-[3.08vw] desktop:w-[24.03vw] desktop:gap-[.56vw]">
+            {/* 配信前は詳細へ、配信後は購入先へ案内する */}
+            {product.released ? buyButton(product) : (
+              <Link
+                className="flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center gap-[1.54vw] bg-black text-[3.85vw] font-bold tracking-[.08em] text-white
+                  transition-colors duration-200 hover:bg-purple motion-reduce:transition-none desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
+                href={`${home}#news`}
+              >
+                {text.details}
+                <MdOutlineKeyboardArrowRight
+                  className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.39vw] desktop:w-[1.39vw]"
+                  aria-hidden="true"
+                />
+              </Link>
+            )}
+
+            {/* トレーラー */}
+            <Link
+              className="flex h-[12.31vw] min-h-[44px] items-center justify-center gap-[1.54vw] border border-black text-[3.85vw] font-bold tracking-[.08em]
+                transition-colors duration-200 hover:bg-black hover:text-white motion-reduce:transition-none desktop:h-[2.78vw] desktop:gap-[.42vw] desktop:border-0 desktop:text-[.97vw] desktop:hover:bg-transparent desktop:hover:text-purple"
+              href={`${home}#movie`}
+            >
+              {text.trailer}
+              <MdPlayArrow
+                className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+
   return (
-    // 上の余白は、上の区切りの高さ分
+    // 上下の余白は、区切りの高さ分。下は黒い余白を足す
     <section
-      className="relative mt-[5.38vw] bg-white pt-[10.26vw] pb-[12.82vw] leading-[normal] text-black desktop:mt-[3.44vw] desktop:pt-[4.17vw] desktop:pb-[5.21vw]"
+      className="relative mt-[5.38vw] mb-[15.64vw] bg-white pt-[10.26vw] pb-[12.82vw] leading-[normal] text-black
+        desktop:mt-[3.44vw] desktop:mb-[6.77vw] desktop:flex-1 desktop:pt-[4.17vw] desktop:pb-[5.21vw]"
       id="products"
       aria-labelledby="products-heading"
     >
@@ -161,7 +253,7 @@ export default function Products({ locale, dict, products }: {
         {platform && (
           <div
             key={platform}
-            className="px-[2.56vw] desktop:px-0"
+            className="px-[2.56vw] pb-[10.26vw] desktop:px-0 desktop:pb-[3.33vw]"
           >
             {/* ゲーム本編 */}
             <section
@@ -177,7 +269,7 @@ export default function Products({ locale, dict, products }: {
               {game.map((product) => (
                 <article
                   key={product.slug}
-                  className={`mt-[4.1vw] p-[4.1vw] desktop:mt-[1.11vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[1.67vw] ${tintedCard}`}
+                  className={`mt-[8.21vw] p-[4.1vw] desktop:mt-[2.22vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[1.67vw] ${tintedCard}`}
                 >
                   {/* 四隅のかぎ形 */}
                   <CornerBrackets fit />
@@ -216,7 +308,7 @@ export default function Products({ locale, dict, products }: {
             {/* 追加コンテンツ */}
             <RiseIn>
               <section
-                className="mt-[15.38vw] desktop:mt-[4.86vw]"
+                className="mt-[20.51vw] desktop:mt-[6.67vw]"
                 aria-labelledby="products-dlc-heading"
               >
                 <GroupHeading
@@ -224,11 +316,11 @@ export default function Products({ locale, dict, products }: {
                   heading={text.dlc.heading}
                   subheading={text.dlc.subheading}
                 >
-                  <p className="text-[3.33vw] leading-[1.7] desktop:text-[.97vw]">{text.dlc.note}</p>
+                  <p className="ml-[2.05vw] text-[3.33vw] leading-[1.7] desktop:ml-0 desktop:text-[.97vw]">{text.dlc.note}</p>
                 </GroupHeading>
 
                 {/* 外観DLC */}
-                <ul className="mt-[4.1vw] grid gap-[8.21vw] desktop:mt-[1.11vw] desktop:grid-cols-2 desktop:gap-[2.5vw]">
+                <ul className="mt-[8.21vw] grid gap-[10.26vw] desktop:mt-[2.22vw] desktop:grid-cols-2 desktop:gap-[3.33vw]">
                   {cosmetics.map((product) => (
                     <li
                       key={product.slug}
@@ -273,83 +365,43 @@ export default function Products({ locale, dict, products }: {
                   ))}
                 </ul>
 
-                {/* 追加ストーリー */}
-                {stories.map((product) => (
-                  <article
-                    key={product.slug}
-                    className={`mt-[8.21vw] p-[4.1vw] desktop:mt-[2.5vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[1.67vw] ${product.released ? tintedCard : "border border-black/20"}`}
-                  >
-                    {/* 四隅のかぎ形 */}
-                    {product.released && <CornerBrackets fit />}
-
-                    {/* キービジュアル */}
-                    <ProductImage
-                      src={product.image}
-                      className="aspect-[350/218] desktop:aspect-auto desktop:min-h-[16.25vw] desktop:w-[32.64vw] desktop:flex-none"
-                    />
-
-                    <div className="mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
-                      {/* 商品の種類 */}
-                      <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">
-                        {!product.released && <span className={`${tagBase} border-black bg-black text-white`}>{text.dlc.heading}</span>}
-                        {statusTag(product)}
-                      </p>
-
-                      {/* 商品名とひとこと */}
-                      <h4 className="mt-[4.1vw] font-eclipse-title text-[8.72vw] leading-[1.15] font-bold tracking-[.02em] desktop:mt-[1.25vw] desktop:text-[2.36vw]">
-                        {text.items[product.slug].name}
-                      </h4>
-                      <p className="mt-[2.05vw] text-[4.1vw] leading-[1.7] desktop:mt-[.56vw] desktop:text-[1.18vw]">{text.items[product.slug].description}</p>
-
-                      {/* 配信日 */}
-                      <p className="mt-[3.08vw] text-[4.87vw] font-bold tracking-[.04em] desktop:mt-[.83vw] desktop:text-[1.32vw]">
-                        {(product.released ? text.availableSince : text.upcomingOn).replace("{date}", product.released ? product.date : product.longDate)}
-                      </p>
-
-                      {/* 価格と案内 */}
-                      <div className="mt-[6.15vw] flex flex-col gap-[4.1vw] desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]">
-                        <Price
-                          price={product.price}
-                          text={text}
-                        />
-                        <div className="flex flex-col gap-[3.08vw] desktop:w-[24.03vw] desktop:gap-[.56vw]">
-                          {/* 配信前は詳細へ、配信後は購入先へ案内する */}
-                          {product.released ? buyButton(product) : (
-                            <Link
-                              className="flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center gap-[1.54vw] bg-black text-[3.85vw] font-bold tracking-[.08em] text-white
-                                transition-colors duration-200 hover:bg-purple motion-reduce:transition-none desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
-                              href={`${home}#news`}
-                            >
-                              {text.details}
-                              <MdOutlineKeyboardArrowRight
-                                className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.39vw] desktop:w-[1.39vw]"
-                                aria-hidden="true"
-                              />
-                            </Link>
-                          )}
-
-                          {/* トレーラー */}
-                          <Link
-                            className="flex h-[12.31vw] min-h-[44px] items-center justify-center gap-[1.54vw] border border-black text-[3.85vw] font-bold tracking-[.08em]
-                              transition-colors duration-200 hover:bg-black hover:text-white motion-reduce:transition-none desktop:h-[2.78vw] desktop:gap-[.42vw] desktop:border-0 desktop:text-[.97vw] desktop:hover:bg-transparent desktop:hover:text-purple"
-                            href={`${home}#movie`}
-                          >
-                            {text.trailer}
-                            <MdPlayArrow
-                              className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
-                              aria-hidden="true"
-                            />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                ))}
+                {/* 配信済みの追加ストーリー */}
+                {releasedStories.length > 0 && (
+                  <div className="mt-[10.26vw] grid gap-[10.26vw] desktop:mt-[3.33vw] desktop:gap-[3.33vw]">
+                    {releasedStories.map(storyCard)}
+                  </div>
+                )}
               </section>
             </RiseIn>
+
+            {/* 配信予定 */}
+            {upcomingStories.length > 0 && (
+              <RiseIn>
+                <section
+                  className="mt-[20.51vw] desktop:mt-[6.67vw]"
+                  aria-labelledby="products-coming-soon-heading"
+                >
+                  <GroupHeading
+                    id="products-coming-soon-heading"
+                    heading={text.comingSoon.heading}
+                    subheading={text.comingSoon.subheading}
+                  />
+
+                  <div className="mt-[8.21vw] grid gap-[10.26vw] desktop:mt-[2.22vw] desktop:gap-[3.33vw]">
+                    {upcomingStories.map(storyCard)}
+                  </div>
+                </section>
+              </RiseIn>
+            )}
           </div>
         )}
       </div>
+
+      {/* 下の区切り */}
+      <PanelDivider
+        flip
+        inverted
+      />
     </section>
   );
 }
