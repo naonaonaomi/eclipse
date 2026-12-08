@@ -80,10 +80,10 @@ export default function Products({ dict, products }: {
       key={product.slug}
       className="relative p-[6.15vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[2.78vw]"
     >
-      {/* 下地。配信前は影をグレーにする */}
+      {/* 下地 */}
       <CardBackdrop tinted={product.released} />
 
-      {/* トレーラーのサムネイル。押しても移動しない */}
+      {/* トレーラーのサムネイル */}
       <a
         className="group relative block desktop:w-[32.64vw] desktop:flex-none desktop:self-start"
         href="#"
@@ -111,7 +111,7 @@ export default function Products({ dict, products }: {
         </h4>
         <p className="mt-[2.05vw] text-[4.1vw] leading-[1.7] desktop:mt-[.56vw] desktop:text-[1.18vw]">{text.items[product.slug].description}</p>
 
-        {/* 配信日。配信前は見出しの横に出す */}
+        {/* 配信日 */}
         {product.released && (
           <p className="mt-[3.08vw] text-[4.87vw] font-bold tracking-[.04em] desktop:mt-[.83vw] desktop:text-[1.32vw]">
             {text.availableSince.replace("{date}", product.date)}
@@ -119,17 +119,21 @@ export default function Products({ dict, products }: {
         )}
 
         {/* 価格と案内 */}
-        <div className="mt-[6.15vw] flex flex-col gap-[4.1vw] desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]">
+        <div
+          className="mt-[6.15vw] flex flex-col gap-[4.1vw]
+            desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]"
+        >
           <Price
             price={product.price}
             text={text}
           />
           <div className="desktop:w-[24.03vw]">
-            {/* 配信前は詳細のリンク（押しても移動しない）、配信後は購入ボタン */}
+            {/* 詳細のリンクか購入ボタン */}
             {product.released ? buyButton(product) : (
               <a
                 className="flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center gap-[1.54vw] bg-black text-[3.85vw] font-bold tracking-[.08em] text-white
-                  transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-black)_80%,var(--color-white))] motion-reduce:transition-none desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
+                  transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-black)_80%,var(--color-white))] motion-reduce:transition-none
+                  desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
                 href="#"
                 onClick={(event) => event.preventDefault()}
               >
@@ -154,7 +158,7 @@ export default function Products({ dict, products }: {
       id="products"
       aria-labelledby="products-heading"
     >
-      {/* 背景の方眼。機種を選ぶ前だけ中央を薄くする */}
+      {/* 背景の方眼 */}
       <GridBackdrop fade={platform === null ? "center" : "none"} />
 
       {/* 上の区切り */}
@@ -222,12 +226,18 @@ export default function Products({ dict, products }: {
                       <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">{statusTag(product)}</p>
 
                       {/* 商品名 */}
-                      <h4 className="mt-[4.1vw] font-eclipse-title text-[6.92vw] leading-[1.2] font-bold tracking-[.02em] whitespace-pre-line desktop:mt-[1.67vw] desktop:text-[2.22vw]">
+                      <h4
+                        className="mt-[4.1vw] font-eclipse-title text-[6.92vw] leading-[1.2] font-bold tracking-[.02em] whitespace-pre-line
+                          desktop:mt-[1.67vw] desktop:text-[2.22vw]"
+                      >
                         {text.items[product.slug].name}
                       </h4>
 
                       {/* 価格と購入ボタン */}
-                      <div className="mt-[6.15vw] flex flex-col gap-[4.1vw] desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]">
+                      <div
+                        className="mt-[6.15vw] flex flex-col gap-[4.1vw]
+                          desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]"
+                      >
                         <Price
                           price={product.price}
                           text={text}
@@ -280,7 +290,10 @@ export default function Products({ dict, products }: {
                         </p>
 
                         {/* 商品名と収録内容 */}
-                        <h4 className="mt-[3.59vw] font-eclipse-title text-[6.15vw] leading-[1.2] font-bold tracking-[.02em] desktop:mt-[.97vw] desktop:text-[1.39vw]">
+                        <h4
+                          className="mt-[3.59vw] font-eclipse-title text-[6.15vw] leading-[1.2] font-bold tracking-[.02em]
+                            desktop:mt-[.97vw] desktop:text-[1.39vw]"
+                        >
                           {text.items[product.slug].name}
                         </h4>
                         <p className="mt-[1.54vw] text-[3.85vw] leading-[1.6] desktop:mt-[.42vw] desktop:text-[1.04vw]">{text.items[product.slug].description}</p>
@@ -322,13 +335,13 @@ export default function Products({ dict, products }: {
                     subheading={text.comingSoon.subheading}
                     subheadingDesktopOnly
                   >
-                    {/* 配信予定日。左右をかぎ括弧の形の線で囲む */}
+                    {/* 配信予定日 */}
                     {upcomingStories.map((product) => (
                       <p
                         key={product.slug}
-                        className="relative mt-[2.05vw] ml-[2.05vw] self-start px-[4.62vw] py-[1.54vw] text-[3.08vw] leading-none font-bold tracking-[.06em]
-                          before:absolute before:inset-y-0 before:left-0 before:w-[1.54vw] before:border-y before:border-l before:border-black
-                          after:absolute after:inset-y-0 after:right-0 after:w-[1.54vw] after:border-y after:border-r after:border-black
+                        className="relative mt-[2.05vw] ml-[2.05vw] self-start px-[4.62vw] py-[1.54vw] text-[3.08vw] leading-none font-bold tracking-[.06em] before:absolute before:inset-y-0
+                          before:left-0 before:w-[1.54vw] before:border-y before:border-l before:border-black after:absolute after:inset-y-0 after:right-0 after:w-[1.54vw] after:border-y
+                          after:border-r after:border-black
                           desktop:mt-0 desktop:ml-0 desktop:self-auto desktop:px-[1.25vw] desktop:py-[.42vw] desktop:text-[1.04vw] desktop:before:w-[.42vw] desktop:after:w-[.42vw]"
                       >
                         {/* 日付だけ大きく出す */}

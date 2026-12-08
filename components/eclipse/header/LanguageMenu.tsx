@@ -2,11 +2,6 @@
 
 import type { ReactNode } from "react";
 
-// 一覧の項目の見た目
-export const languageMenuItemClasses = `flex min-h-[calc(44px_+_5.13vw)] items-center px-[12px] py-[8px] text-[4.1vw] tracking-[.04em] desktop:min-h-[48px] desktop:text-[12px]
-  transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
-  motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black aria-pressed:bg-lime aria-pressed:text-black`;
-
 export default function LanguageMenu({ id, label, open, onClose, as: Tag = "nav", className = "", children }: {
   id: string;           // 開くボタンの aria-controls に渡す id
   label: string;        // 読み上げ用の名前
@@ -19,9 +14,10 @@ export default function LanguageMenu({ id, label, open, onClose, as: Tag = "nav"
   return (
     <Tag
       id={id}
-      className={`invisible fixed inset-0 overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] text-white opacity-0
+      className={`invisible fixed inset-0 overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] text-white opacity-0 ${className}
         transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
-        desktop:absolute desktop:inset-auto desktop:border desktop:border-lime desktop:p-[8px] desktop:shadow-[0_16px_48px_color-mix(in_srgb,var(--color-black)_35%,transparent)] desktop:transition-none ${className}`}
+        desktop:absolute desktop:inset-auto desktop:border desktop:border-lime desktop:p-[8px]
+        desktop:shadow-[0_16px_48px_color-mix(in_srgb,var(--color-black)_35%,transparent)] desktop:transition-none`}
       role={Tag === "div" ? "group" : undefined}
       aria-label={label}
       data-open={open}

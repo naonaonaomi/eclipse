@@ -4,12 +4,6 @@ import type { ReactNode } from "react";
 import HazardStripes from "@/components/eclipse/common/decorations/HazardStripes";
 import styles from "./Floppy.module.css";
 
-// 下の2隅に置く正方形の、横の位置
-const cornerMarks = [
-  "left-[.38vw] desktop:left-[.12vw]",
-  "right-[.38vw] desktop:right-[.12vw]",
-];
-
 export default function Floppy({ className = "", mark, children }: {
   className?: string;   // 位置と幅。absolute か relative を含める
   mark?: ReactNode;     // 枠の上に載せる中身
@@ -30,15 +24,20 @@ export default function Floppy({ className = "", mark, children }: {
       {mark && <span className="absolute inset-x-0 bottom-[58%] flex justify-center">{mark}</span>}
 
       {/* 下の枠 */}
-      <span className="absolute inset-x-[1.28vw] top-[42%] bottom-0 flex items-center justify-center border-x border-t border-white/60 bg-white/10 desktop:inset-x-[.39vw]">
+      <span
+        className="absolute inset-x-[1.28vw] top-[42%] bottom-0 flex items-center justify-center border-x border-t border-white/60 bg-white/10
+          desktop:inset-x-[.39vw]"
+      >
         {children}
       </span>
 
       {/* 下の2隅の正方形 */}
-      {cornerMarks.map((corner) => (
+      {["left", "right"].map((side) => (
         <span
-          key={corner}
-          className={`absolute bottom-[.51vw] h-[.51vw] w-[.51vw] bg-lime desktop:bottom-[.15vw] desktop:h-[.15vw] desktop:w-[.15vw] ${corner}`}
+          key={side}
+          className={`absolute bottom-[.51vw] h-[.51vw] w-[.51vw] bg-lime
+            ${side === "left" ? "left-[.38vw] desktop:left-[.12vw]" : "right-[.38vw] desktop:right-[.12vw]"}
+            desktop:bottom-[.15vw] desktop:h-[.15vw] desktop:w-[.15vw]`}
         />
       ))}
     </div>

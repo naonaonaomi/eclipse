@@ -34,14 +34,20 @@ export default function Footer({ locale, dict, release }: {
       </div>
 
       {/* 発売情報 */}
-      <ul className="mt-[5.13vw] flex flex-col gap-[1.54vw] text-[3.08vw] font-bold tracking-[.08em] desktop:mt-[1.25vw] desktop:gap-[.31vw] desktop:text-[.83vw]">
+      <ul
+        className="mt-[5.13vw] flex flex-col gap-[1.54vw] text-[3.08vw] font-bold tracking-[.08em]
+          desktop:mt-[1.25vw] desktop:gap-[.31vw] desktop:text-[.83vw]"
+      >
         {facts.map((fact) => (
           <li key={fact}>{fact}</li>
         ))}
       </ul>
 
       {/* 対応機種 */}
-      <div className="mt-[3.08vw] flex flex-col gap-[2.05vw] text-[3.08vw] font-bold tracking-[.08em] desktop:mt-[.63vw] desktop:flex-row desktop:items-center desktop:gap-[1.25vw] desktop:text-[.83vw]">
+      <div
+        className="mt-[3.08vw] flex flex-col gap-[2.05vw] text-[3.08vw] font-bold tracking-[.08em]
+          desktop:mt-[.63vw] desktop:flex-row desktop:items-center desktop:gap-[1.25vw] desktop:text-[.83vw]"
+      >
         <p id="footer-platforms">{footer.platforms}</p>
         <ul
           className="flex h-[6.15vw] items-center gap-[4.1vw] desktop:h-[1.67vw] desktop:gap-[1.25vw]"
@@ -91,7 +97,10 @@ export default function Footer({ locale, dict, release }: {
       </ul>
 
       {/* 著作権表示 */}
-      <p className="mt-[8.21vw] border-t border-white/15 pt-[5.13vw] text-[2.56vw] tracking-[.08em] desktop:mt-[2.08vw] desktop:pt-[1.25vw] desktop:text-[.68vw]">
+      <p
+        className="mt-[8.21vw] border-t border-white/15 pt-[5.13vw] text-[2.56vw] tracking-[.08em]
+          desktop:mt-[2.08vw] desktop:pt-[1.25vw] desktop:text-[.68vw]"
+      >
         <small className="text-[length:inherit]">© {release.year} {gameSite.copyrightHolder}</small>
       </p>
     </footer>

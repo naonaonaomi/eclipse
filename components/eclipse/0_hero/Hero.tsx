@@ -25,12 +25,6 @@ const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
   Email: MdOutlineMail,
 };
 
-// ロゴの色。スマホは白、PCは黒
-const logoColors = [
-  { color: "white", show: "desktop:hidden" },
-  { color: "black", show: "hidden desktop:block" },
-];
-
 // Version表記の先頭の文字
 const versionLabel = "Version ";
 
@@ -105,7 +99,9 @@ export default function Hero({ locale, dict, newsItems }: {
                     />
                   )}
                   <a
-                    className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center hover:text-lime desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
+                    className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center
+                      hover:text-lime
+                      desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
                     href={item.href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
@@ -149,14 +145,15 @@ export default function Hero({ locale, dict, newsItems }: {
           className="flex h-[7.4vw] w-full items-center justify-between px-[5.15vw]
             desktop:h-[2.4vw] desktop:w-auto desktop:shrink-0 desktop:justify-normal desktop:gap-[1.6vw] desktop:px-0"
         >
-          {platformLogos.flatMap((logo, index) => logoColors.map(({ color, show }) => (
+          {/* 白と黒のロゴ */}
+          {platformLogos.flatMap((logo, index) => (["white", "black"] as const).map((color) => (
             <Image
               key={logo.name + color}
               src={`/eclipse/platform-logos/${logo.file}${color}.svg`}
               alt={logo.name}
               width={logo.width}
               height={logo.height}
-              className={`${show} ${logo.size} w-auto ${styles["platform-logo"]}`}
+              className={`${color === "white" ? "desktop:hidden" : "hidden desktop:block"} ${logo.size} w-auto ${styles["platform-logo"]}`}
               style={{ "--i": index } as CSSProperties}
             />
           )))}
@@ -193,7 +190,8 @@ export default function Hero({ locale, dict, newsItems }: {
 
           {/* アップデートの画像 */}
           <div
-            className={`relative -ml-[2.82vw] mt-[1.5vw] h-[20.51vw] w-[calc(100%_+_5.6vw)] overflow-hidden ${styles["frame"]} after:pointer-events-none after:absolute after:inset-0 after:border after:border-white
+            className={`relative -ml-[2.82vw] mt-[1.5vw] h-[20.51vw] w-[calc(100%_+_5.6vw)] overflow-hidden ${styles["frame"]} after:pointer-events-none after:absolute after:inset-0
+              after:border after:border-white
               desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[4.4vw] desktop:w-[18vw]`}
             aria-hidden="true"
           >
@@ -206,7 +204,11 @@ export default function Hero({ locale, dict, newsItems }: {
             />
 
             {/* 再生ボタンと文字 */}
-            <div className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_70%,transparent),transparent_60%)] pl-[4.1vw] text-white desktop:gap-[1.04vw] desktop:pl-[1.04vw]">
+            <div
+              className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_70%,transparent),transparent_60%)] pl-[4.1vw]
+                text-white
+                desktop:gap-[1.04vw] desktop:pl-[1.04vw]"
+            >
               {/* 再生ボタン */}
               <PlayMark />
 
@@ -223,7 +225,8 @@ export default function Hero({ locale, dict, newsItems }: {
       {/* DLCの最新ニュース */}
       <RiseIn
         className={`absolute top-[209.74vw] right-[6.15vw] left-[6.15vw] pt-[5.13vw] text-white ${styles["frame"]}
-          desktop:top-[calc(44.45vw_-_var(--shift))] desktop:right-[2.5vw] desktop:left-[67.55vw] desktop:min-h-[8.95vw] desktop:border-l desktop:border-l-white/50 desktop:pt-0 desktop:pl-[1.5vw]`}
+          desktop:top-[calc(44.45vw_-_var(--shift))] desktop:right-[2.5vw] desktop:left-[67.55vw] desktop:min-h-[8.95vw] desktop:border-l desktop:border-l-white/50
+          desktop:pt-0 desktop:pl-[1.5vw]`}
         mobileOnly
       >
         <HeroNews

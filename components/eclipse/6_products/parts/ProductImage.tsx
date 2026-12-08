@@ -18,7 +18,9 @@ export default function ProductImage({ src, className }: {
         />
       ) : (
         <div
-          className="flex h-full items-center justify-center border border-black/20 bg-[repeating-linear-gradient(-45deg,color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_0_2.05vw)] text-[3.08vw] font-bold tracking-[.12em] text-black/40
+          className="flex h-full items-center justify-center border border-black/20
+            bg-[repeating-linear-gradient(-45deg,color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_0_2.05vw)] text-[3.08vw] font-bold tracking-[.12em]
+            text-black/40
             desktop:bg-[repeating-linear-gradient(-45deg,color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_0_.56vw)] desktop:text-[.83vw]"
           aria-hidden="true"
         >

@@ -27,7 +27,8 @@ export default function PlatformSelect({ value, onChange, label }: {
     <div className="desktop:-mx-[2.4vw]">
       {/* 見出し */}
       <p
-        className={`flex items-center justify-center gap-[3.08vw] text-[4.1vw] font-bold tracking-[.08em] desktop:gap-[1.25vw] desktop:text-[1.46vw] ${value ? "hidden" : ""}`}
+        className={`flex items-center justify-center gap-[3.08vw] text-[4.1vw] font-bold tracking-[.08em] ${value ? "hidden" : ""}
+          desktop:gap-[1.25vw] desktop:text-[1.46vw]`}
         id={labelId}
       >
         {/* 左の線 */}
@@ -39,7 +40,9 @@ export default function PlatformSelect({ value, onChange, label }: {
         <span className="flex-none">{label}</span>
         {/* 下向きの三角 */}
         <MdArrowDropDown
-          className="-my-[1.03vw] -ml-[2.87vw] h-[7.18vw] w-[7.18vw] flex-none animate-float motion-reduce:animate-none desktop:-my-[.49vw] desktop:-ml-[1.41vw] desktop:h-[2.56vw] desktop:w-[2.56vw]"
+          className="-my-[1.03vw] -ml-[2.87vw] h-[7.18vw] w-[7.18vw] flex-none animate-float
+            motion-reduce:animate-none
+            desktop:-my-[.49vw] desktop:-ml-[1.41vw] desktop:h-[2.56vw] desktop:w-[2.56vw]"
           aria-hidden="true"
         />
 
@@ -50,10 +53,13 @@ export default function PlatformSelect({ value, onChange, label }: {
         />
       </p>
 
-      {/* ロゴのボタン。選ぶ前はスマホで2列・PCで横1列、選んだあとは横1列のタブ */}
+      {/* ロゴのボタン */}
       <div
-        className={`border-b-[length:var(--line-2)] border-[var(--tint)] transition-colors duration-200 motion-reduce:transition-none
-          ${value === null ? "my-[8.21vw] grid grid-cols-2 gap-[6.15vw] desktop:my-[3.33vw] desktop:grid-cols-4 desktop:gap-[2.5vw]" : "flex gap-[1.03vw] desktop:gap-[.42vw]"}`}
+        className={`border-b-[length:var(--line-2)] border-[var(--tint)]
+          ${value === null
+            ? "my-[8.21vw] grid grid-cols-2 gap-[6.15vw] desktop:my-[3.33vw] desktop:grid-cols-4 desktop:gap-[2.5vw]"
+            : "flex gap-[1.03vw] desktop:gap-[.42vw]"}
+          transition-colors duration-200 motion-reduce:transition-none`}
         style={{ "--tint": tint } as CSSProperties}
         role="group"
         aria-labelledby={labelId}
@@ -67,7 +73,8 @@ export default function PlatformSelect({ value, onChange, label }: {
             <span
               key={logo.name}
               className={value === null
-                ? `grid transition-[filter] duration-100 [filter:drop-shadow(.51vw_.51vw_.51vw_color-mix(in_srgb,var(--color-black)_40%,transparent))] has-[:active]:[filter:none] motion-reduce:transition-none
+                ? `grid [filter:drop-shadow(.51vw_.51vw_.51vw_color-mix(in_srgb,var(--color-black)_40%,transparent))]
+                  transition-[filter] duration-100 has-[:active]:[filter:none] motion-reduce:transition-none
                   desktop:[filter:drop-shadow(.28vw_.28vw_.28vw_color-mix(in_srgb,var(--color-black)_65%,transparent))] desktop:has-[:active]:[filter:none]`
                 : "flex min-w-0 flex-1"}
             >
@@ -75,12 +82,18 @@ export default function PlatformSelect({ value, onChange, label }: {
               <button
                 type="button"
                 className={value === null
-                  ? `group relative flex h-[25.64vw] min-h-[44px] cursor-pointer items-center justify-center bg-[var(--tint)] text-white outline-none [--cut:3.08vw] [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
-                    transition-[background-color,translate] duration-100 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] active:translate-x-[.51vw] active:translate-y-[.51vw] motion-reduce:transition-none
+                  ? `group relative flex h-[25.64vw] min-h-[44px] cursor-pointer items-center justify-center bg-[var(--tint)] text-white outline-none [--cut:3.08vw]
+                    [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
+                    transition-[background-color,translate] duration-100 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] active:translate-x-[.51vw]
+                    active:translate-y-[.51vw] motion-reduce:transition-none
                     desktop:h-[9.38vw] desktop:[--cut:1.25vw] desktop:active:translate-x-[.28vw] desktop:active:translate-y-[.28vw]`
-                  : `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] outline-none [--cut:2.56vw] [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
-                    before:absolute before:inset-[1px] before:bottom-0 before:bg-white before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none desktop:h-[3.33vw] desktop:[--cut:.83vw]
-                    ${selected ? "text-white before:opacity-0" : "text-black hover:before:bg-[color-mix(in_srgb,var(--tint)_12%,var(--color-white))]"}`}
+                  : `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] outline-none [--cut:2.56vw]
+                    [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:absolute
+                    before:inset-[1px] before:bottom-0 before:bg-white
+                    before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
+                    ${selected ? "text-white before:opacity-0" : "text-black hover:before:bg-[color-mix(in_srgb,var(--tint)_12%,var(--color-white))]"}
+                    before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none
+                    desktop:h-[3.33vw] desktop:[--cut:.83vw]`}
                 style={{ "--tint": logo.color } as CSSProperties}
                 onClick={() => onChange(logo.name)}
                 aria-pressed={selected}
@@ -100,7 +113,11 @@ export default function PlatformSelect({ value, onChange, label }: {
                 )}
 
                 {/* ロゴ */}
-                <span className={`relative flex h-[6.67vw] items-center group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current desktop:h-[1.88vw] ${value === null ? "scale-[1.5] desktop:scale-[2]" : ""}`}>
+                <span
+                  className={`relative flex h-[6.67vw] items-center ${value === null ? "scale-[1.5] desktop:scale-[2]" : ""}
+                    group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current
+                    desktop:h-[1.88vw]`}
+                >
                   <Image
                     src={`/eclipse/platform-logos/${logo.file}${filled ? "white" : "black"}.svg`}
                     alt={logo.name}

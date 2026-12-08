@@ -30,7 +30,8 @@ export default function News({ dict, newsItems }: {
   return (
     // 地は紙の色。上の余白は区切りの高さ分
     <section
-      className="relative isolate mt-[5.38vw] bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[20.51vw] pb-[12.82vw] leading-[normal] text-black [clip-path:inset(-6vw_0_-6vw_0)]
+      className="relative isolate mt-[5.38vw] bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[20.51vw] pb-[12.82vw] leading-[normal] text-black
+        [clip-path:inset(-6vw_0_-6vw_0)]
         desktop:mt-[3.44vw] desktop:pt-[8.33vw] desktop:pb-[5.21vw] desktop:[clip-path:inset(-4vw_0_-4vw_0)]"
       id="news"
       aria-labelledby="news-heading"

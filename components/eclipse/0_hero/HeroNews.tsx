@@ -39,7 +39,8 @@ export default function HeroNews({ dict, newsItems }: {
         </h2>
         {/* MORE リンク */}
         <a
-          className="ml-auto inline-flex items-center gap-[2.56vw] text-[2.82vw] tracking-[.77vw] desktop:gap-[.5vw] desktop:text-[.85vw] desktop:tracking-[.16vw]"
+          className="ml-auto inline-flex items-center gap-[2.56vw] text-[2.82vw] tracking-[.77vw]
+            desktop:gap-[.5vw] desktop:text-[.85vw] desktop:tracking-[.16vw]"
           href="#news"
           onClick={(event) => {
             // NEWSセクションを絞り込んで移動する
@@ -74,7 +75,10 @@ export default function HeroNews({ dict, newsItems }: {
               </time>
               <span className="[word-break:auto-phrase]">{keepDates(dict.news.items[item.slug].title)}</span>
               {(index === 0 || item.isNew) && (
-                <b className="flex-none bg-lime px-[1.03vw] py-[.51vw] text-[2.05vw] font-medium text-black desktop:-ml-[1.2vw] desktop:px-[.45vw] desktop:py-[.2vw] desktop:text-[.6vw]">
+                <b
+                  className="flex-none bg-lime px-[1.03vw] py-[.51vw] text-[2.05vw] font-medium text-black
+                    desktop:-ml-[1.2vw] desktop:px-[.45vw] desktop:py-[.2vw] desktop:text-[.6vw]"
+                >
                   {dict.news.newLabel}
                 </b>
               )}

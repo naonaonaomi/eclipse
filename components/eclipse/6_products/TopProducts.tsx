@@ -16,7 +16,8 @@ export default function TopProducts({ locale, dict }: {
   return (
     // 上下の余白は、区切りの高さ分。下は黒い余白を足す
     <section
-      className="relative mt-[5.38vw] mb-[15.64vw] bg-white py-[20.51vw] leading-[normal] text-black desktop:mt-[3.44vw] desktop:mb-[6.77vw] desktop:py-[8.33vw]"
+      className="relative mt-[5.38vw] mb-[15.64vw] bg-white py-[20.51vw] leading-[normal] text-black
+        desktop:mt-[3.44vw] desktop:mb-[6.77vw] desktop:py-[8.33vw]"
       id="products"
       aria-label="PRODUCTS"
     >
@@ -28,7 +29,10 @@ export default function TopProducts({ locale, dict }: {
         className="pointer-events-none absolute inset-0 hidden items-center justify-center overflow-hidden desktop:flex"
         aria-hidden="true"
       >
-        <p className="font-eclipse-title text-[16.67vw] leading-none font-bold tracking-[.48vw] text-black/[.05] [mask-image:repeating-linear-gradient(black_0_.16vw,transparent_.16vw_.26vw)]">PRODUCTS</p>
+        <p
+          className="font-eclipse-title text-[16.67vw] leading-none font-bold tracking-[.48vw] text-black/[.05]
+            [mask-image:repeating-linear-gradient(black_0_.16vw,transparent_.16vw_.26vw)]"
+        >PRODUCTS</p>
       </div>
 
       {/* 四隅のかぎ形 */}
@@ -36,11 +40,13 @@ export default function TopProducts({ locale, dict }: {
 
       {/* ライムの横線 */}
       <span
-        className="absolute top-[10.26vw] left-[calc(var(--gutter)+3.08vw)] h-[1.03vw] w-[15.38vw] bg-lime desktop:top-[4.17vw] desktop:left-[4.17vw] desktop:h-[.21vw] desktop:w-[6.25vw]"
+        className="absolute top-[10.26vw] left-[calc(var(--gutter)+3.08vw)] h-[1.03vw] w-[15.38vw] bg-lime
+          desktop:top-[4.17vw] desktop:left-[4.17vw] desktop:h-[.21vw] desktop:w-[6.25vw]"
         aria-hidden="true"
       />
       <span
-        className="absolute right-[calc(var(--gutter)+3.08vw)] bottom-[10.77vw] h-[1.03vw] w-[15.38vw] bg-lime desktop:right-[4.17vw] desktop:bottom-[4.69vw] desktop:h-[.21vw] desktop:w-[6.25vw]"
+        className="absolute right-[calc(var(--gutter)+3.08vw)] bottom-[10.77vw] h-[1.03vw] w-[15.38vw] bg-lime
+          desktop:right-[4.17vw] desktop:bottom-[4.69vw] desktop:h-[.21vw] desktop:w-[6.25vw]"
         aria-hidden="true"
       />
 
@@ -71,7 +77,7 @@ export default function TopProducts({ locale, dict }: {
         </Link>
       </div>
 
-      {/* 下の区切りの背景と、その下の黒い余白 */}
+      {/* 下の区切りの背景 */}
       <div
         className="absolute inset-x-0 top-full h-[15.64vw] bg-black desktop:h-[6.77vw]"
         aria-hidden="true"

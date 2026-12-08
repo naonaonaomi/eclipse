@@ -202,7 +202,10 @@ export default function NewsCards({ dict, newsItems, category }: {
                   </div>
                   <span className={styles["view-more"]} aria-hidden="true">
                     <span className={styles["line"]}>
-                      <MdOutlineKeyboardArrowRight className="absolute top-1/2 -right-[1.26vw] h-[3.84vw] w-[3.84vw] flex-none -translate-y-1/2 desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]" />
+                      <MdOutlineKeyboardArrowRight
+                        className="absolute top-1/2 -right-[1.26vw] h-[3.84vw] w-[3.84vw] flex-none -translate-y-1/2
+                          desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]"
+                      />
                     </span>
                     <span>VIEW MORE</span>
                     <span className={styles["tail"]} />

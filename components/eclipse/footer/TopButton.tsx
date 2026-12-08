@@ -21,12 +21,15 @@ export default function TopButton({ label }: {
     >
       {/* TOPに戻る */}
       <Floppy
-        className="relative w-[12.82vw] desktop:w-[4.17vw]
-          transition-[translate] duration-200 ease-out group-hover:-translate-y-[1.03vw] group-focus-visible:-translate-y-[1.03vw] motion-reduce:transition-none desktop:group-hover:-translate-y-[.26vw] desktop:group-focus-visible:-translate-y-[.26vw]"
+        className="relative w-[12.82vw]
+          transition-[translate] duration-200 ease-out group-hover:-translate-y-[1.03vw] group-focus-visible:-translate-y-[1.03vw] motion-reduce:transition-none
+          desktop:w-[4.17vw] desktop:group-hover:-translate-y-[.26vw] desktop:group-focus-visible:-translate-y-[.26vw]"
         mark={
           <MdOutlineKeyboardArrowUp
-            className="h-[4.1vw] w-[4.1vw] flex-none desktop:h-[1.43vw] desktop:w-[1.43vw]
-              transition-[color,translate] duration-200 ease-out group-hover:-translate-y-[.51vw] group-hover:text-lime group-focus-visible:-translate-y-[.51vw] group-focus-visible:text-lime motion-reduce:transition-none desktop:group-hover:-translate-y-[.16vw] desktop:group-focus-visible:-translate-y-[.16vw]"
+            className="h-[4.1vw] w-[4.1vw] flex-none
+              transition-[color,translate] duration-200 ease-out group-hover:-translate-y-[.51vw] group-hover:text-lime group-focus-visible:-translate-y-[.51vw]
+              group-focus-visible:text-lime motion-reduce:transition-none
+              desktop:h-[1.43vw] desktop:w-[1.43vw] desktop:group-hover:-translate-y-[.16vw] desktop:group-focus-visible:-translate-y-[.16vw]"
           />
         }
       >

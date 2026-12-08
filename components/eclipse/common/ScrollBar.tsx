@@ -166,8 +166,11 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     // --ink はレール、--thumb はつまみ、--thumb-active は操作中のつまみ、--grip は縦線の色
     <div
       ref={barRef}
-      className={`group relative h-[13.59vw] cursor-pointer touch-none select-none [--grip:var(--color-lime)] [--ink:var(--color-black)] [--thumb-active:var(--color-purple)] [--thumb:var(--color-black)] [container-type:inline-size] ${className}
-        aria-disabled:invisible data-[dragging=true]:cursor-grabbing data-[on-dark=true]:[--grip:var(--color-black)] data-[on-dark=true]:[--ink:var(--color-white)] data-[on-dark=true]:[--thumb-active:var(--color-lime-hover)] data-[on-dark=true]:[--thumb:var(--color-lime)] data-[pointer-focus=true]:outline-none! desktop:h-[2.76vw]`}
+      className={`group relative h-[13.59vw] cursor-pointer touch-none select-none [--grip:var(--color-lime)] [--ink:var(--color-black)] [--thumb-active:var(--color-purple)]
+        [--thumb:var(--color-black)] [container-type:inline-size] ${className}
+        aria-disabled:invisible data-[dragging=true]:cursor-grabbing data-[on-dark=true]:[--grip:var(--color-black)] data-[on-dark=true]:[--ink:var(--color-white)]
+        data-[on-dark=true]:[--thumb-active:var(--color-lime-hover)] data-[on-dark=true]:[--thumb:var(--color-lime)] data-[pointer-focus=true]:outline-none!
+        desktop:h-[2.76vw]`}
       style={{ "--ratio": thumb.ratio, "--progress": thumb.progress } as CSSProperties}
       role="scrollbar"
       tabIndex={0}
@@ -192,7 +195,8 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
     >
       {/* レール */}
       <span
-        className="pointer-events-none absolute inset-x-0 top-[calc(50%_-_2.05vw)] h-[4.1vw] bg-[color:color-mix(in_srgb,var(--ink)_20%,transparent)] [clip-path:polygon(1.54vw_0,100%_0,calc(100%_-_1.54vw)_100%,0_100%)]
+        className="pointer-events-none absolute inset-x-0 top-[calc(50%_-_2.05vw)] h-[4.1vw] bg-[color:color-mix(in_srgb,var(--ink)_20%,transparent)]
+          [clip-path:polygon(1.54vw_0,100%_0,calc(100%_-_1.54vw)_100%,0_100%)]
           desktop:top-[calc(50%_-_.42vw)] desktop:h-[.83vw] desktop:[clip-path:polygon(.31vw_0,100%_0,calc(100%_-_.31vw)_100%,0_100%)]"
         aria-hidden="true"
       ></span>
@@ -200,8 +204,13 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
       {/* つまみ */}
       <span
         ref={thumbRef}
-        className="absolute top-[calc(50%_-_2.56vw)] left-0 grid h-[5.13vw] w-[var(--thumb-width)] [transform:translateX(calc(var(--progress)_*_(100cqw_-_var(--thumb-width))))] cursor-grab place-items-center bg-[color:var(--thumb)] will-change-transform [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100cqw))] [clip-path:polygon(1.54vw_0,100%_0,calc(100%_-_1.54vw)_100%,0_100%)]
-          group-hover:bg-[color:var(--thumb-active)] group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing group-data-[dragging=true]:bg-[color:var(--thumb-active)] desktop:top-[calc(50%_-_.52vw)] desktop:h-[1.04vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100cqw))] desktop:[clip-path:polygon(.31vw_0,100%_0,calc(100%_-_.31vw)_100%,0_100%)]"
+        className="absolute top-[calc(50%_-_2.56vw)] left-0 grid h-[5.13vw] w-[var(--thumb-width)] [transform:translateX(calc(var(--progress)_*_(100cqw_-_var(--thumb-width))))]
+          cursor-grab place-items-center bg-[color:var(--thumb)] will-change-transform [--thumb-width:max(10.26vw,calc(var(--ratio)_*_100cqw))]
+          [clip-path:polygon(1.54vw_0,100%_0,calc(100%_-_1.54vw)_100%,0_100%)]
+          group-hover:bg-[color:var(--thumb-active)] group-aria-disabled:cursor-default group-data-[dragging=true]:cursor-grabbing
+          group-data-[dragging=true]:bg-[color:var(--thumb-active)]
+          desktop:top-[calc(50%_-_.52vw)] desktop:h-[1.04vw] desktop:[--thumb-width:max(2.08vw,calc(var(--ratio)_*_100cqw))]
+          desktop:[clip-path:polygon(.31vw_0,100%_0,calc(100%_-_.31vw)_100%,0_100%)]"
         aria-hidden="true"
       >
         {/* つまみの中央の縦線 */}

@@ -13,26 +13,10 @@ import { localePath, locales, localeMeta, type Locale } from "@/lib/i18n/config"
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { scrollToTop } from "@/lib/utils/scroll";
 import styles from "./Header.module.css";
-import LanguageMenu, { languageMenuItemClasses } from "./LanguageMenu";
+import LanguageMenu from "./LanguageMenu";
 
 // 開閉する一覧の種類
 type Panel = "language" | "menu";
-
-// 白文字の薄い影
-const whiteTextShadow = "drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]";
-
-// キーボードで選んだときの枠
-const focusRing = "focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!";
-
-// 言語選択とメニューのボタンに共通の見た目
-const controlClasses = `cursor-pointer text-white ${whiteTextShadow}
-  transition-[color] duration-200 hover:text-lime ${focusRing} motion-reduce:transition-none aria-expanded:text-lime`;
-
-// スマホの全画面の一覧を、フェードで出し入れする
-const fadeClasses = "invisible opacity-0 transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100";
-
-// 三本線と×に共通の見た目
-const menuIconClasses = "absolute inset-0 h-full w-full transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none";
 
 // 下線を1回走らせる。印は走り終わるまで残す
 const sweepHandlers = {
@@ -74,7 +58,7 @@ export default function Header({ locale, dict }: {
   // ヘッダーの外のクリックと Escape キーで閉じる
   useDismiss(headerRef, openPanel !== null, close);
 
-  // スマホで一覧を開いている間は、後ろのページを止める。PCの幅に広がったら閉じる
+  // スマホで一覧を開いている間は後ろのページを止め、PCの幅になったら閉じる
   useEffect(() => {
     if (openPanel === null) return;
 
@@ -121,14 +105,17 @@ export default function Header({ locale, dict }: {
     return `${home}#${id}`;
   };
 
-  // 製品ページを開いている間は、PRODUCTS を今いるページとして示す
+  // 製品ページでは PRODUCTS を今いるページとして示す
   const currentOf = (id: string) => (id === "products" && pathname === products ? "page" : undefined);
 
   return (
     <header
       ref={headerRef}
-      className={`group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal] ${styles["header"]}
-        transition-[height] duration-200 motion-reduce:transition-none desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:px-[1.56vw] desktop:data-[scrolled=true]:pointer-events-auto desktop:data-[scrolled=true]:h-[max(38px,1.88vw)]`}
+      className={`group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[clamp(24px,3vw,56px)] px-[var(--gutter)] leading-[normal]
+        ${styles["header"]}
+        transition-[height] duration-200 motion-reduce:transition-none
+        desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:px-[1.56vw] desktop:data-[scrolled=true]:pointer-events-auto
+        desktop:data-[scrolled=true]:h-[max(38px,1.88vw)]`}
       data-scrolled={scrolled}
     >
       {/* スクロール後の黒い帯 */}
@@ -139,7 +126,9 @@ export default function Header({ locale, dict }: {
 
       {/* スマホの一覧の後ろに敷く黒 */}
       <span
-        className={`fixed inset-0 bg-black ${fadeClasses} desktop:hidden`}
+        className="fixed inset-0 bg-black invisible opacity-0
+          transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
+          desktop:hidden"
         data-open={openPanel !== null}
         aria-hidden="true"
       />
@@ -147,8 +136,13 @@ export default function Header({ locale, dict }: {
       {/* 言語選択 */}
       <div className="pointer-events-auto z-[1] -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
         <button
-          className={`group/language relative z-[1] flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] ${controlClasses}
-            desktop:min-w-[5.83vw] desktop:text-[.94vw] ${pathname === products ? "" : "desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple"} desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
+          className={`group/language relative z-[1] flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
+            drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
+            ${pathname === products ? "" : "desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple"}
+            transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+            motion-reduce:transition-none aria-expanded:text-lime
+            desktop:min-w-[5.83vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white
+            desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
           type="button"
           onClick={() => toggle("language")}
           aria-label={dict.common.language}
@@ -164,7 +158,9 @@ export default function Header({ locale, dict }: {
             />
             <span>{localeMeta[locale].short}</span>
             <MdOutlineKeyboardArrowDown
-              className="-ml-[2px] h-[22px] w-[22px] flex-none transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/language:rotate-180 desktop:-ml-[.1vw] desktop:h-[.94vw] desktop:w-[.94vw]"
+              className="-ml-[2px] h-[22px] w-[22px] flex-none
+                transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/language:rotate-180
+                desktop:-ml-[.1vw] desktop:h-[.94vw] desktop:w-[.94vw]"
               aria-hidden="true"
             />
           </span>
@@ -181,7 +177,11 @@ export default function Header({ locale, dict }: {
           {locales.map((target) => (
             <Link
               key={target}
-              className={languageMenuItemClasses}
+              className="flex min-h-[calc(44px_+_5.13vw)] items-center px-[12px] py-[8px] text-[4.1vw] tracking-[.04em]
+                transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4!
+                focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black aria-pressed:bg-lime
+                aria-pressed:text-black
+                desktop:min-h-[48px] desktop:text-[12px]"
               href={pathname.replace(/^\/[^/]+/, `/${target}`)}
               lang={target}
               aria-current={target === locale ? "page" : undefined}
@@ -202,7 +202,8 @@ export default function Header({ locale, dict }: {
           <Link
             key={item.label}
             href={hrefOf(item.id)}
-            className={`relative flex min-h-[44px] items-center font-eclipse-menu text-[.94vw] tracking-[.21vw] text-white ${whiteTextShadow} ${styles["nav-link"]}
+            className={`relative flex min-h-[44px] items-center font-eclipse-menu text-[.94vw] tracking-[.21vw] text-white
+              drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)] ${styles["nav-link"]}
               transition-[color] duration-200 hover:text-lime motion-reduce:transition-none aria-[current=page]:text-lime group-data-[scrolled=true]:min-h-[36px]`}
             aria-current={currentOf(item.id)}
             onClick={(event) => handleNavigate(event, item.id)}
@@ -215,7 +216,11 @@ export default function Header({ locale, dict }: {
 
       {/* スマホのメニューを開閉するボタン */}
       <button
-        className={`group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end ${controlClasses} desktop:hidden`}
+        className="group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer
+          text-white drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
+          transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+          motion-reduce:transition-none aria-expanded:text-lime
+          desktop:hidden"
         type="button"
         onClick={() => toggle("menu")}
         aria-label={menuOpen ? dict.common.closeMenu : dict.common.openMenu}
@@ -225,11 +230,13 @@ export default function Header({ locale, dict }: {
         {/* 三本線と× */}
         <span className="relative h-[44px] w-[44px] flex-none">
           <HiBars3BottomRight
-            className={`${menuIconClasses} group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0`}
+            className="absolute inset-0 h-full w-full
+              transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
             aria-hidden="true"
           />
           <HiXMark
-            className={`${menuIconClasses} -rotate-90 opacity-0 group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100`}
+            className="absolute inset-0 h-full w-full -rotate-90 opacity-0
+              transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100"
             aria-hidden="true"
           />
         </span>
@@ -238,7 +245,9 @@ export default function Header({ locale, dict }: {
       {/* スマホのメニュー */}
       <nav
         id="mobile-menu"
-        className={`pointer-events-auto fixed inset-0 flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] ${fadeClasses} desktop:hidden`}
+        className="pointer-events-auto fixed inset-0 flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
+          transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
+          desktop:hidden"
         aria-label="モバイルナビゲーション"
         data-open={menuOpen}
         inert={!menuOpen}
@@ -252,8 +261,9 @@ export default function Header({ locale, dict }: {
             <li key={item.label}>
               <Link
                 href={hrefOf(item.id)}
-                className={`flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
-                  transition-[color] duration-200 hover:text-lime ${focusRing} motion-reduce:transition-none aria-[current=page]:text-lime`}
+                className="flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
+                  transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+                  motion-reduce:transition-none aria-[current=page]:text-lime"
                 aria-current={currentOf(item.id)}
                 onClick={(event) => handleNavigate(event, item.id)}
               >

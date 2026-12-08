@@ -1,4 +1,4 @@
-// 押すと画像を拡大して見せるビューアー。ImageViewer で囲んだ ImageViewerButton が1つのビューアーを共有する
+// 画像を拡大して見せるビューアー。囲んだ範囲の ImageViewerButton が共有する
 
 "use client";
 
@@ -25,11 +25,6 @@ const ViewerContext = createContext<{
   labels: ViewerLabels;
   open: (index: number) => void;
 } | null>(null);
-
-// 前後へ送るボタンの見た目
-const arrowButtonClasses = `flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none cursor-pointer items-center justify-center text-white
-  transition-[color] duration-200 hover:text-lime focus-visible:outline-lime! motion-reduce:transition-none desktop:h-[3.13vw] desktop:w-[3.13vw]`;
-const arrowIconClasses = "h-[9.23vw] w-[9.23vw] flex-none desktop:h-[2.6vw] desktop:w-[2.6vw]";
 
 // 囲んだ範囲のビューアーを使う
 export function useImageViewer() {
@@ -118,7 +113,8 @@ export default function ImageViewer({ images, labels, ratio, sizes, children }: 
         <div className="absolute inset-0 flex items-center justify-center">
           {/* 画像と操作部品 */}
           <div
-            className="relative flex w-[min(91.8vw,calc((100dvh_-_max(42vw,160px))_*_var(--ratio)))] flex-col gap-[4.1vw] desktop:w-[min(88vw,calc((100dvh_-_13vw)_*_var(--ratio)))] desktop:gap-[1.25vw]"
+            className="relative flex w-[min(91.8vw,calc((100dvh_-_max(42vw,160px))_*_var(--ratio)))] flex-col gap-[4.1vw]
+              desktop:w-[min(88vw,calc((100dvh_-_13vw)_*_var(--ratio)))] desktop:gap-[1.25vw]"
             data-viewer-content
           >
             {/* 閉じるボタン */}
@@ -153,13 +149,15 @@ export default function ImageViewer({ images, labels, ratio, sizes, children }: 
             {/* 前へ・何枚目か・次へ */}
             <div className="flex items-center justify-between gap-[2.05vw] desktop:gap-[1.04vw]">
               <button
-                className={arrowButtonClasses}
+                className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none cursor-pointer items-center justify-center text-white
+                  transition-[color] duration-200 hover:text-lime focus-visible:outline-lime! motion-reduce:transition-none
+                  desktop:h-[3.13vw] desktop:w-[3.13vw]"
                 type="button"
                 onClick={() => move(-1)}
                 aria-label={labels.prev}
               >
                 <MdOutlineKeyboardArrowLeft
-                  className={arrowIconClasses}
+                  className="h-[9.23vw] w-[9.23vw] flex-none desktop:h-[2.6vw] desktop:w-[2.6vw]"
                   aria-hidden="true"
                 />
               </button>
@@ -173,13 +171,15 @@ export default function ImageViewer({ images, labels, ratio, sizes, children }: 
               </p>
 
               <button
-                className={arrowButtonClasses}
+                className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] flex-none cursor-pointer items-center justify-center text-white
+                  transition-[color] duration-200 hover:text-lime focus-visible:outline-lime! motion-reduce:transition-none
+                  desktop:h-[3.13vw] desktop:w-[3.13vw]"
                 type="button"
                 onClick={() => move(1)}
                 aria-label={labels.next}
               >
                 <MdOutlineKeyboardArrowRight
-                  className={arrowIconClasses}
+                  className="h-[9.23vw] w-[9.23vw] flex-none desktop:h-[2.6vw] desktop:w-[2.6vw]"
                   aria-hidden="true"
                 />
               </button>
