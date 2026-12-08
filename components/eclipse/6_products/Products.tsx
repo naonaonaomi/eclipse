@@ -102,7 +102,7 @@ function GroupHeading({ id, heading, subheading, children }: {
       >
         {/* 英字の見出しと、右下へずらしたマーカー */}
         <span
-          className="self-start bg-[linear-gradient(var(--color-lime),var(--color-lime))] bg-[length:calc(100%_-_2.05vw)_65%] bg-[position:2.05vw_100%] bg-no-repeat pr-[2.05vw] font-eclipse-title text-[7.18vw] leading-none font-bold tracking-[.04em]
+          className="self-start bg-[linear-gradient(90deg,var(--color-lime)_66.7%,transparent)] bg-[length:calc(100%_-_2.05vw)_65%] bg-[position:2.05vw_100%] bg-no-repeat pr-[2.05vw] font-eclipse-title text-[7.18vw] leading-none font-bold tracking-[.04em]
             desktop:self-auto desktop:bg-[length:calc(100%_-_.56vw)_65%] desktop:bg-[position:.56vw_100%] desktop:pr-[.56vw] desktop:text-[1.94vw]"
         >
           {heading}
@@ -281,54 +281,56 @@ export default function Products({ dict, products }: {
             className="px-[2.56vw] pb-[10.26vw] desktop:px-0 desktop:pb-[3.33vw]"
           >
             {/* ゲーム本編 */}
-            <section
-              className="mt-[10.26vw] transition-[opacity,translate] duration-700 ease-[var(--speed)] motion-reduce:transition-none starting:translate-y-[6.15vw] starting:opacity-0 desktop:mt-[3.33vw] desktop:starting:translate-y-[1.25vw]"
-              aria-labelledby="products-game-heading"
-            >
-              <GroupHeading
-                id="products-game-heading"
-                heading={text.game.heading}
-                subheading={text.game.subheading}
-              />
+            <RiseIn>
+              <section
+                className="mt-[10.26vw] desktop:mt-[3.33vw]"
+                aria-labelledby="products-game-heading"
+              >
+                <GroupHeading
+                  id="products-game-heading"
+                  heading={text.game.heading}
+                  subheading={text.game.subheading}
+                />
 
-              {game.map((product) => (
-                <article
-                  key={product.slug}
-                  className="relative mt-[5.13vw] p-[6.15vw] desktop:mt-[2.22vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[2.78vw]"
-                >
-                  {/* 下地 */}
-                  <CardBackdrop />
+                {game.map((product) => (
+                  <article
+                    key={product.slug}
+                    className="relative mt-[5.13vw] p-[6.15vw] desktop:mt-[2.22vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[2.78vw]"
+                  >
+                    {/* 下地 */}
+                    <CardBackdrop />
 
-                  {/* キービジュアル */}
-                  <ProductImage
-                    src={product.image}
-                    className="aspect-[350/195] desktop:aspect-auto desktop:min-h-[21.39vw] desktop:w-[32.64vw] desktop:flex-none"
-                  />
+                    {/* キービジュアル */}
+                    <ProductImage
+                      src={product.image}
+                      className="aspect-[350/195] desktop:aspect-auto desktop:min-h-[21.39vw] desktop:w-[32.64vw] desktop:flex-none"
+                    />
 
-                  <div className="relative mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
-                    {/* 商品の種類 */}
-                    <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">{statusTag(product)}</p>
+                    <div className="relative mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
+                      {/* 商品の種類 */}
+                      <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">{statusTag(product)}</p>
 
-                    {/* 商品名 */}
-                    <h4 className="mt-[4.1vw] font-eclipse-title text-[6.92vw] leading-[1.2] font-bold tracking-[.02em] whitespace-pre-line desktop:mt-[1.67vw] desktop:text-[2.22vw]">
-                      {text.items[product.slug].name}
-                    </h4>
+                      {/* 商品名 */}
+                      <h4 className="mt-[4.1vw] font-eclipse-title text-[6.92vw] leading-[1.2] font-bold tracking-[.02em] whitespace-pre-line desktop:mt-[1.67vw] desktop:text-[2.22vw]">
+                        {text.items[product.slug].name}
+                      </h4>
 
-                    {/* 価格と購入ボタン */}
-                    <div className="mt-[6.15vw] flex flex-col gap-[4.1vw] desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]">
-                      <Price
-                        price={product.price}
-                        text={text}
-                      />
-                      <div className="flex flex-col gap-[3.08vw] desktop:w-[24.03vw] desktop:gap-[.56vw]">
-                        {buyButton(product, text.format)}
-                        {buyButton(product, text.physical)}
+                      {/* 価格と購入ボタン */}
+                      <div className="mt-[6.15vw] flex flex-col gap-[4.1vw] desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]">
+                        <Price
+                          price={product.price}
+                          text={text}
+                        />
+                        <div className="flex flex-col gap-[3.08vw] desktop:w-[24.03vw] desktop:gap-[.56vw]">
+                          {buyButton(product, text.format)}
+                          {buyButton(product, text.physical)}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </article>
-              ))}
-            </section>
+                  </article>
+                ))}
+              </section>
+            </RiseIn>
 
             {/* 追加コンテンツ */}
             <RiseIn>
