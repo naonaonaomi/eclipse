@@ -4,9 +4,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type AnimationEvent, type FocusEvent, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type AnimationEvent, type CSSProperties, type FocusEvent, type MouseEvent } from "react";
 import { HiBars3BottomRight, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
-import { MdOutlineKeyboardArrowDown } from "react-icons/md";
+import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { navigationItems, productsPath } from "@/lib/constants/eclipse-site";
 import useDismiss from "@/lib/hooks/useDismiss";
 import { localePath, locales, localeMeta, type Locale } from "@/lib/i18n/config";
@@ -245,7 +245,7 @@ export default function Header({ locale, dict }: {
       {/* スマホのメニュー */}
       <nav
         id="mobile-menu"
-        className="pointer-events-auto fixed inset-0 flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 flex overflow-y-auto overscroll-contain bg-black px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
           desktop:hidden"
         aria-label="モバイルナビゲーション"
@@ -256,25 +256,43 @@ export default function Header({ locale, dict }: {
           if (event.target === event.currentTarget) close();
         }}
       >
-        <ul className="mt-[4.1vw] mb-auto ml-auto flex flex-col gap-[5.13vw]">
+        {/* 項目の一覧 */}
+        <ul className="mt-[1.54vw] mb-auto flex w-full flex-col">
           {navigationItems.map((item, index) => (
-            <li key={item.label}>
+            // --i は現れる順番
+            <li
+              key={item.label}
+              className="flex min-h-[calc(44px_+_5.13vw)] -translate-x-[3.08vw] opacity-0
+                transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
+                group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none"
+              style={{ "--i": index } as CSSProperties}
+            >
               <Link
                 href={hrefOf(item.id)}
-                className="flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
+                className="group/item flex flex-1 items-center gap-[3.59vw] px-[12px] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
                   transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
                   motion-reduce:transition-none aria-[current=page]:text-lime"
                 aria-current={currentOf(item.id)}
                 onClick={(event) => handleNavigate(event, item.id)}
               >
-                {/* 通し番号 */}
+                {/* 照準の印 */}
                 <span
-                  className="text-[3.08vw] tracking-[.1em] text-lime"
+                  className="relative h-[3.08vw] w-[3.08vw] flex-none border border-lime/60 after:absolute after:inset-[.77vw] after:bg-lime after:opacity-0
+                    after:transition-opacity after:duration-200 group-hover/item:after:opacity-100 group-aria-[current=page]/item:after:opacity-100"
                   aria-hidden="true"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                />
                 {item.label}
+
+                {/* 右へ伸びる線 */}
+                <span
+                  className="h-px min-w-0 flex-1 bg-white/20
+                    transition-colors duration-200 group-hover/item:bg-lime group-aria-[current=page]/item:bg-lime motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+                <MdOutlineKeyboardArrowRight
+                  className="-ml-[2.05vw] h-[5.13vw] w-[5.13vw] flex-none text-lime"
+                  aria-hidden="true"
+                />
               </Link>
             </li>
           ))}
