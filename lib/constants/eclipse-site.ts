@@ -7,12 +7,12 @@ export const gameSite = {
 
 // 対応機種のロゴ。画像は file + 色（white か black）+ .svg
 // size は行の高さに対する割合
-// color は機種の色。wash は商品カードの背景に敷く濃さ
+// color は機種の色
 export const platformLogos = [
-  { name: "Nintendo Switch 2", file: "Nintendo_Switch2_", width: 355,  height: 317, size: "h-[84%]", color: "var(--color-switch)",      wash: "5%" },
-  { name: "PlayStation 5",     file: "PlayStation_5_",    width: 991,  height: 216, size: "h-[58%]", color: "var(--color-playstation)", wash: "10%" },
-  { name: "Xbox Series X|S",   file: "Xbox_",             width: 1537, height: 472, size: "h-[58%]", color: "var(--color-xbox)",        wash: "10%" },
-  { name: "Steam",             file: "steam-",            width: 255,  height: 77,  size: "h-[58%]", color: "var(--color-steam)",       wash: "10%" },
+  { name: "Nintendo Switch 2", file: "Nintendo_Switch2_", width: 355,  height: 317, size: "h-[84%]", color: "var(--color-switch)" },
+  { name: "PlayStation 5",     file: "PlayStation_5_",    width: 991,  height: 216, size: "h-[58%]", color: "var(--color-playstation)" },
+  { name: "Xbox Series X|S",   file: "Xbox_",             width: 1537, height: 472, size: "h-[58%]", color: "var(--color-xbox)" },
+  { name: "Steam",             file: "steam-",            width: 255,  height: 77,  size: "h-[58%]", color: "var(--color-steam)" },
 ] as const;
 
 // 製品ページのパス。言語の部分は含まない

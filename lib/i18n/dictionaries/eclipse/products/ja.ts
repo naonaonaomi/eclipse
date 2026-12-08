@@ -40,7 +40,7 @@ const messages = {
   taxIncluded: "税込",
   actionLabel: "{name}：{store}",                  // 購入ボタンの読み上げ用の文言
   details: "詳細を見る",
-  trailer: "トレーラーを見る",
+  trailer: "トレーラーを見る",                     // サムネイルの読み上げ用の文言
   items,
   stores,
 };

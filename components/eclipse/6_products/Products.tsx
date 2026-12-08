@@ -3,25 +3,44 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { MdOutlineKeyboardArrowRight, MdPlayArrow } from "react-icons/md";
-import CornerBrackets from "@/components/eclipse/common/decorations/CornerBrackets";
+import { MdOutlineKeyboardArrowRight } from "react-icons/md";
+import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
 import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
+import MovieThumbnail from "@/components/eclipse/common/MovieThumbnail";
 import RiseIn from "@/components/eclipse/common/RiseIn";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
+import { movies } from "@/lib/constants/eclipse-movie";
 import type { Product } from "@/lib/constants/eclipse-products";
 import { platformLogos } from "@/lib/constants/eclipse-site";
-import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import BuyButton from "./BuyButton";
 import PlatformSelect, { type PlatformName } from "./PlatformSelect";
 
-// 購入ボタンのあるカードに敷く、選択中の機種の薄い色
-const tintedCard = "relative bg-[color-mix(in_srgb,var(--tint)_var(--wash),transparent)] transition-colors duration-200 motion-reduce:transition-none";
-
 // 小さな札の形
 const tagBase = "inline-flex h-[6.67vw] items-center text-[3.08vw] font-bold tracking-[.06em] desktop:h-[1.81vw] desktop:text-[.83vw]";
+
+// 商品カードの下地。右下へずらした影と、角を落とした白い面
+function CardBackdrop({ tinted = true }: {
+  tinted?: boolean; // 影を機種の色にするか
+}) {
+  return (
+    // --cut は落とす角の大きさ、--offset は影をずらす量
+    <span
+      className="pointer-events-none absolute inset-0 [--cut:4.1vw] [--offset:1.54vw] desktop:[--cut:1.67vw] desktop:[--offset:.69vw]"
+      aria-hidden="true"
+    >
+      {/* 影 */}
+      <span className={`absolute inset-0 translate-x-[var(--offset)] translate-y-[var(--offset)] opacity-[.12] [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))] ${tinted ? "bg-[var(--tint)]" : "bg-black"}`} />
+
+      {/* 黒い縁と白い面 */}
+      <span
+        className="absolute inset-0 bg-black [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
+          before:absolute before:inset-[1px] before:bg-white before:[clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]"
+      />
+    </span>
+  );
+}
 
 // 価格の数字と「税込」
 function Price({ price, text }: {
@@ -95,13 +114,11 @@ function GroupHeading({ id, heading, subheading, children }: {
   );
 }
 
-export default function Products({ locale, dict, products }: {
-  locale: Locale;
+export default function Products({ dict, products }: {
   dict: Pick<Dictionary, "products">;
   products: readonly Product[]; // 配信日を付けた商品の一覧
 }) {
   const text = dict.products;
-  const home = localePath(locale, "/eclipse"); // TOPページのパス
   const [platform, setPlatform] = useState<PlatformName | null>(null); // 選択中の機種。選ぶ前は null
 
   const game = products.filter((product) => product.kind === "game");
@@ -110,8 +127,8 @@ export default function Products({ locale, dict, products }: {
   const upcomingStories = stories.filter((product) => !product.released); // 配信予定の追加ストーリー
   const cosmetics = products.filter((product) => product.kind === "cosmetic");
 
-  // 選択中の機種の色と、カードの背景に敷く濃さ
-  const selected = platformLogos.find((logo) => logo.name === platform);
+  // 選択中の機種の色
+  const tint = platformLogos.find((logo) => logo.name === platform)?.color;
 
   // 商品ごとの購入ボタン
   const buyButton = (product: Product, label?: string) => platform && (
@@ -145,22 +162,34 @@ export default function Products({ locale, dict, products }: {
     );
   };
 
+  // 追加ストーリーのトレーラー。動画がなければ先頭の動画
+  const trailerOf = (product: Product) => movies.find((movie) => movie.slug === product.slug) ?? movies[0];
+
   // 追加ストーリーのカード
   const storyCard = (product: Product) => (
     <article
       key={product.slug}
-      className={`desktop:flex desktop:gap-[2.5vw] ${product.released ? `p-[4.1vw] desktop:p-[1.67vw] ${tintedCard}` : "-mx-[2.56vw] desktop:mx-0"}`}
+      className="relative p-[6.15vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[2.78vw]"
     >
-      {/* 四隅のかぎ形 */}
-      {product.released && <CornerBrackets fit />}
+      {/* 下地。配信前は影をグレーにする */}
+      <CardBackdrop tinted={product.released} />
 
-      {/* キービジュアル */}
-      <ProductImage
-        src={product.image}
-        className="aspect-[350/218] desktop:aspect-auto desktop:min-h-[16.25vw] desktop:w-[32.64vw] desktop:flex-none"
-      />
+      {/* トレーラーのサムネイル。押しても移動しない */}
+      <a
+        className="group relative block desktop:w-[32.64vw] desktop:flex-none desktop:self-start"
+        href="#"
+        onClick={(event) => event.preventDefault()}
+        aria-label={text.trailer}
+      >
+        <MovieThumbnail
+          src={trailerOf(product).thumbnail}
+          duration={trailerOf(product).duration}
+          sizes="(min-width: 761px) 33vw, 90vw"
+          framed={false}
+        />
+      </a>
 
-      <div className="mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
+      <div className="relative mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
         {/* 商品の種類 */}
         <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">
           {!product.released && typeTag(text.dlc.heading)}
@@ -184,34 +213,22 @@ export default function Products({ locale, dict, products }: {
             price={product.price}
             text={text}
           />
-          <div className="flex flex-col gap-[3.08vw] desktop:w-[24.03vw] desktop:gap-[.56vw]">
-            {/* 配信前は詳細へ、配信後は購入先へ案内する */}
+          <div className="desktop:w-[24.03vw]">
+            {/* 配信前は詳細のリンク（押しても移動しない）、配信後は購入ボタン */}
             {product.released ? buyButton(product) : (
-              <Link
+              <a
                 className="flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center gap-[1.54vw] bg-black text-[3.85vw] font-bold tracking-[.08em] text-white
-                  transition-colors duration-200 hover:bg-purple motion-reduce:transition-none desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
-                href={`${home}#news`}
+                  transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-black)_80%,var(--color-white))] motion-reduce:transition-none desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
+                href="#"
+                onClick={(event) => event.preventDefault()}
               >
                 {text.details}
                 <MdOutlineKeyboardArrowRight
                   className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.39vw] desktop:w-[1.39vw]"
                   aria-hidden="true"
                 />
-              </Link>
+              </a>
             )}
-
-            {/* トレーラー */}
-            <Link
-              className="flex h-[12.31vw] min-h-[44px] items-center justify-center gap-[1.54vw] border border-black text-[3.85vw] font-bold tracking-[.08em]
-                transition-colors duration-200 hover:bg-black hover:text-white motion-reduce:transition-none desktop:h-[2.78vw] desktop:gap-[.42vw] desktop:border-0 desktop:text-[.97vw] desktop:hover:bg-transparent desktop:hover:text-purple"
-              href={`${home}#movie`}
-            >
-              {text.trailer}
-              <MdPlayArrow
-                className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]"
-                aria-hidden="true"
-              />
-            </Link>
           </div>
         </div>
       </div>
@@ -226,8 +243,14 @@ export default function Products({ locale, dict, products }: {
       id="products"
       aria-labelledby="products-heading"
     >
+      {/* 背景の方眼。機種を選ぶ前だけ中央を薄くする */}
+      <GridBackdrop fade={platform === null ? "center" : "none"} />
+
       {/* 上の区切り */}
-      <PanelDivider inverted />
+      <PanelDivider
+        inverted
+        grid
+      />
 
       {/* 見出し */}
       <SectionTitle
@@ -239,15 +262,17 @@ export default function Products({ locale, dict, products }: {
 
       {/* 機種の選択と商品のカード */}
       <div
-        className="mt-[2.05vw] px-[var(--gutter-wide)] desktop:mt-[2.08vw]"
-        style={{ "--tint": selected?.color, "--wash": selected?.wash } as CSSProperties}
+        className="relative mt-[2.05vw] px-[var(--gutter-wide)] desktop:mt-[2.08vw]"
+        style={{ "--tint": tint } as CSSProperties}
       >
         {/* 機種の選択 */}
-        <PlatformSelect
-          value={platform}
-          onChange={(name) => setPlatform((current) => (current === name ? null : name))}
-          label={text.platformLabel}
-        />
+        <RiseIn>
+          <PlatformSelect
+            value={platform}
+            onChange={(name) => setPlatform((current) => (current === name ? null : name))}
+            label={text.platformLabel}
+          />
+        </RiseIn>
 
         {/* 商品の一覧 */}
         {platform && (
@@ -269,10 +294,10 @@ export default function Products({ locale, dict, products }: {
               {game.map((product) => (
                 <article
                   key={product.slug}
-                  className={`mt-[8.21vw] p-[4.1vw] desktop:mt-[2.22vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[1.67vw] ${tintedCard}`}
+                  className="relative mt-[5.13vw] p-[6.15vw] desktop:mt-[2.22vw] desktop:flex desktop:gap-[2.5vw] desktop:p-[2.78vw]"
                 >
-                  {/* 四隅のかぎ形 */}
-                  <CornerBrackets fit />
+                  {/* 下地 */}
+                  <CardBackdrop />
 
                   {/* キービジュアル */}
                   <ProductImage
@@ -280,7 +305,7 @@ export default function Products({ locale, dict, products }: {
                     className="aspect-[350/195] desktop:aspect-auto desktop:min-h-[21.39vw] desktop:w-[32.64vw] desktop:flex-none"
                   />
 
-                  <div className="mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
+                  <div className="relative mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
                     {/* 商品の種類 */}
                     <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">{statusTag(product)}</p>
 
@@ -320,14 +345,14 @@ export default function Products({ locale, dict, products }: {
                 </GroupHeading>
 
                 {/* 外観DLC */}
-                <ul className="mt-[8.21vw] grid gap-[10.26vw] desktop:mt-[2.22vw] desktop:grid-cols-2 desktop:gap-[3.33vw]">
+                <ul className="mt-[5.13vw] grid gap-[10.26vw] desktop:mt-[2.22vw] desktop:grid-cols-2 desktop:gap-[3.33vw]">
                   {cosmetics.map((product) => (
                     <li
                       key={product.slug}
-                      className={`p-[4.1vw] desktop:flex desktop:gap-[1.39vw] desktop:p-[1.39vw] ${tintedCard}`}
+                      className="relative p-[6.15vw] desktop:flex desktop:gap-[1.39vw] desktop:p-[2.36vw]"
                     >
-                      {/* 四隅のかぎ形 */}
-                      <CornerBrackets fit />
+                      {/* 下地 */}
+                      <CardBackdrop />
 
                       {/* 外観のプレビュー */}
                       <ProductImage
@@ -335,7 +360,7 @@ export default function Products({ locale, dict, products }: {
                         className="aspect-[350/156] desktop:aspect-[188/224] desktop:w-[13.06vw] desktop:flex-none desktop:self-start"
                       />
 
-                      <div className="mt-[4.1vw] flex flex-1 flex-col desktop:mt-0">
+                      <div className="relative mt-[4.1vw] flex flex-1 flex-col desktop:mt-0">
                         {/* 商品の種類 */}
                         <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">
                           {statusTag(product)}
@@ -347,15 +372,12 @@ export default function Products({ locale, dict, products }: {
                         </h4>
                         <p className="mt-[1.54vw] text-[3.85vw] leading-[1.6] desktop:mt-[.42vw] desktop:text-[1.04vw]">{text.items[product.slug].description}</p>
 
-                        {/* 価格と配信日 */}
+                        {/* 価格 */}
                         <div className="mt-[5.13vw] desktop:mt-auto desktop:pt-[1.39vw]">
                           <Price
                             price={product.price}
                             text={text}
                           />
-                          <p className="mt-[1.54vw] text-[3.08vw] opacity-80 desktop:mt-[.42vw] desktop:text-[.83vw]">
-                            {(product.released ? text.availableSince : text.upcomingOn).replace("{date}", product.released ? product.date : product.longDate)}
-                          </p>
                         </div>
 
                         {/* 購入ボタン */}
@@ -387,7 +409,7 @@ export default function Products({ locale, dict, products }: {
                     subheading={text.comingSoon.subheading}
                   />
 
-                  <div className="mt-[8.21vw] grid gap-[10.26vw] desktop:mt-[2.22vw] desktop:gap-[3.33vw]">
+                  <div className="mt-[5.13vw] grid gap-[10.26vw] desktop:mt-[2.22vw] desktop:gap-[3.33vw]">
                     {upcomingStories.map(storyCard)}
                   </div>
                 </section>
@@ -401,6 +423,7 @@ export default function Products({ locale, dict, products }: {
       <PanelDivider
         flip
         inverted
+        grid
       />
     </section>
   );

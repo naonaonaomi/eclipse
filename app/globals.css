@@ -68,6 +68,41 @@
   }
 }
 
+/* ホバーで光の筋が左から右へ横切るボタン。position と、はみ出しを隠す指定は使う側で付ける */
+@utility shine {
+  &:after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-white) 70%, transparent), transparent);
+    pointer-events: none;
+    /* ふだんは左の外に隠しておく */
+    transform: translateX(-150%) skewX(-20deg);
+  }
+
+  &:hover:after,
+  &:focus-visible:after {
+    @media(min-width:761px) {
+      animation: shine .5s ease-out;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-100%) skewX(-20deg);
+  }
+
+  to {
+    transform: translateX(300%) skewX(-20deg);
+  }
+}
+
 /* 説明文の共通の文字組み */
 @utility body-text {
   font-size: 4.1vw;

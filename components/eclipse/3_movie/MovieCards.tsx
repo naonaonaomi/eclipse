@@ -2,21 +2,14 @@
 
 "use client";
 
-import Image from "next/image";
 import { useRef, type KeyboardEvent } from "react";
-import PlayMark from "@/components/eclipse/common/PlayMark";
+import MovieThumbnail from "@/components/eclipse/common/MovieThumbnail";
 import ScrollBar from "@/components/eclipse/common/ScrollBar";
 import { movies } from "@/lib/constants/eclipse-movie";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
-
-// サムネイルに重ねる走査線
-const scanLines = "[background:repeating-linear-gradient(color-mix(in_srgb,var(--color-black)_10%,transparent)_0_1px,transparent_1px_2px)]";
-
-// サムネイルを暗くする面
-const screenShade = "[background:linear-gradient(transparent_60%,color-mix(in_srgb,var(--color-black)_60%,transparent)),color-mix(in_srgb,var(--color-black)_10%,transparent)]";
 
 export default function MovieCards({ dict }: {
   dict: Pick<Dictionary, "movie">;
@@ -79,44 +72,11 @@ export default function MovieCards({ dict }: {
             className="group w-[71.79vw] flex-none desktop:w-[31.25vw]"
           >
             {/* サムネイル */}
-            <div
-              className="relative aspect-video bg-black/10 outline outline-white/50 before:absolute before:top-0 before:right-[calc(100%_+_1px)] before:h-[12.31vw] before:w-[.77vw] before:bg-lime
-                transition-[outline-color] duration-300 group-hover:outline-lime motion-reduce:transition-none desktop:before:h-[4.17vw] desktop:before:w-[.21vw]"
-            >
-              <Image
-                src={movie.thumbnail}
-                alt=""
-                fill
-                sizes="(min-width: 761px) 32vw, 72vw"
-                className="object-cover"
-              />
-              {/* 待機中の暗い幕 */}
-              <span
-                className="pointer-events-none absolute inset-0 hidden bg-black/35
-                  transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none desktop:block"
-                aria-hidden="true"
-              />
-
-              {/* 走査線 */}
-              <span
-                className={`pointer-events-none absolute inset-0 hidden ${scanLines}
-                  transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none desktop:block`}
-                aria-hidden="true"
-              />
-
-              {/* 再生ボタン */}
-              <span className={`absolute inset-0 flex items-center justify-center ${screenShade}`}>
-                <span className="rounded-full bg-black/50 p-[1.54vw] desktop:p-[.42vw]">
-                  <PlayMark
-                    large
-                    glow
-                  />
-                </span>
-              </span>
-
-              {/* 動画の長さ */}
-              <span className="absolute right-[2.56vw] bottom-[2.05vw] font-mono text-[2.82vw] leading-none font-bold tracking-[.12em] text-white desktop:right-[.83vw] desktop:bottom-[.73vw] desktop:text-[.73vw]">{movie.duration}</span>
-            </div>
+            <MovieThumbnail
+              src={movie.thumbnail}
+              duration={movie.duration}
+              sizes="(min-width: 761px) 32vw, 72vw"
+            />
 
             {/* タイトル */}
             <h3 className="mt-[2.56vw] text-[3.59vw] leading-[1.4] font-bold desktop:mt-[.83vw] desktop:text-[1.04vw]">{dict.movie.items[movie.slug]}</h3>

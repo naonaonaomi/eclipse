@@ -34,6 +34,14 @@
     --grid-line: color-mix(in srgb, var(--color-lime) 8%, transparent);
   }
 
+  /* 全体を同じ濃さで敷く。上半分と下半分に分けて、それぞれの端から描く */
+  &[data-fade="none"] {
+    &:before,
+    &:after {
+      height: 50%;
+    }
+  }
+
   /* 上下の端で濃く、中央へ向かって消える */
   &[data-fade="center"] {
     &:before,

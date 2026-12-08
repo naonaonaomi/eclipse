@@ -63,45 +63,54 @@ export default function PlatformSelect({ value, onChange, label }: {
           const filled = selected || value === null; // 機種の色で塗るか
 
           return (
-            // --cut は落とす角の大きさ。タブは内側の白い面で枠線を残す
-            <button
+            // 影を付ける枠。選ぶ前のボタンは、押している間だけ影を消す
+            <span
               key={logo.name}
-              type="button"
               className={value === null
-                ? `group relative flex h-[25.64vw] min-h-[44px] cursor-pointer items-center justify-center bg-[var(--tint)] text-white outline-none [--cut:3.08vw] [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
-                  transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] motion-reduce:transition-none desktop:h-[9.38vw] desktop:[--cut:1.25vw]`
-                : `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] outline-none [--cut:2.56vw] [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
-                  before:absolute before:inset-[1px] before:bottom-0 before:bg-white before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none desktop:h-[3.33vw] desktop:[--cut:.83vw]
-                  ${selected ? "text-white before:opacity-0" : "text-black hover:before:bg-[color-mix(in_srgb,var(--tint)_12%,var(--color-white))]"}`}
-              style={{ "--tint": logo.color } as CSSProperties}
-              onClick={() => onChange(logo.name)}
-              aria-pressed={selected}
+                ? `grid transition-[filter] duration-100 [filter:drop-shadow(.51vw_.51vw_.51vw_color-mix(in_srgb,var(--color-black)_40%,transparent))] has-[:active]:[filter:none] motion-reduce:transition-none
+                  desktop:[filter:drop-shadow(.28vw_.28vw_.28vw_color-mix(in_srgb,var(--color-black)_65%,transparent))] desktop:has-[:active]:[filter:none]`
+                : "flex min-w-0 flex-1"}
             >
-              {/* 斜線 */}
-              {filled && <FadingStripes />}
+              {/* --cut は落とす角の大きさ。選ぶ前は押すと影の位置まで沈む。タブは内側の白い面で枠線を残す */}
+              <button
+                type="button"
+                className={value === null
+                  ? `group relative flex h-[25.64vw] min-h-[44px] cursor-pointer items-center justify-center bg-[var(--tint)] text-white outline-none [--cut:3.08vw] [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
+                    transition-[background-color,translate] duration-100 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] active:translate-x-[.51vw] active:translate-y-[.51vw] motion-reduce:transition-none
+                    desktop:h-[9.38vw] desktop:[--cut:1.25vw] desktop:active:translate-x-[.28vw] desktop:active:translate-y-[.28vw]`
+                  : `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] outline-none [--cut:2.56vw] [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
+                    before:absolute before:inset-[1px] before:bottom-0 before:bg-white before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none desktop:h-[3.33vw] desktop:[--cut:.83vw]
+                    ${selected ? "text-white before:opacity-0" : "text-black hover:before:bg-[color-mix(in_srgb,var(--tint)_12%,var(--color-white))]"}`}
+                style={{ "--tint": logo.color } as CSSProperties}
+                onClick={() => onChange(logo.name)}
+                aria-pressed={selected}
+              >
+                {/* 斜線 */}
+                {filled && <FadingStripes />}
 
-              {/* 四隅のかぎ形 */}
-              {value === null && (
-                <span className="absolute inset-[4.1vw] desktop:inset-[1.67vw]">
-                  <CornerBrackets
-                    onDark
-                    fit
-                    className="[--length:2.56vw]! desktop:[--length:.73vw]!"
+                {/* 四隅のかぎ形 */}
+                {value === null && (
+                  <span className="absolute inset-[4.1vw] desktop:inset-[1.67vw]">
+                    <CornerBrackets
+                      onDark
+                      fit
+                      className="[--length:2.56vw]! desktop:[--length:.73vw]!"
+                    />
+                  </span>
+                )}
+
+                {/* ロゴ */}
+                <span className={`relative flex h-[6.67vw] items-center group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current desktop:h-[1.88vw] ${value === null ? "scale-[1.5] desktop:scale-[2]" : ""}`}>
+                  <Image
+                    src={`/eclipse/platform-logos/${logo.file}${filled ? "white" : "black"}.svg`}
+                    alt={logo.name}
+                    width={logo.width}
+                    height={logo.height}
+                    className={`${logo.size} w-auto`}
                   />
                 </span>
-              )}
-
-              {/* ロゴ */}
-              <span className={`relative flex h-[6.67vw] items-center group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current desktop:h-[1.88vw] ${value === null ? "scale-[1.5] desktop:scale-[2]" : ""}`}>
-                <Image
-                  src={`/eclipse/platform-logos/${logo.file}${filled ? "white" : "black"}.svg`}
-                  alt={logo.name}
-                  width={logo.width}
-                  height={logo.height}
-                  className={`${logo.size} w-auto`}
-                />
-              </span>
-            </button>
+              </button>
+            </span>
           );
         })}
       </div>

@@ -59,8 +59,8 @@ export default function ProductsTeaser({ locale, dict }: {
       {/* 製品ページへのリンク */}
       <div className="relative px-[10.26vw] desktop:px-[var(--gutter-wide)]">
         <Link
-          className="relative flex h-[15.38vw] min-h-[44px] items-center justify-center bg-lime px-[10.26vw] text-[4.1vw] font-bold tracking-[.12em] text-black
-            transition-colors duration-200 hover:bg-lime-hover motion-reduce:transition-none desktop:mx-auto desktop:h-[4.17vw] desktop:w-[31.25vw] desktop:px-[3.33vw] desktop:text-[1.25vw]"
+          className="relative flex h-[15.38vw] min-h-[44px] items-center justify-center overflow-hidden bg-lime px-[10.26vw] text-[4.1vw] font-bold tracking-[.12em] text-black shine
+            desktop:mx-auto desktop:h-[4.17vw] desktop:w-[31.25vw] desktop:px-[3.33vw] desktop:text-[1.25vw]"
           href={localePath(locale, productsPath)}
         >
           {dict.products.teaserLink}

@@ -3,9 +3,9 @@
 import styles from "./GridBackdrop.module.css";
 
 export default function GridBackdrop({ tone = "black", fade, desktopOnly = false }: {
-  tone?: "black" | "lime";  // 線の色
-  fade: "center" | "edges"; // 薄くして消す場所
-  desktopOnly?: boolean;    // PCだけに出すか
+  tone?: "black" | "lime";           // 線の色
+  fade: "none" | "center" | "edges"; // 薄くして消す場所。none は消さない
+  desktopOnly?: boolean;             // PCだけに出すか
 }) {
   return (
     <span
