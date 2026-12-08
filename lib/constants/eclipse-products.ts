@@ -17,8 +17,8 @@ type ProductBase = {
 export const products = [
   { slug: "base-game",        kind: "game",     price: 8580, release: { news: "info-launch",               days: 0 },  image: "/eclipse/hero/hero.png" },
   { slug: "fragments-of-you", kind: "story",    price: 1980, release: { news: "dlc-fragments-of-you-date", days: 44 }, image: "/eclipse/movie/4.webp" },
-  { slug: "neon-veil-pack",   kind: "cosmetic", price: 550,  release: { news: "dlc-neon-veil-pack",        days: 0 } },
-  { slug: "csb-field-colors", kind: "cosmetic", price: 0,    release: { news: "dlc-csb-field-colors",      days: 0 } },
+  { slug: "neon-veil-pack",   kind: "cosmetic", price: 550,  release: { news: "dlc-neon-veil-pack",        days: 0 },  image: "/eclipse/news/news-9.webp" },
+  { slug: "csb-field-colors", kind: "cosmetic", price: 0,    release: { news: "dlc-csb-field-colors",      days: 0 },  image: "/eclipse/news/news-7.webp" },
 ] as const satisfies readonly ProductBase[];
 
 // 商品の名前

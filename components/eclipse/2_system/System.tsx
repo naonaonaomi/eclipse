@@ -14,6 +14,9 @@ import SystemScenes from "./SystemScenes";
 // 解析AIの名前
 const cortexTitle = "CORTEX";
 
+// 都市の紹介の題名
+const worldTitle = "WORLD";
+
 export default function System({ dict }: {
   dict: Pick<Dictionary, "system" | "common">;
 }) {
@@ -132,9 +135,17 @@ export default function System({ dict }: {
             <div className={styles["folder-body"]}>
               {/* 捜査の説明と都市の風景 */}
               <RiseIn className={styles["chapter-intro"]}>
-                <p className={`${styles["lead"]} body-text`}>
-                  <Lines text={system.investigation.lead} />
-                </p>
+                <div>
+                  <h4 className={`${styles["world-title"]} font-eclipse-display`}>
+                    {worldTitle}
+                    {system.investigation.worldLabel && (
+                      <span className={`${styles["label"]} font-eclipse`}>{system.investigation.worldLabel}</span>
+                    )}
+                  </h4>
+                  <p className={`${styles["lead"]} body-text`}>
+                    <Lines text={system.investigation.lead} />
+                  </p>
+                </div>
 
                 {/* 都市の風景の切り替え */}
                 <SystemScenes

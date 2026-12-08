@@ -272,7 +272,7 @@ export default function Products({ dict, products }: {
                   {cosmetics.map((product) => (
                     <li
                       key={product.slug}
-                      className="relative p-[6.15vw] desktop:flex desktop:gap-[1.39vw] desktop:p-[2.36vw]"
+                      className="relative flex flex-col p-[6.15vw] desktop:p-[2.36vw]"
                     >
                       {/* 下地 */}
                       <CardBackdrop />
@@ -280,10 +280,10 @@ export default function Products({ dict, products }: {
                       {/* 外観のプレビュー */}
                       <ProductImage
                         src={product.image}
-                        className="aspect-[350/156] desktop:aspect-[188/224] desktop:w-[13.06vw] desktop:flex-none desktop:self-start"
+                        className="aspect-[16/9]"
                       />
 
-                      <div className="relative mt-[4.1vw] flex flex-1 flex-col desktop:mt-0">
+                      <div className="relative mt-[4.1vw] flex flex-1 flex-col desktop:mt-[1.67vw]">
                         {/* 商品の種類 */}
                         <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">
                           {statusTag(product)}

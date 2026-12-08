@@ -26,6 +26,7 @@ const messages = {
   },
   investigation: {
     label: "",
+    worldLabel: "",
     lead: "From entertainment districts to illegal dumping zones and underground networks. \nFollow the clues of each case and explore a city managed by AI. \nUncover hidden routes, facilities, and illegal networks, and close in on the truth through the memories left in the city.",
     scenesLabel: "Choose a city exploration image",
     scenes: {
@@ -33,9 +34,17 @@ const messages = {
         name: "Sky City",
         imageAlt: "Narrow skybridges connect a city floating above the clouds.",
       },
-      canal: {
-        name: "Under the Overpasses",
-        imageAlt: "A canal and walkways stretch beneath a city of layered overpasses.",
+      reservoir: {
+        name: "Flooded Facility",
+        imageAlt: "A railed walkway crosses the water inside an old, flooded facility.",
+      },
+      outpost: {
+        name: "Wasteland Outpost",
+        imageAlt: "Solar panels and low buildings line the foot of a mountain lit by the setting sun.",
+      },
+      glacier: {
+        name: "Glacier Bridge",
+        imageAlt: "A suspension bridge spans an icy gorge in the snowy mountains, leading to a facility on the far side.",
       },
       facility: {
         name: "Inside the Facility",

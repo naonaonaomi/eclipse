@@ -25,9 +25,17 @@ const scenes: Record<CitySceneSlug, CitySceneText> = {
     name: "空中都市",
     imageAlt: "雲の上に浮かぶ都市を、細い連絡橋が結んでいる。",
   },
-  canal: {
-    name: "高架下の水路",
-    imageAlt: "いくつもの高架が重なる街の下に、水路と通路が延びている。",
+  reservoir: {
+    name: "水没した施設",
+    imageAlt: "水に沈んだ古い施設の中を、手すりの付いた通路が渡っている。",
+  },
+  outpost: {
+    name: "荒野の拠点",
+    imageAlt: "夕日に染まる山のふもとに、太陽光パネルと低い建物が並んでいる。",
+  },
+  glacier: {
+    name: "氷河のつり橋",
+    imageAlt: "雪山の氷の谷に、対岸の施設へ続くつり橋が架かっている。",
   },
   facility: {
     name: "施設内部",
@@ -45,6 +53,7 @@ const messages = {
   },
   investigation: {
     label: "捜査",
+    worldLabel: "ワールド",
     lead: "繁華街から違法廃棄区画、地下ネットワークへ。\n事件の手掛かりを追い、AIに管理された都市を探索する。\n隠された経路や施設、違法ネットワークを発見し、街に残された記憶から真相に近づこう。",
     scenesLabel: "都市探索の画像を選択",
     scenes,

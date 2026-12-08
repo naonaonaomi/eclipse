@@ -26,9 +26,11 @@ export type CombatFeatureText = {
 
 // 捜査の章で切り替えて見せる都市の風景
 export const cityScenes = [
-  { slug: "sky",      image: `${art}/4_city/1.webp` },
-  { slug: "canal",    image: `${art}/4_city/2.webp` },
-  { slug: "facility", image: `${art}/4_city/3.webp` },
+  { slug: "sky",       image: `${art}/4_city/1.webp` },
+  { slug: "reservoir", image: `${art}/4_city/2.webp` },
+  { slug: "outpost",   image: `${art}/4_city/3.webp` },
+  { slug: "glacier",   image: `${art}/4_city/4.webp` },
+  { slug: "facility",  image: `${art}/4_city/5.webp` },
 ] as const;
 
 // 都市の風景を特定する名前

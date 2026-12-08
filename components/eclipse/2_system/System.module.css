@@ -188,22 +188,18 @@
     }
   }
 
-  /* 章の説明と画像。スマホは縦、PCは横に並べる */
+  /* 章の説明と画像。スマホは画像を上にして縦、PCは横に並べる */
   .chapter-intro {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 1.03vw;
+
     @media(min-width:761px) {
+      margin-top: 0;
       display: grid;
       grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
       align-items: center;
       gap: 3.13vw;
-    }
-  }
-
-  /* 章の説明 */
-  .lead {
-    margin-bottom: 7.18vw;
-
-    @media(min-width:761px) {
-      margin-bottom: 0;
     }
   }
 
@@ -218,16 +214,6 @@
       inset: 0;
       border: 1px solid color-mix(in srgb, var(--color-white) 25%, transparent);
       pointer-events: none;
-    }
-  }
-
-  /* 都市の風景は、外側を薄いライムの四角で囲む */
-  .scene-image:before {
-    inset: -1.54vw;
-    border-color: color-mix(in srgb, var(--color-lime) 40%, transparent);
-
-    @media(min-width:761px) {
-      inset: -.42vw;
     }
   }
 
@@ -285,7 +271,8 @@
 
   /* 要素の名前 */
   .feature-title,
-  .cortex-title {
+  .cortex-title,
+  .world-title {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -321,7 +308,7 @@
   .scenes {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr repeat(3, auto) 1fr;
+    grid-template-columns: 1fr repeat(5, auto) 1fr;
 
     /* 画像の下に敷く黒 */
     &:before {
@@ -380,7 +367,7 @@
       padding: 0 .42vw;
     }
 
-    /* 3つの印を、左から順に中央の3列へ置く */
+    /* 5つの印を、左から順に中央の5列へ置く */
     &:nth-of-type(1) {
       grid-column: 2;
     }
@@ -391,6 +378,14 @@
 
     &:nth-of-type(3) {
       grid-column: 4;
+    }
+
+    &:nth-of-type(4) {
+      grid-column: 5;
+    }
+
+    &:nth-of-type(5) {
+      grid-column: 6;
     }
 
     /* 斜めの棒 */
@@ -424,14 +419,10 @@
     aspect-ratio: 16 / 10;
     visibility: hidden;
     opacity: 0;
-    /* 外側を囲む薄いライムの四角 */
-    outline: 1px solid color-mix(in srgb, var(--color-lime) 40%, transparent);
-    outline-offset: 1.54vw;
     transition: opacity .3s, visibility .3s;
 
     @media(min-width:761px) {
       aspect-ratio: 2 / 1;
-      outline-offset: .42vw;
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -481,7 +472,8 @@
   }
 
   .feature-title,
-  .cortex-title {
+  .cortex-title,
+  .world-title {
     font-size: 6.77vw;
 
     @media(min-width:761px) {
@@ -492,7 +484,8 @@
 
   /* 見出しと説明文を分ける区切り線 */
   .feature .text,
-  .cortex .text:first-of-type {
+  .cortex .text:first-of-type,
+  .lead {
     margin-top: 1.03vw;
 
     @media(min-width:761px) {
