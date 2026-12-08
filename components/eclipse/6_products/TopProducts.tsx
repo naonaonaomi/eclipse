@@ -9,7 +9,7 @@ import { productsPath } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-export default function ProductsTeaser({ locale, dict }: {
+export default function TopProducts({ locale, dict }: {
   locale: Locale;
   dict: Pick<Dictionary, "products">;
 }) {
