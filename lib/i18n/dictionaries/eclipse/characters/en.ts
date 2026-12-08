@@ -8,7 +8,7 @@ const messages = {
       reading: "",
       text: "A fully prosthetic investigator with the C.S.B. Special Crimes Investigation Division. As the existence of Ghosts comes to light, Su faces cases the law cannot define.",
     },
-    "celia-hart": {
+    "ruth-sweet": {
       reading: "",
       text: "A prosthetics physician with the C.S.B. and a biomedical engineering specialist versed in both the human body and machines. Only the traces of Ghosts defy known technology.",
     },
@@ -20,7 +20,7 @@ const messages = {
       reading: "",
       text: "A highly mobile operative of the Aegis Directorate. She appears before Su during operations surrounding Ghosts, but whether she is friend or foe is not easy to tell.",
     },
-    "ruth-sweet": {
+    "celia-hart": {
       reading: "",
       text: "The leader of ECHO, an underground relief organization that shelters androids, who uses a reclamation plant for discarded prosthetics as a front to take in those with nowhere left to go.",
     },

@@ -145,7 +145,7 @@ export default function Header({ locale, dict }: {
       <div className="pointer-events-auto z-[1] -mt-[8px] -ml-[calc(var(--gutter)_-_12px)] flex-none desktop:relative desktop:mt-0 desktop:ml-0">
         <button
           className={`group/language relative z-[1] flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] ${controlClasses}
-            desktop:min-w-[5.83vw] desktop:text-[.94vw] desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
+            desktop:min-w-[5.83vw] desktop:text-[.94vw] ${pathname === products ? "" : "desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple"} desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
           type="button"
           onClick={() => toggle("language")}
           aria-label={dict.common.language}

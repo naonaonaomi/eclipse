@@ -12,8 +12,8 @@ const items: Record<CharacterSlug, CharacterItem> = {
     reading: "スー・アルスラン",
     text: "全身義体のC.S.B.特殊犯罪捜査部捜査官。Ghostの存在が明らかになるにつれ、法では定義できない事件に直面する。",
   },
-  "celia-hart": {
-    reading: "セリア・ハート",
+  "ruth-sweet": {
+    reading: "ルース・スウィート",
     text: "C.S.B.所属の義体医。人体と機械に精通する医工学の専門家。Ghostの痕跡だけは既知の技術で説明できない。",
   },
   "norman-keller": {
@@ -24,8 +24,8 @@ const items: Record<CharacterSlug, CharacterItem> = {
     reading: "ノラ・クラウド",
     text: "高い機動力を持つAegis Directorateの隊員。Ghostを巡る作戦でスーの前に現れるが、敵か味方かは容易に判断できない。",
   },
-  "ruth-sweet": {
-    reading: "ルース・スウィート",
+  "celia-hart": {
+    reading: "セリア・ハート",
     text: "アンドロイドを保護する非合法救済組織ECHOの代表。廃棄義体の再生施設を隠れみのに、行き場を失った者たちを受け入れる。",
   },
   "miguel-tanner": {

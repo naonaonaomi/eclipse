@@ -39,7 +39,7 @@ export default async function ProductsPage(props: PageProps<"/[lang]/eclipse/pro
       <h1 className="sr-only">{`${dict.products.pageTitle} | ${gameSite.title} ${dict.hero.subtitle}`}</h1>
 
       {/* 固定ヘッダーの高さ分の余白 */}
-      <div className="pt-[72px] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)]">
+      <div className="bg-black pt-[72px] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)]">
         <Products
           locale={lang}
           dict={{ products: dict.products }}

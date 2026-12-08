@@ -41,8 +41,8 @@ export const characters = [
     art: { src: `${art}/1.png`, faceX: .501, faceY: .107, head: .144 },
   },
   {
-    slug: "celia-hart",
-    name: "Celia Hart",
+    slug: "ruth-sweet",
+    name: "Ruth Sweet",
     playable: false,
     faction: "csb",
     banner: undefined,
@@ -65,8 +65,8 @@ export const characters = [
     art: { src: `${art}/4.png`, faceX: .465, faceY: .147, head: .127 },
   },
   {
-    slug: "ruth-sweet",
-    name: "Ruth Sweet",
+    slug: "celia-hart",
+    name: "Celia Hart",
     playable: false,
     faction: "echo",
     banner: undefined,
