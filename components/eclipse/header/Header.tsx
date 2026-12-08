@@ -121,6 +121,9 @@ export default function Header({ locale, dict }: {
     return `${home}#${id}`;
   };
 
+  // 製品ページを開いている間は、PRODUCTS を今いるページとして示す
+  const currentOf = (id: string) => (id === "products" && pathname === products ? "page" : undefined);
+
   return (
     <header
       ref={headerRef}
@@ -200,7 +203,8 @@ export default function Header({ locale, dict }: {
             key={item.label}
             href={hrefOf(item.id)}
             className={`relative flex min-h-[44px] items-center font-eclipse-menu text-[.94vw] tracking-[.21vw] text-white ${whiteTextShadow} ${styles["nav-link"]}
-              transition-[color] duration-200 hover:text-lime motion-reduce:transition-none group-data-[scrolled=true]:min-h-[36px]`}
+              transition-[color] duration-200 hover:text-lime motion-reduce:transition-none aria-[current=page]:text-lime group-data-[scrolled=true]:min-h-[36px]`}
+            aria-current={currentOf(item.id)}
             onClick={(event) => handleNavigate(event, item.id)}
             {...sweepHandlers}
           >
@@ -249,7 +253,8 @@ export default function Header({ locale, dict }: {
               <Link
                 href={hrefOf(item.id)}
                 className={`flex min-h-[44px] items-center gap-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
-                  transition-[color] duration-200 hover:text-lime ${focusRing} motion-reduce:transition-none`}
+                  transition-[color] duration-200 hover:text-lime ${focusRing} motion-reduce:transition-none aria-[current=page]:text-lime`}
+                aria-current={currentOf(item.id)}
                 onClick={(event) => handleNavigate(event, item.id)}
               >
                 {/* 通し番号 */}

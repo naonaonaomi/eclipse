@@ -34,7 +34,7 @@ export default function Products({ dict, products }: {
   const stories = products.filter((product) => product.kind === "story");
   const releasedStories = stories.filter((product) => product.released);  // 配信済みの追加ストーリー
   const upcomingStories = stories.filter((product) => !product.released); // 配信予定の追加ストーリー
-  const cosmetics = products.filter((product) => product.kind === "cosmetic");
+  const cosmetics = products.filter((product) => product.kind === "cosmetic").sort((a, b) => Number(a.price > 0) - Number(b.price > 0));
 
   // 選択中の機種の色
   const tint = platformLogos.find((logo) => logo.name === platform)?.color;
