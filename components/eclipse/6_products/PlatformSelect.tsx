@@ -4,6 +4,9 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { MdArrowDropDown } from "react-icons/md";
+import CornerBrackets from "@/components/eclipse/common/decorations/CornerBrackets";
+import FadingStripes from "@/components/eclipse/common/decorations/FadingStripes";
 import { platformLogos } from "@/lib/constants/eclipse-site";
 
 // 選べる機種の名前
@@ -12,57 +15,74 @@ export type PlatformName = (typeof platformLogos)[number]["name"];
 // 選択欄の見出しの id
 const labelId = "products-platform-label";
 
-// タブの形と、枠線を残す内側の白い面。--cut は落とす角の大きさ
-const tabClasses = `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] outline-none [--cut:2.56vw] [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
-  before:absolute before:inset-[1px] before:bottom-0 before:bg-white before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none desktop:h-[3.33vw] desktop:[--cut:.83vw]`;
-
-// 選択中と未選択の見た目
-const tabStates = {
-  selected: "text-white before:opacity-0",
-  idle:     "text-black hover:before:bg-[color-mix(in_srgb,var(--tint)_12%,var(--color-white))]",
-} as const;
-
 export default function PlatformSelect({ value, onChange, label }: {
-  value: PlatformName;                     // 選択中の機種
+  value: PlatformName | null;              // 選択中の機種。選ぶ前は null
   onChange: (value: PlatformName) => void; // 選び直したときに呼ぶ
   label: string;                           // 選択欄の見出し
 }) {
-  // 選択中の機種の色
-  const tint = platformLogos.find((logo) => logo.name === value)?.color;
+  // 選択中の機種の色。選ぶ前は下線を出さない
+  const tint = platformLogos.find((logo) => logo.name === value)?.color ?? "transparent";
 
   return (
     <div className="desktop:-mx-[2.4vw]">
       {/* 見出し */}
       <p
-        className="text-[3.59vw] font-bold tracking-[.08em] desktop:text-[1.04vw]"
+        className={`flex items-center text-[5.13vw] font-bold tracking-[.08em] desktop:text-[1.46vw] ${value ? "hidden" : ""}`}
         id={labelId}
       >
         {label}
+        {/* 下向きの三角 */}
+        <MdArrowDropDown
+          className="-my-[1.28vw] -ml-[.51vw] h-[8.97vw] w-[8.97vw] flex-none animate-float motion-reduce:animate-none desktop:-my-[.49vw] desktop:-ml-[.16vw] desktop:h-[2.56vw] desktop:w-[2.56vw]"
+          aria-hidden="true"
+        />
       </p>
 
-      {/* ロゴのタブ */}
+      {/* ロゴのボタン。選ぶ前は2列、選んだあとは横1列のタブ */}
       <div
-        className="mt-[2.05vw] flex gap-[1.03vw] border-b-[length:var(--line-2)] border-[var(--tint)] transition-colors duration-200 motion-reduce:transition-none desktop:mt-[.83vw] desktop:gap-[.42vw]"
+        className={`border-b-[length:var(--line-2)] border-[var(--tint)] transition-colors duration-200 motion-reduce:transition-none
+          ${value === null ? "my-[8.21vw] grid grid-cols-2 gap-[6.15vw] desktop:my-[3.33vw] desktop:gap-[2.5vw]" : "flex gap-[1.03vw] desktop:gap-[.42vw]"}`}
         style={{ "--tint": tint } as CSSProperties}
         role="group"
         aria-labelledby={labelId}
       >
         {platformLogos.map((logo) => {
           const selected = logo.name === value;
+          const filled = selected || value === null; // 機種の色で塗るか
 
           return (
+            // --cut は落とす角の大きさ。タブは内側の白い面で枠線を残す
             <button
               key={logo.name}
               type="button"
-              className={`${tabClasses} ${tabStates[selected ? "selected" : "idle"]}`}
+              className={value === null
+                ? `group relative flex h-[25.64vw] min-h-[44px] cursor-pointer items-center justify-center bg-[var(--tint)] text-white outline-none [--cut:3.08vw] [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
+                  transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] motion-reduce:transition-none desktop:h-[9.38vw] desktop:[--cut:1.25vw]`
+                : `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] outline-none [--cut:2.56vw] [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
+                  before:absolute before:inset-[1px] before:bottom-0 before:bg-white before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none desktop:h-[3.33vw] desktop:[--cut:.83vw]
+                  ${selected ? "text-white before:opacity-0" : "text-black hover:before:bg-[color-mix(in_srgb,var(--tint)_12%,var(--color-white))]"}`}
               style={{ "--tint": logo.color } as CSSProperties}
               onClick={() => onChange(logo.name)}
               aria-pressed={selected}
             >
+              {/* 斜線 */}
+              {filled && <FadingStripes />}
+
+              {/* 四隅のかぎ形 */}
+              {value === null && (
+                <span className="absolute inset-[4.1vw] desktop:inset-[1.67vw]">
+                  <CornerBrackets
+                    onDark
+                    fit
+                    className="[--length:2.56vw]! desktop:[--length:.73vw]!"
+                  />
+                </span>
+              )}
+
               {/* ロゴ */}
-              <span className="relative flex h-[6.67vw] items-center group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current desktop:h-[1.88vw]">
+              <span className={`relative flex h-[6.67vw] items-center group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current desktop:h-[1.88vw] ${value === null ? "scale-[1.5] desktop:scale-[2]" : ""}`}>
                 <Image
-                  src={`/eclipse/platform-logos/${logo.file}${selected ? "white" : "black"}.svg`}
+                  src={`/eclipse/platform-logos/${logo.file}${filled ? "white" : "black"}.svg`}
                   alt={logo.name}
                   width={logo.width}
                   height={logo.height}

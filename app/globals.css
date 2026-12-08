@@ -24,6 +24,14 @@
   --color-playstation: #0070d1;
   --color-xbox: #107c10;
   --color-steam: #2a475e;
+
+  /* 三角アニメーション。animate-float と書いて使う */
+  --animate-float: float 1.6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 .3em; }
+  }
 }
 
 :root {

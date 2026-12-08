@@ -26,9 +26,8 @@ const messages = {
   pageTitle: "商品詳細",
   teaserLink: "商品詳細はこちら",                   // TOPページから製品ページへのリンク
   platformLabel: "プラットフォームを選択",
-  game: { subheading: "ゲーム本編" },
+  game: { heading: "FULL GAME", subheading: "ゲーム本編" },
   dlc: { heading: "DLC", subheading: "追加コンテンツ", note: "DLCの利用には対応機種の本編が必要です。" },
-  storyTag: "追加ストーリー",
   free: "無料",
   onSale: "販売中",
   upcoming: "配信予定",

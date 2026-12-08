@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
+import FadingStripes from "@/components/eclipse/common/decorations/FadingStripes";
 import { platformStores } from "@/lib/constants/eclipse-products";
 import { platformLogos } from "@/lib/constants/eclipse-site";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -26,7 +27,10 @@ export default function BuyButton({ name, platform, label, text }: {
       style={{ "--tint": tint } as CSSProperties}
       aria-label={text.actionLabel.replace("{name}", name.replace("\n", " ")).replace("{store}", caption)}
     >
-      {caption}
+      {/* 斜線 */}
+      <FadingStripes />
+
+      <span className="relative">{caption}</span>
       <MdOutlineKeyboardArrowRight
         className="absolute right-[3.59vw] h-[5.13vw] w-[5.13vw] flex-none desktop:right-[.97vw] desktop:h-[1.39vw] desktop:w-[1.39vw]"
         aria-hidden="true"

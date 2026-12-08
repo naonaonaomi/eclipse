@@ -26,6 +26,7 @@
 - Keep a `className` on one line. Wrap it into two lines only when the class list itself exceeds 120 characters: base classes first, then `transition-`, states (`hover:`, `focus-visible:`, `motion-reduce:`, `aria-`) and breakpoints. 
 - Use arbitrary values (`h-[16.4vw]`, `h-[48px]`), not the rem-based canonical classes (`h-12`). Ignore the editor hint that suggests them.
 - Never name a variable after a utility (`underline`, `grid`). Tailwind scans source text and would emit unused CSS.
+- Do not move a class list into a constant when it is used in only one or two places. Write it directly in `className`, and switch states there with a conditional expression. Make a constant only for classes used in three or more places.
 
 ## Sizing
 
