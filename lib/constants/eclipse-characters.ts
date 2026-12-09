@@ -28,7 +28,7 @@ export type CharacterArt = {
   head: number;  // 頭の高さ
 };
 
-// 人物。faction と art は、ない人物では undefined
+// 人物。faction は組織に属さない人物では undefined
 // playable は操作できる人物か
 // banner は背景の下の帯に流す文字。undefined なら組織の正式名称を流す
 export const characters = [
@@ -78,7 +78,7 @@ export const characters = [
     playable: false,
     faction: undefined,
     banner: "ORIGIN",
-    art: undefined,
+    art: { src: `${art}/6.png`, faceX: .491, faceY: .08, head: .135 },
   },
 ] as const satisfies readonly {
   slug: string;
@@ -86,7 +86,7 @@ export const characters = [
   playable: boolean;
   faction: FactionKey | undefined;
   banner: string | undefined;
-  art: CharacterArt | undefined;
+  art: CharacterArt;
 }[];
 
 // 人物を特定する名前

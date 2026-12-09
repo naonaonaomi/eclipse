@@ -2,7 +2,6 @@ import type { CharactersMessages } from "./ja";
 
 const messages = {
   iconsLabel: "Character list",
-  noArt: "Artwork coming soon",
   items: {
     "su-arslan": {
       reading: "",

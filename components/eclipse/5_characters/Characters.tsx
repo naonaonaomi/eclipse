@@ -4,7 +4,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { MdOutlinePerson } from "react-icons/md";
 import ImageViewer, { ImageViewerButton } from "@/components/eclipse/common/ImageViewer";
 import SectionTitle from "@/components/eclipse/common/SectionTitle";
 import { artSize, characters as characterList, factions, unaffiliatedColor, type CharacterArt } from "@/lib/constants/eclipse-characters";
@@ -21,10 +20,8 @@ const characters = characterList.map((item) => {
   return { ...item, firstName, lastName };
 });
 
-// ビューアーで拡大する立ち絵。立ち絵がない人物は飛ばす
-const viewerImages = characters.flatMap((item) => (
-  item.art ? [{ slug: item.slug, src: item.art.src, alt: item.name, title: item.name }] : []
-));
+// ビューアーで拡大する立ち絵
+const viewerImages = characters.map((item) => ({ src: item.art.src, alt: item.name, title: item.name }));
 
 // 流れる文字を帯の半分に並べる回数
 const ghostRepeat = 4;
@@ -91,7 +88,6 @@ export default function Characters({ dict }: {
   const [current, setCurrent] = useState(0);             // 選択中の人物
   const [direction, setDirection] = useState<1 | -1>(1); // 切り替えた向き
   const character = characters[current];
-  const viewerIndex = viewerImages.findIndex((image) => image.slug === character.slug);
   const faction = character.faction ? factions[character.faction] : undefined;
   const messages = dict.characters.items[character.slug];
 
@@ -266,18 +262,11 @@ export default function Characters({ dict }: {
                 </p>
               </div>
 
-              {/* 組織の色の板。立ち絵がある人物では、押すと立ち絵を拡大する */}
-              {viewerIndex >= 0 ? (
-                <ImageViewerButton
-                  index={viewerIndex}
-                  className={styles["slab"]}
-                />
-              ) : (
-                <span
-                  className={styles["slab"]}
-                  aria-hidden="true"
-                />
-              )}
+              {/* 組織の色の板。押すと立ち絵を拡大する */}
+              <ImageViewerButton
+                index={current}
+                className={styles["slab"]}
+              />
 
               {/* ほかの人物のカード */}
               <ul className={styles["cards"]}>
@@ -297,23 +286,16 @@ export default function Characters({ dict }: {
                       data-pick
                     >
                       {/* 上半身 */}
-                      {item.art ? (
-                        <Image
-                          src={item.art.src}
-                          alt=""
-                          width={artSize.width}
-                          height={artSize.height}
-                          sizes="(min-width: 761px) 20vw, 50vw"
-                          className={styles["card-art"]}
-                          style={artVars(item.art)}
-                          draggable={false}
-                        />
-                      ) : (
-                        <MdOutlinePerson
-                          className={styles["card-icon"]}
-                          aria-hidden="true"
-                        />
-                      )}
+                      <Image
+                        src={item.art.src}
+                        alt=""
+                        width={artSize.width}
+                        height={artSize.height}
+                        sizes="(min-width: 761px) 20vw, 50vw"
+                        className={styles["card-art"]}
+                        style={artVars(item.art)}
+                        draggable={false}
+                      />
 
                       {/* 姓 */}
                       <span className={`font-eclipse-display ${styles["card-label"]}`}>{item.lastName}</span>
@@ -324,7 +306,7 @@ export default function Characters({ dict }: {
 
               {/* 立ち絵 */}
               <div className={styles["figures"]}>
-                {characters.map((item, index) => (item.art ? (
+                {characters.map((item, index) => (
                   <Image
                     key={item.slug}
                     src={item.art.src}
@@ -337,21 +319,7 @@ export default function Characters({ dict }: {
                     data-active={index === current}
                     draggable={false}
                   />
-                ) : (
-                  // 仮の枠
-                  <div
-                    key={item.slug}
-                    className={styles["blank"]}
-                    data-active={index === current}
-                  >
-                    <MdOutlinePerson
-                      className="h-[20.51vw] w-[20.51vw] flex-none desktop:h-[6.25vw] desktop:w-[6.25vw]"
-                      aria-hidden="true"
-                    />
-                    <p className="font-eclipse-display">NO IMAGE</p>
-                    <p>{dict.characters.noArt}</p>
-                  </div>
-                )))}
+                ))}
               </div>
             </div>
 
@@ -434,23 +402,16 @@ export default function Characters({ dict }: {
                     data-icon
                   >
                     {/* 顔 */}
-                    {item.art ? (
-                      <Image
-                        src={item.art.src}
-                        alt=""
-                        width={artSize.width}
-                        height={artSize.height}
-                        sizes="(min-width: 761px) 11vw, 32vw"
-                        className={styles["icon-face"]}
-                        style={artVars(item.art)}
-                        draggable={false}
-                      />
-                    ) : (
-                      <MdOutlinePerson
-                        className="h-[7.18vw] w-[7.18vw] flex-none desktop:h-[2.4vw] desktop:w-[2.4vw]"
-                        aria-hidden="true"
-                      />
-                    )}
+                    <Image
+                      src={item.art.src}
+                      alt=""
+                      width={artSize.width}
+                      height={artSize.height}
+                      sizes="(min-width: 761px) 11vw, 32vw"
+                      className={styles["icon-face"]}
+                      style={artVars(item.art)}
+                      draggable={false}
+                    />
                   </button>
                 </li>
               ))}

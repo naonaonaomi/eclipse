@@ -36,7 +36,6 @@ const items: Record<CharacterSlug, CharacterItem> = {
 
 const messages = {
   iconsLabel: "登場人物の一覧",
-  noArt: "画像は準備中",
   items,
 };
 

@@ -333,21 +333,6 @@
     filter: grayscale(1);
   }
 
-  /* 立ち絵がない人物のアイコン */
-  .card-icon {
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    width: 12.31vw;
-    height: 12.31vw;
-    translate: -50% -50%;
-
-    @media(min-width:761px) {
-      width: 5.21vw;
-      height: 5.21vw;
-    }
-  }
-
   /* カードの姓。PCだけに出す */
   .card-label {
     display: none;
@@ -396,59 +381,6 @@
 
     @media(prefers-reduced-motion:reduce) {
       transition: none;
-    }
-  }
-
-  /* 立ち絵がない人物の仮の枠 */
-  .blank {
-    position: absolute;
-    top: 9.23vw;
-    left: var(--origin);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 51.28vw;
-    height: 82.05vw;
-    visibility: hidden;
-    opacity: 0;
-    background:
-      repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-white) 12%, var(--color-black)) 0 1px, transparent 1px 2.56vw),
-      var(--color-black);
-    color: color-mix(in srgb, var(--color-white) 60%, var(--color-black));
-    font-size: 3.08vw;
-    letter-spacing: .12em;
-    translate: -50% 0;
-    clip-path: polygon(11.28vw 0, 100% 0, calc(100% - 11.28vw) 100%, 0 100%);
-    transition: opacity .2s ease-out, visibility 0s .2s;
-
-    @media(min-width:761px) {
-      top: 3.65vw;
-      width: 19.79vw;
-      height: 34.9vw;
-      background:
-        repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-white) 12%, var(--color-black)) 0 1px, transparent 1px .83vw),
-        var(--color-black);
-      font-size: .83vw;
-      clip-path: polygon(4.17vw 0, 100% 0, calc(100% - 4.17vw) 100%, 0 100%);
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      transition: none;
-    }
-
-    /* NO IMAGE の文字 */
-    & > p:first-of-type {
-      margin: 2.05vw 0 1.54vw;
-      color: var(--color-white);
-      font-size: 4.62vw;
-      font-weight: 700;
-      letter-spacing: .2em;
-
-      @media(min-width:761px) {
-        margin: .63vw 0 .42vw;
-        font-size: 1.25vw;
-      }
     }
   }
 
@@ -688,8 +620,7 @@
       translate: none;
     }
 
-    .figure[data-active="true"],
-    .blank[data-active="true"] {
+    .figure[data-active="true"] {
       visibility: visible;
       opacity: 1;
       transition: none;
@@ -706,7 +637,6 @@
       }
 
       .figure[data-active="true"],
-      .blank[data-active="true"],
       .ghost,
       .head,
       .foot {
