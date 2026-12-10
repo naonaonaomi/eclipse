@@ -3,7 +3,7 @@ export const gameSite = {
   title: "ECLIPSE",
   version: "1.2",
   copyrightHolder: "［制作者名・制作チーム名］", // 著作権表示の名前
-  indexable: false,                             // 検索結果に出すか。架空のゲームなので出さない
+  indexable: true,                              // 検索結果に出すか。false にすると noindex が付く
   themeColor: "#252736",                        // ブラウザの枠の色。globals.css の black と同じ値
   ogImage: { url: "/eclipse/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン

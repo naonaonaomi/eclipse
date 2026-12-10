@@ -8,7 +8,7 @@ import { gameSite, manifestPath } from "@/lib/constants/eclipse-site";
 import { siteUrl } from "@/lib/constants/site";
 import { isLocale, localePath, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { fillTitle, gameFullTitle } from "@/lib/utils/eclipse-metadata";
+import { fillTitle, gameFullTitle, gameSiteTitle } from "@/lib/utils/eclipse-metadata";
 import "../../globals.css";
 
 // 欧文フォント
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: fullTitle, template: `%s | ${fullTitle}` },
+    title: { default: gameSiteTitle(dict), template: `%s | ${gameSiteTitle(dict)}` },
     description: fillTitle(dict.meta.description, dict),
     applicationName: fullTitle,
     manifest: localePath(lang, manifestPath),

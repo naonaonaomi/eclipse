@@ -13,6 +13,11 @@ export function fillTitle(text: string, dict: Pick<Dictionary, "hero">) {
   return text.replaceAll("{title}", gameFullTitle(dict));
 }
 
+// サイト名を作る。架空のゲームサイトであることを示す言葉を含む
+export function gameSiteTitle(dict: Pick<Dictionary, "hero" | "meta">) {
+  return fillTitle(dict.meta.homeTitle, dict);
+}
+
 // ロケールを OGP の形（ja_JP、en_US）にする
 function ogLocale(locale: Locale) {
   const { language, region } = new Intl.Locale(locale).maximize();
@@ -29,7 +34,8 @@ export function gamePageMetadata({ locale, path, pageTitle, description, dict }:
   dict: Pick<Dictionary, "hero" | "meta">;
 }): Metadata {
   const fullTitle = gameFullTitle(dict);
-  const sharedTitle = pageTitle ? `${pageTitle} | ${fullTitle}` : fillTitle(dict.meta.homeTitle, dict);
+  const siteTitle = gameSiteTitle(dict);
+  const sharedTitle = pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle;
   const canonical = canonicalLocale(locale);
   const image = { ...gameSite.ogImage, alt: fillTitle(dict.meta.ogImageAlt, dict) };
 
