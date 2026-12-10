@@ -11,7 +11,7 @@ const messages = {
       reading: "",
       text: "A prosthetics physician with the C.S.B. and a biomedical engineering specialist versed in both the human body and machines. Only the traces of Ghosts defy known technology.",
     },
-    "norman-keller": {
+    "miguel-tanner": {
       reading: "",
       text: "An operations commander of the Aegis Directorate who sees Ghosts as a threat to national security. A unit leader who stays unaugmented in the age of prosthetics.",
     },
@@ -23,7 +23,7 @@ const messages = {
       reading: "",
       text: "The leader of ECHO, an underground relief organization that shelters androids, who uses a reclamation plant for discarded prosthetics as a front to take in those with nowhere left to go.",
     },
-    "miguel-tanner": {
+    "norman-keller": {
       reading: "",
       text: "A man living as an ordinary human in a quiet corner of the city. In truth he is “ORIGIN”, the first digital persona. He lives without revealing what he is.",
     },

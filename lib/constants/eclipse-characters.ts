@@ -49,8 +49,8 @@ export const characters = [
     art: { src: `${art}/2.png`, faceX: .517, faceY: .141, head: .151 },
   },
   {
-    slug: "norman-keller",
-    name: "Norman Keller",
+    slug: "miguel-tanner",
+    name: "Miguel Tanner",
     playable: false,
     faction: "aegis",
     banner: undefined,
@@ -73,8 +73,8 @@ export const characters = [
     art: { src: `${art}/5.png`, faceX: .5, faceY: .146, head: .128 },
   },
   {
-    slug: "miguel-tanner",
-    name: "Miguel Tanner",
+    slug: "norman-keller",
+    name: "Norman Keller",
     playable: false,
     faction: undefined,
     banner: "ORIGIN",
