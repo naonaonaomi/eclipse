@@ -78,65 +78,23 @@
     left: 6.15vw;
     top: 71.79vw;
     width: calc(100% - 12.31vw);
-    text-align: center;
-    text-shadow: 0 1px 15px var(--color-white);
 
     @media(min-width:761px) {
       left: 3.35vw;
-      top: calc(26.5vw - var(--shift));
+      top: calc(26.2vw - var(--shift));
       width: 39.8vw;
-      text-shadow: none;
     }
 
+    /* ロゴの画像 */
     .logo-mark {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      white-space: nowrap;
-      font-size: 11vw;
-      letter-spacing: 0;
-      font-weight: 700;
-      line-height: 1.2;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 1.03vw var(--color-black));
 
       @media(min-width:761px) {
         animation: hero-speed-in .7s var(--speed) .3s both;
-        font-size: 5.4vw;
-        letter-spacing: .3vw;
+        filter: drop-shadow(0 0 .21vw var(--color-white));
       }
-    }
-
-    /* I の代わりに置く星 */
-    .star {
-      flex: none;
-      display: inline-block;
-      width: 12vw;
-      height: 18vw;
-      margin: -3.08vw .77vw;
-      background: currentColor;
-      clip-path: polygon(50% 0, 56% 40%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 40%);
-
-      @media(min-width:761px) {
-        width: 5.6vw;
-        height: 8.6vw;
-        margin: -1vw .7vw;
-        animation: hero-star-in .8s var(--speed) .8s both, hero-twinkle 3.2s ease-in-out 1.8s infinite;
-      }
-    }
-  }
-
-  /* ロゴの下の副題 */
-  .subtitle {
-    display: block;
-    font-size: 2.7vw;
-    letter-spacing: .6vw;
-    white-space: nowrap;
-    margin: 2.56vw 0 0;
-
-    @media(min-width:761px) {
-      animation: hero-scan-in .6s linear 1s both;
-      font-size: 1.36vw;
-      letter-spacing: .39vw;
-      margin: .65vw 0 0 3.2vw;
     }
   }
 
@@ -392,17 +350,6 @@
   }
 }
 
-/* 左から右へ走査するように現れる */
-@keyframes hero-scan-in {
-  from {
-    clip-path: inset(-20% 105% -20% -20%);
-  }
-
-  to {
-    clip-path: inset(-20%);
-  }
-}
-
 /* 画面の左外から入る */
 @keyframes hero-from-left {
   from {
@@ -438,21 +385,6 @@
 
   55% {
     opacity: .3;
-  }
-}
-
-/* 回りながら大きくなって現れる */
-@keyframes hero-star-in {
-  from {
-    opacity: 0;
-    transform: scale(0) rotate(-180deg);
-  }
-}
-
-/* ゆっくり瞬く */
-@keyframes hero-twinkle {
-  50% {
-    transform: scale(1.12);
   }
 }
 

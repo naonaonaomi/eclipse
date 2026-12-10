@@ -23,11 +23,19 @@ export default function Footer({ locale, dict, release }: {
     <footer className="bg-black px-[var(--gutter)] py-[15.38vw] leading-[normal] text-white desktop:py-[3.13vw]">
       <div className="flex items-start justify-between">
         {/* タイトルロゴ */}
-        <p className="text-[8.21vw] leading-none font-bold tracking-[.12em] desktop:text-[2.08vw]">
-          {gameSite.title}
-          <span className="sr-only">: </span>
-          <span className="mt-[2.05vw] block text-[3.59vw] tracking-[.2em] desktop:mt-[.52vw] desktop:text-[.94vw]">{dict.hero.subtitle}</span>
-        </p>
+        <a
+          className="block"
+          href={localePath(locale, "/eclipse")}
+        >
+          <Image
+            src="/eclipse/logo/white.png"
+            alt={`${gameSite.title} ${dict.hero.subtitle}`}
+            width={2021}
+            height={410}
+            sizes="(min-width: 761px) 26vw, 52vw"
+            className="block h-auto w-[51.28vw] desktop:w-[26.04vw]"
+          />
+        </a>
 
         {/* TOPへ戻るボタン */}
         <TopButton label={footer.toTop} />

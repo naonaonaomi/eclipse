@@ -2,6 +2,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
@@ -225,12 +226,16 @@ export default function Products({ dict, products }: {
                       {/* 商品の種類 */}
                       <p className="flex flex-wrap gap-[2.05vw] desktop:gap-[.56vw]">{statusTag(product)}</p>
 
-                      {/* 商品名 */}
-                      <h4
-                        className="mt-[4.1vw] font-eclipse-title text-[6.92vw] leading-[1.2] font-bold tracking-[.02em] whitespace-pre-line
-                          desktop:mt-[1.67vw] desktop:text-[2.22vw]"
-                      >
-                        {text.items[product.slug].name}
+                      {/* 商品名のロゴ */}
+                      <h4 className="mt-[4.1vw] desktop:mt-[1.67vw]">
+                        <Image
+                          src="/eclipse/logo/black.png"
+                          alt={text.items[product.slug].name.replace("\n", " ")}
+                          width={2021}
+                          height={410}
+                          sizes="(min-width: 761px) 31vw, 72vw"
+                          className="block h-auto w-full desktop:w-[31.25vw]"
+                        />
                       </h4>
 
                       {/* 価格と購入ボタン */}

@@ -1,6 +1,15 @@
 @charset "UTF-8";
 
 .header {
+  /* PCでは、HEROの公式SNSと同時にふわっと現れる */
+  @media(min-width:761px) {
+    animation: header-fade-in .2s ease-out 1s both;
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    animation: none;
+  }
+
   /* スクロール後に出る黒い帯。左右2枚の板を重ねて作る */
   .band {
     display: none;
@@ -100,6 +109,13 @@
     @media(prefers-reduced-motion:reduce) {
       clip-path: none;
     }
+  }
+}
+
+/* ふわっと現れる */
+@keyframes header-fade-in {
+  from {
+    opacity: 0;
   }
 }
 

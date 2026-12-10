@@ -118,19 +118,24 @@ export default function Hero({ locale, dict, newsItems }: {
 
       {/* ロゴ */}
       <h1 className={`${styles["main-logo"]} ${styles["fade-in"]}`}>
-        <span className="sr-only">ECLIPSE GHOST AWAKENING</span>
-        <span className={styles["logo-mark"]} aria-hidden="true">
-          E C L<span className={styles["star"]} />P S E
-        </span>
-        <span className={`${styles["subtitle"]} font-eclipse-serif`} aria-hidden="true">
-          G H O S T&nbsp; A W A K E N I N G
-        </span>
+        {/* 白と黒のロゴ */}
+        {(["white", "black"] as const).map((color) => (
+          <Image
+            key={color}
+            src={`/eclipse/logo/${color}.png`}
+            alt={`${gameSite.title} ${dict.hero.subtitle}`}
+            width={2021}
+            height={410}
+            sizes="(min-width: 761px) 40vw, 88vw"
+            className={`${color === "white" ? "block desktop:hidden" : "hidden desktop:block"} ${styles["logo-mark"]}`}
+          />
+        ))}
       </h1>
 
       {/* 購入導線と対応プラットフォーム */}
       <div
         className={`absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw] ${styles["fade-in"]}
-          desktop:top-[calc(36vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]`}
+          desktop:top-[calc(38vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]`}
       >
         {/* 購入ボタン */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
