@@ -21,7 +21,7 @@ export default function Intro() {
       >
         {/* ABOUTへのリンク */}
         <a
-          className="flex min-h-[44px] items-center font-eclipse-title text-[4.1vw] font-bold tracking-[.16em] whitespace-nowrap text-lime opacity-50
+          className="flex min-h-[44px] items-center font-eclipse-title text-[4.1vw] font-bold tracking-[.16em] whitespace-nowrap text-lime opacity-60
             transition-opacity duration-200 hover:opacity-100 focus-visible:outline-lime! motion-reduce:transition-none desktop:min-h-0 desktop:text-[1.25vw]"
           href="#about"
           onClick={(event) => {

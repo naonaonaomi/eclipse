@@ -1,18 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { homePath } from "@/lib/constants/eclipse-site";
 import { defaultLocale, isLocale, localeMeta, locales } from "@/lib/i18n/config";
 
+// どのページにも当てはまらないパス。サイト全体の404ページを出すために使う
+const notFoundPath = "/404";
+
 // ロケールのない /eclipse/... へのアクセスを /ja/eclipse/... などへ送る
+// 対応していないロケールのURLは、サイト全体の404ページにする
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const [, firstSegment] = pathname.split("/");
+  const [, firstSegment, ...rest] = pathname.split("/");
 
-  if (isLocale(firstSegment)) return;
+  if (!firstSegment || isLocale(firstSegment)) return;
 
-  request.nextUrl.pathname = `/${pickLocale(
-    request.headers.get("accept-language"),
-  )}${pathname}`;
+  if (`/${firstSegment}` === homePath) {
+    request.nextUrl.pathname = `/${pickLocale(
+      request.headers.get("accept-language"),
+    )}${pathname}`;
 
-  return NextResponse.redirect(request.nextUrl);
+    return NextResponse.redirect(request.nextUrl);
+  }
+
+  if (rest.length === 0) return;
+
+  request.nextUrl.pathname = notFoundPath;
+
+  return NextResponse.rewrite(request.nextUrl, { status: 404 });
 }
 
 // Accept-Language から対応ロケールを選ぶ。完全一致がなければ言語だけの一致で選ぶ
@@ -48,6 +61,6 @@ function pickLocale(acceptLanguage: string | null) {
 }
 
 export const config = {
-  // public/eclipse 配下の画像などは対象外
-  matcher: ["/eclipse", "/eclipse/((?!.*\\.).*)"],
+  // 画像などのファイルと Next.js の内部のパスは対象外
+  matcher: ["/((?!_next/|.*\\.).*)"],
 };

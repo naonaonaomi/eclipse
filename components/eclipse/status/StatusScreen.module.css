@@ -1,0 +1,179 @@
+@charset "UTF-8";
+
+.status {
+  /* 残像がずれる幅 */
+  --ghost-shift: 1.54vw;
+  --ghost-jump: 3.59vw;
+
+  @media(min-width:761px) {
+    --ghost-shift: .63vw;
+    --ghost-jump: 1.46vw;
+  }
+
+  /* リンクとボタンの枠 */
+  :where(&) a:focus-visible,
+  :where(&) button:focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 6px;
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    & *,
+    & *:before,
+    & *:after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* 下から順に浮かび上がる文字 */
+  .rise {
+    animation-name: status-rise;
+    animation-duration: .7s;
+    animation-timing-function: var(--speed);
+    animation-delay: calc(.15s + var(--i) * .08s);
+    animation-fill-mode: both;
+  }
+
+  /* 番号。下へ向かって走査線にほどける */
+  .code {
+    mask-image:
+      linear-gradient(black 38%, transparent 96%),
+      repeating-linear-gradient(black 0 .77vw, transparent .77vw 1.28vw);
+
+    @media(min-width:761px) {
+      mask-image:
+        linear-gradient(black 38%, transparent 96%),
+        repeating-linear-gradient(black 0 .26vw, transparent .26vw .47vw);
+    }
+  }
+
+  /* 数字 */
+  .digit {
+    animation-name: status-rise;
+    animation-duration: .9s;
+    animation-timing-function: var(--speed);
+    animation-delay: calc(.2s + var(--i) * .09s);
+    animation-fill-mode: both;
+
+    /* 左右にずれた残像 */
+    &:before,
+    &:after {
+      content: attr(data-char);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--ghost-color);
+      opacity: .45;
+      animation-duration: 6s;
+      animation-timing-function: steps(1);
+      animation-iteration-count: infinite;
+    }
+
+    &:before {
+      --ghost-color: var(--color-lime);
+      translate: calc(var(--ghost-shift) * -1) 0;
+      animation-name: status-ghost-left;
+    }
+
+    &:after {
+      --ghost-color: var(--color-purple-hover);
+      translate: var(--ghost-shift) 0;
+      animation-name: status-ghost-right;
+      animation-delay: 2.2s;
+    }
+  }
+
+  /* 日食 */
+  .eclipse {
+    animation-name: status-rise;
+    animation-duration: .9s;
+    animation-timing-function: var(--speed);
+    animation-delay: calc(.2s + var(--i) * .09s);
+    animation-fill-mode: both;
+  }
+
+  /* 日食のまわりの光の輪 */
+  .corona {
+    border: 1px solid color-mix(in srgb, var(--color-lime) 35%, transparent);
+    box-shadow:
+      0 0 6.15vw color-mix(in srgb, var(--color-lime) 22%, transparent),
+      inset 0 0 4.1vw color-mix(in srgb, var(--color-lime) 12%, transparent);
+    animation-name: status-corona;
+    animation-duration: 4.5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+
+    @media(min-width:761px) {
+      box-shadow:
+        0 0 2.6vw color-mix(in srgb, var(--color-lime) 22%, transparent),
+        inset 0 0 1.56vw color-mix(in srgb, var(--color-lime) 12%, transparent);
+    }
+  }
+}
+
+@keyframes status-rise {
+  from {
+    opacity: 0;
+    translate: 0 6.15vw;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes status-corona {
+  0%, 100% {
+    opacity: .55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes status-ghost-left {
+  0%, 100% {
+    opacity: .45;
+    translate: calc(var(--ghost-shift) * -1) 0;
+  }
+
+  91% {
+    opacity: .9;
+    translate: calc(var(--ghost-jump) * -1) 0;
+  }
+
+  94% {
+    opacity: .2;
+    translate: var(--ghost-shift) 0;
+  }
+
+  97% {
+    opacity: .7;
+    translate: calc(var(--ghost-jump) * -.5) 0;
+  }
+}
+
+@keyframes status-ghost-right {
+  0%, 100% {
+    opacity: .45;
+    translate: var(--ghost-shift) 0;
+  }
+
+  91% {
+    opacity: .9;
+    translate: var(--ghost-jump) 0;
+  }
+
+  94% {
+    opacity: .2;
+    translate: calc(var(--ghost-shift) * -1) 0;
+  }
+
+  97% {
+    opacity: .7;
+    translate: calc(var(--ghost-jump) * .5) 0;
+  }
+}

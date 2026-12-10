@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
-import { Arimo, Audiowide, Gelasio, Goldman, Noto_Sans_JP, Noto_Serif_JP, Orbitron } from "next/font/google";
+import { Arimo, Audiowide, Gelasio, Goldman, Orbitron } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import Header from "@/components/eclipse/header/Header";
-import { gameSite } from "@/lib/constants/eclipse-site";
-import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
+import { gameSite, manifestPath } from "@/lib/constants/eclipse-site";
+import { siteUrl } from "@/lib/constants/site";
+import { isLocale, localePath, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { fillTitle, gameFullTitle } from "@/lib/utils/eclipse-metadata";
 import "../../globals.css";
 
 // 欧文フォント
@@ -15,9 +18,11 @@ const eclipseLatin = Arimo({
   display: "swap",
 });
 
-// 和文フォント
-const eclipseJp = Noto_Sans_JP({
+// 和文フォント。サイトで使う文字だけを収めた Noto Sans JP
+const eclipseJp = localFont({
+  src: "../../fonts/noto-sans-jp.woff2",
   variable: "--font-eclipse-jp",
+  weight: "100 900",
   display: "swap",
   preload: false,
 });
@@ -27,11 +32,14 @@ const eclipseSerifLatin = Gelasio({
   variable: "--font-eclipse-serif-latin",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
-// 和文の明朝体
-const eclipseSerifJp = Noto_Serif_JP({
+// 和文の明朝体。見出しで使う文字だけを収めた Noto Serif JP
+const eclipseSerifJp = localFont({
+  src: "../../fonts/noto-serif-jp.woff2",
   variable: "--font-eclipse-serif-jp",
+  weight: "700",
   display: "swap",
   preload: false,
 });
@@ -66,9 +74,37 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export const metadata: Metadata = {
-  title: gameSite.title,
+// ブラウザの枠の色と、CSSを読み込む前の地の色
+export const viewport: Viewport = {
+  themeColor: gameSite.themeColor,
+  colorScheme: "dark",
 };
+
+// ゲーム側の全ページに共通するメタデータ
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+
+  const dict = await getDictionary(lang);
+  const fullTitle = gameFullTitle(dict);
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: fullTitle, template: `%s | ${fullTitle}` },
+    description: fillTitle(dict.meta.description, dict),
+    applicationName: fullTitle,
+    manifest: localePath(lang, manifestPath),
+    icons: {
+      icon: [
+        { url: gameSite.icons.ico, sizes: "32x32" },
+        { url: gameSite.icons.svg, type: "image/svg+xml" },
+      ],
+      apple: gameSite.icons.apple,
+    },
+    robots: gameSite.indexable ? undefined : { index: false, follow: true },
+    formatDetection: { telephone: false, email: false, address: false },
+  };
+}
 
 // ゲーム側のルートレイアウト。lang と dir をロケールで切り替える
 export default async function GameLayout({

@@ -8,7 +8,9 @@ import useReveal from "@/lib/hooks/useReveal";
 // 文字を繰り返す回数
 const repeatCount = 20;
 
-export default function KeepOutTape() {
+export default function KeepOutTape({ overlay = false }: {
+  overlay?: boolean; // ほかの要素の上に重ねて置くか
+}) {
   // 画面に入ったら登場させる
   const tapeRef = useRef<HTMLDivElement>(null);
   const shown = useReveal(tapeRef);
@@ -16,7 +18,8 @@ export default function KeepOutTape() {
   return (
     <div
       ref={tapeRef}
-      className="relative mt-[15.38vw] mb-[5.13vw] h-[32vw] overflow-x-clip desktop:mt-[6.25vw] desktop:mb-[2.08vw] desktop:h-[14vw]"
+      className={`h-[32vw] overflow-x-clip desktop:h-[14vw]
+        ${overlay ? "pointer-events-none absolute inset-x-0 top-[92%] -translate-y-1/2 desktop:top-[66%]" : "relative mt-[15.38vw] mb-[5.13vw] desktop:mt-[6.25vw] desktop:mb-[2.08vw]"}`}
       aria-hidden="true"
     >
       {/* 2本の帯 */}

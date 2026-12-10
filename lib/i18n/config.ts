@@ -43,6 +43,21 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
+// 言語だけ（ja）か、言語と国・地域（en-US、es-419）の形か。en-Asia は当てはまらない
+const regionalTag = /^[a-z]{2,3}(-([A-Z]{2}|\d{3}))?$/;
+
+// その言語の翻訳辞書があり、検索エンジンに言語版として伝えられるロケール
+export const translatedLocales = locales.filter(
+  (locale) => regionalTag.test(locale) && locale.split("-")[0] === localeMeta[locale].base,
+);
+
+// 検索エンジンに正規のページとして伝えるロケール。翻訳がなければ、表示している言語の代表を返す
+export function canonicalLocale(locale: Locale): Locale {
+  if (translatedLocales.includes(locale)) return locale;
+
+  return translatedLocales.find((translated) => localeMeta[translated].base === localeMeta[locale].base) ?? defaultLocale;
+}
+
 // 内部パスにロケールを付ける
 export function localePath(locale: Locale, path: string): string {
   return `/${locale}${path}`;

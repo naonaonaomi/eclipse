@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { fillNewsDates, getNewsItems, getRelease } from "@/lib/constants/eclipse-news";
-import { gameSite } from "@/lib/constants/eclipse-site";
+import { homePath } from "@/lib/constants/eclipse-site";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { fillTitle, gamePageMetadata } from "@/lib/utils/eclipse-metadata";
 import Hero from "@/components/eclipse/0_hero/Hero";
 import News from "@/components/eclipse/1_news/News";
 import System from "@/components/eclipse/2_system/System";
@@ -24,9 +25,12 @@ export async function generateMetadata(
 
   const dict = await getDictionary(lang);
 
-  return {
-    title: `${gameSite.title} ${dict.hero.subtitle}`,
-  };
+  return gamePageMetadata({
+    locale: lang,
+    path: homePath,
+    description: fillTitle(dict.meta.description, dict),
+    dict,
+  });
 }
 
 // 架空ゲーム公式サイトのTOPページ

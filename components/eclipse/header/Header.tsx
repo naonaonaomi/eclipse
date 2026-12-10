@@ -138,14 +138,14 @@ export default function Header({ locale, dict }: {
         <button
           className={`group/language relative z-[1] flex min-h-[44px] min-w-[132px] items-center text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
             drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
-            ${pathname === products ? "" : "desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple"}
+            ${pathname === home ? "desktop:text-black desktop:drop-shadow-none desktop:hover:text-purple desktop:aria-expanded:text-purple" : ""}
             transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
             motion-reduce:transition-none aria-expanded:text-lime
             desktop:min-w-[5.83vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:min-h-[36px] desktop:group-data-[scrolled=true]:text-white
             desktop:group-data-[scrolled=true]:hover:text-lime desktop:group-data-[scrolled=true]:aria-expanded:text-lime`}
           type="button"
           onClick={() => toggle("language")}
-          aria-label={dict.common.language}
+          aria-label={`${dict.common.language} ${localeMeta[locale].short}`}
           aria-expanded={languageOpen}
           aria-controls="language-menu"
           {...sweepHandlers}
@@ -184,6 +184,7 @@ export default function Header({ locale, dict }: {
                 desktop:min-h-[48px] desktop:text-[12px]"
               href={pathname.replace(/^\/[^/]+/, `/${target}`)}
               lang={target}
+              prefetch={false}
               aria-current={target === locale ? "page" : undefined}
               onClick={close}
             >

@@ -62,6 +62,7 @@ export default function Hero({ locale, dict, newsItems }: {
           sizes="(min-width: 761px) 100vw, 306vw"
           quality={90}
           preload
+          fetchPriority="high"
           className={styles["scene-image"]}
         />
       </div>

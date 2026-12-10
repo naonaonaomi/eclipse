@@ -3,7 +3,23 @@ export const gameSite = {
   title: "ECLIPSE",
   version: "1.2",
   copyrightHolder: "［制作者名・制作チーム名］", // 著作権表示の名前
+  indexable: false,                             // 検索結果に出すか。架空のゲームなので出さない
+  themeColor: "#252736",                        // ブラウザの枠の色。globals.css の black と同じ値
+  ogImage: { url: "/eclipse/og.jpg", width: 1200, height: 630 },
+  // ファビコンとホーム画面用のアイコン
+  icons: {
+    ico: "/eclipse/icons/favicon.ico",
+    svg: "/eclipse/icons/icon.svg",
+    apple: "/eclipse/icons/apple-icon.png",
+    app192: "/eclipse/icons/icon-192.png",
+    app512: "/eclipse/icons/icon-512.png",
+    maskable: "/eclipse/icons/icon-maskable-512.png",
+  },
 } as const;
+
+// TOPページとマニフェストのパス。言語の部分は含まない
+export const homePath = "/eclipse";
+export const manifestPath = "/eclipse/manifest.webmanifest";
 
 // 対応機種のロゴ。画像は file + 色（white か black）+ .svg
 // size は行の高さに対する割合

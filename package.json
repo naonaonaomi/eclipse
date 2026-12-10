@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/subset-fonts.mjs --check",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "fonts": "node scripts/subset-fonts.mjs"
   },
   "dependencies": {
     "next": "16.2.10",
@@ -21,6 +23,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

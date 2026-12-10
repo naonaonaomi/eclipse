@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getNewsItems, getRelease } from "@/lib/constants/eclipse-news";
 import { getProducts } from "@/lib/constants/eclipse-products";
-import { gameSite } from "@/lib/constants/eclipse-site";
+import { gameSite, productsPath } from "@/lib/constants/eclipse-site";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { fillTitle, gamePageMetadata } from "@/lib/utils/eclipse-metadata";
 import Products from "@/components/eclipse/6_products/Products";
 import Footer from "@/components/eclipse/footer/Footer";
 
@@ -17,9 +18,13 @@ export async function generateMetadata(
 
   const dict = await getDictionary(lang);
 
-  return {
-    title: `${dict.products.pageTitle} | ${gameSite.title} ${dict.hero.subtitle}`,
-  };
+  return gamePageMetadata({
+    locale: lang,
+    path: productsPath,
+    pageTitle: dict.products.pageTitle,
+    description: fillTitle(dict.meta.productsDescription, dict),
+    dict,
+  });
 }
 
 // 架空ゲーム公式サイトの製品ページ
