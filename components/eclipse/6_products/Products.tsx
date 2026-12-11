@@ -19,7 +19,7 @@ import CardBackdrop from "./parts/CardBackdrop";
 import GroupHeading from "./parts/GroupHeading";
 import PlatformSelect, { type PlatformName } from "./parts/PlatformSelect";
 import Price from "./parts/Price";
-import ProductImage from "./parts/ProductImage";
+import ProductImage, { preloadProductImage } from "./parts/ProductImage";
 
 // 小さな札の形
 const tagBase = "inline-flex h-[6.67vw] items-center text-[3.08vw] font-bold tracking-[.06em] desktop:h-[1.81vw] desktop:text-[.83vw]";
@@ -36,6 +36,9 @@ export default function Products({ dict, products }: {
   const releasedStories = stories.filter((product) => product.released);  // 配信済みの追加ストーリー
   const upcomingStories = stories.filter((product) => !product.released); // 配信予定の追加ストーリー
   const cosmetics = products.filter((product) => product.kind === "cosmetic").sort((a, b) => Number(a.price > 0) - Number(b.price > 0));
+
+  // ゲーム本編の画像は、機種を選ぶ前に読み込んでおく
+  game.forEach((product) => product.image && preloadProductImage(product.image));
 
   // 選択中の機種の色
   const tint = platformLogos.find((logo) => logo.name === platform)?.color;

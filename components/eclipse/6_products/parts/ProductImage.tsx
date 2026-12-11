@@ -1,6 +1,17 @@
 // 商品の画像。ない商品は斜線の枠を出す
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { preload } from "react-dom";
+
+// 画面の幅ごとの、画像の表示幅
+const imageSizes = "(min-width: 761px) 33vw, 90vw";
+
+// 商品の画像を、表示する前に読み込んでおく
+export function preloadProductImage(src: string) {
+  const { props } = getImageProps({ src, alt: "", fill: true, sizes: imageSizes });
+
+  preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes });
+}
 
 export default function ProductImage({ src, className }: {
   src?: string;
@@ -13,7 +24,7 @@ export default function ProductImage({ src, className }: {
           src={src}
           alt=""
           fill
-          sizes="(min-width: 761px) 33vw, 90vw"
+          sizes={imageSizes}
           className="object-cover"
         />
       ) : (
