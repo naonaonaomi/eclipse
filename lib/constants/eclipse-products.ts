@@ -10,13 +10,14 @@ type ProductBase = {
   kind: ProductKind;
   price: number;                             // 税込の円。0 は無料
   release: { news: NewsSlug; days: number }; // 配信日。記事の公開日から何日後か
+  trailerNews?: NewsSlug;                    // トレーラーを公開した記事
   image?: string;                            // 省くと NO IMAGE の枠
 };
 
 // 商品の一覧
 export const products = [
   { slug: "base-game",        kind: "game",     price: 8580, release: { news: "info-launch",               days: 0 },  image: "/eclipse/hero/hero.png" },
-  { slug: "fragments-of-you", kind: "story",    price: 1980, release: { news: "dlc-fragments-of-you-date", days: 44 }, image: "/eclipse/news/news-2.webp" },
+  { slug: "fragments-of-you", kind: "story",    price: 1980, release: { news: "dlc-fragments-of-you-date", days: 44 }, image: "/eclipse/news/news-2.webp", trailerNews: "dlc-fragments-of-you-reveal" },
   { slug: "neon-veil-pack",   kind: "cosmetic", price: 550,  release: { news: "dlc-neon-veil-pack",        days: 0 },  image: "/eclipse/news/news-9.webp" },
   { slug: "csb-field-colors", kind: "cosmetic", price: 0,    release: { news: "dlc-csb-field-colors",      days: 0 },  image: "/eclipse/news/news-7.webp" },
 ] as const satisfies readonly ProductBase[];
@@ -41,6 +42,7 @@ export type Product = ProductBase & {
   date: string;      // 配信日（YYYY.MM.DD）
   longDate: string;  // 配信日（2026年8月28日 など）
   released: boolean; // 配信済みか
+  trailer?: NewsItem; // トレーラーを公開した記事
 };
 
 // 1日と、日本時間のずれ（ミリ秒）
@@ -63,6 +65,7 @@ export function getProducts(newsItems: readonly NewsItem[], locale: BaseLocale):
       date: [parts.getUTCFullYear(), parts.getUTCMonth() + 1, parts.getUTCDate()].map((n) => String(n).padStart(2, "0")).join("."),
       longDate: longFormat.format(parts),
       released: day <= today,
+      trailer: newsItems.find((item) => "trailerNews" in product && item.slug === product.trailerNews),
     };
   });
 }

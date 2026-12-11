@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import ScrollBar from "@/components/eclipse/common/ui/ScrollBar";
-import type { NewsItem } from "@/lib/constants/eclipse-news";
+import { newsImage, type NewsItem } from "@/lib/constants/eclipse-news";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
@@ -183,7 +183,7 @@ export default function NewsCards({ dict, newsItems, category }: {
                 <a className={styles["shell"]}>
                   <div className={styles["art"]}>
                     <Image
-                      src={`/eclipse/news/news-${item.id}.webp`}
+                      src={newsImage(item.id)}
                       alt={text.imageAlt ?? ""}
                       fill
                       sizes="(min-width: 761px) 16vw, 64vw"

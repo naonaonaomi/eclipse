@@ -10,7 +10,7 @@ import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
 import MovieThumbnail from "@/components/eclipse/common/media/MovieThumbnail";
 import RiseIn from "@/components/eclipse/common/section/RiseIn";
 import SectionTitle from "@/components/eclipse/common/section/SectionTitle";
-import { movies } from "@/lib/constants/eclipse-movie";
+import { newsImage } from "@/lib/constants/eclipse-news";
 import type { Product } from "@/lib/constants/eclipse-products";
 import { platformLogos } from "@/lib/constants/eclipse-site";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -75,9 +75,6 @@ export default function Products({ dict, products }: {
     );
   };
 
-  // 追加ストーリーのトレーラー。動画がなければ最後のローンチトレーラー
-  const trailerOf = (product: Product) => movies.find((movie) => movie.slug === product.slug) ?? movies[movies.length - 1];
-
   // 追加ストーリーのカード
   const storyCard = (product: Product) => (
     <article
@@ -88,19 +85,21 @@ export default function Products({ dict, products }: {
       <CardBackdrop tinted={product.released} />
 
       {/* トレーラーのサムネイル */}
-      <a
-        className="group relative block desktop:w-[32.64vw] desktop:flex-none desktop:self-start"
-        href="#"
-        onClick={(event) => event.preventDefault()}
-        aria-label={text.trailer}
-      >
-        <MovieThumbnail
-          src={trailerOf(product).thumbnail}
-          duration={trailerOf(product).duration}
-          sizes="(min-width: 761px) 33vw, 90vw"
-          framed={false}
-        />
-      </a>
+      {product.trailer?.movie && (
+        <a
+          className="group relative block desktop:w-[32.64vw] desktop:flex-none desktop:self-start"
+          href="#"
+          onClick={(event) => event.preventDefault()}
+          aria-label={text.trailer}
+        >
+          <MovieThumbnail
+            src={newsImage(product.trailer.id)}
+            duration={product.trailer.movie}
+            sizes="(min-width: 761px) 33vw, 90vw"
+            framed={false}
+          />
+        </a>
+      )}
 
       <div className="relative mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
         {/* 商品の種類 */}

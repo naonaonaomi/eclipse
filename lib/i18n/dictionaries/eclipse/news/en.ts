@@ -34,6 +34,7 @@ const messages = {
     "dlc-fragments-of-you-reveal": {
       title: "Story DLC “Fragments of You” Announced",
       body: "A new investigation begins, tracing memories that belong to no one.\nThe announcement trailer for the story DLC is out now.",
+      movieTitle: "Story DLC “Fragments of You” Announcement Trailer",
     },
     "event-steam-sale": {
       title: "20% Off Sale on the Steam Edition ({date:+0} – {date:+13})",
@@ -50,6 +51,7 @@ const messages = {
     "info-cortex-analysis": {
       title: "Investigation Video “CORTEX ANALYSIS” Released",
       body: "This gameplay video goes from collecting evidence to CORTEX’s analysis of movements and timelines.\nSee how investigation flows, apart from combat.",
+      movieTitle: "Investigation Showcase “CORTEX ANALYSIS”",
     },
     "dlc-neon-veil-pack": {
       title: "Cosmetic DLC “NEON VEIL PACK” Now Available",
@@ -62,6 +64,7 @@ const messages = {
     "info-weapons-hacking": {
       title: "Action Video “WEAPONS & HACKING” Released",
       body: "This video introduces close combat with the blade, shooting with the handgun, and hacking enemies and equipment.\nSee the action that chains attacks to turn the tide of battle.",
+      movieTitle: "Action Showcase “WEAPONS & HACKING”",
     },
     "ver-1-1": {
       title: "Ver.1.1 Now Available",
@@ -78,6 +81,7 @@ const messages = {
     "info-launch-trailer": {
       title: "Launch Trailer Released",
       body: "The launch trailer is out, featuring a story of cases involving Ghosts and high-speed action that combines blade, gun, and hacking.",
+      movieTitle: "Launch Trailer",
     },
     "info-launch": {
       title: "ECLIPSE: GHOST AWAKENING Out Now",

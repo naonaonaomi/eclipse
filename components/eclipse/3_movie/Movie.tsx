@@ -7,7 +7,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import MovieCards from "./MovieCards";
 
 export default function Movie({ dict, newsItems }: {
-  dict: Pick<Dictionary, "movie">;
+  dict: Pick<Dictionary, "movie" | "news">;
   newsItems: readonly NewsItem[];
 }) {
   return (

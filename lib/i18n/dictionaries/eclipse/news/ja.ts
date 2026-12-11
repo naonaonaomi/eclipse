@@ -31,6 +31,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   "dlc-fragments-of-you-reveal": {
     title: "追加ストーリーDLC「Fragments of You」発表",
     body: "持ち主のいない記憶を追う、新たな捜査が始まります。\n追加ストーリーDLCの発表にあわせて、アナウンストレーラーを公開しました。",
+    movieTitle: "追加ストーリーDLC「Fragments of You」アナウンストレーラー",
   },
   "event-steam-sale": {
     title: "Steam版ゲーム本編 20％OFFセール（{date:+0}〜{date:+13}）",
@@ -47,6 +48,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   "info-cortex-analysis": {
     title: "捜査パート紹介映像「CORTEX ANALYSIS」公開",
     body: "証拠の収集から、CORTEXによる足取り・時系列の解析までをゲームプレイ映像で紹介します。\n戦闘とは異なる、本作の捜査の流れをご覧いただけます。",
+    movieTitle: "捜査パート紹介「CORTEX ANALYSIS」",
   },
   "dlc-neon-veil-pack": {
     title: "外観DLC「NEON VEIL PACK」配信開始",
@@ -59,6 +61,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   "info-weapons-hacking": {
     title: "アクション紹介映像「WEAPONS & HACKING」公開",
     body: "ブレードによる接近戦、ハンドガンによる射撃、敵や設備へのハッキングを紹介します。\n攻撃をつなげて戦況を切り開く、本作のアクションを確認できます。",
+    movieTitle: "アクション紹介「WEAPONS & HACKING」",
   },
   "ver-1-1": {
     title: "Ver.1.1 配信開始",
@@ -75,6 +78,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   "info-launch-trailer": {
     title: "ローンチトレーラー公開",
     body: "Ghostが関わる事件を追う物語と、ブレード・銃・ハッキングを組み合わせた高速アクションを収めた発売記念映像を公開しました。",
+    movieTitle: "ローンチトレーラー",
   },
   "info-launch": {
     title: "『ECLIPSE: GHOST AWAKENING』発売",

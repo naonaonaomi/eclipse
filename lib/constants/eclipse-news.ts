@@ -25,6 +25,7 @@ type NewsItemBase = {
   daysAgo: number;        // 公開日が今日の何日前か
   category: NewsCategory;
   isNew?: boolean;        // HEROの一覧に NEW を付ける
+  movie?: string;         // 動画の長さ（分:秒）。動画のある記事だけに付け、MOVIEにも出す
   state?: NewsState;
 };
 
@@ -33,18 +34,18 @@ const items = [
   { id:  1, slug: "ver-1-2-echoes",              daysAgo:  0, category: "UPDATE", isNew: true },
   { id:  2, slug: "dlc-fragments-of-you-date",   daysAgo:  5, category: "DLC" },
   { id:  3, slug: "ver-1-2-announce",            daysAgo: 18, category: "UPDATE" },
-  { id:  4, slug: "dlc-fragments-of-you-reveal", daysAgo: 25, category: "DLC" },
+  { id:  4, slug: "dlc-fragments-of-you-reveal", daysAgo: 25, category: "DLC", movie: "1:06" },
   { id:  5, slug: "event-steam-sale",            daysAgo: 33, category: "EVENT", state: "ended" },
   { id:  6, slug: "ver-1-1-2",                   daysAgo: 39, category: "UPDATE" },
   { id:  7, slug: "dlc-csb-field-colors",        daysAgo: 41, category: "DLC" },
-  { id:  8, slug: "info-cortex-analysis",        daysAgo: 48, category: "INFO" },
+  { id:  8, slug: "info-cortex-analysis",        daysAgo: 48, category: "INFO", movie: "1:52" },
   { id:  9, slug: "dlc-neon-veil-pack",          daysAgo: 55, category: "DLC" },
   { id: 10, slug: "ver-1-1-1",                   daysAgo: 60, category: "UPDATE" },
-  { id: 11, slug: "info-weapons-hacking",        daysAgo: 69, category: "INFO" },
+  { id: 11, slug: "info-weapons-hacking",        daysAgo: 69, category: "INFO", movie: "1:38" },
   { id: 12, slug: "ver-1-1",                     daysAgo: 74, category: "UPDATE" },
   { id: 13, slug: "ver-1-0-2",                   daysAgo: 89, category: "UPDATE" },
   { id: 14, slug: "ver-1-0-1",                   daysAgo: 95, category: "UPDATE" },
-  { id: 15, slug: "info-launch-trailer",         daysAgo: 95, category: "INFO" },
+  { id: 15, slug: "info-launch-trailer",         daysAgo: 95, category: "INFO", movie: "2:14" },
   { id: 16, slug: "info-launch",                 daysAgo: 95, category: "INFO" },
 ] as const satisfies readonly NewsItemBase[];
 
@@ -56,6 +57,9 @@ export type NewsItem = NewsItemBase & {
   slug: NewsSlug;
   date: string; // 公開日（YYYY.MM.DD）
 };
+
+// 記事の画像。動画のサムネイルにも使う
+export const newsImage = (id: number) => `/eclipse/news/news-${id}.webp`;
 
 const dayMs = 24 * 60 * 60 * 1000;
 const jstOffsetMs = 9 * 60 * 60 * 1000;
@@ -79,6 +83,7 @@ export type NewsItemText = {
   title: string;
   body: string;
   imageAlt?: string;
+  movieTitle?: string; // MOVIEに出す動画のタイトル
 };
 
 // 文章の {date:+N} を公開日の N 日後の日付に、{year:+N} をその年に置き換える
