@@ -162,9 +162,8 @@ export default function StatusScreen({ kind, onRetry }: {
         {/* 主ボタン */}
         <div className="glow-lime flex w-full desktop:w-auto">
           <SlantButton
-            className="h-[13.33vw] min-h-[44px] w-full px-[12.31vw] text-[3.59vw] tracking-[.16em] [--slant:5.13vw]
-              desktop:h-[3.13vw] desktop:w-auto desktop:min-w-[16.67vw] desktop:px-[3.65vw] desktop:text-[1.04vw] desktop:[--slant:1.25vw]"
-            arrowClassName="right-[7.18vw] h-[5.64vw] w-[5.64vw] desktop:right-[1.77vw] desktop:h-[1.77vw] desktop:w-[1.77vw]"
+            className="w-full px-[12.31vw] tracking-[.16em] desktop:w-auto desktop:min-w-[16.67vw] desktop:px-[3.65vw]"
+            arrowClassName="right-[7.18vw] desktop:right-[1.77vw]"
             href={onRetry ? undefined : localePath(locale, homePath)}
             onClick={onRetry}
           >

@@ -140,9 +140,8 @@ export default function Hero({ locale, dict, newsItems }: {
         {/* 購入ボタン */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
           <SlantButton
-            className="h-[8.7vw] min-w-[58vw] shrink-0 px-[13vw] text-[3.1vw] tracking-[.8vw] [--slant:10%]
-              desktop:h-[3vw] desktop:min-w-[16vw] desktop:px-[3.8vw] desktop:text-[1.1vw] desktop:tracking-[.23vw]"
-            arrowClassName="right-[7vw] h-[5.5vw] w-[5.5vw] desktop:right-[1.6vw] desktop:h-[1.8vw] desktop:w-[1.8vw]"
+            className="min-w-[58vw] shrink-0 px-[13vw] tracking-[.8vw] desktop:min-w-[16vw] desktop:px-[3.8vw] desktop:tracking-[.23vw]"
+            arrowClassName="right-[7vw] desktop:right-[1.6vw]"
             href={localePath(locale, productsPath)}
             shine
           >

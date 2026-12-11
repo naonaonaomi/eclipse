@@ -248,7 +248,7 @@ export default function Header({ locale, dict }: {
             // --i は現れる順番
             <li
               key={item.id}
-              className="-translate-x-[3.08vw] opacity-0
+              className="translate-x-[3.08vw] opacity-0
                 transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
                 group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
                 desktop:translate-x-[.63vw]"
@@ -309,7 +309,7 @@ export default function Header({ locale, dict }: {
             // --i は現れる順番。同じ行の2つは同時に出す
             <li
               key={target}
-              className="-translate-x-[3.08vw] opacity-0
+              className="translate-x-[3.08vw] opacity-0
                 transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
                 group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
                 desktop:translate-x-[.63vw]"

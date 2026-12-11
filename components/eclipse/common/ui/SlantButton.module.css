@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-/* 左右を斜めに切ったボタン。--slant は斜めに切る幅 */
+/* 左右を斜めに切ったボタン。--slant は斜めに切る幅で、SlantButton.tsx で決める */
 .slant-button {
   clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
   transition: scale .2s ease-out;
