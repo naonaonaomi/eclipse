@@ -15,9 +15,9 @@ const messages = {
   navLabel: "Footer navigation",
   toTop: "Back to TOP",
   notices: [
-    "This is the official site of a fictional game. The game, updates, and products shown here do not exist.",
-    "All images are concept visuals created with generative AI and are not actual game screens.",
-    "All company names, product names, and logos shown are trademarks or registered trademarks of their respective owners. This site is not affiliated with any of them, and the listed platforms and rating are part of the fictional setting.",
+    "This site is a creative portfolio work based on a fictional game. The game, updates, products, prices, and release dates shown here are fictional, and no game or product is sold or distributed.",
+    "The images are concept visuals created with generative AI and are not actual game screens.",
+    "All rights to the real company names, product names, and logos belong to their respective owners. This site is not an official site of any of these companies and is not endorsed or sponsored by them. The platform information is part of the fictional setting.",
   ],
 } satisfies FooterMessages;
 
