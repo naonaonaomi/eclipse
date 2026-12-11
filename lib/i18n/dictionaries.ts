@@ -6,16 +6,16 @@ import type { BaseLocale, Locale } from "./config";
 import { localeMeta } from "./config";
 
 import type { CommonMessages } from "./dictionaries/common/ja";
-import type { AboutMessages } from "./dictionaries/eclipse/about/ja";
-import type { CharactersMessages } from "./dictionaries/eclipse/characters/ja";
-import type { FooterMessages } from "./dictionaries/eclipse/footer/ja";
-import type { MovieMessages } from "./dictionaries/eclipse/movie/ja";
-import type { HeroMessages } from "./dictionaries/eclipse/home/hero/ja";
-import type { MetaMessages } from "./dictionaries/eclipse/meta/ja";
-import type { ProductsMessages } from "./dictionaries/eclipse/products/ja";
-import type { NewsMessages } from "./dictionaries/eclipse/news/ja";
-import type { StatusMessages } from "./dictionaries/eclipse/status/ja";
-import type { SystemMessages } from "./dictionaries/eclipse/system/ja";
+import type { AboutMessages } from "./dictionaries/about/ja";
+import type { CharactersMessages } from "./dictionaries/characters/ja";
+import type { FooterMessages } from "./dictionaries/footer/ja";
+import type { MovieMessages } from "./dictionaries/movie/ja";
+import type { HeroMessages } from "./dictionaries/home/hero/ja";
+import type { MetaMessages } from "./dictionaries/meta/ja";
+import type { ProductsMessages } from "./dictionaries/products/ja";
+import type { NewsMessages } from "./dictionaries/news/ja";
+import type { StatusMessages } from "./dictionaries/status/ja";
+import type { SystemMessages } from "./dictionaries/system/ja";
 
 export type Dictionary = {
   common: CommonMessages;
@@ -39,32 +39,32 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
     ja: async () => {
       const [common, hero, news, system, about, characters, footer, movie, products, meta, status] = await Promise.all([
         import("./dictionaries/common/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/home/hero/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/news/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/system/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/about/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/characters/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/footer/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/movie/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/products/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/meta/ja").then((m) => m.default),
-        import("./dictionaries/eclipse/status/ja").then((m) => m.default),
+        import("./dictionaries/home/hero/ja").then((m) => m.default),
+        import("./dictionaries/news/ja").then((m) => m.default),
+        import("./dictionaries/system/ja").then((m) => m.default),
+        import("./dictionaries/about/ja").then((m) => m.default),
+        import("./dictionaries/characters/ja").then((m) => m.default),
+        import("./dictionaries/footer/ja").then((m) => m.default),
+        import("./dictionaries/movie/ja").then((m) => m.default),
+        import("./dictionaries/products/ja").then((m) => m.default),
+        import("./dictionaries/meta/ja").then((m) => m.default),
+        import("./dictionaries/status/ja").then((m) => m.default),
       ]);
       return { common, hero, news, system, about, characters, footer, movie, products, meta, status };
     },
     en: async () => {
       const [common, hero, news, system, about, characters, footer, movie, products, meta, status] = await Promise.all([
         import("./dictionaries/common/en").then((m) => m.default),
-        import("./dictionaries/eclipse/home/hero/en").then((m) => m.default),
-        import("./dictionaries/eclipse/news/en").then((m) => m.default),
-        import("./dictionaries/eclipse/system/en").then((m) => m.default),
-        import("./dictionaries/eclipse/about/en").then((m) => m.default),
-        import("./dictionaries/eclipse/characters/en").then((m) => m.default),
-        import("./dictionaries/eclipse/footer/en").then((m) => m.default),
-        import("./dictionaries/eclipse/movie/en").then((m) => m.default),
-        import("./dictionaries/eclipse/products/en").then((m) => m.default),
-        import("./dictionaries/eclipse/meta/en").then((m) => m.default),
-        import("./dictionaries/eclipse/status/en").then((m) => m.default),
+        import("./dictionaries/home/hero/en").then((m) => m.default),
+        import("./dictionaries/news/en").then((m) => m.default),
+        import("./dictionaries/system/en").then((m) => m.default),
+        import("./dictionaries/about/en").then((m) => m.default),
+        import("./dictionaries/characters/en").then((m) => m.default),
+        import("./dictionaries/footer/en").then((m) => m.default),
+        import("./dictionaries/movie/en").then((m) => m.default),
+        import("./dictionaries/products/en").then((m) => m.default),
+        import("./dictionaries/meta/en").then((m) => m.default),
+        import("./dictionaries/status/en").then((m) => m.default),
       ]);
       return { common, hero, news, system, about, characters, footer, movie, products, meta, status };
     },

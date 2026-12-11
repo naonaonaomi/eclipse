@@ -1,0 +1,61 @@
+// 各ページの <head> に入るメタデータ（検索結果や SNS の共有カードに出る情報）を組み立てる
+
+import type { Metadata } from "next";
+import { gameSite } from "@/lib/constants/site";
+import { canonicalLocale, localePath, translatedLocales, type Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
+
+// ゲームの正式名。タイトルと副題をつなげる
+export function gameFullTitle(dict: Pick<Dictionary, "hero">) {
+  return `${gameSite.title} ${dict.hero.subtitle}`;
+}
+
+// ロケールを OGP の形（ja_JP、en_US）にする
+function ogLocale(locale: Locale) {
+  const { language, region } = new Intl.Locale(locale).maximize();
+
+  return `${language}_${region}`;
+}
+
+// ページごとのメタデータを作る。正規URL、言語版の一覧、SNSの共有カードを含む
+export function gamePageMetadata({ locale, path, pageTitle, description, dict }: {
+  locale: Locale;
+  path: string;                         // 言語の部分を含まないパス
+  pageTitle?: string;                   // 下層ページの名前。TOPページでは渡さない
+  description: string;
+  dict: Pick<Dictionary, "hero" | "meta">;
+}): Metadata {
+  const fullTitle = gameFullTitle(dict);
+  const siteTitle = dict.meta.homeTitle;
+  const sharedTitle = pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle;
+  const canonical = canonicalLocale(locale);
+  const image = { ...gameSite.ogImage, alt: dict.meta.ogImageAlt };
+
+  return {
+    title: pageTitle ?? { absolute: sharedTitle },
+    description,
+    alternates: {
+      canonical: localePath(canonical, path),
+      languages: {
+        ...Object.fromEntries(translatedLocales.map((translated) => [translated, localePath(translated, path)])),
+        "x-default": path || "/", // 言語なしのURL。ブラウザの言語に合わせて振り分ける
+      },
+    },
+    openGraph: {
+      type: "website",
+      siteName: fullTitle,
+      title: sharedTitle,
+      description,
+      url: localePath(canonical, path),
+      locale: ogLocale(canonical),
+      alternateLocale: translatedLocales.filter((translated) => translated !== canonical).map(ogLocale),
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: sharedTitle,
+      description,
+      images: [image],
+    },
+  };
+}

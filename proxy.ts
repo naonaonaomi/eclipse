@@ -1,27 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { homePath } from "@/lib/constants/eclipse-site";
+import { homePath, productsPath } from "@/lib/constants/site";
 import { defaultLocale, isLocale, localeMeta, locales } from "@/lib/i18n/config";
+
+// 言語なしのURLでも受け付けるページ
+const pagePaths: string[] = [homePath, productsPath];
 
 // どのページにも当てはまらないパス。サイト全体の404ページを出すために使う
 const notFoundPath = "/404";
 
-// ロケールのない /eclipse/... へのアクセスを /ja/eclipse/... などへ送る
-// 対応していないロケールのURLは、サイト全体の404ページにする
+// 言語のない / や /products へのアクセスを /ja や /ja/products などへ送る
+// それ以外の言語のないURLと、対応していない言語のURLは、サイト全体の404ページにする
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const [, firstSegment, ...rest] = pathname.split("/");
+  const [, firstSegment] = pathname.split("/");
 
-  if (!firstSegment || isLocale(firstSegment)) return;
+  if (isLocale(firstSegment)) return;
 
-  if (`/${firstSegment}` === homePath) {
+  // 言語を除いたパス。TOPページは空文字になる
+  const path = pathname === "/" ? "" : pathname;
+
+  if (pagePaths.includes(path)) {
     request.nextUrl.pathname = `/${pickLocale(
       request.headers.get("accept-language"),
-    )}${pathname}`;
+    )}${path}`;
 
     return NextResponse.redirect(request.nextUrl);
   }
-
-  if (rest.length === 0) return;
 
   request.nextUrl.pathname = notFoundPath;
 
