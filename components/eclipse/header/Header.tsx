@@ -155,11 +155,11 @@ export default function Header({ locale, dict }: {
 
       {/* 言語の一覧を開閉するボタン */}
       <button
-        className="group/language pointer-events-auto z-[1] -mt-[8px] ml-auto flex min-h-[44px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
+        className="group/language pointer-events-auto z-[1] -mt-[8px] mr-[4.1vw] ml-auto flex min-h-[44px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
           drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
           transition-[color,translate] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:-translate-y-[.94vw]"
+          desktop:mt-0 desktop:mr-0 desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:-translate-y-[.94vw]"
         type="button"
         onClick={() => toggle("language")}
         aria-label={`${dict.common.language} ${localeMeta[locale].short}`}
@@ -278,7 +278,7 @@ export default function Header({ locale, dict }: {
         inert={!languageOpen}
         onClick={closeOnBlankClick}
       >
-        <ul className="mt-[1.54vw] mb-auto grid w-full grid-cols-2 gap-x-px desktop:mt-[calc(22px_-_.73vw)] desktop:gap-y-px">
+        <ul className="mt-[1.54vw] mb-auto ml-auto grid w-[67.6vw] grid-cols-2 gap-x-px desktop:mt-[calc(22px_-_.73vw)] desktop:w-full desktop:gap-y-px">
           {locales.map((target, index) => (
             // --i は現れる順番。同じ行の2つは同時に出す
             <li
