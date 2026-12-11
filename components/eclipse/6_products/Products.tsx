@@ -75,8 +75,8 @@ export default function Products({ dict, products }: {
     );
   };
 
-  // 追加ストーリーのトレーラー。動画がなければ先頭の動画
-  const trailerOf = (product: Product) => movies.find((movie) => movie.slug === product.slug) ?? movies[0];
+  // 追加ストーリーのトレーラー。動画がなければ最後のローンチトレーラー
+  const trailerOf = (product: Product) => movies.find((movie) => movie.slug === product.slug) ?? movies[movies.length - 1];
 
   // 追加ストーリーのカード
   const storyCard = (product: Product) => (

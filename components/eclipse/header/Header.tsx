@@ -92,6 +92,15 @@ export default function Header({ locale, dict }: {
     else target.scrollIntoView();
   };
 
+  // ロゴを押したとき。TOPページでは、ページを読み込み直す
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    close();
+    if (!onHome) return;
+
+    event.preventDefault();
+    window.location.assign(home);
+  };
+
   // メニューの項目のリンク先
   const hrefOf = (id: string) => {
     if (id === "top") return home;
@@ -99,6 +108,27 @@ export default function Header({ locale, dict }: {
 
     return `${home}#${id}`;
   };
+
+  // スマホの一覧の先頭に置くロゴ。一覧と一緒にスクロールする
+  const panelLogo = (
+    <Link
+      className="mx-auto mt-[4.1vw] mb-[8.21vw] flex min-h-[44px] w-max flex-none items-center
+        focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+        desktop:hidden"
+      href={home}
+      aria-label={gameSite.title}
+      onClick={handleLogoClick}
+    >
+      <Image
+        src="/eclipse/logo/white.png"
+        alt=""
+        width={2021}
+        height={410}
+        sizes="72vw"
+        className="w-[71.79vw]"
+      />
+    </Link>
+  );
 
   return (
     <header
@@ -117,28 +147,18 @@ export default function Header({ locale, dict }: {
         aria-hidden="true"
       />
 
-      {/* ロゴ。スマホでは、一覧を開いている間だけ出す */}
+      {/* PCのロゴ */}
       <Link
-        className="pointer-events-auto invisible z-[1] mt-[4px] -ml-[calc(var(--gutter)_-_12px)] flex min-h-[44px] flex-none items-center opacity-0
-          drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
-          transition-[opacity,visibility,translate,filter] duration-200 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
-          motion-reduce:transition-none group-data-[panel-open=true]:visible group-data-[panel-open=true]:opacity-100
-          desktop:visible desktop:mt-0 desktop:-ml-[.63vw] desktop:px-[.63vw] desktop:py-[.31vw] desktop:opacity-100 desktop:drop-shadow-none
+        className="pointer-events-auto z-[1] hidden
+          transition-[translate,filter] duration-200 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none
+          desktop:-ml-[.63vw] desktop:flex desktop:min-h-[44px] desktop:flex-none desktop:items-center desktop:px-[.63vw] desktop:py-[.31vw]
           desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         href={home}
         aria-label={gameSite.title}
-        onClick={(event) => {
-          close();
-
-          // TOPページでは、ページを読み込み直す
-          if (!onHome) return;
-
-          event.preventDefault();
-          window.location.assign(home);
-        }}
+        onClick={handleLogoClick}
       >
-        {/* 白と黒のロゴ。黒はPCのTOPページで、スクロール前だけ出す */}
+        {/* 白と黒のロゴ。黒はTOPページで、スクロール前だけ出す */}
         {(onHome ? ["white", "black"] : ["white"]).map((color) => (
           <Image
             key={color}
@@ -146,20 +166,20 @@ export default function Header({ locale, dict }: {
             alt=""
             width={2021}
             height={410}
-            sizes="(min-width: 761px) 10vw, 36vw"
-            className={`w-[35.9vw] desktop:w-[9.38vw]
-              ${color === "black" ? "hidden desktop:block desktop:group-data-[scrolled=true]:hidden" : onHome ? "desktop:hidden desktop:group-data-[scrolled=true]:block" : ""}`}
+            sizes="10vw"
+            className={`desktop:w-[9.38vw]
+              ${color === "black" ? "desktop:group-data-[scrolled=true]:hidden" : onHome ? "hidden desktop:group-data-[scrolled=true]:block" : ""}`}
           />
         ))}
       </Link>
 
       {/* 言語の一覧を開閉するボタン */}
       <button
-        className="group/language pointer-events-auto z-[1] -mt-[8px] mr-[4.1vw] ml-auto flex min-h-[44px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
+        className="group/language pointer-events-auto z-[1] -mt-[8px] -ml-[calc(var(--gutter)_-_15px)] flex min-h-[44px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
           drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
           transition-[color,translate] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:mr-0 desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
+          desktop:mt-0 desktop:ml-auto desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         type="button"
         onClick={() => toggle("language")}
@@ -183,11 +203,11 @@ export default function Header({ locale, dict }: {
 
       {/* メニューを開閉するボタン */}
       <button
-        className="group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] flex min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer
+        className="group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer
           text-white drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
           transition-[color,translate] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:mr-0 desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
+          desktop:mt-0 desktop:mr-0 desktop:ml-0 desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         type="button"
         onClick={() => toggle("menu")}
@@ -213,7 +233,7 @@ export default function Header({ locale, dict }: {
       {/* メニュー */}
       <nav
         id="main-menu"
-        className="group/nav pointer-events-auto fixed inset-0 flex overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
           desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)] desktop:pb-[2.08vw]"
         aria-label="メインナビゲーション"
@@ -221,6 +241,8 @@ export default function Header({ locale, dict }: {
         inert={!menuOpen}
         onClick={closeOnBlankClick}
       >
+        {panelLogo}
+
         <ul className="mt-[1.54vw] mb-auto ml-auto desktop:mt-[.31vw] desktop:mr-[.63vw]">
           {navigationItems.map((item, index) => (
             // --i は現れる順番
@@ -272,7 +294,7 @@ export default function Header({ locale, dict }: {
       {/* 言語の一覧 */}
       <nav
         id="language-menu"
-        className="group/nav pointer-events-auto fixed inset-0 overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
           desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)] desktop:pb-[2.08vw]"
         aria-label={dict.common.language}
@@ -280,6 +302,8 @@ export default function Header({ locale, dict }: {
         inert={!languageOpen}
         onClick={closeOnBlankClick}
       >
+        {panelLogo}
+
         <ul className="mt-[1.54vw] ml-auto grid w-[67.6vw] grid-cols-2 gap-x-px desktop:mt-[calc(22px_-_.73vw)] desktop:w-full desktop:gap-y-px">
           {locales.map((target, index) => (
             // --i は現れる順番。同じ行の2つは同時に出す

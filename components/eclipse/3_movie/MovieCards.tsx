@@ -6,13 +6,15 @@ import { useRef, type KeyboardEvent } from "react";
 import MovieThumbnail from "@/components/eclipse/common/media/MovieThumbnail";
 import ScrollBar from "@/components/eclipse/common/ui/ScrollBar";
 import { movies } from "@/lib/constants/eclipse-movie";
+import type { NewsItem } from "@/lib/constants/eclipse-news";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
 
-export default function MovieCards({ dict }: {
+export default function MovieCards({ dict, newsItems }: {
   dict: Pick<Dictionary, "movie">;
+  newsItems: readonly NewsItem[];
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
 
@@ -66,22 +68,36 @@ export default function MovieCards({ dict }: {
         onKeyDown={handleTrackKeyDown}
         aria-label={dict.movie.trackLabel}
       >
-        {movies.map((movie) => (
-          <li
-            key={movie.slug}
-            className="group w-[71.79vw] flex-none desktop:w-[31.25vw]"
-          >
-            {/* サムネイル */}
-            <MovieThumbnail
-              src={movie.thumbnail}
-              duration={movie.duration}
-              sizes="(min-width: 761px) 32vw, 72vw"
-            />
+        {movies.map((movie) => {
+          const date = newsItems.find((item) => item.slug === movie.news)?.date; // 動画を公開した記事の日付
 
-            {/* タイトル */}
-            <h3 className="mt-[2.56vw] text-[3.59vw] leading-[1.4] font-bold desktop:mt-[.83vw] desktop:text-[1.04vw]">{dict.movie.items[movie.slug]}</h3>
-          </li>
-        ))}
+          return (
+            <li
+              key={movie.slug}
+              className="group w-[71.79vw] flex-none desktop:w-[31.25vw]"
+            >
+              {/* サムネイル */}
+              <MovieThumbnail
+                src={movie.thumbnail}
+                duration={movie.duration}
+                sizes="(min-width: 761px) 32vw, 72vw"
+              />
+
+              {/* 公開日 */}
+              {date && (
+                <time
+                  className="mt-[2.56vw] block text-[3.08vw] tracking-[.08em] text-gray desktop:mt-[.83vw] desktop:text-[.83vw]"
+                  dateTime={date.replaceAll(".", "-")}
+                >
+                  {date}
+                </time>
+              )}
+
+              {/* タイトル */}
+              <h3 className="mt-[1.03vw] text-[3.59vw] leading-[1.4] font-bold desktop:mt-[.31vw] desktop:text-[1.04vw]">{dict.movie.items[movie.slug]}</h3>
+            </li>
+          );
+        })}
       </ul>
 
       {/* スクロールバー */}

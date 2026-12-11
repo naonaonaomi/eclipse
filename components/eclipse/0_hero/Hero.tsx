@@ -206,7 +206,7 @@ export default function Hero({ locale, dict, newsItems }: {
             aria-hidden="true"
           >
             <Image
-              src="/eclipse/news/news-1.webp"
+              src="/eclipse/news/news-3.webp"
               alt=""
               fill
               sizes="(min-width: 761px) 18vw, 95vw"

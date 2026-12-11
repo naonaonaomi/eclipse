@@ -29,7 +29,7 @@ export default function Footer({ locale, dict }: {
           {/* タイトルロゴ */}
           <Link
             className="block
-              transition-[filter,translate] duration-200 active:translate-y-[.51vw] focus-visible:outline-lime! motion-reduce:transition-none
+              transition-[filter,translate] duration-200 focus-visible:outline-lime! motion-reduce:transition-none
               desktop:hover:[filter:drop-shadow(0_.21vw_.21vw_#000)] desktop:active:translate-y-[.16vw] desktop:active:[filter:drop-shadow(0_.05vw_.05vw_#000)]"
             href={localePath(locale, "/eclipse")}
             onClick={(event) => {

@@ -4,10 +4,10 @@ const messages = {
   trackLabel: "Video list",
   scrollbarLabel: "Scrollbar for the video list",
   items: {
-    "launch-trailer":   "Launch Trailer",
-    "weapons-hacking":  "Action Showcase “WEAPONS & HACKING”",
-    "cortex-analysis":  "Investigation Showcase “CORTEX ANALYSIS”",
     "fragments-of-you": "Story DLC “Fragments of You” Announcement Trailer",
+    "cortex-analysis":  "Investigation Showcase “CORTEX ANALYSIS”",
+    "weapons-hacking":  "Action Showcase “WEAPONS & HACKING”",
+    "launch-trailer":   "Launch Trailer",
   },
 } satisfies MovieMessages;
 

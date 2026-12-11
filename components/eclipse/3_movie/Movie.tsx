@@ -2,11 +2,13 @@
 
 import RiseIn from "@/components/eclipse/common/section/RiseIn";
 import SectionTitle from "@/components/eclipse/common/section/SectionTitle";
+import type { NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import MovieCards from "./MovieCards";
 
-export default function Movie({ dict }: {
+export default function Movie({ dict, newsItems }: {
   dict: Pick<Dictionary, "movie">;
+  newsItems: readonly NewsItem[];
 }) {
   return (
     <RiseIn>
@@ -38,7 +40,10 @@ export default function Movie({ dict }: {
         />
 
         {/* 動画の一覧 */}
-        <MovieCards dict={dict} />
+        <MovieCards
+          dict={dict}
+          newsItems={newsItems}
+        />
 
         {/* 下の飾り */}
         <span
