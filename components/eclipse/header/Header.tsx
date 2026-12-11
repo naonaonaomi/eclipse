@@ -125,7 +125,7 @@ export default function Header({ locale, dict }: {
           motion-reduce:transition-none group-data-[panel-open=true]:visible group-data-[panel-open=true]:opacity-100
           desktop:visible desktop:mt-0 desktop:-ml-[.63vw] desktop:px-[.63vw] desktop:py-[.31vw] desktop:opacity-100 desktop:drop-shadow-none
           desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
-          desktop:group-data-[scrolled=true]:drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]"
+          desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         href={home}
         aria-label={gameSite.title}
         onClick={(event) => {
@@ -147,7 +147,7 @@ export default function Header({ locale, dict }: {
             width={2021}
             height={410}
             sizes="(min-width: 761px) 10vw, 36vw"
-            className={`h-auto w-[35.9vw] desktop:w-[9.38vw]
+            className={`w-[35.9vw] desktop:w-[9.38vw]
               ${color === "black" ? "hidden desktop:block desktop:group-data-[scrolled=true]:hidden" : onHome ? "desktop:hidden desktop:group-data-[scrolled=true]:block" : ""}`}
           />
         ))}
@@ -159,7 +159,8 @@ export default function Header({ locale, dict }: {
           drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
           transition-[color,translate] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:mr-0 desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:-translate-y-[.94vw]"
+          desktop:mt-0 desktop:mr-0 desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
+          desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         type="button"
         onClick={() => toggle("language")}
         aria-label={`${dict.common.language} ${localeMeta[locale].short}`}
@@ -186,7 +187,8 @@ export default function Header({ locale, dict }: {
           text-white drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
           transition-[color,translate] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:mr-0 desktop:group-data-[scrolled=true]:-translate-y-[.94vw]"
+          desktop:mt-0 desktop:mr-0 desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
+          desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         type="button"
         onClick={() => toggle("menu")}
         aria-label={menuOpen ? dict.common.closeMenu : dict.common.openMenu}
@@ -194,14 +196,14 @@ export default function Header({ locale, dict }: {
         aria-controls="main-menu"
       >
         {/* 三本線と× */}
-        <span className="relative h-[44px] w-[44px] flex-none desktop:h-[2.71vw] desktop:w-[2.71vw]">
+        <span className="relative h-[44px] w-[44px] desktop:h-[2.71vw] desktop:w-[2.71vw]">
           <HiBars3BottomRight
-            className="absolute inset-0 h-full w-full
+            className="absolute h-full w-full
               transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
             aria-hidden="true"
           />
           <HiXMark
-            className="absolute inset-0 h-full w-full -rotate-90 opacity-0
+            className="absolute h-full w-full -rotate-90 opacity-0
               transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-0 group-aria-expanded/menu:opacity-100"
             aria-hidden="true"
           />
@@ -219,7 +221,7 @@ export default function Header({ locale, dict }: {
         inert={!menuOpen}
         onClick={closeOnBlankClick}
       >
-        <ul className="mt-[1.54vw] mb-auto ml-auto flex flex-col desktop:mt-[.31vw] desktop:mr-[.63vw]">
+        <ul className="mt-[1.54vw] mb-auto ml-auto desktop:mt-[.31vw] desktop:mr-[.63vw]">
           {navigationItems.map((item, index) => (
             // --i は現れる順番
             <li
@@ -233,7 +235,7 @@ export default function Header({ locale, dict }: {
               {/* --cut は、ホバー時の背景の左上を斜めに落とす大きさ */}
               <Link
                 className="group/item -ml-[4.1vw] flex min-h-[calc(44px_+_5.13vw)] items-center gap-[4.1vw] pl-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
-                  bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_20%,transparent),transparent)] bg-[length:0%_100%] bg-no-repeat
+                  bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_20%,transparent),transparent)] bg-[length:0%_100%]
                   [--cut:2.05vw]
                   [clip-path:polygon(calc(var(--cut)_+_8px)_-8px,calc(100%_+_8px)_-8px,calc(100%_+_8px)_calc(100%_+_8px),-8px_calc(100%_+_8px),-8px_calc(var(--cut)_+_8px))]
                   transition-[color] duration-200 hover:bg-[length:100%_100%] hover:text-lime focus-visible:bg-[length:100%_100%] focus-visible:outline-2!
@@ -270,7 +272,7 @@ export default function Header({ locale, dict }: {
       {/* 言語の一覧 */}
       <nav
         id="language-menu"
-        className="group/nav pointer-events-auto fixed inset-0 flex overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
           desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)] desktop:pb-[2.08vw]"
         aria-label={dict.common.language}
@@ -278,7 +280,7 @@ export default function Header({ locale, dict }: {
         inert={!languageOpen}
         onClick={closeOnBlankClick}
       >
-        <ul className="mt-[1.54vw] mb-auto ml-auto grid w-[67.6vw] grid-cols-2 gap-x-px desktop:mt-[calc(22px_-_.73vw)] desktop:w-full desktop:gap-y-px">
+        <ul className="mt-[1.54vw] ml-auto grid w-[67.6vw] grid-cols-2 gap-x-px desktop:mt-[calc(22px_-_.73vw)] desktop:w-full desktop:gap-y-px">
           {locales.map((target, index) => (
             // --i は現れる順番。同じ行の2つは同時に出す
             <li
