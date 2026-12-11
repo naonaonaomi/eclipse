@@ -4,8 +4,8 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import ImageViewer, { ImageViewerButton } from "@/components/eclipse/common/ImageViewer";
-import SectionTitle from "@/components/eclipse/common/SectionTitle";
+import ImageViewer, { ImageViewerButton } from "@/components/eclipse/common/media/ImageViewer";
+import SectionTitle from "@/components/eclipse/common/section/SectionTitle";
 import { artSize, characters as characterList, factions, unaffiliatedColor, type CharacterArt } from "@/lib/constants/eclipse-characters";
 import useReveal from "@/lib/hooks/useReveal";
 import useSwipe from "@/lib/hooks/useSwipe";

@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { Fragment } from "react";
-import RiseIn from "@/components/eclipse/common/RiseIn";
-import SectionTitle from "@/components/eclipse/common/SectionTitle";
+import RiseIn from "@/components/eclipse/common/section/RiseIn";
+import SectionTitle from "@/components/eclipse/common/section/SectionTitle";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./About.module.css";
 

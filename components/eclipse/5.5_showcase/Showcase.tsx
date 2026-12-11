@@ -1,8 +1,8 @@
-// 紹介カード「COMBAT DRIVE」を1枚だけ出す、仮置きのセクション
+// ※未使用　　紹介カード「COMBAT DRIVE」を1枚だけ出す、仮置きのセクション
 
-import ShowcaseCards from "@/components/eclipse/common/ShowcaseCards";
 import { showcaseCard } from "@/lib/constants/eclipse-system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import ShowcaseCards from "./ShowcaseCards";
 
 export default function Showcase({ dict }: {
   dict: Pick<Dictionary, "system">;

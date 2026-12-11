@@ -2,16 +2,28 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import PlayMark from "@/components/eclipse/common/PlayMark";
-import RiseIn from "@/components/eclipse/common/RiseIn";
-import SlantButton from "@/components/eclipse/common/SlantButton";
-import { socialIcons } from "@/components/eclipse/common/socialIcons";
+import type { IconType } from "react-icons";
+import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
+import { MdOutlineMail } from "react-icons/md";
+import PlayMark from "@/components/eclipse/common/media/PlayMark";
+import RiseIn from "@/components/eclipse/common/section/RiseIn";
+import SlantButton from "@/components/eclipse/common/ui/SlantButton";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, platformLogos, productsPath, socialLinks } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
 import HeroNews from "./HeroNews";
+
+// 公式SNSの名前ごとのアイコン
+const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
+  X: FaXTwitter,
+  YouTube: FaYoutube,
+  Instagram: FaInstagram,
+  Facebook: FaFacebookF,
+  TikTok: FaTiktok,
+  Email: MdOutlineMail,
+};
 
 // Version表記の先頭の文字
 const versionLabel = "Version ";
@@ -89,7 +101,7 @@ export default function Hero({ locale, dict, newsItems }: {
                   )}
                   <a
                     className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center
-                      hover:text-lime
+                      transition-[color] duration-200 hover:text-lime motion-reduce:transition-none
                       desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
                     href={item.href}
                     target={external ? "_blank" : undefined}

@@ -13,8 +13,7 @@ export default function SlantButton({ className = "", arrowClassName = "", href,
   shine?: boolean;         // ホバーで光の筋を流すか
   children: ReactNode;     // ボタンに出す文字
 }) {
-  const classes = `${styles["slant-button"]} ${shine ? styles["shine"] : ""} relative flex items-center justify-center bg-lime font-bold text-black
-    transition-[scale] duration-300 ease-out active:scale-[.9] motion-reduce:transition-none ${className}`;
+  const classes = `${styles["slant-button"]} ${shine ? styles["shine"] : ""} relative flex items-center justify-center bg-lime font-bold text-black ${className}`;
 
   // 右向きの矢印
   const arrow = (

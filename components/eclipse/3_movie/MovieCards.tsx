@@ -3,8 +3,8 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import MovieThumbnail from "@/components/eclipse/common/MovieThumbnail";
-import ScrollBar from "@/components/eclipse/common/ScrollBar";
+import MovieThumbnail from "@/components/eclipse/common/media/MovieThumbnail";
+import ScrollBar from "@/components/eclipse/common/ui/ScrollBar";
 import { movies } from "@/lib/constants/eclipse-movie";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";

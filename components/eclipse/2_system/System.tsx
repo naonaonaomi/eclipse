@@ -2,9 +2,9 @@
 
 import { Fragment } from "react";
 import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
-import ImageViewer, { type ViewerImage } from "@/components/eclipse/common/ImageViewer";
-import RiseIn from "@/components/eclipse/common/RiseIn";
-import SectionTitle from "@/components/eclipse/common/SectionTitle";
+import ImageViewer, { type ViewerImage } from "@/components/eclipse/common/media/ImageViewer";
+import RiseIn from "@/components/eclipse/common/section/RiseIn";
+import SectionTitle from "@/components/eclipse/common/section/SectionTitle";
 import { combatFeatures, cortexImage, featureImageRatio } from "@/lib/constants/eclipse-system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./System.module.css";

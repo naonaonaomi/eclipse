@@ -3,7 +3,7 @@
 "use client";
 
 import { MdArrowDropDown } from "react-icons/md";
-import RiseIn from "@/components/eclipse/common/RiseIn";
+import RiseIn from "@/components/eclipse/common/section/RiseIn";
 
 const title = "What is ECLIPSE?";
 

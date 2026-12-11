@@ -6,8 +6,8 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { MdArrowDropDown } from "react-icons/md";
 import CornerBrackets from "@/components/eclipse/common/decorations/CornerBrackets";
-import FadingStripes from "@/components/eclipse/common/decorations/FadingStripes";
 import { platformLogos } from "@/lib/constants/eclipse-site";
+import FadingStripes from "./FadingStripes";
 
 // 選べる機種の名前
 export type PlatformName = (typeof platformLogos)[number]["name"];

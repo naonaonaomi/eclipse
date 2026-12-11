@@ -5,7 +5,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import ScrollBar from "@/components/eclipse/common/ScrollBar";
+import ScrollBar from "@/components/eclipse/common/ui/ScrollBar";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";

@@ -5,7 +5,7 @@
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import Crescent from "@/components/eclipse/common/decorations/Crescent";
-import RiseIn from "@/components/eclipse/common/RiseIn";
+import RiseIn from "@/components/eclipse/common/section/RiseIn";
 import useSwipe from "@/lib/hooks/useSwipe";
 import styles from "./ShowcaseCards.module.css";
 

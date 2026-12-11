@@ -3,7 +3,7 @@
 "use client";
 
 import Image from "next/image";
-import { ImageViewerButton, useImageViewer } from "@/components/eclipse/common/ImageViewer";
+import { ImageViewerButton, useImageViewer } from "@/components/eclipse/common/media/ImageViewer";
 
 export default function SystemImage({ index, className }: {
   index: number;     // 画像の一覧での番号（0始まり）

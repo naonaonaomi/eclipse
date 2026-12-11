@@ -10,7 +10,7 @@ import CornerBrackets from "@/components/eclipse/common/decorations/CornerBracke
 import Crescent from "@/components/eclipse/common/decorations/Crescent";
 import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
 import KeepOutTape from "@/components/eclipse/common/decorations/KeepOutTape";
-import SlantButton from "@/components/eclipse/common/SlantButton";
+import SlantButton from "@/components/eclipse/common/ui/SlantButton";
 import { homePath, productsPath } from "@/lib/constants/eclipse-site";
 import { defaultLocale, isLocale, localeMeta, localePath, type BaseLocale } from "@/lib/i18n/config";
 import en from "@/lib/i18n/dictionaries/eclipse/status/en";

@@ -102,10 +102,19 @@ export default function Footer({ locale, dict }: {
       {/* 注意書き */}
       <div className="mt-[8.21vw] border-t border-white/15 pt-[8.21vw] desktop:mt-[2.6vw] desktop:pt-[2.6vw]">
         <p className="flex items-center gap-[2.56vw] font-eclipse-menu text-[2.82vw] tracking-[.24em] text-lime desktop:gap-[.73vw] desktop:text-[.78vw]">
-          <Slashes />
+          {/* ライムの平行四辺形の並び */}
+          <span
+            className="h-[2.56vw] w-[5.15vw] flex-none -skew-x-[24deg] [background:repeating-linear-gradient(90deg,var(--color-lime)_0_20%,transparent_0_40%)]
+              desktop:h-[.73vw] desktop:w-[1.3vw]"
+            aria-hidden="true"
+          />
           NOTICE
           {/* 字間の分だけ左へ寄せる */}
-          <Slashes className="-ms-[.24em]" />
+          <span
+            className="-ms-[.24em] h-[2.56vw] w-[5.15vw] flex-none -skew-x-[24deg] [background:repeating-linear-gradient(90deg,var(--color-lime)_0_20%,transparent_0_40%)]
+              desktop:h-[.73vw] desktop:w-[1.3vw]"
+            aria-hidden="true"
+          />
         </p>
         <ul
           className="mt-[6.15vw] grid gap-[3.08vw] text-[2.82vw] leading-[1.8] tracking-[.04em] text-white/70
@@ -123,24 +132,5 @@ export default function Footer({ locale, dict }: {
         </ul>
       </div>
     </footer>
-  );
-}
-
-// 見出しの脇に添える、ライムの平行四辺形の並び
-function Slashes({ className = "" }: {
-  className?: string;
-}) {
-  return (
-    <span
-      className={`flex flex-none gap-[1.03vw] desktop:gap-[.26vw] ${className}`}
-      aria-hidden="true"
-    >
-      {[0, 1, 2].map((index) => (
-        <span
-          key={index}
-          className="h-[2.56vw] w-[1.03vw] -skew-x-[24deg] bg-lime desktop:h-[.73vw] desktop:w-[.26vw]"
-        />
-      ))}
-    </span>
   );
 }

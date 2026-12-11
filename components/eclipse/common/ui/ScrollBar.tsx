@@ -214,10 +214,14 @@ export default function ScrollBar({ targetRef, controls, label, status, onScrub,
         aria-hidden="true"
       >
         {/* つまみの中央の縦線 */}
-        <span
-          className="pointer-events-none h-[2.05vw] w-[4.36vw] [background:repeating-linear-gradient(90deg,var(--grip)_0_.51vw,transparent_.51vw_1.54vw)]
-            desktop:h-[.42vw] desktop:w-[.89vw] desktop:[background:repeating-linear-gradient(90deg,var(--grip)_0_.1vw,transparent_.1vw_.31vw)]"
-        ></span>
+        <span className="pointer-events-none flex gap-[1.03vw] desktop:gap-[.21vw]">
+          {[0, 1, 2].map((index) => (
+            <span
+              key={index}
+              className="h-[2.05vw] w-[.51vw] bg-[color:var(--grip)] desktop:h-[.42vw] desktop:w-[max(1px,.1vw)]"
+            />
+          ))}
+        </span>
       </span>
     </div>
   );

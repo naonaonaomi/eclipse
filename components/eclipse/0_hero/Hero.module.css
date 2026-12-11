@@ -21,7 +21,6 @@
   /* リンクの共通の見た目 */
   :where(&) a {
     -webkit-tap-highlight-color: transparent;
-    transition: color .2s;
   }
 
   :where(&) a:focus-visible {

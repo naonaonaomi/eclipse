@@ -2,10 +2,10 @@
 
 import type { CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import FadingStripes from "@/components/eclipse/common/decorations/FadingStripes";
 import { platformStores } from "@/lib/constants/eclipse-products";
 import { platformLogos } from "@/lib/constants/eclipse-site";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import FadingStripes from "./FadingStripes";
 import type { PlatformName } from "./PlatformSelect";
 
 export default function BuyButton({ name, platform, label, text }: {

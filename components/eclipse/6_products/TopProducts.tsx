@@ -3,7 +3,7 @@
 import CornerBrackets from "@/components/eclipse/common/decorations/CornerBrackets";
 import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
 import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
-import SlantButton from "@/components/eclipse/common/SlantButton";
+import SlantButton from "@/components/eclipse/common/ui/SlantButton";
 import { productsPath } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";

@@ -2,7 +2,7 @@
 // ホバーの見た目は、親に付けた group で切り替える
 
 import Image from "next/image";
-import PlayMark from "@/components/eclipse/common/PlayMark";
+import PlayMark from "@/components/eclipse/common/media/PlayMark";
 
 export default function MovieThumbnail({ src, duration, sizes, framed = true }: {
   src: string;      // サムネイルの画像

@@ -5,8 +5,8 @@
 import { useEffect, useState } from "react";
 import CornerBrackets from "@/components/eclipse/common/decorations/CornerBrackets";
 import PanelDivider from "@/components/eclipse/common/decorations/PanelDivider";
-import RiseIn from "@/components/eclipse/common/RiseIn";
-import SectionTitle from "@/components/eclipse/common/SectionTitle";
+import RiseIn from "@/components/eclipse/common/section/RiseIn";
+import SectionTitle from "@/components/eclipse/common/section/SectionTitle";
 import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/eclipse-news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import NewsCards from "./NewsCards";
