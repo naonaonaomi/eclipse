@@ -122,7 +122,7 @@ export default async function GameLayout({
       lang={lang}
       dir={localeMeta[lang].dir}
       className={`${eclipseLatin.variable} ${eclipseJp.variable} ${eclipseSerifLatin.variable} ${eclipseSerifJp.variable} ${eclipseDisplayLatin.variable}
-        ${eclipseTitleLatin.variable} ${eclipseMenuLatin.variable} h-full scroll-smooth antialiased [scrollbar-color:var(--color-lime)_var(--color-black)]
+        ${eclipseTitleLatin.variable} ${eclipseMenuLatin.variable} h-full scroll-smooth antialiased [scrollbar-color:var(--color-lime)_color-mix(in_srgb,var(--color-black)_96%,var(--color-white))]
         motion-reduce:scroll-auto`}
       data-scroll-behavior="smooth"
     >

@@ -44,10 +44,3 @@ export type CitySceneText = {
 
 // 解析AI「CORTEX」の紹介に出す画像
 export const cortexImage = `${art}/5_cortex/1.webp`;
-
-// 仮置きの紹介カード「COMBAT DRIVE」。文章は辞書の system.showcase から引く
-export const showcaseCard = {
-  slug: "network-assault",
-  title: ["COMBAT", "DRIVE"],
-  images: combatFeatures.map((feature) => feature.image),
-} as const;

@@ -60,13 +60,6 @@ const messages = {
       "Chase a contradiction in the records, or head for a newly surfaced location? \nRead the analysis and decide what to investigate next.",
     ],
   },
-  showcase: {
-    imagesLabel: "Switch images",
-    imageLabel: "Image {current} / {total}",
-    eyebrow: "ACTION / COMBAT",
-    headline: "Slash. Shoot. Run. Hack.",
-    description: "Hack any system in real time, from enemy cyberbodies to city infrastructure, and break through the enemies in your way.",
-  },
 } satisfies SystemMessages;
 
 export default messages;

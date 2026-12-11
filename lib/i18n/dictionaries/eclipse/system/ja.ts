@@ -66,14 +66,6 @@ const messages = {
       "記録の矛盾を追うか、新たに浮かんだ場所へ向かうか。\n解析結果を読み解き、次の捜査対象を見定めよう。",
     ],
   },
-  // 仮置きの紹介カード「COMBAT DRIVE」
-  showcase: {
-    imagesLabel: "画像の切り替え",
-    imageLabel: "画像 {current} / {total}", // {current} と {total} は数字に置き換わる
-    eyebrow: "ACTION / 戦闘",
-    headline: "斬る、撃つ、駆ける、ハックする",
-    description: "敵の義体から都市インフラまで、あらゆるシステムをリアルタイムにハックし、立ちはだかる敵を突破する。",
-  },
 };
 
 export type SystemMessages = typeof messages;
