@@ -6,10 +6,10 @@
 const art = "/eclipse/movie";
 
 export const movies = [
-  { slug: "launch-trailer",   thumbnail: `${art}/1.webp`, duration: "2:14" },
+  { slug: "launch-trailer",   thumbnail: "/eclipse/news/news-15.webp", duration: "2:14" },
   { slug: "weapons-hacking",  thumbnail: `${art}/2.webp`, duration: "1:38" },
   { slug: "cortex-analysis",  thumbnail: `${art}/3.webp`, duration: "1:52" },
-  { slug: "fragments-of-you", thumbnail: `${art}/4.webp`, duration: "1:06" },
+  { slug: "fragments-of-you", thumbnail: "/eclipse/news/news-2.webp", duration: "1:06" },
 ] as const;
 
 // 動画を特定する名前

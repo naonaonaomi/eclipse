@@ -134,24 +134,23 @@ export default function System({ dict }: {
             {/* フォルダーの中身 */}
             <div className={styles["folder-body"]}>
               {/* 捜査の説明と都市の風景 */}
-              <RiseIn className={styles["chapter-intro"]}>
-                <div>
-                  <h4 className={`${styles["world-title"]} font-eclipse-display`}>
-                    {worldTitle}
-                    {system.investigation.worldLabel && (
-                      <span className={`${styles["label"]} font-eclipse`}>{system.investigation.worldLabel}</span>
-                    )}
-                  </h4>
-                  <p className={`${styles["lead"]} body-text`}>
-                    <Lines text={system.investigation.lead} />
-                  </p>
-                </div>
-
-                {/* 都市の風景の切り替え */}
+              <RiseIn>
                 <SystemScenes
                   label={system.investigation.scenesLabel}
                   scenes={system.investigation.scenes}
-                />
+                >
+                  <div>
+                    <h4 className={`${styles["world-title"]} font-eclipse-display`}>
+                      {worldTitle}
+                      {system.investigation.worldLabel && (
+                        <span className={`${styles["label"]} font-eclipse`}>{system.investigation.worldLabel}</span>
+                      )}
+                    </h4>
+                    <p className={`${styles["lead"]} body-text`}>
+                      <Lines text={system.investigation.lead} />
+                    </p>
+                  </div>
+                </SystemScenes>
               </RiseIn>
 
               {/* 解析AIの紹介 */}
