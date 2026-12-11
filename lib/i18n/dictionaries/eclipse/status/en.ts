@@ -4,16 +4,15 @@ import type { StatusMessages } from "./ja";
 const messages = {
   notFound: {
     label: "Page not found",
-    heading: "We couldn’t find that page",
+    heading: "This page seems to have become a Ghost",
     body: "The URL may have changed, or the page may have been removed. \nPlease head back to the top page and try again.",
   },
   error: {
     label: "Something went wrong",
-    heading: "This page couldn’t be displayed",
+    heading: "The AI seems to have ignored its orders",
     body: "A temporary problem has occurred. \nPlease wait a moment and try again.",
   },
   toTop: "BACK TO TOP",
-  toProducts: "VIEW PRODUCTS",
   retry: "TRY AGAIN",
 } satisfies StatusMessages;
 

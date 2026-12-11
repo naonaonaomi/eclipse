@@ -3,7 +3,7 @@
 /* 左右を斜めに切ったボタン。--slant は斜めに切る幅 */
 .slant-button {
   clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-  transition: scale .3s ease-out;
+  transition: scale .2s ease-out;
 
   @media(prefers-reduced-motion:reduce) {
     transition: none;
