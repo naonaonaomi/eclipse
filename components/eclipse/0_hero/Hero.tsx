@@ -70,22 +70,21 @@ export default function Hero({ locale, dict, newsItems }: {
       {/* 公式SNS */}
       <RiseIn
         className={`absolute right-[6.15vw] bottom-[10.26vw] left-[6.15vw] text-white ${styles["sns"]}
-          desktop:top-[8vw] desktop:right-[2.4vw] desktop:bottom-auto desktop:left-auto`}
+          desktop:top-[7vw] desktop:right-[2.4vw] desktop:bottom-auto desktop:left-auto`}
         mobileOnly
       >
         <nav
-          className="flex flex-col items-center gap-[2.05vw] desktop:gap-[1vw]"
+          className="flex flex-col items-center gap-[2.05vw] desktop:gap-[1.25vw]"
           id="hero-sns"
           aria-labelledby="follow-us"
         >
           <span
-            className="text-[2.56vw] font-semibold tracking-[1.03vw] desktop:text-[.5vw] desktop:tracking-[.2vw] desktop:[writing-mode:vertical-rl]"
+            className="text-[2.82vw] font-semibold tracking-[1.13vw] desktop:text-[.57vw] desktop:tracking-[.23vw] desktop:[writing-mode:vertical-rl]"
             id="follow-us"
           >
             FOLLOW US
           </span>
-          <span className="hidden desktop:block desktop:h-[1.6vw] desktop:w-[1px] desktop:bg-white/50" aria-hidden="true" />
-          <ul className={`flex items-center desktop:flex-col desktop:gap-[.2vw] ${styles["sns-frame"]}`}>
+          <ul className={`flex items-center desktop:flex-col desktop:gap-[.25vw] ${styles["sns-frame"]}`}>
             {socialLinks.map((item) => {
               const Icon = socialIcons[item.label];
               const external = item.href.startsWith("http");
@@ -95,20 +94,20 @@ export default function Hero({ locale, dict, newsItems }: {
                   {/* 区切り線 */}
                   {!external && (
                     <span
-                      className="mx-[2.05vw] h-[4.1vw] w-[1px] flex-none bg-white/50 desktop:mx-0 desktop:my-[.4vw] desktop:h-[1px] desktop:w-[1.2vw]"
+                      className="mx-[2.05vw] h-[4.1vw] w-[1px] flex-none bg-white/50 desktop:mx-0 desktop:my-[.5vw] desktop:h-[1px] desktop:w-[1.5vw]"
                       aria-hidden="true"
                     />
                   )}
                   <a
                     className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center
                       transition-[color] duration-200 hover:text-lime motion-reduce:transition-none
-                      desktop:h-[2vw] desktop:min-h-0 desktop:w-[2vw] desktop:min-w-0"
+                      desktop:h-[2.25vw] desktop:min-h-0 desktop:w-[2.25vw] desktop:min-w-0"
                     href={item.href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
                     aria-label={item.label}
                   >
-                    <Icon className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]" aria-hidden="true" />
+                    <Icon className="h-[5.64vw] w-[5.64vw] flex-none desktop:h-[1.3vw] desktop:w-[1.3vw]" aria-hidden="true" />
                   </a>
                 </li>
               );

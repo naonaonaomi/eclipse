@@ -24,7 +24,7 @@ export default function Footer({ locale, dict }: {
 
   return (
     <footer className="bg-black px-[var(--gutter-wide)] pt-[5.13vw] pb-[15.38vw] leading-[normal] text-white desktop:pt-[3.13vw] desktop:pb-[5.21vw]">
-      <div className="desktop:grid desktop:grid-cols-[29.17vw_1fr_auto] desktop:items-start desktop:gap-x-[6.25vw]">
+      <div className="relative desktop:grid desktop:grid-cols-[29.17vw_1fr] desktop:items-start desktop:gap-x-[6.25vw]">
         <div className="flex items-start justify-between desktop:contents">
           {/* タイトルロゴ */}
           <Link
@@ -51,7 +51,7 @@ export default function Footer({ locale, dict }: {
           </Link>
 
           {/* TOPへ戻るボタン */}
-          <div className="desktop:order-last">
+          <div className="desktop:absolute desktop:top-0 desktop:right-0">
             <TopButton label={footer.toTop} />
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function Footer({ locale, dict }: {
       </div>
 
       {/* 注意書き */}
-      <div className="mt-[8.21vw] border-t border-white/15 pt-[8.21vw] desktop:mt-[2.6vw] desktop:pt-[2.6vw]">
+      <div className="mt-[6.15vw] border-t border-white/15 pt-[8.21vw] desktop:mt-[1.88vw] desktop:pt-[2.6vw]">
         <p className="flex items-center gap-[2.56vw] font-eclipse-menu text-[2.82vw] tracking-[.24em] text-lime desktop:gap-[.73vw] desktop:text-[.78vw]">
           {/* ライムの平行四辺形の並び */}
           <span
