@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/subset-fonts.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/subset-fonts.mjs --check",
+    "prebuild": "node scripts/subset-fonts.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

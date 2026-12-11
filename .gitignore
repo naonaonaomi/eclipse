@@ -43,3 +43,7 @@ next-env.d.ts
 
 # docs
 /docs/
+
+# 自動で作るフォント（scripts/subset-fonts.mjs）
+/app/fonts/*.woff2
+/app/fonts/glyphs.json

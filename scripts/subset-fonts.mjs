@@ -1,5 +1,5 @@
 // サイトで使う文字だけを収めた和文フォントを app/fonts に作る
-// 文章を変えたら npm run fonts で作り直す。npm run build の前に、文字の不足を自動で調べる
+// npm run dev と npm run build の前に自動で動く。文字が変わっていなければ何もしない
 
 import fs from "node:fs";
 import path from "node:path";
@@ -77,20 +77,14 @@ async function loadSource(url) {
 
 const text = collectText();
 
-if (process.argv.includes("--check")) {
-  // 記録にない文字が文章に増えていないか調べる
-  const recorded = fs.existsSync(glyphsFile) ? JSON.parse(fs.readFileSync(glyphsFile, "utf8")) : {};
-  const missing = fonts
-    .map(({ key }) => ({ key, chars: [...text[key]].filter((char) => !(recorded[key] ?? "").includes(char)).join("") }))
-    .filter(({ chars }) => chars);
+// 前回に収めた文字の記録
+const recorded = fs.existsSync(glyphsFile) ? JSON.parse(fs.readFileSync(glyphsFile, "utf8")) : {};
 
-  if (missing.length > 0) {
-    for (const { key, chars } of missing) console.error(`フォントにない文字があります（${key}）: ${chars}`);
-    console.error("npm run fonts を実行して、フォントを作り直してください。");
-    process.exit(1);
-  }
+// フォントがそろっていて、収める文字も前回と同じか
+const upToDate = fonts.every(({ key, file }) => recorded[key] === text[key] && fs.existsSync(path.join(outDir, file)));
 
-  console.log("フォントの文字は足りています。");
+if (upToDate) {
+  console.log("フォントは最新です。");
 } else {
   const { default: subsetFont } = await import("subset-font");
 
