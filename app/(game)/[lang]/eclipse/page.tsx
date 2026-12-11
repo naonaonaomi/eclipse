@@ -73,7 +73,7 @@ export default async function GameSite(props: PageProps<"/[lang]/eclipse">) {
       />
       <Footer
         locale={lang}
-        dict={dict}
+        dict={{ footer: dict.footer, hero: dict.hero }}
       />
     </>
   );

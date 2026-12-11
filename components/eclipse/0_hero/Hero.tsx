@@ -4,13 +4,13 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import PlayMark from "@/components/eclipse/common/PlayMark";
 import RiseIn from "@/components/eclipse/common/RiseIn";
+import SlantButton from "@/components/eclipse/common/SlantButton";
 import { socialIcons } from "@/components/eclipse/common/socialIcons";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
-import { gameSite, platformLogos, socialLinks } from "@/lib/constants/eclipse-site";
-import type { Locale } from "@/lib/i18n/config";
+import { gameSite, platformLogos, productsPath, socialLinks } from "@/lib/constants/eclipse-site";
+import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
-import HeroBuyButton from "./HeroBuyButton";
 import HeroNews from "./HeroNews";
 
 // Version表記の先頭の文字
@@ -128,10 +128,15 @@ export default function Hero({ locale, dict, newsItems }: {
       >
         {/* 購入ボタン */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>
-          <HeroBuyButton
-            locale={locale}
-            label={dict.hero.buyNow}
-          />
+          <SlantButton
+            className="h-[8.7vw] min-w-[58vw] shrink-0 px-[13vw] text-[3.1vw] tracking-[.8vw] [--slant:10%]
+              desktop:h-[3vw] desktop:min-w-[16vw] desktop:px-[3.8vw] desktop:text-[1.1vw] desktop:tracking-[.23vw]"
+            arrowClassName="right-[7vw] h-[5.5vw] w-[5.5vw] desktop:right-[1.6vw] desktop:h-[1.8vw] desktop:w-[1.8vw]"
+            href={localePath(locale, productsPath)}
+            shine
+          >
+            {dict.hero.buyNow}
+          </SlantButton>
         </div>
 
         {/* 対応プラットフォーム */}

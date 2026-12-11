@@ -52,7 +52,7 @@ export default async function ProductsPage(props: PageProps<"/[lang]/eclipse/pro
       </div>
       <Footer
         locale={lang}
-        dict={dict}
+        dict={{ footer: dict.footer, hero: dict.hero }}
       />
     </>
   );

@@ -5,14 +5,13 @@ const messages = {
     { label: "発売日", value: "好評販売中" },
     { label: "プレイ人数", value: "1人" },
     { label: "ジャンル", value: "SFアクションアドベンチャー" },
-    { label: "レーティング", value: "CERO：B（12才以上対象）" },
+    { label: "レーティング", value: "CERO：C（15才以上対象）" },
   ],
   platforms: "対応ハード",          // 内容は対応機種のロゴ
   languages: {
     label: "対応言語",
     value: "日本語、英語、フランス語、イタリア語、ドイツ語、スペイン語、ポーランド語、ポルトガル語（ブラジル）、中国語（繁体字・簡体字）、韓国語、アラビア語",
   },
-  navLabel: "フッターナビゲーション",
   toTop: "ページのTOPへ戻る",
   // 架空のサイトであることを伝える注意書き
   notices: [

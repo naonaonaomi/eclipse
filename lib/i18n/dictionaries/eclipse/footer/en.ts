@@ -5,14 +5,13 @@ const messages = {
     { label: "Release", value: "Now Available" },
     { label: "Players", value: "1" },
     { label: "Genre", value: "Sci-Fi Action-Adventure" },
-    { label: "Rating", value: "CERO: B (Ages 12 and up)" },
+    { label: "Rating", value: "CERO: C (Ages 15 and up)" },
   ],
   platforms: "Platforms",
   languages: {
     label: "Languages",
     value: "Japanese, English, French, Italian, German, Spanish, Polish, Portuguese (Brazil), Chinese (Traditional / Simplified), Korean, Arabic",
   },
-  navLabel: "Footer navigation",
   toTop: "Back to TOP",
   notices: [
     "This site is a creative portfolio work based on a fictional game. The game, updates, products, prices, and release dates shown here are fictional, and no game or product is sold or distributed.",

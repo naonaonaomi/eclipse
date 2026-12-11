@@ -1,7 +1,7 @@
 const messages = {
   subtitle: "GHOST AWAKENING",
   available: "配信中",
-  buyNow: "購入する",
+  buyNow: "好評発売中",
 };
 
 export type HeroMessages = typeof messages;

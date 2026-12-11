@@ -10,6 +10,7 @@ import CornerBrackets from "@/components/eclipse/common/decorations/CornerBracke
 import Crescent from "@/components/eclipse/common/decorations/Crescent";
 import GridBackdrop from "@/components/eclipse/common/decorations/GridBackdrop";
 import KeepOutTape from "@/components/eclipse/common/decorations/KeepOutTape";
+import SlantButton from "@/components/eclipse/common/SlantButton";
 import { homePath, productsPath } from "@/lib/constants/eclipse-site";
 import { defaultLocale, isLocale, localeMeta, localePath, type BaseLocale } from "@/lib/i18n/config";
 import en from "@/lib/i18n/dictionaries/eclipse/status/en";
@@ -140,46 +141,14 @@ export default function StatusScreen({ kind, onRetry }: {
           desktop:mt-[2.08vw] desktop:w-auto desktop:flex-row desktop:gap-[2.08vw] desktop:px-0`}
         style={{ "--i": 6 } as CSSProperties}
       >
-        {/* 主ボタン */}
-        <div className="glow-lime flex w-full desktop:w-auto">
-          {onRetry ? (
-            <button
-              className="relative flex h-[13.33vw] min-h-[44px] w-full items-center justify-center bg-lime px-[12.31vw] text-[3.59vw] font-bold tracking-[.16em] text-black cursor-pointer
-                [clip-path:polygon(5.13vw_0,100%_0,calc(100%_-_5.13vw)_100%,0_100%)] shine
-                desktop:h-[3.13vw] desktop:w-auto desktop:min-w-[16.67vw] desktop:px-[3.65vw] desktop:text-[1.04vw] desktop:[clip-path:polygon(1.25vw_0,100%_0,calc(100%_-_1.25vw)_100%,0_100%)]"
-              type="button"
-              onClick={onRetry}
-            >
-              {text.retry}
-              <MdOutlineKeyboardArrowRight
-                className="absolute right-[7.18vw] h-[5.64vw] w-[5.64vw] flex-none desktop:right-[1.77vw] desktop:h-[1.77vw] desktop:w-[1.77vw]"
-                aria-hidden="true"
-              />
-            </button>
-          ) : (
-            <Link
-              className="relative flex h-[13.33vw] min-h-[44px] w-full items-center justify-center bg-lime px-[12.31vw] text-[3.59vw] font-bold tracking-[.16em] text-black
-                [clip-path:polygon(5.13vw_0,100%_0,calc(100%_-_5.13vw)_100%,0_100%)] shine
-                desktop:h-[3.13vw] desktop:w-auto desktop:min-w-[16.67vw] desktop:px-[3.65vw] desktop:text-[1.04vw] desktop:[clip-path:polygon(1.25vw_0,100%_0,calc(100%_-_1.25vw)_100%,0_100%)]"
-              href={localePath(locale, homePath)}
-            >
-              {text.toTop}
-              <MdOutlineKeyboardArrowRight
-                className="absolute right-[7.18vw] h-[5.64vw] w-[5.64vw] flex-none desktop:right-[1.77vw] desktop:h-[1.77vw] desktop:w-[1.77vw]"
-                aria-hidden="true"
-              />
-            </Link>
-          )}
-        </div>
-
         {/* 副リンク */}
         <Link
           className="group flex min-h-[44px] items-center gap-[1.03vw] text-[3.33vw] font-bold tracking-[.16em]
             transition-[color] duration-200 hover:text-lime focus-visible:text-lime motion-reduce:transition-none
             desktop:gap-[.31vw] desktop:text-[.94vw]"
-          href={localePath(locale, onRetry ? homePath : productsPath)}
+          href={localePath(locale, homePath)}
         >
-          {onRetry ? text.toTop : text.toProducts}
+          {text.toTop}
           <MdOutlineKeyboardArrowRight
             className="h-[5.13vw] w-[5.13vw] flex-none
               transition-[translate] duration-200 ease-out group-hover:translate-x-[1.03vw] group-focus-visible:translate-x-[1.03vw] motion-reduce:transition-none
@@ -187,6 +156,20 @@ export default function StatusScreen({ kind, onRetry }: {
             aria-hidden="true"
           />
         </Link>
+
+        {/* 主ボタン */}
+        <div className="glow-lime flex w-full desktop:w-auto">
+          <SlantButton
+            className="h-[13.33vw] min-h-[44px] w-full px-[12.31vw] text-[3.59vw] tracking-[.16em] [--slant:5.13vw]
+              desktop:h-[3.13vw] desktop:w-auto desktop:min-w-[16.67vw] desktop:px-[3.65vw] desktop:text-[1.04vw] desktop:[--slant:1.25vw]"
+            arrowClassName="right-[7.18vw] h-[5.64vw] w-[5.64vw] desktop:right-[1.77vw] desktop:h-[1.77vw] desktop:w-[1.77vw]"
+            href={onRetry ? undefined : localePath(locale, productsPath)}
+            onClick={onRetry}
+            shine
+          >
+            {onRetry ? text.retry : text.toProducts}
+          </SlantButton>
+        </div>
       </div>
     </section>
   );
