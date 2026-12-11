@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getNewsItems, getRelease } from "@/lib/constants/eclipse-news";
+import { getNewsItems } from "@/lib/constants/eclipse-news";
 import { getProducts } from "@/lib/constants/eclipse-products";
 import { gameSite, productsPath } from "@/lib/constants/eclipse-site";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { fillTitle, gamePageMetadata } from "@/lib/utils/eclipse-metadata";
+import { gamePageMetadata } from "@/lib/utils/eclipse-metadata";
 import Products from "@/components/eclipse/6_products/Products";
 import Footer from "@/components/eclipse/footer/Footer";
 
@@ -22,7 +22,7 @@ export async function generateMetadata(
     locale: lang,
     path: productsPath,
     pageTitle: dict.products.pageTitle,
-    description: fillTitle(dict.meta.productsDescription, dict),
+    description: dict.meta.productsDescription,
     dict,
   });
 }
@@ -53,7 +53,6 @@ export default async function ProductsPage(props: PageProps<"/[lang]/eclipse/pro
       <Footer
         locale={lang}
         dict={dict}
-        release={getRelease(newsItems, localeMeta[lang].base)}
       />
     </>
   );

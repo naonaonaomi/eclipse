@@ -2,9 +2,8 @@
 export const gameSite = {
   title: "ECLIPSE",
   version: "1.2",
-  copyrightHolder: "［制作者名・制作チーム名］", // 著作権表示の名前
-  indexable: true,                              // 検索結果に出すか。false にすると noindex が付く
-  themeColor: "#252736",                        // ブラウザの枠の色。globals.css の black と同じ値
+  indexable: true,       // 検索結果に出すか。false にすると noindex が付く
+  themeColor: "#252736", // ブラウザの枠の色。globals.css の black と同じ値
   ogImage: { url: "/eclipse/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン
   icons: {
@@ -46,7 +45,7 @@ export const navigationItems = [
   { label: "PRODUCTS", id: "products" },
 ] as const;
 
-// HEROに出す公式SNS
+// HEROとフッターに出す公式SNS
 export const socialLinks = [
   { label: "X", href: "https://x.com/" },
   { label: "YouTube", href: "https://www.youtube.com/" },

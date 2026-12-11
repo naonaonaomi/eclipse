@@ -1,3 +1,5 @@
+// 指定された言語の辞書を読み込んで返す（en-US は英語の辞書を使う）
+
 import "server-only";
 
 import type { BaseLocale, Locale } from "./config";
@@ -29,7 +31,7 @@ export type Dictionary = {
   status: StatusMessages;
 };
 
-// 指定された言語の辞書を読み込んで返す（en-US は英語の辞書を使う）
+
 export async function getDictionary(locale: Locale): Promise<Dictionary> {
 
   // 言語ごとの翻訳ファイルの読み込み

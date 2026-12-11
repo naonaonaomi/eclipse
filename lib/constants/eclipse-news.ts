@@ -74,23 +74,6 @@ export function getNewsItems(): NewsItem[] {
   });
 }
 
-// 発売を知らせる記事。公開日を発売日として使う
-const launchSlug: NewsSlug = "info-launch";
-
-// 発売日と発売年を返す
-export function getRelease(newsItems: readonly NewsItem[], locale: BaseLocale) {
-  const launch = newsItems.find((item) => item.slug === launchSlug);
-  if (!launch) return { date: "", year: "" };
-
-  const [year, month, date] = launch.date.split(".").map(Number);
-  const format = new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-
-  return {
-    date: format.format(new Date(Date.UTC(year, month - 1, date))), // 発売日
-    year: String(year),                                             // 著作権表示に使う
-  };
-}
-
 // 記事1件分の翻訳
 export type NewsItemText = {
   title: string;

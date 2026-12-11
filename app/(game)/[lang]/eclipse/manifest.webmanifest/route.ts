@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { gameSite, homePath } from "@/lib/constants/eclipse-site";
 import { isLocale, localeMeta, localePath, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { fillTitle, gameFullTitle } from "@/lib/utils/eclipse-metadata";
+import { gameFullTitle } from "@/lib/utils/eclipse-metadata";
 
 export const dynamic = "force-static";
 
@@ -21,7 +21,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/[lang]/e
   const manifest: MetadataRoute.Manifest = {
     name: gameFullTitle(dict),
     short_name: gameSite.title,
-    description: fillTitle(dict.meta.description, dict),
+    description: dict.meta.description,
     lang,
     dir: localeMeta[lang].dir,
     start_url: localePath(lang, homePath),

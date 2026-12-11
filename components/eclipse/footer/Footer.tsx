@@ -1,23 +1,18 @@
 // サイト最下部の共通フッター
 
+import { Fragment } from "react";
 import Image from "next/image";
-import { gameSite, navigationItems, platformLogos, productsPath } from "@/lib/constants/eclipse-site";
+import { socialIcons } from "@/components/eclipse/common/socialIcons";
+import { gameSite, navigationItems, platformLogos, productsPath, socialLinks } from "@/lib/constants/eclipse-site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import TopButton from "./TopButton";
 
-export default function Footer({ locale, dict, release }: {
+export default function Footer({ locale, dict }: {
   locale: Locale;
   dict: Pick<Dictionary, "footer" | "hero">;
-  release: { date: string; year: string }; // 発売日と発売年
 }) {
   const { footer } = dict;
-
-  // 発売日とジャンル
-  const facts = [
-    footer.release.replace("{date}", release.date),
-    footer.genre,
-  ];
 
   return (
     <footer className="bg-black px-[var(--gutter)] py-[15.38vw] leading-[normal] text-white desktop:py-[3.13vw]">
@@ -41,49 +36,50 @@ export default function Footer({ locale, dict, release }: {
         <TopButton label={footer.toTop} />
       </div>
 
-      {/* 発売情報 */}
-      <ul
-        className="mt-[5.13vw] flex flex-col gap-[1.54vw] text-[3.08vw] font-bold tracking-[.08em]
-          desktop:mt-[1.25vw] desktop:gap-[.31vw] desktop:text-[.83vw]"
+      {/* 製品情報 */}
+      <dl
+        className="mt-[5.13vw] grid grid-cols-[auto_1fr] items-start gap-x-[5.13vw] gap-y-[2.05vw] text-[3.08vw] font-bold tracking-[.08em]
+          desktop:mt-[1.25vw] desktop:gap-x-[2.08vw] desktop:gap-y-[.42vw] desktop:text-[.83vw]"
       >
-        {facts.map((fact) => (
-          <li key={fact}>{fact}</li>
+        {footer.facts.map((fact) => (
+          <Fragment key={fact.label}>
+            <dt className="opacity-70">{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </Fragment>
         ))}
-      </ul>
 
-      {/* 対応機種 */}
-      <div
-        className="mt-[3.08vw] flex flex-col gap-[2.05vw] text-[3.08vw] font-bold tracking-[.08em]
-          desktop:mt-[.63vw] desktop:flex-row desktop:items-center desktop:gap-[1.25vw] desktop:text-[.83vw]"
-      >
-        <p id="footer-platforms">{footer.platforms}</p>
-        <ul
-          className="flex h-[6.15vw] items-center gap-[4.1vw] desktop:h-[1.67vw] desktop:gap-[1.25vw]"
-          aria-labelledby="footer-platforms"
-        >
-          {platformLogos.map((logo) => (
-            <li
-              key={logo.name}
-              className="flex h-full items-center"
-            >
-              <Image
-                src={`/eclipse/platform-logos/${logo.file}white.svg`}
-                alt={logo.name}
-                width={logo.width}
-                height={logo.height}
-                className={`${logo.size} w-auto`}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+        {/* 対応ハード */}
+        <dt className="leading-[6.15vw] opacity-70 desktop:leading-[1.67vw]">{footer.platforms}</dt>
+        <dd>
+          <ul className="flex flex-wrap items-center gap-x-[4.1vw] gap-y-[2.05vw] desktop:gap-x-[1.25vw] desktop:gap-y-[.42vw]">
+            {platformLogos.map((logo) => (
+              <li
+                key={logo.name}
+                className="flex h-[6.15vw] items-center desktop:h-[1.67vw]"
+              >
+                <Image
+                  src={`/eclipse/platform-logos/${logo.file}white.svg`}
+                  alt={logo.name}
+                  width={logo.width}
+                  height={logo.height}
+                  className={`${logo.size} w-auto`}
+                />
+              </li>
+            ))}
+          </ul>
+        </dd>
+
+        {/* 対応言語 */}
+        <dt className="opacity-70">{footer.languages.label}</dt>
+        <dd>{footer.languages.value}</dd>
+      </dl>
 
       {/* セクションと製品ページへのリンク */}
       <nav
         className="mt-[5.13vw] desktop:mt-[1.25vw]"
         aria-label={footer.navLabel}
       >
-        <ul className="flex flex-wrap gap-x-[6.15vw] text-[3.08vw] font-bold tracking-[.08em] desktop:gap-x-[2.08vw] desktop:text-[.83vw]">
+        <ul className="flex flex-wrap gap-x-[6.15vw] font-eclipse-menu text-[3.08vw] tracking-[.08em] desktop:gap-x-[2.08vw] desktop:text-[.83vw]">
           {navigationItems.map((item) => (
             <li key={item.id}>
               <a
@@ -104,13 +100,31 @@ export default function Footer({ locale, dict, release }: {
         ))}
       </ul>
 
-      {/* 著作権表示 */}
-      <p
-        className="mt-[8.21vw] border-t border-white/15 pt-[5.13vw] text-[2.56vw] tracking-[.08em]
-          desktop:mt-[2.08vw] desktop:pt-[1.25vw] desktop:text-[.68vw]"
-      >
-        <small className="text-[length:inherit]">© {release.year} {gameSite.copyrightHolder}</small>
-      </p>
+      {/* 公式SNS */}
+      <div className="mt-[8.21vw] border-t border-white/15 pt-[3.08vw] desktop:mt-[2.08vw] desktop:pt-[.83vw]">
+        <ul className="-ml-[3.08vw] flex flex-wrap items-center desktop:-ml-[.63vw]">
+          {socialLinks.map((item) => {
+            const Icon = socialIcons[item.label];
+            const external = item.href.startsWith("http");
+
+            return (
+              <li key={item.label}>
+                <a
+                  className="flex h-[11.28vw] min-h-[44px] w-[11.28vw] min-w-[44px] items-center justify-center
+                    transition-[color] duration-200 hover:text-lime motion-reduce:transition-none
+                    desktop:h-[2.5vw] desktop:w-[2.5vw]"
+                  href={item.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                  aria-label={item.label}
+                >
+                  <Icon className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.25vw] desktop:w-[1.25vw]" aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </footer>
   );
 }

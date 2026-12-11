@@ -2,11 +2,9 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import type { IconType } from "react-icons";
-import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
-import { MdOutlineMail } from "react-icons/md";
 import PlayMark from "@/components/eclipse/common/PlayMark";
 import RiseIn from "@/components/eclipse/common/RiseIn";
+import { socialIcons } from "@/components/eclipse/common/socialIcons";
 import type { NewsItem } from "@/lib/constants/eclipse-news";
 import { gameSite, platformLogos, socialLinks } from "@/lib/constants/eclipse-site";
 import type { Locale } from "@/lib/i18n/config";
@@ -14,16 +12,6 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
 import HeroBuyButton from "./HeroBuyButton";
 import HeroNews from "./HeroNews";
-
-// 公式SNSの名前ごとのアイコン
-const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
-  X: FaXTwitter,
-  YouTube: FaYoutube,
-  Instagram: FaInstagram,
-  Facebook: FaFacebookF,
-  TikTok: FaTiktok,
-  Email: MdOutlineMail,
-};
 
 // Version表記の先頭の文字
 const versionLabel = "Version ";

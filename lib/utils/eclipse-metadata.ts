@@ -1,3 +1,5 @@
+// ECLIPSE 側の各ページの <head> に入るメタデータ（検索結果や SNS の共有カードに出る情報）を組み立てる
+
 import type { Metadata } from "next";
 import { gameSite } from "@/lib/constants/eclipse-site";
 import { canonicalLocale, localePath, translatedLocales, type Locale } from "@/lib/i18n/config";
@@ -6,16 +8,6 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 // ゲームの正式名。タイトルと副題をつなげる
 export function gameFullTitle(dict: Pick<Dictionary, "hero">) {
   return `${gameSite.title} ${dict.hero.subtitle}`;
-}
-
-// 文章の {title} をゲームの正式名に置き換える
-export function fillTitle(text: string, dict: Pick<Dictionary, "hero">) {
-  return text.replaceAll("{title}", gameFullTitle(dict));
-}
-
-// サイト名を作る。架空のゲームサイトであることを示す言葉を含む
-export function gameSiteTitle(dict: Pick<Dictionary, "hero" | "meta">) {
-  return fillTitle(dict.meta.homeTitle, dict);
 }
 
 // ロケールを OGP の形（ja_JP、en_US）にする
@@ -34,10 +26,10 @@ export function gamePageMetadata({ locale, path, pageTitle, description, dict }:
   dict: Pick<Dictionary, "hero" | "meta">;
 }): Metadata {
   const fullTitle = gameFullTitle(dict);
-  const siteTitle = gameSiteTitle(dict);
+  const siteTitle = dict.meta.homeTitle;
   const sharedTitle = pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle;
   const canonical = canonicalLocale(locale);
-  const image = { ...gameSite.ogImage, alt: fillTitle(dict.meta.ogImageAlt, dict) };
+  const image = { ...gameSite.ogImage, alt: dict.meta.ogImageAlt };
 
   return {
     title: pageTitle ?? { absolute: sharedTitle },
