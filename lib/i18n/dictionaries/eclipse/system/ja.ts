@@ -5,7 +5,7 @@ const features: Record<CombatSlug, CombatFeatureText> = {
   weapons: {
     label: "武器",
     text: "接近戦ではブレードで斬り込み、離れた敵にはハンドガンで応戦。敵の間合いや動きに合わせて使い分け、流れるように攻撃をつなげ。",
-    imageAlt: "街路を滑りながら、捜査官がドローンにハンドガンを向ける。",
+    imageAlt: "貨物ヤードで、捜査官がブレードを振り抜きながら、機械兵にハンドガンを撃ち込む。",
   },
   hacking: {
     label: "ハッキング",

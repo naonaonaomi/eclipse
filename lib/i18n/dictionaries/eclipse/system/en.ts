@@ -10,7 +10,7 @@ const messages = {
       weapons: {
         label: "",
         text: "Cut in with your blade up close and answer distant enemies with your handgun. Switch between them to match each enemy’s range and movement, and chain your attacks in one fluid motion.",
-        imageAlt: "Sliding down a street, the investigator aims a handgun at a drone.",
+        imageAlt: "In a freight yard, the investigator swings a blade while firing a handgun into a combat robot.",
       },
       hacking: {
         label: "",
