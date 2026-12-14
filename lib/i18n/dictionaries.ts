@@ -31,44 +31,32 @@ export type Dictionary = {
   status: StatusMessages;
 };
 
+// 辞書の区分と、その翻訳ファイルを置くフォルダ
+const sections: Record<keyof Dictionary, string> = {
+  common:     "common",
+  hero:       "home/hero",
+  news:       "news",
+  system:     "system",
+  about:      "about",
+  characters: "characters",
+  footer:     "footer",
+  movie:      "movie",
+  products:   "products",
+  meta:       "meta",
+  status:     "status",
+};
 
 export async function getDictionary(locale: Locale): Promise<Dictionary> {
+  const base: BaseLocale = localeMeta[locale].base;
 
-  // 言語ごとの翻訳ファイルの読み込み
-  const bases: Record<BaseLocale, () => Promise<Dictionary>> = {
-    ja: async () => {
-      const [common, hero, news, system, about, characters, footer, movie, products, meta, status] = await Promise.all([
-        import("./dictionaries/common/ja").then((m) => m.default),
-        import("./dictionaries/home/hero/ja").then((m) => m.default),
-        import("./dictionaries/news/ja").then((m) => m.default),
-        import("./dictionaries/system/ja").then((m) => m.default),
-        import("./dictionaries/about/ja").then((m) => m.default),
-        import("./dictionaries/characters/ja").then((m) => m.default),
-        import("./dictionaries/footer/ja").then((m) => m.default),
-        import("./dictionaries/movie/ja").then((m) => m.default),
-        import("./dictionaries/products/ja").then((m) => m.default),
-        import("./dictionaries/meta/ja").then((m) => m.default),
-        import("./dictionaries/status/ja").then((m) => m.default),
-      ]);
-      return { common, hero, news, system, about, characters, footer, movie, products, meta, status };
-    },
-    en: async () => {
-      const [common, hero, news, system, about, characters, footer, movie, products, meta, status] = await Promise.all([
-        import("./dictionaries/common/en").then((m) => m.default),
-        import("./dictionaries/home/hero/en").then((m) => m.default),
-        import("./dictionaries/news/en").then((m) => m.default),
-        import("./dictionaries/system/en").then((m) => m.default),
-        import("./dictionaries/about/en").then((m) => m.default),
-        import("./dictionaries/characters/en").then((m) => m.default),
-        import("./dictionaries/footer/en").then((m) => m.default),
-        import("./dictionaries/movie/en").then((m) => m.default),
-        import("./dictionaries/products/en").then((m) => m.default),
-        import("./dictionaries/meta/en").then((m) => m.default),
-        import("./dictionaries/status/en").then((m) => m.default),
-      ]);
-      return { common, hero, news, system, about, characters, footer, movie, products, meta, status };
-    },
-  };
+  // 区分ごとの翻訳ファイルの読み込み
+  const entries = await Promise.all(
+    Object.entries(sections).map(async ([key, folder]) => {
+      const loaded = await import(`./dictionaries/${folder}/${base}.ts`);
 
-  return bases[localeMeta[locale].base]();
+      return [key, loaded.default];
+    }),
+  );
+
+  return Object.fromEntries(entries) as Dictionary;
 }

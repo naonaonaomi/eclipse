@@ -134,6 +134,7 @@ export default function Products({ dict, products }: {
         >
           <Price
             price={product.price}
+            priceText={product.priceText}
             text={text}
           />
           <div className="desktop:w-[24.03vw]">
@@ -255,6 +256,7 @@ export default function Products({ dict, products }: {
                       >
                         <Price
                           price={product.price}
+                          priceText={product.priceText}
                           text={text}
                         />
                         <div className="flex flex-col gap-[3.08vw] desktop:w-[24.03vw] desktop:gap-[.56vw]">
@@ -317,6 +319,7 @@ export default function Products({ dict, products }: {
                         <div className="mt-[5.13vw] desktop:mt-auto desktop:pt-[1.39vw]">
                           <Price
                             price={product.price}
+                            priceText={product.priceText}
                             text={text}
                           />
                         </div>

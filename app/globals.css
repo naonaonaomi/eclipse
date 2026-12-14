@@ -141,11 +141,12 @@
 }
 
 @theme inline {
-  --font-eclipse: var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
-  --font-eclipse-serif: var(--font-eclipse-serif-latin), var(--font-eclipse-serif-jp), serif;
-  --font-eclipse-display: var(--font-eclipse-display-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
-  --font-eclipse-title: var(--font-eclipse-title-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
-  --font-eclipse-menu: var(--font-eclipse-menu-latin), var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
+  /* --font-eclipse-lead は欧文フォントより先に使うフォント。アラビア語だけが持つ */
+  --font-eclipse: var(--font-eclipse-lead, var(--font-eclipse-latin)), var(--font-eclipse-latin), var(--font-eclipse-local), sans-serif;
+  --font-eclipse-serif: var(--font-eclipse-serif-lead, var(--font-eclipse-serif-latin)), var(--font-eclipse-serif-latin), var(--font-eclipse-serif-local), serif;
+  --font-eclipse-display: var(--font-eclipse-lead, var(--font-eclipse-display-latin)), var(--font-eclipse-display-latin), var(--font-eclipse-latin), var(--font-eclipse-local), sans-serif;
+  --font-eclipse-title: var(--font-eclipse-lead, var(--font-eclipse-title-latin)), var(--font-eclipse-title-latin), var(--font-eclipse-latin), var(--font-eclipse-local), sans-serif;
+  --font-eclipse-menu: var(--font-eclipse-lead, var(--font-eclipse-menu-latin)), var(--font-eclipse-menu-latin), var(--font-eclipse-latin), var(--font-eclipse-local), sans-serif;
 }
 
 @layer base {
@@ -154,6 +155,16 @@
     color: var(--color-black);
     font-family: Arial, Helvetica, sans-serif;
   }
+}
+
+/* アラビア語の文だけ、右から左に組んで右に寄せる。左右を反転させた所（フッター）は除く */
+:lang(ar) :not([dir="rtl"], [dir="rtl"] *) {
+  unicode-bidi: plaintext;
+}
+
+/* 韓国語は単語の途中で折り返さない */
+html:lang(ko) {
+  word-break: keep-all;
 }
 
 ::selection {

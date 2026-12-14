@@ -11,12 +11,29 @@ import KeepOutTape from "@/components/common/decorations/KeepOutTape";
 import SlantButton from "@/components/common/ui/SlantButton";
 import { homePath } from "@/lib/constants/site";
 import { defaultLocale, isLocale, localeMeta, localePath, type BaseLocale } from "@/lib/i18n/config";
+import ar from "@/lib/i18n/dictionaries/status/ar";
+import de from "@/lib/i18n/dictionaries/status/de";
 import en from "@/lib/i18n/dictionaries/status/en";
+import es from "@/lib/i18n/dictionaries/status/es";
+import es419 from "@/lib/i18n/dictionaries/status/es-419";
+import fr from "@/lib/i18n/dictionaries/status/fr";
+import it from "@/lib/i18n/dictionaries/status/it";
 import ja, { type StatusMessages } from "@/lib/i18n/dictionaries/status/ja";
+import ko from "@/lib/i18n/dictionaries/status/ko";
+import pl from "@/lib/i18n/dictionaries/status/pl";
+import ptBR from "@/lib/i18n/dictionaries/status/pt-BR";
+import zhHans from "@/lib/i18n/dictionaries/status/zh-Hans";
+import zhHant from "@/lib/i18n/dictionaries/status/zh-Hant";
 import styles from "./StatusScreen.module.css";
 
 // 言語ごとの文章
-const messages: Record<BaseLocale, StatusMessages> = { ja, en };
+const messages: Record<BaseLocale, StatusMessages> = {
+  ja, en, fr, it, de, es, pl, ko, ar,
+  "es-419": es419,
+  "pt-BR": ptBR,
+  "zh-Hant": zhHant,
+  "zh-Hans": zhHans,
+};
 
 // 種類ごとの番号と、飾りの英字
 const screens = {

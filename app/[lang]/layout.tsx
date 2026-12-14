@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-// ルートレイアウト。lang と dir をロケールで切り替える
+// ルートレイアウト。lang とフォントをロケールで切り替える
 export default async function GameLayout({
   children,
   params,
@@ -60,8 +60,7 @@ export default async function GameLayout({
   return (
     <html
       lang={lang}
-      dir={localeMeta[lang].dir}
-      className={`${fontVariables} h-full scroll-smooth antialiased [scrollbar-color:var(--color-lime)_color-mix(in_srgb,var(--color-black)_96%,var(--color-white))]
+      className={`${fontVariables(localeMeta[lang].base)} h-full scroll-smooth antialiased [scrollbar-color:var(--color-lime)_color-mix(in_srgb,var(--color-black)_96%,var(--color-white))]
         motion-reduce:scroll-auto`}
       data-scroll-behavior="smooth"
     >

@@ -3,6 +3,7 @@
 /* 左右を斜めに切ったボタン。--slant は斜めに切る幅で、SlantButton.tsx で決める */
 .slant-button {
   clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  overflow: clip;
 
   /* 光の筋。ふだんは左の外に隠しておく */
   &.shine:after {

@@ -11,7 +11,7 @@ export default function Intro() {
   return (
     <section
       className="flex items-center justify-center pt-[2.05vw] pb-[14.36vw] leading-[normal] text-white
-        desktop:justify-end desktop:pt-[4vw] desktop:pr-[2.5vw] desktop:pb-[1.6vw]"
+        desktop:justify-end desktop:pt-[4vw] desktop:pe-[2.5vw] desktop:pb-[1.6vw]"
       aria-label={title}
     >
       {/* スマホだけ、HEROの公式SNSと同時に浮かび上がらせる */}
@@ -32,9 +32,9 @@ export default function Intro() {
           {title}
           {/* 下向きの三角 */}
           <MdArrowDropDown
-            className="relative -top-[.77vw] -my-[1.03vw] -mr-[2.05vw] -ml-[.51vw] h-[7.18vw] w-[7.18vw] flex-none animate-float
+            className="relative -top-[.77vw] -my-[1.03vw] -me-[2.05vw] -ms-[.51vw] h-[7.18vw] w-[7.18vw] flex-none animate-float
               motion-reduce:animate-none
-              desktop:-top-[.16vw] desktop:-my-[.42vw] desktop:-mr-[.63vw] desktop:-ml-[.16vw] desktop:h-[2.19vw] desktop:w-[2.19vw]"
+              desktop:-top-[.16vw] desktop:-my-[.42vw] desktop:-me-[.63vw] desktop:-ms-[.16vw] desktop:h-[2.19vw] desktop:w-[2.19vw]"
             aria-hidden="true"
           />
         </a>

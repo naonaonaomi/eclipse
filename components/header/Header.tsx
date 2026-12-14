@@ -236,7 +236,7 @@ export default function Header({ locale, dict }: {
         className="group/nav pointer-events-auto fixed inset-0 flex flex-col pt-[calc(var(--header-height)_+_26.87vw)] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
           desktop:left-auto desktop:w-[var(--header-panel)] desktop:pt-[var(--header-height)]"
-        aria-label="メインナビゲーション"
+        aria-label={dict.common.mainNavigation}
         data-open={menuOpen}
         inert={!menuOpen}
         onClick={closeOnBlankClick}

@@ -32,9 +32,14 @@ const trailerSlug: NewsSlug = "ver-1-2-announce";
 // Version表記の先頭の文字
 const versionLabel = "Version ";
 
-// 文字列を1文字ずつの span に分ける。--i は現れる順番
+// 文字をつなげて書く文字（アラビア文字）
+const joinedScript = /\p{Script=Arabic}/u;
+
+// 文字列を1文字ずつの span に分ける。つなげて書く文字は分けない。--i は現れる順番
 function revealChars(text: string, offset: number) {
-  return Array.from(text).map((char, index) => (
+  const chars = joinedScript.test(text) ? [text] : Array.from(text);
+
+  return chars.map((char, index) => (
     <span
       key={offset + index}
       className={styles["cha"]}

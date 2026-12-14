@@ -15,7 +15,7 @@ const messages = {
   format: "Digital edition",
   physical: "Physical edition",
   price: "¥{price}",
-  taxIncluded: "tax incl.",
+  taxIncluded: "JPY, tax incl.",
   actionLabel: "{name}: {store}",
   details: "VIEW DETAILS",
   trailer: "WATCH TRAILER",

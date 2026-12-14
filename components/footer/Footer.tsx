@@ -1,11 +1,11 @@
-// サイト最下部の共通フッター
+// サイト最下部の共通フッター。アラビア語では左右を反転させる
 
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { gameSite, homePath, platformLogos } from "@/lib/constants/site";
-import { localePath, type Locale } from "@/lib/i18n/config";
+import { localeMeta, localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { scrollToTop } from "@/lib/utils/scroll";
 import TopButton from "./TopButton";
@@ -23,7 +23,10 @@ export default function Footer({ locale, dict }: {
   const { footer } = dict;
 
   return (
-    <footer className="bg-black px-[var(--gutter-wide)] pt-[5.13vw] pb-[15.38vw] leading-[normal] text-white desktop:pt-[3.13vw] desktop:pb-[5.21vw]">
+    <footer
+      className="bg-black px-[var(--gutter-wide)] pt-[5.13vw] pb-[15.38vw] leading-[normal] text-white desktop:pt-[3.13vw] desktop:pb-[5.21vw]"
+      dir={localeMeta[locale].dir}
+    >
       <div className="relative desktop:grid desktop:grid-cols-[29.17vw_1fr] desktop:items-start desktop:gap-x-[6.25vw]">
         <div className="flex items-start justify-between desktop:contents">
           {/* タイトルロゴ */}
@@ -51,7 +54,7 @@ export default function Footer({ locale, dict }: {
           </Link>
 
           {/* TOPへ戻るボタン */}
-          <div className="desktop:absolute desktop:top-0 desktop:right-0">
+          <div className="desktop:absolute desktop:top-0 desktop:end-0">
             <TopButton label={footer.toTop} />
           </div>
         </div>

@@ -41,6 +41,7 @@ export type Product = ProductBase & {
   slug: ProductSlug;
   date: string;      // 配信日（YYYY.MM.DD）
   longDate: string;  // 配信日（2026年8月28日 など）
+  priceText: string; // 桁区切りした価格（8,580 など）
   released: boolean; // 配信済みか
   news?: NewsItem;    // 配信日を知らせた記事
   trailer?: NewsItem; // トレーラーを公開した記事
@@ -54,6 +55,7 @@ const jstOffsetMs = 9 * 60 * 60 * 1000;
 export function getProducts(newsItems: readonly NewsItem[], locale: BaseLocale): Product[] {
   const today = Math.floor((Date.now() + jstOffsetMs) / dayMs) * dayMs;
   const longFormat = new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const priceFormat = new Intl.NumberFormat(locale);
 
   return products.map((product) => {
     const news = newsItems.find((item) => item.slug === product.release.news);
@@ -65,6 +67,7 @@ export function getProducts(newsItems: readonly NewsItem[], locale: BaseLocale):
       ...product,
       date: [parts.getUTCFullYear(), parts.getUTCMonth() + 1, parts.getUTCDate()].map((n) => String(n).padStart(2, "0")).join("."),
       longDate: longFormat.format(parts),
+      priceText: priceFormat.format(product.price),
       released: day <= today,
       news,
       trailer: newsItems.find((item) => "trailerNews" in product && item.slug === product.trailerNews),

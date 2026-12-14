@@ -249,12 +249,12 @@
       .available {
         font-size: 5.9vw;
         letter-spacing: 0.26vw;
-        margin-left: 1.28vw;
+        margin-inline-start: 1.28vw;
 
         @media(min-width:761px) {
           font-size: 1.45vw;
           letter-spacing: .04vw;
-          margin-left: .28vw;
+          margin-inline-start: .28vw;
         }
       }
     }

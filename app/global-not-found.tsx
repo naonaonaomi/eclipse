@@ -31,8 +31,7 @@ export default function GlobalNotFound() {
   return (
     <html
       lang={defaultLocale}
-      dir={localeMeta[defaultLocale].dir}
-      className={`${fontVariables} h-full antialiased [scrollbar-color:var(--color-lime)_color-mix(in_srgb,var(--color-black)_96%,var(--color-white))]`}
+      className={`${fontVariables(localeMeta[defaultLocale].base)} h-full antialiased [scrollbar-color:var(--color-lime)_color-mix(in_srgb,var(--color-black)_96%,var(--color-white))]`}
     >
       <body className="flex min-h-full flex-col bg-black font-eclipse text-black">
         <FixedBackdrop />
