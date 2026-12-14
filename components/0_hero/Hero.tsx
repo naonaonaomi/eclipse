@@ -142,6 +142,7 @@ export default function Hero({ locale, dict, newsItems }: {
           <SlantButton
             className="min-w-[58vw] shrink-0 px-[13vw] tracking-[.8vw] desktop:min-w-[16vw] desktop:px-[3.8vw] desktop:tracking-[.23vw]"
             arrowClassName="right-[7vw] desktop:right-[1.6vw]"
+            size="small"
             href={localePath(locale, productsPath)}
             shine
           >

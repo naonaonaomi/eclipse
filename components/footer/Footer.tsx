@@ -41,7 +41,7 @@ export default function Footer({ locale, dict }: {
             }}
           >
             <Image
-              src="/logo/lime.png"
+              src="/logo/white.png"
               alt={`${gameSite.title} ${dict.hero.subtitle}`}
               width={2021}
               height={410}

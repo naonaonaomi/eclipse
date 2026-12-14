@@ -150,9 +150,8 @@ export default function Header({ locale, dict }: {
       {/* PCのロゴ */}
       <Link
         className="pointer-events-auto z-[1] hidden
-          transition-[translate,filter] duration-200 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none
+          transition-[filter] duration-200 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none
           desktop:-ml-[.63vw] desktop:flex desktop:min-h-[44px] desktop:flex-none desktop:items-center desktop:px-[.63vw] desktop:py-[.31vw]
-          desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         href={home}
         aria-label={gameSite.title}
@@ -177,9 +176,9 @@ export default function Header({ locale, dict }: {
       <button
         className="group/language pointer-events-auto z-[1] -mt-[8px] -ml-[calc(var(--gutter)_-_15px)] flex min-h-[44px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
           drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
-          transition-[color,translate] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+          transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:ml-auto desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw] desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
+          desktop:mt-0 desktop:ml-auto desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         type="button"
         onClick={() => toggle("language")}
@@ -205,9 +204,9 @@ export default function Header({ locale, dict }: {
       <button
         className="group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer
           text-white drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
-          transition-[color,translate] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+          transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:mr-0 desktop:ml-0 desktop:group-data-[scrolled=true]:-translate-y-[.94vw]
+          desktop:mt-0 desktop:mr-0 desktop:ml-0
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         type="button"
         onClick={() => toggle("menu")}

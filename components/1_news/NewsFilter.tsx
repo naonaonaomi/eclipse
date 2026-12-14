@@ -36,7 +36,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
     // --row は1行の高さ、--arm はかぎ形の長さ、--thick は線の太さ
     <div
       ref={rootRef}
-      className="relative mx-[2.56vw] desktop:mx-[0] desktop:[--arm:.36vw] desktop:[--row:2.08vw] desktop:[--thick:var(--line-2)]"
+      className="relative mx-[2.56vw] desktop:mx-[0] desktop:[--arm:.42vw] desktop:[--row:2.5vw] desktop:[--thick:var(--line-2)]"
     >
       {/* スマホのプルダウンのボタン */}
       <button
@@ -82,7 +82,7 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
               after:[mask:conic-gradient(at_var(--arm)_var(--arm),transparent_75%,black_0)_0_0/calc(100%_-_var(--arm))_calc(100%_-_var(--arm))] after:opacity-0
               transition-colors duration-200 after:transition-opacity after:duration-200 hover:after:opacity-100 not-aria-pressed:hover:text-white aria-pressed:text-white
               aria-pressed:after:opacity-100 motion-reduce:transition-none motion-reduce:after:transition-none
-              desktop:after:block desktop:block desktop:h-[var(--row)] desktop:min-h-0 desktop:px-[1.67vw] desktop:text-center desktop:text-[.94vw] desktop:tracking-[.05vw]
+              desktop:after:block desktop:block desktop:h-[var(--row)] desktop:min-h-0 desktop:px-[2.08vw] desktop:text-center desktop:text-[1.15vw] desktop:tracking-[.06vw]
               desktop:text-black/50 desktop:not-aria-pressed:hover:text-black desktop:aria-pressed:text-black desktop:before:block desktop:aria-pressed:bg-lime/80"
             type="button"
             onClick={() => {

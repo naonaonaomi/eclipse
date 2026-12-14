@@ -14,8 +14,8 @@ const messages = {
   },
   toTop: "Back to TOP",
   notices: [
-    "This site is a creative portfolio work based on a fictional game. The game, updates, products, prices, and release dates shown here are fictional, and no game or product is sold or distributed.",
-    "The images are concept visuals created with generative AI and are not actual game screens.",
+    "This site is a promotional site for a fictional game, independently created for a portfolio. No actual game is sold or distributed.",
+    "Except for the character illustrations in the \"CHARACTER\" section, all images on this site were created with generative AI.",
     "All rights to the real company names, product names, and logos belong to their respective owners. This site is not an official site of any of these companies and is not endorsed or sponsored by them. The platform information is part of the fictional setting.",
   ],
 } satisfies FooterMessages;
