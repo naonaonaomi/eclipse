@@ -5,15 +5,15 @@ const messages = {
   items: {
     "su-arslan": {
       reading: "",
-      text: "A fully prosthetic investigator with the C.S.B. Special Crimes Investigation Division. As the existence of Ghosts comes to light, Su faces cases the law cannot define.",
+      text: "An investigator with a fully cybernetic body, serving in the C.S.B. Special Crimes Investigation Division. As the existence of Ghosts comes to light, Su faces cases the law cannot define.",
     },
     "ruth-sweet": {
       reading: "",
-      text: "A prosthetics physician with the C.S.B. and a biomedical engineering specialist versed in both the human body and machines. Only the traces of Ghosts defy known technology.",
+      text: "A C.S.B. physician specializing in cybernetic bodies and an expert in biomedical engineering, versed in both the human body and machines. Only the traces of Ghosts cannot be explained by known technology.",
     },
     "miguel-tanner": {
       reading: "",
-      text: "An operations commander of the Aegis Directorate who sees Ghosts as a threat to national security. A unit leader who stays unaugmented in the age of prosthetics.",
+      text: "An operations commander of the Aegis Directorate who sees Ghosts as a threat to national security. A unit leader who stays unaugmented in the age of cybernetic bodies.",
     },
     "nora-cloud": {
       reading: "",
@@ -21,7 +21,7 @@ const messages = {
     },
     "celia-hart": {
       reading: "",
-      text: "The leader of ECHO, an underground relief organization that shelters androids, who uses a reclamation plant for discarded prosthetics as a front to take in those with nowhere left to go.",
+      text: "The leader of ECHO, an underground relief organization that shelters androids. She uses a reclamation plant for discarded cybernetic bodies as a front to take in those with nowhere left to go.",
     },
     "norman-keller": {
       reading: "",

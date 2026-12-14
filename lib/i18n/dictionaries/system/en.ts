@@ -14,7 +14,7 @@ const messages = {
       },
       hacking: {
         label: "",
-        text: "Access nearby equipment and enemy cyberbodies to create openings to attack. Pick your target and turn the split-second opening into a combo.",
+        text: "Access nearby equipment and your enemies’ cybernetic bodies to create openings to attack. Pick your target and turn the split-second opening into a combo.",
         imageAlt: "The investigator’s terminal shows a security camera and a door lock.",
       },
       ghostlink: {
@@ -54,7 +54,7 @@ const messages = {
   },
   cortex: {
     label: "",
-    imageAlt: "The investigator connects a terminal to a cyberbody’s arm and examines the records left behind.",
+    imageAlt: "The investigator connects a terminal to the arm of a cybernetic body and examines the records left behind.",
     paragraphs: [
       "The integrated analysis AI “CORTEX” helps you analyze the evidence you collect. \nIt visualizes people’s movements and the timeline of a case.",
       "Chase a contradiction in the records, or head for a newly surfaced location? \nRead the analysis and decide what to investigate next.",

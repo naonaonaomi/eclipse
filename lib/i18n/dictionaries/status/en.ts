@@ -5,14 +5,14 @@ const messages = {
   notFound: {
     label: "Page not found",
     heading: "This page seems to have become a Ghost",
-    body: "The URL may have changed, or the page may have been removed. \nPlease head back to the top page and try again.",
+    body: "The URL may have changed, or the page may have been removed. \nPlease return to the homepage and try again.",
   },
   error: {
     label: "Something went wrong",
     heading: "The AI seems to have ignored its orders",
     body: "A temporary problem has occurred. \nPlease wait a moment and try again.",
   },
-  toTop: "BACK TO TOP",
+  toTop: "BACK TO HOME",
 } satisfies StatusMessages;
 
 export default messages;

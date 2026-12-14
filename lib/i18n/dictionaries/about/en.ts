@@ -5,8 +5,8 @@ const messages = {
   paragraphs: [
     "A near future where humans and androids coexist.",
     "Digital life-forms known as “Ghosts” are born from people’s memories, \nand Ghost-related cybercrime, riots, and murders break out.",
-    "You are an investigator with the C.S.B. Special Crimes Investigation Division, \ninvestigating cases and fighting to subdue armed attackers.",
-    "What awaited at the end of the investigation was no ordinary crime.",
+    "As an investigator with the C.S.B. Special Crimes Investigation Division, \nfollow the evidence and take on armed attackers.",
+    "But what awaits you goes far beyond an ordinary criminal case.",
   ],
 } satisfies AboutMessages;
 

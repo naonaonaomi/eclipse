@@ -36,7 +36,7 @@ const items: Record<NewsSlug, NewsItemText> = {
   },
   "event-steam-sale": {
     title: "Steam版ゲーム本編 20％OFFセール（{date:+0}〜{date:+13}）",
-    body: "期間中、Steam版ゲーム本編を通常価格から20％OFFで販売。",
+    body: "期間中、Steam版ゲーム本編を通常価格から20％OFFで販売しました。",
   },
   "ver-1-1-2": {
     title: "Ver.1.1.2 配信開始",

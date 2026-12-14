@@ -40,7 +40,7 @@ const messages = {
     },
     "event-steam-sale": {
       title: "Steam판 게임 본편 20% 할인 세일 ({date:+0} ~ {date:+13})",
-      body: "기간 중 Steam판 게임 본편을 정가에서 20% 할인 판매합니다.",
+      body: "기간 중 Steam판 게임 본편을 정가에서 20% 할인 판매했습니다.",
     },
     "ver-1-1-2": {
       title: "Ver.1.1.2 배포 시작",

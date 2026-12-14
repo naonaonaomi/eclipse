@@ -40,7 +40,7 @@ const messages = {
     },
     "event-steam-sale": {
       title: "Steam版遊戲本體 8折特賣（{date:+0}～{date:+13}）",
-      body: "活動期間，Steam版遊戲本體以原價8折販售。",
+      body: "活動期間，Steam版遊戲本體曾以原價8折販售。",
     },
     "ver-1-1-2": {
       title: "Ver.1.1.2 正式推出",

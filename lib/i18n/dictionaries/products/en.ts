@@ -8,7 +8,7 @@ const messages = {
   dlc: { heading: "DLC", subheading: "Downloadable Content", note: "DLC requires the base game on the same platform." },
   comingSoon: { heading: "UPCOMING", subheading: "Future Releases" },
   free: "FREE",
-  onSale: "ON SALE",
+  onSale: "AVAILABLE NOW",
   upcoming: "COMING SOON",
   availableSince: "Available since {date}",
   upcomingOn: "Coming {date}",

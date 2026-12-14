@@ -40,7 +40,7 @@ const messages = {
     },
     "event-steam-sale": {
       title: "Steam : -20 % sur le jeu de base (du {date:+0} au {date:+13})",
-      body: "Pendant la promotion, le jeu de base bénéficie de 20 % de réduction sur Steam.",
+      body: "Pendant la promotion, le jeu de base bénéficiait de 20 % de réduction sur Steam.",
     },
     "ver-1-1-2": {
       title: "Ver.1.1.2 disponible",

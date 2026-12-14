@@ -3,7 +3,7 @@ import type { SystemMessages } from "./ja";
 // スマホでは改行が消えるので、改行の前に空白を入れる
 const messages = {
   tagline: ["Combattez. Enquêtez. ", "Percez la vérité."],
-  intro: "Agent de la Division des crimes spéciaux du C.S.B., traquez les affaires liées aux Ghosts. \nUn jeu d’action-aventure SF solo où action ultrarapide et enquête se croisent.",
+  intro: "Agent de la Division des crimes spéciaux du C.S.B., enquêtez sur les affaires liées aux Ghosts. \nUn jeu d’action-aventure SF solo où action ultrarapide et enquête se croisent.",
   combat: {
     label: "Combat",
     features: {

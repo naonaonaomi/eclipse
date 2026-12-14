@@ -13,7 +13,7 @@ const messages = {
     },
     "miguel-tanner": {
       reading: "미겔 태너",
-      text: "Ghost를 국가 안보의 위협으로 보는 Aegis Directorate의 작전 지휘관. 의체화 시대에도 맨몸을 고집하는 부대장.",
+      text: "Ghost를 국가 안보의 위협으로 보는 Aegis Directorate의 작전 지휘관. 의체화 시대에도 자신의 생물학적 신체를 유지하는 부대장.",
     },
     "nora-cloud": {
       reading: "노라 클라우드",

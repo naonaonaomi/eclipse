@@ -40,7 +40,7 @@ const messages = {
     },
     "event-steam-sale": {
       title: "Wyprzedaż: gra na Steam 20% taniej ({date:+0} – {date:+13})",
-      body: "W okresie promocji podstawowa wersja gry na Steam o 20% taniej od ceny regularnej.",
+      body: "W okresie promocji podstawowa wersja gry na Steam była dostępna o 20% taniej od ceny regularnej.",
     },
     "ver-1-1-2": {
       title: "Ver.1.1.2 już dostępna",
