@@ -29,12 +29,13 @@ export function useImageViewer() {
   return useContext(ViewerContext);
 }
 
-export default function ImageViewer({ images, labels, ratio, sizes, className = "", children }: {
+export default function ImageViewer({ images, labels, ratio, sizes, className = "", markInside, children }: {
   images: readonly ViewerImage[]; // 拡大して見せる画像
   labels: ViewerLabels;           // 読み上げ用の名前
   ratio: number;                  // 画像の枠の縦横比（幅 ÷ 高さ）
   sizes: string;                  // 拡大した画像の表示幅
   className?: string;             // 拡大した画像の枠に足す指定。位置の調整に使う
+  markInside?: boolean;           // スマホで×印を画像に重ねるか
   children: ReactNode;            // ImageViewerButton を含む範囲
 }) {
   const [current, setCurrent] = useState<number | null>(null); // 拡大している画像の番号（0始まり）。閉じているときは null
@@ -52,6 +53,7 @@ export default function ImageViewer({ images, labels, ratio, sizes, className = 
         className={`aspect-(--ratio) w-[min(100%,calc(100dvh_*_var(--ratio)))] ${className}
           desktop:w-[min(88vw,calc((100dvh_-_9vw)_*_var(--ratio)))]`}
         style={{ "--ratio": ratio } as CSSProperties}
+        markInside={markInside}
       >
         {image && (
           <Image

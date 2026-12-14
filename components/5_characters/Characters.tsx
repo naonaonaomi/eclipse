@@ -224,6 +224,7 @@ export default function Characters({ dict }: {
           labels={dict.common.imageViewer}
           ratio={artSize.width / artSize.height}
           sizes="(min-width: 761px) 30vw, 100vw"
+          markInside
         >
           {/* 人物のパネル */}
           <div className={styles["panel"]}>

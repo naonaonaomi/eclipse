@@ -4,14 +4,16 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { HiXMark } from "react-icons/hi2";
 import { lockPageScroll, unlockPageScroll } from "@/lib/utils/scroll";
 
-export default function ViewerDialog({ open, onClose, label, className = "", style, children }: {
+export default function ViewerDialog({ open, onClose, label, className = "", style, markInside = false, children }: {
   open: boolean;         // 開いているか
   onClose: () => void;   // 閉じたあとに呼ぶ。ここで open を false に戻す
   label?: string;        // ビューアーの読み上げ用の名前
   className?: string;    // 中身の枠の幅と上下の余白
   style?: CSSProperties; // 中身の枠に渡す CSS 変数
+  markInside?: boolean;  // スマホで×印を中身に重ねるか。重ねないときは中身の上に出す
   children: ReactNode;   // 拡大して見せる中身
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -87,6 +89,15 @@ export default function ViewerDialog({ open, onClose, label, className = "", sty
           style={style}
         >
           {children}
+
+          {/* 閉じられることを示す×印 */}
+          <span
+            className={`absolute right-[2.05vw] flex h-[8.21vw] w-[8.21vw] items-center justify-center ${markInside ? "top-[2.05vw]" : "bottom-full mb-[1.03vw]"}
+              desktop:top-0 desktop:right-auto desktop:bottom-auto desktop:left-full desktop:mb-0 desktop:ml-[.83vw] desktop:h-[2.08vw] desktop:w-[2.08vw]`}
+            aria-hidden="true"
+          >
+            <HiXMark className="h-[6.15vw] w-[6.15vw] flex-none desktop:h-[2.08vw] desktop:w-[2.08vw]" />
+          </span>
         </div>
       </div>
     </dialog>
