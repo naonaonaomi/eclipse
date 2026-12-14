@@ -4,8 +4,8 @@ import type { AboutMessages } from "./ja";
 const messages = {
   paragraphs: [
     "Un futuro cercano en el que humanos y androides conviven.",
-    "De los recuerdos de la gente nacen formas de vida digitales, los «Ghosts», \ny con ellos estallan ciberdelitos, disturbios y asesinatos.",
-    "Como agente de la División de Delitos Especiales del C.S.B., \ninvestigarás y combatirás para reducir a asaltantes armados.",
+    "De los recuerdos de la gente nacen formas de vida digitales, los «Ghosts», y con ellos estallan ciberdelitos, disturbios y asesinatos.",
+    "Como agente de la División de Delitos Especiales del C.S.B., investigarás y combatirás para reducir a asaltantes armados.",
     "Pero lo que aguarda al final de la investigación no es un simple caso criminal.",
   ],
 } satisfies AboutMessages;

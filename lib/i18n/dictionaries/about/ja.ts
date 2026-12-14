@@ -1,4 +1,4 @@
-// ABOUTセクションの文章。\n は改行の位置で、PCの幅だけで効く
+// ABOUTセクションの文章
 const messages = {
   paragraphs: [
     "人間とアンドロイドが共存する近未来。",
