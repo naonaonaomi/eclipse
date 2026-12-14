@@ -265,12 +265,17 @@
       letter-spacing: .17vw;
     }
 
-    .shell:hover &,
     .shell:has(:focus-visible) & {
       color: var(--accent-hover);
     }
 
-    /* 矢印の軸の横線。ホバーで伸びる */
+    @media(min-width:761px) {
+      .shell:hover & {
+        color: var(--accent-hover);
+      }
+    }
+
+    /* 矢印の軸の横線。PCではホバーで伸びる */
     .line {
       position: relative;
       flex: 0 0 5.18vw;
@@ -284,10 +289,16 @@
     }
 
     /* 右の罫線と同じ長さまで伸ばし、文字を中央に寄せる */
-    .shell:hover & .line,
     .shell:has(:focus-visible) & .line {
       flex: 1 0 0px;
       background: var(--accent-hover);
+    }
+
+    @media(min-width:761px) {
+      .shell:hover & .line {
+        flex: 1 0 0px;
+        background: var(--accent-hover);
+      }
     }
 
     /* 右の罫線と、端の斜めの刻み */

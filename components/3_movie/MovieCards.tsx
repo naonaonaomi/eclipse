@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useRef, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import MovieThumbnail from "@/components/common/media/MovieThumbnail";
 import ScrollBar from "@/components/common/ui/ScrollBar";
 import { newsImage, type NewsItem } from "@/lib/constants/news";
@@ -10,12 +10,14 @@ import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
+import MovieViewer, { preloadMovieViewerImage } from "./MovieViewer";
 
 export default function MovieCards({ dict, newsItems }: {
   dict: Pick<Dictionary, "movie" | "news">;
   newsItems: readonly NewsItem[];
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
+  const [viewed, setViewed] = useState<NewsItem>(); // 拡大している動画の記事。閉じているときは undefined
 
   // マウスのドラッグと、離したあとの慣性スクロール
   const { stop: stopGlide, props: dragProps } = useDragScroll();
@@ -71,7 +73,7 @@ export default function MovieCards({ dict, newsItems }: {
         {newsItems.map((item) => item.movie && (
           <li
             key={item.slug}
-            className="group w-[71.79vw] flex-none desktop:w-[31.25vw]"
+            className="group relative w-[71.79vw] flex-none desktop:w-[31.25vw]"
           >
             {/* サムネイル */}
             <MovieThumbnail
@@ -92,6 +94,16 @@ export default function MovieCards({ dict, newsItems }: {
             <h3 className="mt-[1.03vw] text-[3.59vw] leading-[1.4] font-bold desktop:mt-[.31vw] desktop:text-[1.04vw]">
               {dict.news.items[item.slug].movieTitle ?? dict.news.items[item.slug].title}
             </h3>
+
+            {/* 拡大ボタン */}
+            <button
+              className="absolute inset-0 cursor-pointer"
+              type="button"
+              onClick={() => setViewed(item)}
+              onPointerEnter={() => preloadMovieViewerImage(item)}
+              onFocus={() => preloadMovieViewerImage(item)}
+              aria-label={`${dict.movie.viewerOpen}: ${dict.news.items[item.slug].movieTitle ?? dict.news.items[item.slug].title}`}
+            />
           </li>
         ))}
       </ul>
@@ -107,6 +119,13 @@ export default function MovieCards({ dict, newsItems }: {
           className="scroll-bar-place!"
         />
       </div>
+
+      {/* 拡大表示のビューアー */}
+      <MovieViewer
+        item={viewed}
+        dict={dict}
+        onClose={() => setViewed(undefined)}
+      />
     </>
   );
 }

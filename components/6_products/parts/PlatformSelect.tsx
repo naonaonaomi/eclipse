@@ -91,8 +91,8 @@ export default function PlatformSelect({ value, onChange, label }: {
                     [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:absolute
                     before:inset-[1px] before:bottom-0 before:bg-white
                     before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
-                    ${selected ? "text-white before:opacity-0" : "text-black hover:before:bg-[color-mix(in_srgb,var(--tint)_12%,var(--color-white))]"}
-                    before:transition-[opacity,background-color] before:duration-200 motion-reduce:before:transition-none
+                    ${selected ? "text-white before:opacity-0" : "text-black hover:before:opacity-88"}
+                    before:transition-opacity before:duration-200 motion-reduce:before:transition-none
                     desktop:h-[3.33vw] desktop:[--cut:.83vw]`}
                 style={{ "--tint": logo.color } as CSSProperties}
                 onClick={() => onChange(logo.name)}
