@@ -49,7 +49,7 @@ export default function Footer({ locale, dict }: {
               width={2021}
               height={410}
               sizes="(min-width: 761px) 30vw, 59vw"
-              className="block h-auto w-[58.97vw] desktop:w-[29.17vw]"
+              className="w-[58.97vw] desktop:w-[29.17vw]"
             />
           </Link>
 

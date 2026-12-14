@@ -141,7 +141,7 @@ export default function Hero({ locale, dict, newsItems }: {
             width={2021}
             height={410}
             sizes="(min-width: 761px) 40vw, 88vw"
-            className={`${color === "white" ? "block desktop:hidden" : "hidden desktop:block"} ${styles["logo-mark"]}`}
+            className={`${color === "white" ? "desktop:hidden" : "hidden desktop:block"} ${styles["logo-mark"]}`}
           />
         ))}
       </h1>

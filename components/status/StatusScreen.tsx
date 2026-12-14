@@ -152,11 +152,11 @@ export default function StatusScreen({ kind }: {
 
       {/* 移動先 */}
       <div
-        className={`relative mt-[9.23vw] flex w-full flex-col items-center px-[4.87vw] ${styles["rise"]} desktop:mt-[2.08vw] desktop:w-auto desktop:px-0`}
+        className={`relative mt-[9.23vw] w-full px-[4.87vw] ${styles["rise"]} desktop:mt-[2.08vw] desktop:w-auto desktop:px-0`}
         style={{ "--i": 6 } as CSSProperties}
       >
         {/* TOPへ戻るボタン */}
-        <div className="glow-lime flex w-full desktop:w-auto">
+        <div className="glow-lime flex">
           <SlantButton
             className="w-full px-[12.31vw] tracking-[.16em] desktop:w-auto desktop:min-w-[16.67vw] desktop:px-[3.65vw]"
             arrowClassName="right-[7.18vw] desktop:right-[1.77vw]"

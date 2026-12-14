@@ -164,10 +164,6 @@
     --extra-pitch: var(--teeth-pitch);
   }
 
-  &[data-color="black"] {
-    --panel-color: var(--color-black);
-  }
-
   /* NEWS の地の色 */
   &[data-color="paper"] {
     --panel-color: color-mix(in srgb, var(--color-black) 4%, var(--color-white));

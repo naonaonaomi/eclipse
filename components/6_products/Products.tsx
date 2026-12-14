@@ -245,7 +245,7 @@ export default function Products({ dict, products }: {
                           width={2021}
                           height={410}
                           sizes="(min-width: 761px) 31vw, 72vw"
-                          className="block h-auto w-full desktop:w-[31.25vw]"
+                          className="w-full desktop:w-[31.25vw]"
                         />
                       </h4>
 

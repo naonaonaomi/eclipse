@@ -113,7 +113,7 @@ export default function Header({ locale, dict }: {
   return (
     <header
       ref={headerRef}
-      className="group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[var(--header-height)] items-center gap-[2.05vw] px-[var(--gutter)] leading-[normal]
+      className="group pointer-events-none fixed inset-x-0 top-0 z-[100] flex h-[var(--header-height)] items-center gap-[2.05vw] px-[var(--gutter)] leading-[normal]
         desktop:gap-[.63vw] desktop:px-[1.56vw]"
       data-scrolled={scrolled}
       data-panel-open={openPanel !== null}
@@ -130,7 +130,7 @@ export default function Header({ locale, dict }: {
       {/* PCのロゴ */}
       <Link
         className="pointer-events-auto z-[1] hidden
-          transition-[filter] duration-200 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none
+          transition-[filter] duration-200 focus-visible:outline-lime! motion-reduce:transition-none
           desktop:-ml-[.63vw] desktop:flex desktop:min-h-[44px] desktop:flex-none desktop:items-center desktop:px-[.63vw] desktop:py-[.31vw]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         href={home}
@@ -156,7 +156,7 @@ export default function Header({ locale, dict }: {
       <button
         className="group/language pointer-events-auto z-[1] -mt-[2.05vw] -ml-[calc(var(--gutter)_-_3.85vw)] flex min-h-[44px] items-center gap-[2.31vw] text-[3.59vw] font-bold tracking-[.08em] cursor-pointer text-white
           drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
-          transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+          transition-[color] duration-200 hover:text-lime focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
           desktop:mt-0 desktop:ml-auto desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[max(13px,.94vw)]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
@@ -184,7 +184,7 @@ export default function Header({ locale, dict }: {
       <button
         className="group/menu pointer-events-auto z-[1] -mt-[2.05vw] -mr-[calc(var(--gutter)_-_3.08vw)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer
           text-white drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
-          transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
+          transition-[color] duration-200 hover:text-lime focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
           desktop:mt-0 desktop:mr-0 desktop:ml-0
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
@@ -212,7 +212,7 @@ export default function Header({ locale, dict }: {
       {/* スマホで一覧を開いている間、上に出すロゴ。2つの一覧で共有する */}
       <Link
         className="pointer-events-auto fixed top-[calc(var(--header-height)_+_4.1vw)] left-1/2 z-[1] flex min-h-[44px] w-max -translate-x-1/2 items-center invisible opacity-0
-          transition-[opacity,visibility] duration-200 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none
+          transition-[opacity,visibility] duration-200 focus-visible:outline-lime! motion-reduce:transition-none
           data-[open=true]:visible data-[open=true]:opacity-100
           desktop:hidden"
         href={home}
@@ -256,12 +256,12 @@ export default function Header({ locale, dict }: {
               >
                 {/* --cut は、ホバー時の背景の左上を斜めに落とす大きさ */}
                 <Link
-                  className="group/item flex min-h-[max(44px,12.31vw)] items-center gap-[4.1vw] bg-white/5 pr-[4.1vw] pl-[4.1vw] font-eclipse-menu text-[5.13vw] tracking-[.14em] text-white
+                  className="group/item flex min-h-[max(44px,12.31vw)] items-center gap-[4.1vw] bg-white/5 px-[4.1vw] font-eclipse-menu text-[5.13vw] tracking-[.14em] text-white
                     bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_20%,transparent),transparent)] bg-[length:0%_100%]
                     [--cut:2.05vw]
                     [clip-path:polygon(calc(var(--cut)_+_8px)_-8px,calc(100%_+_8px)_-8px,calc(100%_+_8px)_calc(100%_+_8px),-8px_calc(100%_+_8px),-8px_calc(var(--cut)_+_8px))]
-                    transition-[color] duration-200 hover:bg-[length:100%_100%] hover:text-lime focus-visible:bg-[length:100%_100%] focus-visible:outline-2!
-                    focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:text-lime
+                    transition-[color] duration-200 hover:bg-[length:100%_100%] hover:text-lime focus-visible:bg-[length:100%_100%] focus-visible:outline-lime!
+                    motion-reduce:transition-none aria-[current=page]:text-lime
                     desktop:-ml-[calc(var(--header-unit)_*_.83)] desktop:bg-transparent desktop:pr-0 desktop:min-h-[calc(44px_+_var(--header-unit)_*_1.04)] desktop:gap-[calc(var(--header-unit)_*_.83)] desktop:pl-[calc(var(--header-unit)_*_.83)]
                     desktop:text-[length:calc(var(--header-unit)_*_1.25)] desktop:[--cut:calc(var(--header-unit)_*_.42)]"
                   href={hrefOf(item.id)}
@@ -321,8 +321,8 @@ export default function Header({ locale, dict }: {
                 <Link
                   className="flex h-full min-h-[max(44px,12.31vw)] items-center bg-[var(--rest)] px-[3.08vw] py-[2.05vw] text-[4.1vw] tracking-[.04em] text-balance text-white
                     [--rest:color-mix(in_srgb,var(--color-white)_5%,transparent)]
-                    transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4!
-                    focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black
+                    transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-lime!
+                    motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black
                     desktop:min-h-[calc(var(--header-unit)_*_3.13)] desktop:[--rest:transparent] desktop:px-[calc(var(--header-unit)_*_.42)] desktop:py-[calc(var(--header-unit)_*_.42)] desktop:text-[length:calc(var(--header-unit)_*_.83)]"
                   href={pathname.replace(/^\/[^/]+/, `/${target}`)}
                   lang={target}

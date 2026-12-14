@@ -97,7 +97,8 @@ export default function NewsFilter({ value, onChange, label, names, controls }: 
             <span
               className={`h-[5.13vw] w-[1.03vw] flex-none bg-lime desktop:hidden ${value === name ? "" : "opacity-0"}`}
               aria-hidden="true"
-            />            {names[name]}
+            />
+            {names[name]}
           </button>
         ))}
       </div>

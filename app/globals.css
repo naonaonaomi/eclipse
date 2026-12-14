@@ -149,14 +149,6 @@
   --font-eclipse-menu: var(--font-eclipse-lead, var(--font-eclipse-menu-latin)), var(--font-eclipse-menu-latin), var(--font-eclipse-latin), var(--font-eclipse-local), sans-serif;
 }
 
-@layer base {
-  body {
-    background: var(--color-white);
-    color: var(--color-black);
-    font-family: Arial, Helvetica, sans-serif;
-  }
-}
-
 /* アラビア語の文だけ、右から左に組んで右に寄せる。左右を反転させた所（フッター）は除く */
 :lang(ar) :not([dir="rtl"], [dir="rtl"] *) {
   unicode-bidi: plaintext;

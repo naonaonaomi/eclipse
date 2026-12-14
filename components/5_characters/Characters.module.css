@@ -74,13 +74,10 @@
 
     /* 右の区画。PCだけに出す */
     &:before {
-      display: none;
-
       @media(min-width:761px) {
         content: "";
         position: absolute;
         inset: 0;
-        display: block;
         background: linear-gradient(102deg, transparent 51%, var(--zone) 51%);
         pointer-events: none;
         mask-image: linear-gradient(black 25%, transparent 67%);
@@ -399,7 +396,6 @@
 
   /* プレイアブルの札 */
   .tag {
-    flex: none;
     width: fit-content;
     padding: 1.28vw 2.56vw;
     background: var(--color-lime);

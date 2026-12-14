@@ -76,7 +76,7 @@ export default function ViewerDialog({ open, onClose, label, className = "", sty
   return (
     <dialog
       ref={dialogRef}
-      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none cursor-default overflow-y-auto bg-black/95 p-0 leading-[normal] text-white outline-none!
+      className="fixed inset-0 h-full max-h-none w-full max-w-none cursor-default overflow-y-auto bg-black/95 leading-[normal] text-white outline-none!
         backdrop-blur-[1.03vw] backdrop:bg-transparent desktop:backdrop-blur-[.21vw]"
       onClick={handleClick}
       onClose={handleClose}

@@ -87,7 +87,6 @@
     /* ロゴの画像 */
     .logo-mark {
       width: 100%;
-      height: auto;
       filter: drop-shadow(0 0 1.03vw var(--color-black));
 
       @media(min-width:761px) {
@@ -404,10 +403,5 @@
 
   40% {
     opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    transform: scaleY(1);
   }
 }

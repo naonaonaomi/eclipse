@@ -11,7 +11,7 @@ export default function TopButton({ label }: {
 }) {
   return (
     <a
-      className="group flex min-h-[44px] min-w-[44px] flex-none items-center justify-center"
+      className="group flex min-h-[44px] min-w-[44px] items-center justify-center"
       href="#top"
       aria-label={label}
       onClick={(event) => {

@@ -24,7 +24,7 @@ export default function BuyButton({ name, platform, label, text }: {
     <button
       type="button"
       className="group relative flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center bg-[var(--tint)] px-[10.26vw] text-[3.85vw] font-bold
-        tracking-[.08em] text-white outline-none [--cut:2.56vw]
+        tracking-[.08em] text-white [--cut:2.56vw]
         [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
         transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] motion-reduce:transition-none
         desktop:h-[3.33vw] desktop:px-[2.78vw] desktop:text-[1.11vw] desktop:[--cut:.83vw]"
