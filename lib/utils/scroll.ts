@@ -24,3 +24,28 @@ export function scrollToTop(duration = 600) {
   };
   requestAnimationFrame(step);
 }
+
+// 固定したときのページのスクロール位置。固定していないときは null
+let lockedTop: number | null = null;
+
+// ページのスクロール位置。固定している間は、固定したときの位置を返す
+export function pageScrollTop() {
+  return lockedTop ?? window.scrollY;
+}
+
+// ページを、今の位置のまま動かないように固定する
+export function lockPageScroll() {
+  if (lockedTop !== null) return;
+
+  lockedTop = window.scrollY;
+  Object.assign(document.body.style, { position: "fixed", top: `${-lockedTop}px`, width: "100%" });
+}
+
+// 固定を外し、元のスクロール位置へ戻す
+export function unlockPageScroll() {
+  if (lockedTop === null) return;
+
+  Object.assign(document.body.style, { position: "", top: "", width: "" });
+  window.scrollTo({ top: lockedTop, behavior: "instant" });
+  lockedTop = null;
+}

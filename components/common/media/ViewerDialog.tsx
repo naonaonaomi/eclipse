@@ -4,6 +4,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { lockPageScroll, unlockPageScroll } from "@/lib/utils/scroll";
 
 export default function ViewerDialog({ open, onClose, label, className = "", style, children }: {
   open: boolean;         // 開いているか
@@ -31,7 +32,7 @@ export default function ViewerDialog({ open, onClose, label, className = "", sty
       window.history.pushState(null, "", window.location.href);
       historyPushedRef.current = true;
     }
-    document.documentElement.style.overflow = "hidden";
+    lockPageScroll();
   }, [open]);
 
   // ブラウザの「戻る」で閉じる
@@ -49,7 +50,7 @@ export default function ViewerDialog({ open, onClose, label, className = "", sty
 
   // 閉じたらスクロールと、積んだ履歴を戻す
   const handleClose = () => {
-    document.documentElement.style.overflow = "";
+    unlockPageScroll();
     if (historyPushedRef.current) {
       historyPushedRef.current = false;
       window.history.back();

@@ -12,7 +12,7 @@ import { gameSite, homePath, navigationItems, productsPath } from "@/lib/constan
 import useDismiss from "@/lib/hooks/useDismiss";
 import { localePath, locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { scrollToTop } from "@/lib/utils/scroll";
+import { lockPageScroll, pageScrollTop, scrollToTop, unlockPageScroll } from "@/lib/utils/scroll";
 
 // 開閉する一覧の種類
 type Panel = "language" | "menu";
@@ -43,7 +43,7 @@ export default function Header({ locale, dict }: {
   const menuOpen = openPanel === "menu";
 
   // ページを少しでもスクロールしたか
-  const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 0, () => false);
+  const scrolled = useSyncExternalStore(subscribeScroll, () => pageScrollTop() > 0, () => false);
 
   // 一覧を開閉する
   const toggle = (panel: Panel) => setOpenPanel((current) => (current === panel ? null : panel));
@@ -62,11 +62,11 @@ export default function Header({ locale, dict }: {
     if (openPanel === null) return;
 
     const desktop = window.matchMedia("(min-width: 761px)");
-    if (!desktop.matches) document.documentElement.style.overflow = "hidden";
+    if (!desktop.matches) lockPageScroll();
     desktop.addEventListener("change", close);
 
     return () => {
-      document.documentElement.style.overflow = "";
+      unlockPageScroll();
       desktop.removeEventListener("change", close);
     };
   }, [openPanel, close]);
@@ -74,6 +74,7 @@ export default function Header({ locale, dict }: {
   // メニューの項目を押したとき。行き先がこのページにあれば、URLを変えずにそこへ移動する
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     close();
+    unlockPageScroll();
 
     // 製品ページの PRODUCTS は、ページの先頭へ戻す
     if (id === "products") {
