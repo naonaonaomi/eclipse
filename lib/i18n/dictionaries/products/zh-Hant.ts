@@ -2,7 +2,7 @@ import type { ProductsMessages } from "./ja";
 
 const messages = {
   pageTitle: "商品詳情",
-  teaserLink: "查看商品詳情",
+  teaserLink: "商品詳情",
   platformLabel: "選擇平台",
   game: { heading: "FULL GAME", subheading: "遊戲本體" },
   dlc: { heading: "DLC", subheading: "追加內容", note: "使用DLC需擁有對應平台的遊戲本體。" },

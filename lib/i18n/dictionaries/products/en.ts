@@ -2,7 +2,7 @@ import type { ProductsMessages } from "./ja";
 
 const messages = {
   pageTitle: "Products",
-  teaserLink: "View product information",
+  teaserLink: "Product details",
   platformLabel: "Select a platform",
   game: { heading: "BASE GAME", subheading: "Full Game" },
   dlc: { heading: "DLC", subheading: "Downloadable Content", note: "DLC requires the base game on the same platform." },

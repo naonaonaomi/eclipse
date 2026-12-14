@@ -2,7 +2,7 @@ import type { ProductsMessages } from "./ja";
 
 const messages = {
   pageTitle: "상품 상세",
-  teaserLink: "상품 상세 보기",
+  teaserLink: "상품 상세",
   platformLabel: "플랫폼 선택",
   game: { heading: "FULL GAME", subheading: "게임 본편" },
   dlc: { heading: "DLC", subheading: "추가 콘텐츠", note: "DLC를 이용하려면 지원 기종의 본편이 필요합니다." },
