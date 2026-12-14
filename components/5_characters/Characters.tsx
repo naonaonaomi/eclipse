@@ -223,7 +223,7 @@ export default function Characters({ dict }: {
           images={viewerImages}
           labels={dict.common.imageViewer}
           ratio={artSize.width / artSize.height}
-          sizes="(min-width: 761px) 30vw, 92vw"
+          sizes="(min-width: 761px) 30vw, 100vw"
         >
           {/* 人物のパネル */}
           <div className={styles["panel"]}>

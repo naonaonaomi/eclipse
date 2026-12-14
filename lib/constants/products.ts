@@ -17,7 +17,7 @@ type ProductBase = {
 // 商品の一覧
 export const products = [
   { slug: "base-game",        kind: "game",     price: 8580, release: { news: "info-launch",               days: 0 },  image: "/hero/hero.png" },
-  { slug: "fragments-of-you", kind: "story",    price: 1980, release: { news: "dlc-fragments-of-you-date", days: 44 }, image: "/news/news-2.webp", trailerNews: "dlc-fragments-of-you-reveal" },
+  { slug: "fragments-of-you", kind: "story",    price: 1980, release: { news: "dlc-fragments-of-you-date", days: 44 }, image: "/news/news-2.webp", trailerNews: "dlc-fragments-of-you-date" },
   { slug: "neon-veil-pack",   kind: "cosmetic", price: 550,  release: { news: "dlc-neon-veil-pack",        days: 0 },  image: "/news/news-9.webp" },
   { slug: "csb-field-colors", kind: "cosmetic", price: 0,    release: { news: "dlc-csb-field-colors",      days: 0 },  image: "/news/news-7.webp" },
 ] as const satisfies readonly ProductBase[];
@@ -42,6 +42,7 @@ export type Product = ProductBase & {
   date: string;      // 配信日（YYYY.MM.DD）
   longDate: string;  // 配信日（2026年8月28日 など）
   released: boolean; // 配信済みか
+  news?: NewsItem;    // 配信日を知らせた記事
   trailer?: NewsItem; // トレーラーを公開した記事
 };
 
@@ -65,6 +66,7 @@ export function getProducts(newsItems: readonly NewsItem[], locale: BaseLocale):
       date: [parts.getUTCFullYear(), parts.getUTCMonth() + 1, parts.getUTCDate()].map((n) => String(n).padStart(2, "0")).join("."),
       longDate: longFormat.format(parts),
       released: day <= today,
+      news,
       trailer: newsItems.find((item) => "trailerNews" in product && item.slug === product.trailerNews),
     };
   });

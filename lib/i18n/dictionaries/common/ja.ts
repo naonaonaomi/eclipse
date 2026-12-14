@@ -5,7 +5,6 @@ const messages = {
   // 画像ビューアーの読み上げ用の名前
   imageViewer: {
     open: "画像を拡大する",
-    close: "閉じる",
   },
 };
 

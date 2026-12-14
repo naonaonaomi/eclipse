@@ -76,7 +76,7 @@ export default function System({ dict }: {
           images={viewerImages}
           labels={dict.common.imageViewer}
           ratio={featureImageRatio}
-          sizes="(min-width: 761px) 88vw, 92vw"
+          sizes="(min-width: 761px) 88vw, 100vw"
         >
           {/* 戦闘の章 */}
           <section

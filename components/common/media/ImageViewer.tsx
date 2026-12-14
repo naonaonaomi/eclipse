@@ -48,8 +48,7 @@ export default function ImageViewer({ images, labels, ratio, sizes, children }: 
         open={Boolean(image)}
         onClose={() => setCurrent(null)}
         label={image?.alt}
-        closeLabel={labels.close}
-        className="aspect-(--ratio) w-[min(91.8vw,calc((100dvh_-_max(30vw,120px))_*_var(--ratio)))] desktop:w-[min(88vw,calc((100dvh_-_9vw)_*_var(--ratio)))]"
+        className="aspect-(--ratio) w-full desktop:w-[min(88vw,calc((100dvh_-_9vw)_*_var(--ratio)))]"
         style={{ "--ratio": ratio } as CSSProperties}
       >
         {image && (
@@ -58,8 +57,7 @@ export default function ImageViewer({ images, labels, ratio, sizes, children }: 
             alt={image.alt}
             fill
             sizes={sizes}
-            className="object-contain"
-            data-viewer-content
+            className="bg-white/10 object-contain"
           />
         )}
       </ViewerDialog>

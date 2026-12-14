@@ -32,9 +32,9 @@ type NewsItemBase = {
 // 記事の一覧。新しい順に並べる
 const items = [
   { id:  1, slug: "ver-1-2-echoes",              daysAgo:  0, category: "UPDATE", isNew: true },
-  { id:  2, slug: "dlc-fragments-of-you-date",   daysAgo:  5, category: "DLC" },
-  { id:  3, slug: "ver-1-2-announce",            daysAgo: 18, category: "UPDATE" },
-  { id:  4, slug: "dlc-fragments-of-you-reveal", daysAgo: 25, category: "DLC", movie: "1:06" },
+  { id:  2, slug: "dlc-fragments-of-you-date",   daysAgo:  5, category: "DLC", movie: "1:06" },
+  { id:  3, slug: "ver-1-2-announce",            daysAgo: 18, category: "UPDATE", movie: "1:24" },
+  { id:  4, slug: "dlc-fragments-of-you-reveal", daysAgo: 25, category: "DLC" },
   { id:  5, slug: "event-steam-sale",            daysAgo: 33, category: "EVENT", state: "ended" },
   { id:  6, slug: "ver-1-1-2",                   daysAgo: 39, category: "UPDATE" },
   { id:  7, slug: "dlc-csb-field-colors",        daysAgo: 41, category: "DLC" },

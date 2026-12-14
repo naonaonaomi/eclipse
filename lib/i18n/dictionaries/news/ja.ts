@@ -23,15 +23,16 @@ const items: Record<NewsSlug, NewsItemText> = {
   "dlc-fragments-of-you-date": {
     title: "追加ストーリーDLC「Fragments of You」{year:+44}年{date:+44}配信決定",
     body: "失われた記憶を巡る追加ストーリーDLCの配信日が決定しました。\n本編とは異なる事件から、Ghostを巡る新たな物語が始まります。",
+    movieTitle: "追加ストーリーDLC「Fragments of You」配信日決定トレーラー",
   },
   "ver-1-2-announce": {
     title: "Ver.1.2「ECHOES」{date:+18}配信予定",
     body: "新エリア、GHOSTLINK能力、フォトモードを追加する無料アップデートを{date:+18}に配信予定です。\n配信時には改善・調整内容もお知らせします。",
+    movieTitle: "Ver.1.2「ECHOES」アップデートトレーラー",
   },
   "dlc-fragments-of-you-reveal": {
     title: "追加ストーリーDLC「Fragments of You」発表",
-    body: "持ち主のいない記憶を追う、新たな捜査が始まります。\n追加ストーリーDLCの発表にあわせて、アナウンストレーラーを公開しました。",
-    movieTitle: "追加ストーリーDLC「Fragments of You」アナウンストレーラー",
+    body: "持ち主のいない記憶を追う、新たな捜査が始まります。\n追加ストーリーDLCの配信日は、後日お知らせします。",
   },
   "event-steam-sale": {
     title: "Steam版ゲーム本編 20％OFFセール（{date:+0}〜{date:+13}）",
@@ -97,8 +98,7 @@ const messages = {
   categories,
   states,
   status: "ニュース {current} / {total}", // {current} と {total} は数字に置き換わる
-  viewerOpen: "記事を拡大する",           // カードを押すボタンの読み上げ。後ろに記事名が付く
-  viewerClose: "閉じる",
+  viewerOpen: "記事を拡大する",          // カードを押すボタンの読み上げ。後ろに記事名が付く
   items,
 };
 

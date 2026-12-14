@@ -5,12 +5,13 @@
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
+import NewsViewer from "@/components/1_news/NewsViewer";
 import GridBackdrop from "@/components/common/decorations/GridBackdrop";
 import PanelDivider from "@/components/common/decorations/PanelDivider";
 import MovieThumbnail from "@/components/common/media/MovieThumbnail";
 import RiseIn from "@/components/common/section/RiseIn";
 import SectionTitle from "@/components/common/section/SectionTitle";
-import { newsImage } from "@/lib/constants/news";
+import { newsImage, type NewsItem } from "@/lib/constants/news";
 import type { Product } from "@/lib/constants/products";
 import { platformLogos } from "@/lib/constants/site";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -25,11 +26,12 @@ import ProductImage, { preloadProductImage } from "./parts/ProductImage";
 const tagBase = "inline-flex h-[6.67vw] items-center text-[3.08vw] font-bold tracking-[.06em] desktop:h-[1.81vw] desktop:text-[.83vw]";
 
 export default function Products({ dict, products }: {
-  dict: Pick<Dictionary, "products">;
+  dict: Pick<Dictionary, "products" | "news">;
   products: readonly Product[]; // 配信日を付けた商品の一覧
 }) {
   const text = dict.products;
   const [platform, setPlatform] = useState<PlatformName | null>(null); // 選択中の機種。選ぶ前は null
+  const [viewed, setViewed] = useState<NewsItem>();                    // 拡大している記事。閉じているときは undefined
 
   const game = products.filter((product) => product.kind === "game");
   const stories = products.filter((product) => product.kind === "story");
@@ -133,19 +135,19 @@ export default function Products({ dict, products }: {
           <div className="desktop:w-[24.03vw]">
             {/* 詳細のリンクか購入ボタン */}
             {product.released ? buyButton(product) : (
-              <a
+              <button
                 className="flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center gap-[1.54vw] bg-black text-[3.85vw] font-bold tracking-[.08em] text-white
                   transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-black)_80%,var(--color-white))] motion-reduce:transition-none
                   desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
-                href="#"
-                onClick={(event) => event.preventDefault()}
+                type="button"
+                onClick={() => setViewed(product.news)}
               >
                 {text.details}
                 <MdOutlineKeyboardArrowRight
                   className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.39vw] desktop:w-[1.39vw]"
                   aria-hidden="true"
                 />
-              </a>
+              </button>
             )}
           </div>
         </div>
@@ -368,6 +370,13 @@ export default function Products({ dict, products }: {
           </div>
         )}
       </div>
+
+      {/* 記事の拡大表示 */}
+      <NewsViewer
+        item={viewed}
+        dict={dict}
+        onClose={() => setViewed(undefined)}
+      />
 
       {/* 下の区切り */}
       <PanelDivider

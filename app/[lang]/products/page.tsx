@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getNewsItems } from "@/lib/constants/news";
+import { fillNewsDates, getNewsItems } from "@/lib/constants/news";
 import { getProducts } from "@/lib/constants/products";
 import { gameSite, productsPath } from "@/lib/constants/site";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
@@ -38,6 +38,9 @@ export default async function ProductsPage(props: PageProps<"/[lang]/products">)
   await connection();
   const newsItems = getNewsItems();
 
+  // 記事の文章に日付を入れる
+  const news = { ...dict.news, items: fillNewsDates(dict.news.items, newsItems, localeMeta[lang].base) };
+
   return (
     <>
       {/* ページの見出し */}
@@ -46,7 +49,7 @@ export default async function ProductsPage(props: PageProps<"/[lang]/products">)
       {/* 固定ヘッダーの高さ分の余白。PCではヒーローと同じ高さを確保する */}
       <div className="flex flex-col bg-black pt-[72px] desktop:min-h-[var(--first-view-height)] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)]">
         <Products
-          dict={{ products: dict.products }}
+          dict={{ products: dict.products, news }}
           products={getProducts(newsItems, localeMeta[lang].base)}
         />
       </div>

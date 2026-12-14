@@ -19,7 +19,6 @@ const messages = {
   },
   status: "News {current} / {total}",
   viewerOpen: "Enlarge article",
-  viewerClose: "Close",
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2 “ECHOES” Now Available",
@@ -28,15 +27,16 @@ const messages = {
     "dlc-fragments-of-you-date": {
       title: "Story DLC “Fragments of You” Arrives {date:+44}, {year:+44}",
       body: "The release date is set for the story DLC in search of lost memories.\nA new story surrounding the Ghosts begins with a case separate from the main game.",
+      movieTitle: "Story DLC “Fragments of You” Release Date Trailer",
     },
     "ver-1-2-announce": {
       title: "Ver.1.2 “ECHOES” Coming {date:+18}",
       body: "A free update adding a new area, GHOSTLINK abilities, and a photo mode is scheduled for {date:+18}.\nImprovements and adjustments will be announced at release.",
+      movieTitle: "Ver.1.2 “ECHOES” Update Trailer",
     },
     "dlc-fragments-of-you-reveal": {
       title: "Story DLC “Fragments of You” Announced",
-      body: "A new investigation begins, tracing memories that belong to no one.\nThe announcement trailer for the story DLC is out now.",
-      movieTitle: "Story DLC “Fragments of You” Announcement Trailer",
+      body: "A new investigation begins, tracing memories that belong to no one.\nThe release date for the story DLC will be announced at a later date.",
     },
     "event-steam-sale": {
       title: "20% Off Sale on the Steam Edition ({date:+0} – {date:+13})",

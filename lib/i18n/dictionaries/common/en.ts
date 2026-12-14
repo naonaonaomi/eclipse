@@ -6,7 +6,6 @@ const messages = {
   closeMenu: "Close menu",
   imageViewer: {
     open: "Enlarge image",
-    close: "Close",
   },
 } satisfies CommonMessages;
 
