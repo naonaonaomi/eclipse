@@ -28,11 +28,7 @@
 
   /* 下から順に浮かび上がる文字 */
   .rise {
-    animation-name: status-rise;
-    animation-duration: .7s;
-    animation-timing-function: var(--speed);
-    animation-delay: calc(.15s + var(--i) * .08s);
-    animation-fill-mode: both;
+    animation: status-rise .7s var(--speed) calc(.15s + var(--i) * .08s) both;
   }
 
   /* 番号。下へ向かって走査線にほどける */
@@ -51,11 +47,7 @@
   /* 数字と日食の登場 */
   .digit,
   .eclipse {
-    animation-name: status-rise;
-    animation-duration: .9s;
-    animation-timing-function: var(--speed);
-    animation-delay: calc(.2s + var(--i) * .09s);
-    animation-fill-mode: both;
+    animation: status-rise .9s var(--speed) calc(.2s + var(--i) * .09s) both;
   }
 
   /* 数字 */
@@ -94,10 +86,7 @@
     box-shadow:
       0 0 6.15vw color-mix(in srgb, var(--color-lime) 22%, transparent),
       inset 0 0 4.1vw color-mix(in srgb, var(--color-lime) 12%, transparent);
-    animation-name: status-corona;
-    animation-duration: 4.5s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
+    animation: status-corona 4.5s ease-in-out infinite;
 
     @media(min-width:761px) {
       box-shadow:

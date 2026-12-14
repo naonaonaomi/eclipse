@@ -1,10 +1,9 @@
 @charset "UTF-8";
 
 .news-cards {
-  --inset: var(--scroll-inset); /* 先頭のカードの左の余白 */
   --card-width: 57.69vw;
   --gap: 5.46vw;
-  --end: var(--inset);          /* 末尾のカードの右の余白 */
+  --end: var(--scroll-inset);          /* 末尾のカードの右の余白 */
   position: relative;
   /* 向きを左から右に固定する */
   direction: ltr;
@@ -14,7 +13,7 @@
     --gap: 1.67vw;
     --visible: 5;         /* 画面に収まるカードの枚数 */
     /* 末尾の --visible 枚がちょうど収まる位置で止める */
-    --end: calc(100% - var(--inset) - var(--visible) * var(--card-width) - (var(--visible) - 1) * var(--gap));
+    --end: calc(100% - var(--scroll-inset) - var(--visible) * var(--card-width) - (var(--visible) - 1) * var(--gap));
     margin-top: 1.56vw;
   }
 
@@ -27,7 +26,7 @@
   /* 横スクロールするカードの列 */
   .track {
     gap: var(--gap);
-    padding: 0 var(--end) 1.54vw var(--inset);
+    padding: 0 var(--end) 1.54vw var(--scroll-inset);
 
     @media(min-width:761px) {
       padding-bottom: .21vw;
@@ -37,9 +36,6 @@
   /* カード。影はここに付ける */
   /* スマホの寸法は、PCの値 ×（57.69 ÷ 15.68） */
   .card {
-    --accent: var(--color-lime);
-    --accent-hover: var(--color-lime-hover);                               /* ホバー時の色 */
-    --accent-line: color-mix(in srgb, var(--color-lime) 10%, transparent); /* 内側の枠線の色 */
     display: flex;
     flex: 0 0 var(--card-width);
     min-height: 80.51vw;
@@ -65,7 +61,7 @@
 
     /* フォーカスの枠。内側に引く */
     &:has(:focus-visible) {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--color-lime);
       outline-offset: -4px;
     }
 
@@ -74,7 +70,7 @@
       content: "";
       position: absolute;
       inset: 1.13vw;
-      border: 1px solid var(--accent-line);
+      border: 1px solid color-mix(in srgb, var(--color-lime) 10%, transparent);
       clip-path: polygon(0 0, 100% 0, 100% 34%, 98% 34%, 98% 98%, 0 98%);
       pointer-events: none;
 
@@ -91,7 +87,7 @@
       z-index: 2;
       width: 10.75vw;
       height: 12.47vw;
-      background: var(--accent);
+      background: var(--color-lime);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 88.6% 91.5%, 88.6% 41.5%, 55.7% 11%, 12.9% 11%);
       pointer-events: none;
 
@@ -226,7 +222,7 @@
     min-width: 12.69vw;
     height: 3.46vw;
     padding: 0 .77vw;
-    background: var(--accent);
+    background: var(--color-lime);
     color: var(--color-black);
     font-weight: 700;
     line-height: 1;
@@ -265,12 +261,12 @@
     }
 
     .shell:has(:focus-visible) & {
-      color: var(--accent-hover);
+      color: var(--color-lime-hover);
     }
 
     @media(min-width:761px) {
       .shell:hover & {
-        color: var(--accent-hover);
+        color: var(--color-lime-hover);
       }
     }
 
@@ -288,19 +284,19 @@
     }
 
     .shell:has(:focus-visible) & .line {
-      background: var(--accent-hover);
+      background: var(--color-lime-hover);
     }
 
     @media(min-width:761px) {
       .shell:hover & .line {
-        background: var(--accent-hover);
+        background: var(--color-lime-hover);
       }
     }
 
     /* 右の罫線と、端の斜めの刻み */
     .tail {
       /* 刻みの色 */
-      --stripe-accent: color-mix(in srgb, var(--accent) 80%, var(--color-black));
+      --stripe-accent: color-mix(in srgb, var(--color-lime) 80%, var(--color-black));
       --stripe-white: color-mix(in srgb, var(--color-white) 56%, var(--color-black));
       position: relative;
       flex: 1;

@@ -259,7 +259,8 @@
     }
   }
 
-  .feature-art {
+  .feature-art,
+  .cortex-art {
     position: relative;
     aspect-ratio: 16 / 9;
   }
@@ -459,9 +460,6 @@
   }
 
   .cortex-art {
-    position: relative;
-    aspect-ratio: 16 / 9;
-
     & img {
       object-position: center 44%;
     }

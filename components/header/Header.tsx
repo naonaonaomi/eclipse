@@ -319,11 +319,10 @@ export default function Header({ locale, dict }: {
                 style={{ "--i": Math.floor(index / 2) } as CSSProperties}
               >
                 <Link
-                  className="flex h-full min-h-[max(44px,12.31vw)] items-center bg-[var(--rest)] px-[3.08vw] py-[2.05vw] text-[4.1vw] tracking-[.04em] text-balance text-white
-                    [--rest:color-mix(in_srgb,var(--color-white)_5%,transparent)]
+                  className="flex h-full min-h-[max(44px,12.31vw)] items-center bg-white/5 px-[3.08vw] py-[2.05vw] text-[4.1vw] tracking-[.04em] text-balance text-white
                     transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-lime!
                     motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black
-                    desktop:min-h-[calc(var(--header-unit)_*_3.13)] desktop:[--rest:transparent] desktop:px-[calc(var(--header-unit)_*_.42)] desktop:py-[calc(var(--header-unit)_*_.42)] desktop:text-[length:calc(var(--header-unit)_*_.83)]"
+                    desktop:min-h-[calc(var(--header-unit)_*_3.13)] desktop:bg-transparent desktop:p-[calc(var(--header-unit)_*_.42)] desktop:text-[length:calc(var(--header-unit)_*_.83)]"
                   href={pathname.replace(/^\/[^/]+/, `/${target}`)}
                   lang={target}
                   prefetch={false}

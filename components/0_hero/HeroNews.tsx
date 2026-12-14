@@ -68,7 +68,7 @@ export default function HeroNews({ dict, newsItems }: {
           >
             {/* 記事 */}
             <button
-              className="flex w-full cursor-pointer items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-left text-[2.56vw] tracking-[0] whitespace-normal
+              className="flex w-full cursor-pointer items-center gap-[3.08vw] p-[1.03vw] text-left text-[2.56vw] tracking-[0] whitespace-normal
                 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw]"
               type="button"
               onClick={() => setViewed(item)}
