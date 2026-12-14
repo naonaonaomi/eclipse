@@ -49,7 +49,8 @@ export default function ImageViewer({ images, labels, ratio, sizes, className = 
         open={Boolean(image)}
         onClose={() => setCurrent(null)}
         label={image?.alt}
-        className={`aspect-(--ratio) w-full desktop:w-[min(88vw,calc((100dvh_-_9vw)_*_var(--ratio)))] ${className}`}
+        className={`aspect-(--ratio) w-[min(100%,calc(100dvh_*_var(--ratio)))] ${className}
+          desktop:w-[min(88vw,calc((100dvh_-_9vw)_*_var(--ratio)))]`}
         style={{ "--ratio": ratio } as CSSProperties}
       >
         {image && (
