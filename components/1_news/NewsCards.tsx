@@ -13,6 +13,7 @@ import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
 import styles from "./NewsCards.module.css";
 import { allCategories, type NewsFilterValue } from "./NewsFilter";
+import NewsViewer from "./NewsViewer";
 
 // カードとして並べる記事の上限
 const carouselNewsCount = 45;
@@ -39,6 +40,7 @@ export default function NewsCards({ dict, newsItems, category }: {
   const frame = useRef(0);
   const shownCategory = useRef(category);        // いま並べているカードのカテゴリ
   const [current, setCurrent] = useState(0);     // 左端にいちばん近いカードの番号（0始まり）
+  const [viewed, setViewed] = useState<NewsItem>(); // 拡大している記事。閉じているときは undefined
 
   // 選んだカテゴリの記事を、新しい順に上限まで並べる
   const carouselItems = newsItems
@@ -179,8 +181,8 @@ export default function NewsCards({ dict, newsItems, category }: {
                 key={item.slug}
                 className={styles["card"]}
               >
-                {/* カード本体（記事ページは未作成） */}
-                <a className={styles["shell"]}>
+                {/* カード本体 */}
+                <div className={styles["shell"]}>
                   <div className={styles["art"]}>
                     <Image
                       src={newsImage(item.id)}
@@ -210,7 +212,14 @@ export default function NewsCards({ dict, newsItems, category }: {
                     <span>VIEW MORE</span>
                     <span className={styles["tail"]} />
                   </span>
-                </a>
+                  {/* 拡大ボタン */}
+                  <button
+                    className="absolute inset-0 z-[4] cursor-pointer outline-none!"
+                    type="button"
+                    onClick={() => setViewed(item)}
+                    aria-label={`${dict.news.viewerOpen}: ${text.title}`}
+                  />
+                </div>
               </article>
             );
           })}
@@ -231,6 +240,13 @@ export default function NewsCards({ dict, newsItems, category }: {
       </div>
 
       <p className="sr-only" role="status" aria-live="polite">{status}</p>
+
+      {/* 拡大表示のビューアー */}
+      <NewsViewer
+        item={viewed}
+        dict={dict}
+        onClose={() => setViewed(undefined)}
+      />
     </div>
   );
 }

@@ -2,7 +2,9 @@
 
 "use client";
 
+import { useState } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
+import NewsViewer from "@/components/1_news/NewsViewer";
 import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -25,6 +27,8 @@ export default function HeroNews({ dict, newsItems }: {
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
+  const [viewed, setViewed] = useState<NewsItem>(); // 拡大している記事。閉じているときは undefined
+
   // 最新の3件
   const dlcNews = newsItems.filter((item) => item.category === category).slice(0, 3);
 
@@ -62,10 +66,12 @@ export default function HeroNews({ dict, newsItems }: {
             key={item.slug}
             className="-ml-[1.03vw] mb-[1.27vw] desktop:mb-[.4vw] desktop:ml-[.3vw]"
           >
-            {/* 記事（ページは未作成） */}
-            <a
-              className="flex items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-[2.56vw] tracking-[0] whitespace-normal
+            {/* 記事 */}
+            <button
+              className="flex w-full cursor-pointer items-center gap-[3.08vw] px-[1.03vw] py-[1.03vw] text-left text-[2.56vw] tracking-[0] whitespace-normal
                 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw]"
+              type="button"
+              onClick={() => setViewed(item)}
             >
               <time
                 className="flex-none tracking-[0]"
@@ -82,10 +88,17 @@ export default function HeroNews({ dict, newsItems }: {
                   {dict.news.newLabel}
                 </b>
               )}
-            </a>
+            </button>
           </li>
         ))}
       </ul>
+
+      {/* 拡大表示のビューアー */}
+      <NewsViewer
+        item={viewed}
+        dict={dict}
+        onClose={() => setViewed(undefined)}
+      />
     </section>
   );
 }

@@ -97,6 +97,8 @@ const messages = {
   categories,
   states,
   status: "ニュース {current} / {total}", // {current} と {total} は数字に置き換わる
+  viewerOpen: "記事を拡大する",           // カードを押すボタンの読み上げ。後ろに記事名が付く
+  viewerClose: "閉じる",
   items,
 };
 

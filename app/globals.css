@@ -118,6 +118,19 @@
   }
 }
 
+/* 押している間だけ少し縮めて、ボタンを押した感触を出す */
+@utility press-shrink {
+  transition: scale .2s ease-out;
+
+  @media(prefers-reduced-motion:reduce) {
+    transition: none;
+  }
+
+  &:active {
+    scale: .9;
+  }
+}
+
 @theme inline {
   --font-eclipse: var(--font-eclipse-latin), var(--font-eclipse-jp), sans-serif;
   --font-eclipse-serif: var(--font-eclipse-serif-latin), var(--font-eclipse-serif-jp), serif;

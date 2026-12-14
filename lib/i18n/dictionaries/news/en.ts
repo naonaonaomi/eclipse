@@ -18,6 +18,8 @@ const messages = {
     ended: "ENDED",
   },
   status: "News {current} / {total}",
+  viewerOpen: "Enlarge article",
+  viewerClose: "Close",
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2 “ECHOES” Now Available",

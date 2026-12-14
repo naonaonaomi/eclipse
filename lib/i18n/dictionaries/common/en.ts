@@ -7,8 +7,6 @@ const messages = {
   imageViewer: {
     open: "Enlarge image",
     close: "Close",
-    prev: "Previous image",
-    next: "Next image",
   },
 } satisfies CommonMessages;
 

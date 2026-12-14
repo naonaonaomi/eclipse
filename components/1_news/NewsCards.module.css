@@ -50,7 +50,7 @@
     }
   }
 
-  /* カードの本体。全体がリンク */
+  /* カードの本体。全体を拡大ボタンが覆う */
   .shell {
     position: relative;
     flex: 1;
@@ -64,7 +64,7 @@
     }
 
     /* フォーカスの枠。内側に引く */
-    &:focus-visible {
+    &:has(:focus-visible) {
       outline: 2px solid var(--accent);
       outline-offset: -4px;
     }
@@ -266,7 +266,7 @@
     }
 
     .shell:hover &,
-    .shell:focus-visible & {
+    .shell:has(:focus-visible) & {
       color: var(--accent-hover);
     }
 
@@ -285,7 +285,7 @@
 
     /* 右の罫線と同じ長さまで伸ばし、文字を中央に寄せる */
     .shell:hover & .line,
-    .shell:focus-visible & .line {
+    .shell:has(:focus-visible) & .line {
       flex: 1 0 0px;
       background: var(--accent-hover);
     }
