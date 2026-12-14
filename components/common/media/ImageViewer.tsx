@@ -29,11 +29,12 @@ export function useImageViewer() {
   return useContext(ViewerContext);
 }
 
-export default function ImageViewer({ images, labels, ratio, sizes, children }: {
+export default function ImageViewer({ images, labels, ratio, sizes, className = "", children }: {
   images: readonly ViewerImage[]; // 拡大して見せる画像
   labels: ViewerLabels;           // 読み上げ用の名前
   ratio: number;                  // 画像の枠の縦横比（幅 ÷ 高さ）
   sizes: string;                  // 拡大した画像の表示幅
+  className?: string;             // 拡大した画像の枠に足す指定。位置の調整に使う
   children: ReactNode;            // ImageViewerButton を含む範囲
 }) {
   const [current, setCurrent] = useState<number | null>(null); // 拡大している画像の番号（0始まり）。閉じているときは null
@@ -48,7 +49,7 @@ export default function ImageViewer({ images, labels, ratio, sizes, children }: 
         open={Boolean(image)}
         onClose={() => setCurrent(null)}
         label={image?.alt}
-        className="aspect-(--ratio) w-full desktop:w-[min(88vw,calc((100dvh_-_9vw)_*_var(--ratio)))]"
+        className={`aspect-(--ratio) w-full desktop:w-[min(88vw,calc((100dvh_-_9vw)_*_var(--ratio)))] ${className}`}
         style={{ "--ratio": ratio } as CSSProperties}
       >
         {image && (
