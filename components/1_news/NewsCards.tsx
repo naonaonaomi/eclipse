@@ -13,7 +13,7 @@ import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
 import styles from "./NewsCards.module.css";
 import { allCategories, type NewsFilterValue } from "./NewsFilter";
-import NewsViewer from "./NewsViewer";
+import NewsViewer, { preloadNewsViewerImage } from "./NewsViewer";
 
 // カードとして並べる記事の上限
 const carouselNewsCount = 45;
@@ -217,6 +217,8 @@ export default function NewsCards({ dict, newsItems, category }: {
                     className="absolute inset-0 z-[4] cursor-pointer outline-none!"
                     type="button"
                     onClick={() => setViewed(item)}
+                    onPointerEnter={() => preloadNewsViewerImage(item)}
+                    onFocus={() => preloadNewsViewerImage(item)}
                     aria-label={`${dict.news.viewerOpen}: ${text.title}`}
                   />
                 </div>

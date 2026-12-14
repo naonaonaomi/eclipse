@@ -118,13 +118,18 @@ export default function PlatformSelect({ value, onChange, label }: {
                     group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current
                     desktop:h-[1.88vw]`}
                 >
-                  <Image
-                    src={`/platform-logos/${logo.file}${filled ? "white" : "black"}.svg`}
-                    alt={logo.name}
-                    width={logo.width}
-                    height={logo.height}
-                    className={`${logo.size} w-auto`}
-                  />
+                  {/* 白と黒の両方を置き、使わない色は隠す */}
+                  {(["white", "black"] as const).map((tone) => (
+                    <Image
+                      key={tone}
+                      src={`/platform-logos/${logo.file}${tone}.svg`}
+                      alt={logo.name}
+                      width={logo.width}
+                      height={logo.height}
+                      loading="eager"
+                      className={`${logo.size} w-auto ${filled === (tone === "white") ? "" : "hidden"}`}
+                    />
+                  ))}
                 </span>
               </button>
             </span>

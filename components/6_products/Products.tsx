@@ -5,7 +5,7 @@
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import NewsViewer from "@/components/1_news/NewsViewer";
+import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/NewsViewer";
 import GridBackdrop from "@/components/common/decorations/GridBackdrop";
 import PanelDivider from "@/components/common/decorations/PanelDivider";
 import MovieThumbnail from "@/components/common/media/MovieThumbnail";
@@ -141,6 +141,8 @@ export default function Products({ dict, products }: {
                   desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
                 type="button"
                 onClick={() => setViewed(product.news)}
+                onPointerEnter={() => product.news && preloadNewsViewerImage(product.news)}
+                onFocus={() => product.news && preloadNewsViewerImage(product.news)}
               >
                 {text.details}
                 <MdOutlineKeyboardArrowRight

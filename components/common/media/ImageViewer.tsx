@@ -5,6 +5,7 @@
 import Image from "next/image";
 import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { preloadImage } from "@/lib/utils/image";
 import ViewerDialog from "./ViewerDialog";
 
 // ビューアーで見せる画像1枚分の内容
@@ -22,6 +23,7 @@ const ViewerContext = createContext<{
   images: readonly ViewerImage[];
   labels: ViewerLabels;
   open: (index: number) => void;
+  preload: (index: number) => void; // 拡大する画像を先に読み込む
 } | null>(null);
 
 // 囲んだ範囲のビューアーを使う
@@ -42,7 +44,7 @@ export default function ImageViewer({ images, labels, ratio, sizes, className = 
   const image = current === null ? undefined : images[current];
 
   return (
-    <ViewerContext value={{ images, labels, open: setCurrent }}>
+    <ViewerContext value={{ images, labels, open: setCurrent, preload: (index) => preloadImage(images[index].src, sizes) }}>
       {children}
 
       {/* 拡大表示のビューアー */}
@@ -61,6 +63,7 @@ export default function ImageViewer({ images, labels, ratio, sizes, className = 
             alt={image.alt}
             fill
             sizes={sizes}
+            loading="eager"
             className="bg-white/10 object-contain"
           />
         )}
@@ -83,6 +86,8 @@ export function ImageViewerButton({ index, className, children }: {
       className={`cursor-zoom-in ${className}`}
       type="button"
       onClick={() => viewer.open(index)}
+      onPointerEnter={() => viewer.preload(index)}
+      onFocus={() => viewer.preload(index)}
       aria-label={`${viewer.labels.open}: ${viewer.images[index].title}`}
     >
       {children}

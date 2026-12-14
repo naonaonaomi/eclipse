@@ -6,6 +6,15 @@ import Image from "next/image";
 import ViewerDialog from "@/components/common/media/ViewerDialog";
 import { newsImage, type NewsItem } from "@/lib/constants/news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { preloadImage } from "@/lib/utils/image";
+
+// 画面の幅ごとの、拡大した画像の表示幅
+const imageSizes = "(min-width: 761px) 50vw, 100vw";
+
+// 拡大する記事の画像を、開く前に読み込んでおく
+export function preloadNewsViewerImage(item: NewsItem) {
+  preloadImage(newsImage(item.id), imageSizes);
+}
 
 export default function NewsViewer({ item, dict, onClose }: {
   item?: NewsItem;                // 拡大する記事。渡さないときは閉じている
@@ -29,7 +38,8 @@ export default function NewsViewer({ item, dict, onClose }: {
               src={newsImage(item.id)}
               alt={text.imageAlt ?? ""}
               fill
-              sizes="(min-width: 761px) 50vw, 100vw"
+              sizes={imageSizes}
+              loading="eager"
               className="object-cover object-top"
             />
           </div>

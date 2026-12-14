@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import NewsViewer from "@/components/1_news/NewsViewer";
+import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/NewsViewer";
 import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -72,6 +72,8 @@ export default function HeroNews({ dict, newsItems }: {
                 hover:bg-lime-hover/15 desktop:gap-[2vw] desktop:px-[.3vw] desktop:py-[.2vw] desktop:text-[.73vw] desktop:tracking-[.02vw]"
               type="button"
               onClick={() => setViewed(item)}
+              onPointerEnter={() => preloadNewsViewerImage(item)}
+              onFocus={() => preloadNewsViewerImage(item)}
             >
               <time
                 className="flex-none tracking-[0]"

@@ -10,6 +10,7 @@ import { artSize, characters as characterList, factions, unaffiliatedColor, type
 import useReveal from "@/lib/hooks/useReveal";
 import useSwipe from "@/lib/hooks/useSwipe";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { preloadImage } from "@/lib/utils/image";
 import { clamp } from "@/lib/utils/number";
 import styles from "./Characters.module.css";
 
@@ -22,6 +23,9 @@ const characters = characterList.map((item) => {
 
 // ビューアーで拡大する立ち絵
 const viewerImages = characters.map((item) => ({ src: item.art.src, alt: item.name, title: item.name }));
+
+// 画面の幅ごとの、組織のロゴの表示幅
+const logoSizes = "(min-width: 761px) 8vw, 21vw";
 
 // 流れる文字を帯の半分に並べる回数
 const ghostRepeat = 4;
@@ -94,6 +98,11 @@ export default function Characters({ dict }: {
   // 画面に入ったら登場させる
   const bodyRef = useRef<HTMLDivElement>(null);
   const shown = useReveal(bodyRef);
+
+  // 画面に入ったら、全部の組織のロゴを読み込んでおく
+  useEffect(() => {
+    if (shown) Object.values(factions).forEach((item) => preloadImage(item.logo, logoSizes));
+  }, [shown]);
 
   // 流れる文字の速さを、帯の長さによらずそろえる
   const stageRef = useRef<HTMLDivElement>(null);
@@ -359,7 +368,9 @@ export default function Characters({ dict }: {
                       src={faction.logo}
                       alt={faction.name}
                       fill
-                      sizes="(min-width: 761px) 8vw, 21vw"
+                      sizes={logoSizes}
+                      loading="eager"
+                      decoding="sync"
                       className="object-contain"
                     />
                   </div>
