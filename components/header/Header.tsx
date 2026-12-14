@@ -134,8 +134,8 @@ export default function Header({ locale, dict }: {
   return (
     <header
       ref={headerRef}
-      className="group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[72px] items-center gap-[2.05vw] px-[var(--gutter)] leading-[normal]
-        desktop:h-[clamp(72px,calc(2.8vw+48px),96px)] desktop:gap-[.63vw] desktop:px-[1.56vw]"
+      className="group pointer-events-none fixed top-0 right-0 left-0 z-[100] flex h-[var(--header-height)] items-center gap-[2.05vw] px-[var(--gutter)] leading-[normal]
+        desktop:gap-[.63vw] desktop:px-[1.56vw]"
       data-scrolled={scrolled}
       data-panel-open={openPanel !== null}
     >
@@ -166,8 +166,8 @@ export default function Header({ locale, dict }: {
             alt=""
             width={2021}
             height={410}
-            sizes="10vw"
-            className={`desktop:w-[9.38vw]
+            sizes="(min-width: 1366px) 10vw, 128px"
+            className={`desktop:w-[var(--header-logo)]
               ${color === "black" ? "desktop:group-data-[scrolled=true]:hidden" : onHome ? "hidden desktop:group-data-[scrolled=true]:block" : ""}`}
           />
         ))}
@@ -175,11 +175,11 @@ export default function Header({ locale, dict }: {
 
       {/* 言語の一覧を開閉するボタン */}
       <button
-        className="group/language pointer-events-auto z-[1] -mt-[8px] -ml-[calc(var(--gutter)_-_15px)] flex min-h-[44px] items-center gap-[9px] text-[14px] font-bold tracking-[.08em] cursor-pointer text-white
+        className="group/language pointer-events-auto z-[1] -mt-[2.05vw] -ml-[calc(var(--gutter)_-_3.85vw)] flex min-h-[44px] items-center gap-[2.31vw] text-[3.59vw] font-bold tracking-[.08em] cursor-pointer text-white
           drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
           transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
-          desktop:mt-0 desktop:ml-auto desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[.94vw]
+          desktop:mt-0 desktop:ml-auto desktop:gap-[.47vw] desktop:px-[.63vw] desktop:text-[max(13px,.94vw)]
           desktop:group-data-[scrolled=true]:[filter:drop-shadow(0_1px_2px_var(--color-black))_drop-shadow(0_0_6px_color-mix(in_srgb,var(--color-black)_30%,transparent))]"
         type="button"
         onClick={() => toggle("language")}
@@ -188,7 +188,7 @@ export default function Header({ locale, dict }: {
         aria-controls="language-menu"
       >
         <HiOutlineGlobeAlt
-          className="h-[26px] w-[26px] flex-none desktop:h-[1.15vw] desktop:w-[1.15vw]"
+          className="h-[6.67vw] w-[6.67vw] flex-none desktop:h-[max(16px,1.15vw)] desktop:w-[max(16px,1.15vw)]"
           aria-hidden="true"
         />
         <span>{localeMeta[locale].short}</span>
@@ -196,14 +196,14 @@ export default function Header({ locale, dict }: {
         <MdOutlineKeyboardArrowDown
           className="hidden
             transition-[rotate] duration-100 ease-out motion-reduce:transition-none group-aria-expanded/language:rotate-180
-            desktop:-ml-[.1vw] desktop:block desktop:h-[.94vw] desktop:w-[.94vw] desktop:flex-none"
+            desktop:-ml-[.1vw] desktop:block desktop:h-[max(13px,.94vw)] desktop:w-[max(13px,.94vw)] desktop:flex-none"
           aria-hidden="true"
         />
       </button>
 
       {/* メニューを開閉するボタン */}
       <button
-        className="group/menu pointer-events-auto z-[1] -mt-[8px] -mr-[calc(var(--gutter)_-_12px)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer
+        className="group/menu pointer-events-auto z-[1] -mt-[2.05vw] -mr-[calc(var(--gutter)_-_3.08vw)] ml-auto flex min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer
           text-white drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--color-black)_60%,transparent)]
           transition-[color] duration-200 hover:text-lime focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
           motion-reduce:transition-none aria-expanded:text-lime
@@ -216,7 +216,7 @@ export default function Header({ locale, dict }: {
         aria-controls="main-menu"
       >
         {/* 三本線と× */}
-        <span className="relative h-[44px] w-[44px] desktop:h-[2.71vw] desktop:w-[2.71vw]">
+        <span className="relative h-[11.28vw] w-[11.28vw] desktop:h-[max(32px,2.71vw)] desktop:w-[max(32px,2.71vw)]">
           <HiBars3BottomRight
             className="absolute h-full w-full
               transition-[opacity,rotate] duration-200 ease-out motion-reduce:transition-none group-aria-expanded/menu:rotate-90 group-aria-expanded/menu:opacity-0"
@@ -233,9 +233,9 @@ export default function Header({ locale, dict }: {
       {/* メニュー */}
       <nav
         id="main-menu"
-        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[var(--header-height)] pb-[10.26vw] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
-          desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)] desktop:pb-[2.08vw]"
+          desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pb-[2.08vw]"
         aria-label="メインナビゲーション"
         data-open={menuOpen}
         inert={!menuOpen}
@@ -294,9 +294,9 @@ export default function Header({ locale, dict }: {
       {/* 言語の一覧 */}
       <nav
         id="language-menu"
-        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[72px] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[var(--header-height)] pb-[10.26vw] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
-          desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)] desktop:pb-[2.08vw]"
+          desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pb-[2.08vw]"
         aria-label={dict.common.language}
         data-open={languageOpen}
         inert={!languageOpen}
@@ -304,7 +304,7 @@ export default function Header({ locale, dict }: {
       >
         {panelLogo}
 
-        <ul className="mt-[1.54vw] ml-auto grid w-[67.6vw] grid-cols-2 gap-x-px desktop:mt-[calc(22px_-_.73vw)] desktop:w-full desktop:gap-y-px">
+        <ul className="mt-[1.54vw] ml-auto grid w-[67.6vw] grid-cols-2 gap-x-px desktop:mt-[.42vw] desktop:w-full desktop:gap-y-px">
           {locales.map((target, index) => (
             // --i は現れる順番。同じ行の2つは同時に出す
             <li
@@ -316,7 +316,7 @@ export default function Header({ locale, dict }: {
               style={{ "--i": Math.floor(index / 2) } as CSSProperties}
             >
               <Link
-                className="flex h-full min-h-[calc(44px_+_5.13vw)] items-center px-[12px] py-[8px] text-[4.1vw] tracking-[.04em] text-balance text-white
+                className="flex h-full min-h-[calc(44px_+_5.13vw)] items-center px-[3.08vw] py-[2.05vw] text-[4.1vw] tracking-[.04em] text-balance text-white
                   transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4!
                   focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black
                   desktop:min-h-[3.13vw] desktop:px-[.42vw] desktop:py-[.42vw] desktop:text-[.83vw]"

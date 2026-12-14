@@ -43,6 +43,7 @@
   --grid-line: color-mix(in srgb, var(--color-black) 6%, transparent); /* 方眼の線の色 */
   --grid-cell: 6.15vw;                                                 /* 方眼の1マスの大きさ */
   --speed: cubic-bezier(.16, 1, .3, 1);                                /* 登場アニメーションの緩急 */
+  --header-height: 18.46vw;                                            /* ヘッダーの高さ */
 
   @media(min-width:761px) {
     --gutter: 5.21vw;
@@ -50,6 +51,10 @@
     --line-2: max(1px, .13vw);
     --scroll-inset: var(--gutter-wide);
     --grid-cell: 2.65vw;
+
+    /* ヘッダーのロゴの幅と、ロゴの上下に左右と同じ 1.56vw の余白を取った高さ */
+    --header-logo: max(128px, 9.38vw);
+    --header-height: calc(var(--header-logo) * 410 / 2021 + 3.12vw);
 
     /* 最初の1画面に収めるための高さ */
     --first-view-height: clamp(44.3136vw, 100svh, 56.3136vw);

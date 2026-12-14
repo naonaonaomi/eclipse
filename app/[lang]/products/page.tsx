@@ -47,7 +47,7 @@ export default async function ProductsPage(props: PageProps<"/[lang]/products">)
       <h1 className="sr-only">{`${dict.products.pageTitle} | ${gameSite.title} ${dict.hero.subtitle}`}</h1>
 
       {/* 固定ヘッダーの高さ分の余白。PCではヒーローと同じ高さを確保する */}
-      <div className="flex flex-col bg-black pt-[72px] desktop:min-h-[var(--first-view-height)] desktop:pt-[clamp(72px,calc(2.8vw+48px),96px)]">
+      <div className="flex flex-col bg-black pt-[var(--header-height)] desktop:min-h-[var(--first-view-height)]">
         <Products
           dict={{ products: dict.products, news }}
           products={getProducts(newsItems, localeMeta[lang].base)}
