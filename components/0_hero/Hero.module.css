@@ -277,7 +277,7 @@
   .sns {
     @media(min-width:761px) {
       --top: max(7vw, calc(var(--header-height) + 8px)); /* ヘッダーの下に置く */
-      --unit: max(1vw, min(19.2px, calc((var(--first-view-height) - 12.86vw - var(--top)) / 22.5)));
+      --unit: max(1vw, min(19.2px, calc((var(--first-view-height) - 15vw - var(--top)) / 22.5)));
     }
   }
 
