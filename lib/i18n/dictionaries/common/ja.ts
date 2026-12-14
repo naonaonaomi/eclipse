@@ -7,6 +7,7 @@ const messages = {
   imageViewer: {
     open: "画像を拡大する",
     hint: "クリックで拡大", // 拡大できる画像の上に出す案内
+    tapHint: "タップで拡大",
   },
 };
 

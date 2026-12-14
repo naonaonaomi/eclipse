@@ -8,6 +8,7 @@ const messages = {
   imageViewer: {
     open: "放大圖片",
     hint: "點擊放大",
+    tapHint: "輕觸放大",
   },
 } satisfies CommonMessages;
 

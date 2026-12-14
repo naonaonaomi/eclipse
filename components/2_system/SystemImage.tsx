@@ -35,7 +35,8 @@ export default function SystemImage({ index, className }: {
         aria-hidden="true"
       >
         <MdZoomIn className="-my-[.51vw] h-[3.59vw] w-[3.59vw] flex-none desktop:-my-[.1vw] desktop:h-[.83vw] desktop:w-[.83vw]" />
-        {viewer.labels.hint}
+        <span className="desktop:hidden">{viewer.labels.tapHint}</span>
+        <span className="hidden desktop:inline">{viewer.labels.hint}</span>
       </span>
     </ImageViewerButton>
   );
