@@ -11,7 +11,6 @@ const messages = {
     body: "一時的な問題が発生しています。\n時間をおいてから、もう一度お試しください。",
   },
   toTop: "TOPへ戻る",
-  retry: "もう一度読み込む",
 };
 
 export type StatusMessages = typeof messages;

@@ -13,7 +13,6 @@ const messages = {
     body: "A temporary problem has occurred. \nPlease wait a moment and try again.",
   },
   toTop: "BACK TO TOP",
-  retry: "TRY AGAIN",
 } satisfies StatusMessages;
 
 export default messages;

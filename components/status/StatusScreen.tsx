@@ -2,10 +2,8 @@
 
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Fragment, useEffect, type CSSProperties } from "react";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import CornerBrackets from "@/components/common/decorations/CornerBrackets";
 import Crescent from "@/components/common/decorations/Crescent";
 import GridBackdrop from "@/components/common/decorations/GridBackdrop";
@@ -26,9 +24,8 @@ const screens = {
   error:    { code: "500", status: "SIGNAL LOST" },
 } as const;
 
-export default function StatusScreen({ kind, onRetry }: {
+export default function StatusScreen({ kind }: {
   kind: keyof typeof screens;
-  onRetry?: () => void; // もう一度読み込む処理。エラーのときに渡す
 }) {
   // URLの言語に合わせる。対応していない言語なら既定の言語にする
   const { lang } = useParams<{ lang?: string }>();
@@ -36,6 +33,7 @@ export default function StatusScreen({ kind, onRetry }: {
   const text = messages[localeMeta[locale].base];
   const { code, status } = screens[kind];
   const { label, heading, body } = text[kind];
+  const topPath = localePath(locale, homePath);
 
   // 表示している間だけ、タブの名前の先頭に案内を付ける
   useEffect(() => {
@@ -137,37 +135,18 @@ export default function StatusScreen({ kind, onRetry }: {
 
       {/* 移動先 */}
       <div
-        className={`relative mt-[9.23vw] flex w-full flex-col items-center gap-[3.08vw] px-[4.87vw] ${styles["rise"]}
-          desktop:mt-[2.08vw] desktop:w-auto desktop:flex-row desktop:gap-[2.08vw] desktop:px-0`}
+        className={`relative mt-[9.23vw] flex w-full flex-col items-center px-[4.87vw] ${styles["rise"]} desktop:mt-[2.08vw] desktop:w-auto desktop:px-0`}
         style={{ "--i": 6 } as CSSProperties}
       >
-        {/* 副リンク */}
-        {onRetry && (
-          <Link
-            className="group flex min-h-[44px] items-center gap-[1.03vw] text-[3.33vw] font-bold tracking-[.16em]
-              transition-[color] duration-200 hover:text-lime focus-visible:text-lime motion-reduce:transition-none
-              desktop:gap-[.31vw] desktop:text-[.94vw]"
-            href={localePath(locale, homePath)}
-          >
-            {text.toTop}
-            <MdOutlineKeyboardArrowRight
-              className="h-[5.13vw] w-[5.13vw] flex-none
-                transition-[translate] duration-200 ease-out group-hover:translate-x-[1.03vw] group-focus-visible:translate-x-[1.03vw] motion-reduce:transition-none
-                desktop:h-[1.56vw] desktop:w-[1.56vw] desktop:group-hover:translate-x-[.26vw] desktop:group-focus-visible:translate-x-[.26vw]"
-              aria-hidden="true"
-            />
-          </Link>
-        )}
-
-        {/* 主ボタン */}
+        {/* TOPへ戻るボタン */}
         <div className="glow-lime flex w-full desktop:w-auto">
           <SlantButton
             className="w-full px-[12.31vw] tracking-[.16em] desktop:w-auto desktop:min-w-[16.67vw] desktop:px-[3.65vw]"
             arrowClassName="right-[7.18vw] desktop:right-[1.77vw]"
-            href={onRetry ? undefined : localePath(locale, homePath)}
-            onClick={onRetry}
+            href={kind === "error" ? undefined : topPath}
+            onClick={kind === "error" ? () => window.location.assign(topPath) : undefined}
           >
-            {onRetry ? text.retry : text.toTop}
+            {text.toTop}
           </SlantButton>
         </div>
       </div>

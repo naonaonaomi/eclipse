@@ -4,14 +4,6 @@
 
 import StatusScreen from "@/components/status/StatusScreen";
 
-export default function GameError({ unstable_retry }: {
-  error: Error & { digest?: string };
-  unstable_retry: () => void; // ページを読み込み直す
-}) {
-  return (
-    <StatusScreen
-      kind="error"
-      onRetry={unstable_retry}
-    />
-  );
+export default function GameError() {
+  return <StatusScreen kind="error" />;
 }
