@@ -275,28 +275,25 @@
       }
     }
 
-    /* 矢印の軸の横線。PCではホバーで伸びる */
+    /* 矢印の軸の横線。PCではホバーで色が変わる */
     .line {
       position: relative;
       flex: 0 0 5.18vw;
       height: 1px;
       background: color-mix(in srgb, var(--color-white) 75%, transparent);
-      transition: flex-grow .2s, flex-basis .2s, background .2s;
+      transition: background .2s;
 
       @media(min-width:761px) {
         flex-basis: 1.41vw;
       }
     }
 
-    /* 右の罫線と同じ長さまで伸ばし、文字を中央に寄せる */
     .shell:has(:focus-visible) & .line {
-      flex: 1 0 0px;
       background: var(--accent-hover);
     }
 
     @media(min-width:761px) {
       .shell:hover & .line {
-        flex: 1 0 0px;
         background: var(--accent-hover);
       }
     }

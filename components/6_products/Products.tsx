@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/NewsViewer";
+import MovieViewer, { preloadMovieViewerImage } from "@/components/3_movie/MovieViewer";
 import GridBackdrop from "@/components/common/decorations/GridBackdrop";
 import PanelDivider from "@/components/common/decorations/PanelDivider";
 import MovieThumbnail from "@/components/common/media/MovieThumbnail";
@@ -26,12 +27,13 @@ import ProductImage, { preloadProductImage } from "./parts/ProductImage";
 const tagBase = "inline-flex h-[6.67vw] items-center text-[3.08vw] font-bold tracking-[.06em] desktop:h-[1.81vw] desktop:text-[.83vw]";
 
 export default function Products({ dict, products }: {
-  dict: Pick<Dictionary, "products" | "news">;
+  dict: Pick<Dictionary, "products" | "news" | "movie">;
   products: readonly Product[]; // 配信日を付けた商品の一覧
 }) {
   const text = dict.products;
   const [platform, setPlatform] = useState<PlatformName | null>(null); // 選択中の機種。選ぶ前は null
   const [viewed, setViewed] = useState<NewsItem>();                    // 拡大している記事。閉じているときは undefined
+  const [played, setPlayed] = useState<NewsItem>();                    // ビューアーで開いている動画の記事。閉じているときは undefined
 
   const game = products.filter((product) => product.kind === "game");
   const stories = products.filter((product) => product.kind === "story");
@@ -88,10 +90,12 @@ export default function Products({ dict, products }: {
 
       {/* トレーラーのサムネイル */}
       {product.trailer?.movie && (
-        <a
-          className="group relative block desktop:w-[32.64vw] desktop:flex-none desktop:self-start"
-          href="#"
-          onClick={(event) => event.preventDefault()}
+        <button
+          className="group relative block w-full cursor-pointer desktop:w-[32.64vw] desktop:flex-none desktop:self-start"
+          type="button"
+          onClick={() => setPlayed(product.trailer)}
+          onPointerEnter={() => product.trailer && preloadMovieViewerImage(product.trailer)}
+          onFocus={() => product.trailer && preloadMovieViewerImage(product.trailer)}
           aria-label={text.trailer}
         >
           <MovieThumbnail
@@ -100,7 +104,7 @@ export default function Products({ dict, products }: {
             sizes="(min-width: 761px) 33vw, 90vw"
             framed={false}
           />
-        </a>
+        </button>
       )}
 
       <div className="relative mt-[5.13vw] flex flex-1 flex-col desktop:mt-0">
@@ -378,6 +382,13 @@ export default function Products({ dict, products }: {
         item={viewed}
         dict={dict}
         onClose={() => setViewed(undefined)}
+      />
+
+      {/* 動画の拡大表示 */}
+      <MovieViewer
+        item={played}
+        dict={dict}
+        onClose={() => setPlayed(undefined)}
       />
 
       {/* 下の区切り */}

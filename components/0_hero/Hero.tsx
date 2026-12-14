@@ -8,12 +8,13 @@ import { MdOutlineMail } from "react-icons/md";
 import PlayMark from "@/components/common/media/PlayMark";
 import RiseIn from "@/components/common/section/RiseIn";
 import SlantButton from "@/components/common/ui/SlantButton";
-import type { NewsItem } from "@/lib/constants/news";
+import { newsImage, type NewsItem, type NewsSlug } from "@/lib/constants/news";
 import { gameSite, platformLogos, productsPath, socialLinks } from "@/lib/constants/site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./Hero.module.css";
 import HeroNews from "./HeroNews";
+import HeroTrailer from "./HeroTrailer";
 
 // 公式SNSの名前ごとのアイコン
 const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
@@ -24,6 +25,9 @@ const socialIcons: Record<(typeof socialLinks)[number]["label"], IconType> = {
   TikTok: FaTiktok,
   Email: MdOutlineMail,
 };
+
+// アップデートのトレーラーを公開した記事
+const trailerSlug: NewsSlug = "ver-1-2-announce";
 
 // Version表記の先頭の文字
 const versionLabel = "Version ";
@@ -50,6 +54,7 @@ export default function Hero({ locale, dict, newsItems }: {
   const numberStart = versionLabel.length;
   const spaceStart = numberStart + gameSite.version.length;
   const availableStart = spaceStart + 1;
+  const trailer = newsItems.find((item) => item.slug === trailerSlug);
 
   return (
     <section className={styles["hero"]} id="top">
@@ -203,36 +208,39 @@ export default function Hero({ locale, dict, newsItems }: {
           </h2>
 
           {/* アップデートの画像 */}
-          <div
-            className={`relative -ml-[2.82vw] mt-[1.5vw] h-[20.51vw] w-[calc(100%_+_5.6vw)] overflow-hidden ${styles["frame"]} after:pointer-events-none after:absolute after:inset-0
-              after:border after:border-white
-              desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[4.4vw] desktop:w-[18vw]`}
-            aria-hidden="true"
-          >
-            <Image
-              src="/news/news-3.webp"
-              alt=""
-              fill
-              sizes="(min-width: 761px) 18vw, 95vw"
-              className="object-cover"
-            />
-
-            {/* 再生ボタンと文字 */}
-            <div
-              className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_70%,transparent),transparent_60%)] pl-[4.1vw]
-                text-white
-                desktop:gap-[1.04vw] desktop:pl-[1.04vw]"
+          {trailer && (
+            <HeroTrailer
+              item={trailer}
+              dict={dict}
+              className={`relative -ml-[2.82vw] mt-[1.5vw] h-[20.51vw] w-[calc(100%_+_5.6vw)] overflow-hidden ${styles["frame"]} after:pointer-events-none after:absolute after:inset-0
+                after:border after:border-white
+                desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[4.4vw] desktop:w-[18vw]`}
             >
-              {/* 再生ボタン */}
-              <PlayMark />
+              <Image
+                src={newsImage(trailer.id)}
+                alt=""
+                fill
+                sizes="(min-width: 761px) 18vw, 95vw"
+                className="object-cover"
+              />
 
-              {/* 2段の文字 */}
-              <span className="flex flex-col gap-[1.03vw] leading-none desktop:gap-[.21vw]">
-                <span className="text-[3.08vw] tracking-[.4em] desktop:text-[.68vw]">TRAILER</span>
-                <span className="text-[2.31vw] tracking-[.4em] desktop:text-[.52vw]">WATCH NOW</span>
+              {/* 再生ボタンと文字 */}
+              <span
+                className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_70%,transparent),transparent_60%)] pl-[4.1vw]
+                  text-white
+                  desktop:gap-[1.04vw] desktop:pl-[1.04vw]"
+              >
+                {/* 再生ボタン */}
+                <PlayMark />
+
+                {/* 2段の文字 */}
+                <span className="flex flex-col gap-[1.03vw] leading-none desktop:gap-[.21vw]">
+                  <span className="text-[3.08vw] tracking-[.4em] desktop:text-[.68vw]">TRAILER</span>
+                  <span className="text-[2.31vw] tracking-[.4em] desktop:text-[.52vw]">WATCH NOW</span>
+                </span>
               </span>
-            </div>
-          </div>
+            </HeroTrailer>
+          )}
         </section>
       </div>
 

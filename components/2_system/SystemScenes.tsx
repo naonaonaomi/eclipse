@@ -1,4 +1,5 @@
 // SYSTEMセクションの、WORLDの説明と都市の風景。風景は下に並べた小さな画像かスワイプで切り替える
+// 大きな画像は、押すとビューアーで拡大する
 
 "use client";
 
@@ -7,6 +8,7 @@ import { Fragment, useState, useSyncExternalStore, type ReactNode } from "react"
 import { cityScenes, type CitySceneSlug, type CitySceneText } from "@/lib/constants/system";
 import useSwipe from "@/lib/hooks/useSwipe";
 import styles from "./System.module.css";
+import SystemImage from "./SystemImage";
 
 // PCの幅かどうか
 const desktopQuery = "(min-width: 761px)";
@@ -19,9 +21,10 @@ function subscribeDesktop(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-export default function SystemScenes({ label, scenes, children }: {
+export default function SystemScenes({ label, scenes, firstIndex, children }: {
   label: string;                                // 読み上げ用の名前
   scenes: Record<CitySceneSlug, CitySceneText>; // 風景ごとの文章
+  firstIndex: number;                           // 最初の風景の、ビューアーの画像の一覧での番号
   children: ReactNode;                          // WORLDの見出しと説明文
 }) {
   const [current, setCurrent] = useState(0); // 表示中の風景の番号（0始まり）
@@ -79,15 +82,10 @@ export default function SystemScenes({ label, scenes, children }: {
                     draggable={false}
                   />
                 </label>
-                <div className={styles["scene-image"]}>
-                  <Image
-                    src={scene.image}
-                    alt={text.imageAlt}
-                    fill
-                    sizes="(min-width: 761px) 38vw, 90vw"
-                    className="object-cover"
-                  />
-                </div>
+                <SystemImage
+                  index={firstIndex + index}
+                  className={styles["scene-image"]}
+                />
               </Fragment>
             );
           })}

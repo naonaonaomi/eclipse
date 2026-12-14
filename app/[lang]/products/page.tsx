@@ -49,7 +49,7 @@ export default async function ProductsPage(props: PageProps<"/[lang]/products">)
       {/* 固定ヘッダーの高さ分の余白。PCではヒーローと同じ高さを確保する */}
       <div className="flex flex-col bg-black pt-[var(--header-height)] desktop:min-h-[var(--first-view-height)]">
         <Products
-          dict={{ products: dict.products, news }}
+          dict={{ products: dict.products, news, movie: dict.movie }}
           products={getProducts(newsItems, localeMeta[lang].base)}
         />
       </div>

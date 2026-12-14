@@ -5,7 +5,7 @@ import GridBackdrop from "@/components/common/decorations/GridBackdrop";
 import ImageViewer, { type ViewerImage } from "@/components/common/media/ImageViewer";
 import RiseIn from "@/components/common/section/RiseIn";
 import SectionTitle from "@/components/common/section/SectionTitle";
-import { combatFeatures, cortexImage, featureImageRatio } from "@/lib/constants/system";
+import { cityScenes, combatFeatures, cortexImage, featureImageRatio } from "@/lib/constants/system";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./System.module.css";
 import SystemImage from "./SystemImage";
@@ -30,6 +30,11 @@ export default function System({ dict }: {
       title: feature.name,
     })),
     { src: cortexImage, alt: system.cortex.imageAlt, title: cortexTitle },
+    ...cityScenes.map((scene) => ({
+      src: scene.image,
+      alt: system.investigation.scenes[scene.slug].imageAlt,
+      title: system.investigation.scenes[scene.slug].name,
+    })),
   ];
 
   return (
@@ -139,6 +144,7 @@ export default function System({ dict }: {
                 <SystemScenes
                   label={system.investigation.scenesLabel}
                   scenes={system.investigation.scenes}
+                  firstIndex={combatFeatures.length + 1}
                 >
                   <div>
                     <h4 className={`${styles["world-title"]} font-eclipse-display`}>

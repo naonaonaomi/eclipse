@@ -3,6 +3,7 @@
 "use client";
 
 import Image from "next/image";
+import { MdZoomIn } from "react-icons/md";
 import { ImageViewerButton, useImageViewer } from "@/components/common/media/ImageViewer";
 
 export default function SystemImage({ index, className }: {
@@ -26,6 +27,16 @@ export default function SystemImage({ index, className }: {
         sizes="(min-width: 761px) 38vw, 90vw"
         className="object-cover"
       />
+
+      {/* 拡大できることの案内 */}
+      <span
+        className="absolute bottom-full left-[2.05vw] mb-[1.54vw] flex items-center gap-[1.03vw] text-[2.56vw] leading-none tracking-[.06em] text-white/70
+          desktop:left-[.63vw] desktop:text-white desktop:mb-[.42vw] desktop:gap-[.26vw] desktop:text-[.63vw]"
+        aria-hidden="true"
+      >
+        <MdZoomIn className="-my-[.51vw] h-[3.59vw] w-[3.59vw] flex-none desktop:-my-[.1vw] desktop:h-[.83vw] desktop:w-[.83vw]" />
+        {viewer.labels.hint}
+      </span>
     </ImageViewerButton>
   );
 }
