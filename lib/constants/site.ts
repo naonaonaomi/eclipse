@@ -14,8 +14,8 @@ export const gameSite = {
   ogImage: { url: "/og.jpg", width: 1200, height: 630 },
   // ファビコンとホーム画面用のアイコン
   icons: {
-    ico: "/favicon.ico",
-    svg: "/icons/icon.svg",
+    ico: "/favicon.ico?v=ghost",
+    png: "/icons/icon.png?v=ghost",
     apple: "/icons/apple-icon.png",
     app192: "/icons/icon-192.png",
     app512: "/icons/icon-512.png",

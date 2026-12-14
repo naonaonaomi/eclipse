@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   description: meta.description,
   icons: {
     icon: [
-      { url: gameSite.icons.ico, sizes: "32x32" },
-      { url: gameSite.icons.svg, type: "image/svg+xml" },
+      { url: gameSite.icons.ico, sizes: "16x16 32x32 48x48 256x256" },
+      { url: gameSite.icons.png, type: "image/png", sizes: "256x256" },
     ],
     apple: gameSite.icons.apple,
   },
