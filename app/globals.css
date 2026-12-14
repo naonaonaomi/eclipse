@@ -56,6 +56,10 @@
     --header-logo: max(128px, 9.38vw);
     --header-height: calc(var(--header-logo) * 410 / 2021 + 3.12vw);
 
+    /* ヘッダーから開く、メニューと言語の一覧の幅と、その中で 1vw の代わりに使う単位 */
+    --header-panel: max(340px, 17.71vw);
+    --header-unit: calc(var(--header-panel) / 17.71);
+
     /* 最初の1画面に収めるための高さ */
     --first-view-height: clamp(44.3136vw, 100svh, 56.3136vw);
   }

@@ -51,7 +51,7 @@ export default function Header({ locale, dict }: {
 
   // 一覧の、項目のない所を押したら閉じる
   const closeOnBlankClick = (event: MouseEvent<HTMLElement>) => {
-    if (event.target === event.currentTarget) close();
+    if (!(event.target as Element).closest("a")) close();
   };
 
   // ヘッダーの外のクリックと Escape キーで閉じる
@@ -110,27 +110,6 @@ export default function Header({ locale, dict }: {
     return `${home}#${id}`;
   };
 
-  // スマホの一覧の先頭に置くロゴ。一覧と一緒にスクロールする
-  const panelLogo = (
-    <Link
-      className="mx-auto mt-[4.1vw] mb-[8.21vw] flex min-h-[44px] w-max flex-none items-center
-        focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime!
-        desktop:hidden"
-      href={home}
-      aria-label={gameSite.title}
-      onClick={handleLogoClick}
-    >
-      <Image
-        src="/logo/white.png"
-        alt=""
-        width={2021}
-        height={410}
-        sizes="72vw"
-        className="w-[71.79vw]"
-      />
-    </Link>
-  );
-
   return (
     <header
       ref={headerRef}
@@ -143,7 +122,7 @@ export default function Header({ locale, dict }: {
       <span
         className="fixed inset-0 bg-black invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
-          desktop:left-auto desktop:w-[17.71vw] desktop:border-l desktop:border-lime"
+          desktop:left-auto desktop:w-[var(--header-panel)] desktop:border-l desktop:border-lime desktop:bg-black/80"
         data-open={openPanel !== null}
         aria-hidden="true"
       />
@@ -230,107 +209,133 @@ export default function Header({ locale, dict }: {
         </span>
       </button>
 
+      {/* スマホで一覧を開いている間、上に出すロゴ。2つの一覧で共有する */}
+      <Link
+        className="pointer-events-auto fixed top-[calc(var(--header-height)_+_4.1vw)] left-1/2 z-[1] flex min-h-[44px] w-max -translate-x-1/2 items-center invisible opacity-0
+          transition-[opacity,visibility] duration-200 focus-visible:outline-2! focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none
+          data-[open=true]:visible data-[open=true]:opacity-100
+          desktop:hidden"
+        href={home}
+        aria-label={gameSite.title}
+        data-open={openPanel !== null}
+        onClick={handleLogoClick}
+      >
+        <Image
+          src="/logo/white.png"
+          alt=""
+          width={2021}
+          height={410}
+          sizes="72vw"
+          className="w-[71.79vw]"
+        />
+      </Link>
+
       {/* メニュー */}
       <nav
         id="main-menu"
-        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[var(--header-height)] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 flex flex-col pt-[calc(var(--header-height)_+_26.87vw)] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
-          desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pb-[2.08vw]"
+          desktop:left-auto desktop:w-[var(--header-panel)] desktop:pt-[var(--header-height)]"
         aria-label="メインナビゲーション"
         data-open={menuOpen}
         inert={!menuOpen}
         onClick={closeOnBlankClick}
       >
-        {panelLogo}
-
-        <ul className="mt-[1.54vw] mb-auto ml-auto desktop:mt-[.31vw] desktop:mr-[.63vw]">
-          {navigationItems.map((item, index) => (
-            // --i は現れる順番
-            <li
-              key={item.id}
-              className="translate-x-[3.08vw] opacity-0
-                transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
-                group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
-                desktop:translate-x-[.63vw]"
-              style={{ "--i": index } as CSSProperties}
-            >
-              {/* --cut は、ホバー時の背景の左上を斜めに落とす大きさ */}
-              <Link
-                className="group/item -ml-[4.1vw] flex min-h-[calc(44px_+_5.13vw)] items-center gap-[4.1vw] pl-[4.1vw] font-eclipse-menu text-[6.15vw] tracking-[.14em] text-white
-                  bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_20%,transparent),transparent)] bg-[length:0%_100%]
-                  [--cut:2.05vw]
-                  [clip-path:polygon(calc(var(--cut)_+_8px)_-8px,calc(100%_+_8px)_-8px,calc(100%_+_8px)_calc(100%_+_8px),-8px_calc(100%_+_8px),-8px_calc(var(--cut)_+_8px))]
-                  transition-[color] duration-200 hover:bg-[length:100%_100%] hover:text-lime focus-visible:bg-[length:100%_100%] focus-visible:outline-2!
-                  focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:text-lime
-                  desktop:-ml-[.83vw] desktop:min-h-[calc(44px_+_1.04vw)] desktop:gap-[.83vw] desktop:pl-[.83vw] desktop:text-[1.25vw] desktop:[--cut:.42vw]"
-                href={hrefOf(item.id)}
-                aria-current={item.id === "products" && onProducts ? "page" : undefined}
-                onClick={(event) => handleNavigate(event, item.id)}
+        {/* スクロールする範囲 */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pb-[10.26vw] desktop:px-[1.56vw] desktop:pb-[2.08vw]">
+          <ul className="mx-auto mt-[1.54vw] grid gap-px desktop:mt-[calc(var(--header-unit)_*_.31)]">
+            {navigationItems.map((item, index) => (
+              // --i は現れる順番
+              <li
+                key={item.id}
+                className="translate-x-[3.08vw] opacity-0
+                  transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
+                  group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
+                  desktop:translate-x-[calc(var(--header-unit)_*_.63)]"
+                style={{ "--i": index } as CSSProperties}
               >
-                {/* 四角い印 */}
-                <span
-                  className="relative h-[3.08vw] w-[3.08vw] flex-none border border-lime/60 after:absolute after:inset-[.77vw] after:bg-lime after:opacity-0
-                    after:transition-opacity after:duration-200 group-hover/item:after:opacity-100 group-aria-[current=page]/item:after:opacity-100
-                    desktop:h-[.63vw] desktop:w-[.63vw] desktop:after:inset-[.16vw]"
-                  aria-hidden="true"
-                />
-                {item.label}
-
-                {/* PRODUCTS だけに添える右矢印 */}
-                {item.id === "products" && (
-                  <MdOutlineKeyboardArrowRight
-                    className="ml-auto h-[6.15vw] w-[6.15vw] flex-none
-                      transition-[translate] duration-200 group-hover/item:translate-x-[1.03vw] group-focus-visible/item:translate-x-[1.03vw] motion-reduce:transition-none
-                      desktop:h-[1.25vw] desktop:w-[1.25vw] desktop:group-hover/item:translate-x-[.21vw] desktop:group-focus-visible/item:translate-x-[.21vw]"
+                {/* --cut は、ホバー時の背景の左上を斜めに落とす大きさ */}
+                <Link
+                  className="group/item flex min-h-[max(44px,12.31vw)] items-center gap-[4.1vw] bg-white/5 pr-[4.1vw] pl-[4.1vw] font-eclipse-menu text-[5.13vw] tracking-[.14em] text-white
+                    bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_20%,transparent),transparent)] bg-[length:0%_100%]
+                    [--cut:2.05vw]
+                    [clip-path:polygon(calc(var(--cut)_+_8px)_-8px,calc(100%_+_8px)_-8px,calc(100%_+_8px)_calc(100%_+_8px),-8px_calc(100%_+_8px),-8px_calc(var(--cut)_+_8px))]
+                    transition-[color] duration-200 hover:bg-[length:100%_100%] hover:text-lime focus-visible:bg-[length:100%_100%] focus-visible:outline-2!
+                    focus-visible:outline-offset-4! focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:text-lime
+                    desktop:-ml-[calc(var(--header-unit)_*_.83)] desktop:bg-transparent desktop:pr-0 desktop:min-h-[calc(44px_+_var(--header-unit)_*_1.04)] desktop:gap-[calc(var(--header-unit)_*_.83)] desktop:pl-[calc(var(--header-unit)_*_.83)]
+                    desktop:text-[length:calc(var(--header-unit)_*_1.25)] desktop:[--cut:calc(var(--header-unit)_*_.42)]"
+                  href={hrefOf(item.id)}
+                  aria-current={item.id === "products" && onProducts ? "page" : undefined}
+                  onClick={(event) => handleNavigate(event, item.id)}
+                >
+                  {/* 四角い印 */}
+                  <span
+                    className="relative h-[3.08vw] w-[3.08vw] flex-none border border-lime/60 after:absolute after:inset-[.77vw] after:bg-lime after:opacity-0
+                      after:transition-opacity after:duration-200 group-hover/item:after:opacity-100 group-aria-[current=page]/item:after:opacity-100
+                      desktop:h-[calc(var(--header-unit)_*_.63)] desktop:w-[calc(var(--header-unit)_*_.63)] desktop:after:inset-[calc(var(--header-unit)_*_.16)]"
                     aria-hidden="true"
                   />
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  {item.label}
+
+                  {/* PRODUCTS だけに添える右矢印 */}
+                  {item.id === "products" && (
+                    <MdOutlineKeyboardArrowRight
+                      className="ml-auto h-[5.13vw] w-[5.13vw] flex-none
+                        transition-[translate] duration-200 group-hover/item:translate-x-[1.03vw] group-focus-visible/item:translate-x-[1.03vw] motion-reduce:transition-none
+                        desktop:h-[calc(var(--header-unit)_*_1.25)] desktop:w-[calc(var(--header-unit)_*_1.25)] desktop:group-hover/item:translate-x-[calc(var(--header-unit)_*_.21)]
+                        desktop:group-focus-visible/item:translate-x-[calc(var(--header-unit)_*_.21)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
 
       {/* 言語の一覧 */}
       <nav
         id="language-menu"
-        className="group/nav pointer-events-auto fixed inset-0 flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pt-[var(--header-height)] pb-[10.26vw] invisible opacity-0
+        className="group/nav pointer-events-auto fixed inset-0 flex flex-col pt-[calc(var(--header-height)_+_26.87vw)] invisible opacity-0
           transition-[opacity,visibility] duration-200 motion-reduce:transition-none data-[open=true]:visible data-[open=true]:opacity-100
-          desktop:left-auto desktop:w-[17.71vw] desktop:px-[1.56vw] desktop:pb-[2.08vw]"
+          desktop:left-auto desktop:w-[var(--header-panel)] desktop:pt-[var(--header-height)]"
         aria-label={dict.common.language}
         data-open={languageOpen}
         inert={!languageOpen}
         onClick={closeOnBlankClick}
       >
-        {panelLogo}
-
-        <ul className="mt-[1.54vw] ml-auto grid w-[67.6vw] grid-cols-2 gap-x-px desktop:mt-[.42vw] desktop:w-full desktop:gap-y-px">
-          {locales.map((target, index) => (
-            // --i は現れる順番。同じ行の2つは同時に出す
-            <li
-              key={target}
-              className="translate-x-[3.08vw] opacity-0
-                transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
-                group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
-                desktop:translate-x-[.63vw]"
-              style={{ "--i": Math.floor(index / 2) } as CSSProperties}
-            >
-              <Link
-                className="flex h-full min-h-[calc(44px_+_5.13vw)] items-center px-[3.08vw] py-[2.05vw] text-[4.1vw] tracking-[.04em] text-balance text-white
-                  transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4!
-                  focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black
-                  desktop:min-h-[3.13vw] desktop:px-[.42vw] desktop:py-[.42vw] desktop:text-[.83vw]"
-                href={pathname.replace(/^\/[^/]+/, `/${target}`)}
-                lang={target}
-                prefetch={false}
-                aria-current={target === locale ? "page" : undefined}
-                onClick={close}
+        {/* スクロールする範囲 */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pb-[10.26vw] desktop:px-[1.56vw] desktop:pb-[2.08vw]">
+          <ul className="mx-auto mt-[1.54vw] grid w-[67.6vw] grid-cols-2 gap-px desktop:mt-[calc(var(--header-unit)_*_.42)] desktop:w-full">
+            {locales.map((target, index) => (
+              // --i は現れる順番。同じ行の2つは同時に出す
+              <li
+                key={target}
+                className="translate-x-[3.08vw] opacity-0
+                  transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
+                  group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
+                  desktop:translate-x-[calc(var(--header-unit)_*_.63)]"
+                style={{ "--i": Math.floor(index / 2) } as CSSProperties}
               >
-                {localeMeta[target].label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+                <Link
+                  className="flex h-full min-h-[max(44px,12.31vw)] items-center bg-[var(--rest)] px-[3.08vw] py-[2.05vw] text-[4.1vw] tracking-[.04em] text-balance text-white
+                    [--rest:color-mix(in_srgb,var(--color-white)_5%,transparent)]
+                    transition-[color,background-color] duration-200 hover:bg-lime-hover hover:text-black focus-visible:outline-2! focus-visible:outline-offset-4!
+                    focus-visible:outline-lime! motion-reduce:transition-none aria-[current=page]:bg-lime aria-[current=page]:text-black
+                    desktop:min-h-[calc(var(--header-unit)_*_3.13)] desktop:[--rest:transparent] desktop:px-[calc(var(--header-unit)_*_.42)] desktop:py-[calc(var(--header-unit)_*_.42)] desktop:text-[length:calc(var(--header-unit)_*_.83)]"
+                  href={pathname.replace(/^\/[^/]+/, `/${target}`)}
+                  lang={target}
+                  prefetch={false}
+                  aria-current={target === locale ? "page" : undefined}
+                  onClick={close}
+                >
+                  {localeMeta[target].label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </header>
   );
