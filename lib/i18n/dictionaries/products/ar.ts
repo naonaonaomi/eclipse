@@ -1,6 +1,7 @@
 import type { ProductsMessages } from "./ja";
 
 const messages = {
+  portfolioNotice: "لعبة خيالية غير متاحة للشراء.",
   pageTitle: "تفاصيل المنتجات",
   teaserLink: "تفاصيل المنتج",
   platformLabel: "اختر المنصة",

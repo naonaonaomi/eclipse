@@ -1,6 +1,7 @@
 import type { ProductsMessages } from "./ja";
 
 const messages = {
+  portfolioNotice: "가상의 게임입니다. 구매할 수 없습니다.",
   pageTitle: "상품 상세",
   teaserLink: "상품 상세",
   platformLabel: "플랫폼 선택",

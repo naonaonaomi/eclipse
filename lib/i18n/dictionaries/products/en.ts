@@ -1,6 +1,7 @@
 import type { ProductsMessages } from "./ja";
 
 const messages = {
+  portfolioNotice: "Fictional game. Not for sale.",
   pageTitle: "Products",
   teaserLink: "Product details",
   platformLabel: "Select a platform",

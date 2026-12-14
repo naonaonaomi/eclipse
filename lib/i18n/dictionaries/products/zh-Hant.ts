@@ -1,6 +1,7 @@
 import type { ProductsMessages } from "./ja";
 
 const messages = {
+  portfolioNotice: "虛構遊戲，無法購買。",
   pageTitle: "商品詳情",
   teaserLink: "商品詳情",
   platformLabel: "選擇平台",

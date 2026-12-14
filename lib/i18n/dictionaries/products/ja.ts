@@ -23,6 +23,7 @@ const stores: Record<StoreId, string> = {
 };
 
 const messages = {
+  portfolioNotice: "※架空ゲームのため、実際にはご購入いただけません。",
   pageTitle: "商品詳細",
   teaserLink: "商品詳細を見る",                   // TOPページから製品ページへのリンク
   platformLabel: "プラットフォームを選択",

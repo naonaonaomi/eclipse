@@ -185,7 +185,11 @@ export default function Products({ dict, products }: {
         title="PRODUCTS"
         width={{ mobile: "74.47vw", desktop: "29.1vw" }}
         compact
-      />
+      >
+        <p className="text-[2.82vw] leading-[1.7] whitespace-nowrap text-black/70 desktop:w-[48vw] desktop:text-right desktop:text-[.73vw]">
+          {text.portfolioNotice}
+        </p>
+      </SectionTitle>
 
       {/* 機種の選択と商品のカード */}
       <div
