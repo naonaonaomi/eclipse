@@ -149,7 +149,7 @@ export default function Hero({ locale, dict, newsItems }: {
       {/* 購入導線と対応プラットフォーム */}
       <div
         className={`absolute top-[98.46vw] left-[6.15vw] flex w-[calc(100%_-_12.31vw)] flex-col items-center gap-[5.15vw] ${styles["fade-in"]}
-          desktop:top-[calc(38vw_-_var(--shift))] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]`}
+          desktop:top-[calc(32vw_-_var(--shift)_*_.5)] desktop:left-[3.35vw] desktop:w-auto desktop:flex-row desktop:gap-[1.2vw]`}
       >
         {/* 購入ボタン */}
         <div className={`glow-lime flex flex-none ${styles["buy"]}`}>

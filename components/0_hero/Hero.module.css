@@ -80,7 +80,7 @@
 
     @media(min-width:761px) {
       left: 3.35vw;
-      top: calc(26.2vw - var(--shift));
+      top: calc(20.2vw - var(--shift) * .5);
       width: 39.8vw;
     }
 
