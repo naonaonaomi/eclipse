@@ -34,7 +34,7 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
                 desktop:has-[:focus-visible]:before:opacity-100 desktop:has-[:focus-visible]:before:duration-0"
             >
               {/* 画像 */}
-              <div className="relative aspect-[16/9] bg-black">
+              <div className="relative aspect-[16/9]">
                 <Image
                   src={newsImage(item.id)}
                   alt={text.imageAlt ?? ""}
