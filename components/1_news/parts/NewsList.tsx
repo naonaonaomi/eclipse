@@ -3,14 +3,10 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { newsImage, type NewsItem } from "@/lib/constants/news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { preloadNewsViewerImage } from "./NewsViewer";
-
-// 順番にずらして出す行の数。残りは同時に出す
-const staggerCount = 8;
 
 export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: {
   id: string;                       // 絞り込みのボタンから指す id
@@ -21,23 +17,21 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
 }) {
   return (
     <ul id={id}>
-      {newsItems.map((item, index) => {
+      {newsItems.map((item) => {
         const text = dict.news.items[item.slug];
 
         return (
-          // --i は現れる順番
           <li
             key={item.slug}
-            className="animate-rise border-b border-black/10 [animation-delay:calc(var(--i)_*_50ms)] motion-reduce:animate-none"
-            style={{ "--i": Math.min(index, staggerCount) } as CSSProperties}
+            className="border-b border-black/10"
           >
             <article
               className="group relative grid grid-cols-[30.77vw_1fr] items-start gap-x-[4.1vw] py-[6.15vw] before:absolute before:inset-0 before:opacity-0
                 before:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_45%,transparent),transparent_70%)]
-                before:transition-opacity before:duration-300 before:ease-out has-[:active]:before:opacity-100 has-[:active]:before:duration-0
-                has-[:focus-visible]:before:opacity-100 has-[:focus-visible]:before:duration-0 motion-reduce:before:transition-none
+                before:transition-opacity before:duration-300 before:ease-out motion-reduce:before:transition-none
                 desktop:grid-cols-[10.42vw_1fr_2.92vw] desktop:items-center desktop:gap-x-[1.88vw] desktop:px-[1.67vw] desktop:py-[1.67vw] desktop:hover:before:opacity-100
-                desktop:hover:before:duration-0"
+                desktop:hover:before:duration-0 desktop:has-[:active]:before:opacity-100 desktop:has-[:active]:before:duration-0
+                desktop:has-[:focus-visible]:before:opacity-100 desktop:has-[:focus-visible]:before:duration-0"
             >
               {/* 画像 */}
               <div className="relative aspect-[16/9] bg-black">

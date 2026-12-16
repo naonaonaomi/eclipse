@@ -70,9 +70,11 @@ export default function News({ dict, newsItems }: {
       </SectionTitle>
 
       {/* 記事の一覧。スマホの幅は絞り込みに合わせる */}
-      <RiseIn className="relative -mt-[2.05vw] px-[calc(var(--gutter)_+_2.56vw)] desktop:mx-auto desktop:mt-[1.56vw] desktop:w-[72.92vw] desktop:px-[0]">
+      <RiseIn
+        key={category}
+        className="relative -mt-[2.05vw] px-[calc(var(--gutter)_+_2.56vw)] desktop:mx-auto desktop:mt-[1.56vw] desktop:w-[72.92vw] desktop:px-[0]"
+      >
         <NewsList
-          key={category}
           id={listId}
           dict={dict}
           newsItems={shownItems}
