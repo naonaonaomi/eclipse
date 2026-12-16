@@ -10,7 +10,7 @@ import type { AboutMessages } from "./dictionaries/about/ja";
 import type { CharactersMessages } from "./dictionaries/characters/ja";
 import type { FooterMessages } from "./dictionaries/footer/ja";
 import type { MovieMessages } from "./dictionaries/movie/ja";
-import type { HeroMessages } from "./dictionaries/home/hero/ja";
+import type { HeroMessages } from "./dictionaries/hero/ja";
 import type { MetaMessages } from "./dictionaries/meta/ja";
 import type { ProductsMessages } from "./dictionaries/products/ja";
 import type { NewsMessages } from "./dictionaries/news/ja";
@@ -34,7 +34,7 @@ export type Dictionary = {
 // 辞書の区分と、その翻訳ファイルを置くフォルダ
 const sections: Record<keyof Dictionary, string> = {
   common:     "common",
-  hero:       "home/hero",
+  hero:       "hero",
   news:       "news",
   system:     "system",
   about:      "about",
