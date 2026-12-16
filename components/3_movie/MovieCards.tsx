@@ -74,8 +74,7 @@ export default function MovieCards({ dict, newsItems }: {
         {newsItems.map((item) => item.movie && (
           <li
             key={item.slug}
-            className={`group relative w-[71.79vw] flex-none p-[6.15vw] ${styles.card}
-              transition-colors duration-300 hover:text-lime motion-reduce:transition-none desktop:w-[31.25vw] desktop:p-[2.08vw]`}
+            className={`group relative w-[71.79vw] flex-none desktop:w-[31.25vw] ${styles.card}`}
           >
             {/* サムネイル */}
             <MovieThumbnail
@@ -93,7 +92,7 @@ export default function MovieCards({ dict, newsItems }: {
             </time>
 
             {/* タイトル */}
-            <h3 className="relative mt-[4.62vw] px-[2.05vw] text-[3.59vw] leading-[1.4] font-bold desktop:mt-[1.56vw] desktop:px-[.83vw] desktop:text-[1.04vw]">
+            <h3 className={styles.title}>
               {dict.news.items[item.slug].movieTitle ?? dict.news.items[item.slug].title}
             </h3>
 

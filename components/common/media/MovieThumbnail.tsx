@@ -9,7 +9,7 @@ export default function MovieThumbnail({ src, duration, sizes, framed = true }: 
   src: string;      // サムネイルの画像
   duration: string; // 動画の長さ（分:秒）
   sizes: string;    // 画像の表示幅
-  framed?: boolean; // 四隅を欠いた枠を出すか
+  framed?: boolean; // 枠を出すか
 }) {
   return (
     <div className={`relative aspect-video bg-black/10 ${framed ? styles.frame : ""}`}>
@@ -53,7 +53,7 @@ export default function MovieThumbnail({ src, duration, sizes, framed = true }: 
       {/* 動画の長さ */}
       <span
         className={`absolute text-[2.82vw] leading-none font-bold tracking-[.12em] text-white desktop:text-[.73vw]
-          ${framed ? "right-[3.59vw] bottom-[3.08vw] desktop:right-[1.25vw] desktop:bottom-[1.04vw]" : "right-[2.56vw] bottom-[2.05vw] desktop:right-[.83vw] desktop:bottom-[.73vw]"}`}
+          ${framed ? styles.duration : "right-[2.56vw] bottom-[2.05vw] desktop:right-[.83vw] desktop:bottom-[.73vw]"}`}
       >{duration}</span>
 
       {/* 枠 */}

@@ -1,69 +1,95 @@
 @charset "UTF-8";
 
 .cards {
-  /* 右上の角を斜めに削った、枠線だけのカード */
+  /* PCでは、右上の角を斜めに削った枠線だけのカード */
   .card {
-    --u: .154vw;   /* 装飾の寸法の単位 */
-    --cut: 3.08vw; /* 角を削る大きさ */
-    --line: color-mix(in srgb, var(--color-white) 25%, transparent); /* 枠線の色 */
-    /* 斜めの枠線の色の並び */
-    --slant: transparent calc(50% - .7px), var(--line) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px);
-    padding-top: calc(var(--u) * 72);
-    background:
-      /* 屋根の右端の3つの四角 */
-      repeating-linear-gradient(90deg, var(--line) 0 calc(var(--u) * 6), transparent calc(var(--u) * 6) calc(var(--u) * 10)) right calc(var(--u) * 24) top calc(var(--u) * 13) / calc(var(--u) * 26) calc(var(--u) * 6) no-repeat,
-      /* 屋根の下の線 */
-      linear-gradient(var(--line) 0 0) 0 calc(var(--u) * 32) / 100% 1px no-repeat,
-      /* 上下左右の枠線 */
-      linear-gradient(var(--line) 0 0) 0 0 / calc(100% - var(--cut)) 1px no-repeat,
-      linear-gradient(var(--line) 0 0) 0 100% / 100% 1px no-repeat,
-      linear-gradient(var(--line) 0 0) 0 0 / 1px 100% no-repeat,
-      linear-gradient(var(--line) 0 0) 100% 100% / 1px calc(100% - var(--cut)) no-repeat,
-      /* 右上の角の斜めの枠線 */
-      linear-gradient(225deg, var(--slant)) right top / var(--cut) var(--cut) no-repeat;
-
     @media(min-width:761px) {
-      --u: .0521vw;
-      --cut: 1.04vw;
+      --u: .0521vw;  /* 装飾の寸法の単位 */
+      --cut: 1.04vw; /* 角を削る大きさ */
+      --line: color-mix(in srgb, var(--color-white) 25%, transparent); /* 枠線の色 */
+      /* 斜めの枠線の色の並び */
+      --slant: transparent calc(50% - .7px), var(--line) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px);
+      padding: 2.08vw;
+      padding-top: calc(var(--u) * 72);
+      background:
+        /* 屋根の右端の3つの四角 */
+        repeating-linear-gradient(90deg, var(--line) 0 calc(var(--u) * 6), transparent calc(var(--u) * 6) calc(var(--u) * 10)) right calc(var(--u) * 24) top calc(var(--u) * 13) / calc(var(--u) * 26) calc(var(--u) * 6) no-repeat,
+        /* 屋根の下の線 */
+        linear-gradient(var(--line) 0 0) 0 calc(var(--u) * 32) / 100% 1px no-repeat,
+        /* 上下左右の枠線 */
+        linear-gradient(var(--line) 0 0) 0 0 / calc(100% - var(--cut)) 1px no-repeat,
+        linear-gradient(var(--line) 0 0) 0 100% / 100% 1px no-repeat,
+        linear-gradient(var(--line) 0 0) 0 0 / 1px 100% no-repeat,
+        linear-gradient(var(--line) 0 0) 100% 100% / 1px calc(100% - var(--cut)) no-repeat,
+        /* 右上の角の斜めの枠線 */
+        linear-gradient(225deg, var(--slant)) right top / var(--cut) var(--cut) no-repeat;
+      transition: color .3s;
+
+      &:hover {
+        color: var(--color-lime);
+      }
+
+      /* 屋根より下の面に重ねる、横の走査線 */
+      &:before {
+        content: "";
+        position: absolute;
+        inset: calc(var(--u) * 32) 0 0;
+        background: repeating-linear-gradient(color-mix(in srgb, var(--color-white) 11%, transparent) 0 1px, transparent 1px 4px);
+        pointer-events: none;
+      }
+
+      /* ランプ */
+      &:after {
+        content: "";
+        position: absolute;
+        top: calc(var(--u) * 12);
+        left: calc(var(--u) * 26);
+        width: calc(var(--u) * 8);
+        height: calc(var(--u) * 8);
+        border-radius: 50%;
+        background: var(--color-lime);
+        box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--color-lime) 60%, transparent);
+        pointer-events: none;
+      }
     }
 
-    /* 屋根より下の面に重ねる、横の走査線 */
-    &:before {
-      content: "";
-      position: absolute;
-      inset: calc(var(--u) * 32) 0 0;
-      background: repeating-linear-gradient(color-mix(in srgb, var(--color-white) 11%, transparent) 0 1px, transparent 1px 4px);
-      pointer-events: none;
-    }
-
-    /* ランプ */
-    &:after {
-      content: "";
-      position: absolute;
-      top: calc(var(--u) * 12);
-      left: calc(var(--u) * 26);
-      width: calc(var(--u) * 8);
-      height: calc(var(--u) * 8);
-      border-radius: 50%;
-      background: var(--color-lime);
-      box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--color-lime) 60%, transparent);
-      pointer-events: none;
+    @media(min-width:761px) and (prefers-reduced-motion:reduce) {
+      transition: none;
     }
   }
 
-  /* 屋根の中に出す公開日 */
+  /* 公開日。PCでは屋根の中に出す */
   .date {
-    position: absolute;
-    top: 0;
-    left: calc(var(--u) * 46);
-    color: var(--color-white);
+    display: block;
+    margin-top: 2.56vw;
+    color: var(--color-gray);
     font-size: 3.08vw;
-    font-weight: 700;
-    line-height: calc(var(--u) * 32);
     letter-spacing: .08em;
 
     @media(min-width:761px) {
+      position: absolute;
+      top: 0;
+      left: calc(var(--u) * 46);
+      margin-top: 0;
+      color: var(--color-white);
       font-size: .83vw;
+      font-weight: 700;
+      line-height: calc(var(--u) * 32);
+    }
+  }
+
+  /* タイトル */
+  .title {
+    position: relative;
+    margin-top: 1.03vw;
+    font-size: 3.59vw;
+    font-weight: 700;
+    line-height: 1.4;
+
+    @media(min-width:761px) {
+      margin-top: 1.56vw;
+      padding-inline: .83vw;
+      font-size: 1.04vw;
     }
   }
 }
