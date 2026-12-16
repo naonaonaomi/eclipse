@@ -66,10 +66,12 @@ export default function NewsCategoryFilter({ value, onChange, label, names, cont
         id={listId}
         className={`absolute inset-x-0 top-full z-10 flex flex-col border-x border-b border-lime/50 bg-black py-[1.03vw] before:hidden before:absolute before:inset-y-[var(--arm)]
           before:-left-px before:w-px before:bg-black/30
-          ${expanded ? "visible [clip-path:inset(0_-2.56vw_-2.56vw)]" : "invisible [clip-path:inset(0_-2.56vw_100%)]"}
-          ${instant ? "" : "transition-[clip-path,visibility] duration-200 ease-out motion-reduce:transition-none"}
-          desktop:before:block desktop:visible desktop:relative desktop:inset-x-auto desktop:top-auto desktop:z-auto desktop:flex-row desktop:border-0
-          desktop:bg-transparent desktop:py-0 desktop:[clip-path:none]`}
+          ${expanded
+            ? "visible [mask:linear-gradient(black,black)_-2.56vw_0/calc(100%_+_5.12vw)_calc(100%_+_2.56vw)_no-repeat_no-clip]"
+            : "pointer-events-none invisible [mask:linear-gradient(black,black)_-2.56vw_0/calc(100%_+_5.12vw)_0%_no-repeat_no-clip]"}
+          ${instant ? "" : `${expanded ? "transition-[mask-size]" : "transition-[mask-size,visibility]"} duration-200 ease-out motion-reduce:transition-none`}
+          desktop:before:block desktop:pointer-events-auto desktop:visible desktop:relative desktop:inset-x-auto desktop:top-auto desktop:z-auto desktop:flex-row desktop:border-0
+          desktop:bg-transparent desktop:py-0 desktop:[mask:none]`}
         role="group"
         aria-label={label}
       >
