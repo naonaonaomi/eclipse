@@ -19,6 +19,9 @@ const messages = {
   },
   status: "الخبر {current} من {total}",
   viewerOpen: "تكبير الخبر",
+  pageTitle: "الأخبار",
+  moreLink: "عرض المزيد",
+  resultStatus: "{category}: عدد الأخبار {count}",
   items: {
     "ver-1-2-echoes": {
       title: "تحديث Ver.1.2 بعنوان «ECHOES» متاح الآن",

@@ -2,13 +2,16 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/NewsViewer";
-import { newsFilterEvent, type NewsCategory, type NewsItem } from "@/lib/constants/news";
+import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/parts/NewsViewer";
+import { newsCategoryQuery, type NewsCategory, type NewsItem } from "@/lib/constants/news";
+import { newsPath } from "@/lib/constants/site";
+import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-// 一覧に出すカテゴリ。MORE の絞り込みにも使う
+// 一覧に出すカテゴリ。MORE の移動先の絞り込みにも使う
 const category: NewsCategory = "DLC";
 
 // 文章の中の日付（1月8日、January 8, 2027 など）を見つける
@@ -23,7 +26,8 @@ function keepDates(text: string) {
   ));
 }
 
-export default function HeroNews({ dict, newsItems }: {
+export default function HeroNews({ locale, dict, newsItems }: {
+  locale: Locale;
   dict: Dictionary;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
 }) {
@@ -42,23 +46,17 @@ export default function HeroNews({ dict, newsItems }: {
           {dict.news.categories[category]}
         </h2>
         {/* MORE リンク */}
-        <a
+        <Link
           className="ml-auto inline-flex items-center gap-[2.56vw] text-[2.82vw] tracking-[.77vw]
             desktop:gap-[.5vw] desktop:text-[.85vw] desktop:tracking-[.16vw]"
-          href="#news"
-          onClick={(event) => {
-            // NEWSセクションを絞り込んで移動する
-            event.preventDefault();
-            window.dispatchEvent(new CustomEvent(newsFilterEvent, { detail: category }));
-            document.getElementById("news")?.scrollIntoView();
-          }}
+          href={localePath(locale, newsPath) + newsCategoryQuery(category)}
         >
           MORE
           <MdOutlineKeyboardArrowRight
             className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.4vw] desktop:w-[1.4vw]"
             aria-hidden="true"
           />
-        </a>
+        </Link>
       </div>
       <ul className="mt-[2.56vw] border-t border-t-white/50 pt-[2.05vw] desktop:mt-[.4vw] desktop:pt-[.7vw]">
         {dlcNews.map((item, index) => (

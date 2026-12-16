@@ -40,6 +40,9 @@ export const platformLogos = [
 // 製品ページのパス。言語の部分は含まない
 export const productsPath = "/products";
 
+// ニュースページのパス。言語の部分は含まない
+export const newsPath = "/news";
+
 // ヘッダーのナビゲーション項目。id は移動先のセクションの id
 // PRODUCTS だけは製品ページへ移動する
 export const navigationItems = [

@@ -5,7 +5,7 @@
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/NewsViewer";
+import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/parts/NewsViewer";
 import MovieViewer, { preloadMovieViewerImage } from "@/components/3_movie/MovieViewer";
 import GridBackdrop from "@/components/common/decorations/GridBackdrop";
 import PanelDivider from "@/components/common/decorations/PanelDivider";

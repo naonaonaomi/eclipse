@@ -7,7 +7,7 @@ import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { gamePageMetadata } from "@/lib/utils/metadata";
 import Hero from "@/components/0_hero/Hero";
-import News from "@/components/1_news/News";
+import TopNews from "@/components/1_news/TopNews";
 import System from "@/components/2_system/System";
 import Movie from "@/components/3_movie/Movie";
 import About from "@/components/4_about/About";
@@ -58,7 +58,8 @@ export default async function GameSite(props: PageProps<"/[lang]">) {
         newsItems={newsItems}
       />
       <Intro />
-      <News
+      <TopNews
+        locale={lang}
         dict={{ news: dict.news }}
         newsItems={newsItems}
       />

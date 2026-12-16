@@ -71,42 +71,47 @@ export default function MovieCards({ dict, newsItems }: {
         aria-label={dict.movie.trackLabel}
       >
         {/* 動画のある記事を、新しい順に並べる */}
-        {newsItems.map((item) => item.movie && (
-          <li
-            key={item.slug}
-            className={`group relative w-[71.79vw] flex-none desktop:w-[31.25vw] ${styles.card}`}
-          >
-            {/* サムネイル */}
-            <MovieThumbnail
-              src={newsImage(item.id)}
-              duration={item.movie}
-              sizes="(min-width: 761px) 32vw, 72vw"
-            />
+        {newsItems.map((item) => {
+          if (!item.movie) return null;
 
-            {/* 公開日 */}
-            <time
-              className={styles.date}
-              dateTime={item.date.replaceAll(".", "-")}
+          const text = dict.news.items[item.slug];
+          const title = text.movieTitle ?? text.title;
+
+          return (
+            <li
+              key={item.slug}
+              className={`group relative w-[71.79vw] flex-none desktop:w-[31.25vw] ${styles.card}`}
             >
-              {item.date}
-            </time>
+              {/* サムネイル */}
+              <MovieThumbnail
+                src={newsImage(item.id)}
+                duration={item.movie}
+                sizes="(min-width: 761px) 32vw, 72vw"
+              />
 
-            {/* タイトル */}
-            <h3 className={styles.title}>
-              {dict.news.items[item.slug].movieTitle ?? dict.news.items[item.slug].title}
-            </h3>
+              {/* 公開日 */}
+              <time
+                className={styles.date}
+                dateTime={item.date.replaceAll(".", "-")}
+              >
+                {item.date}
+              </time>
 
-            {/* 拡大ボタン */}
-            <button
-              className="absolute inset-0 cursor-pointer"
-              type="button"
-              onClick={() => setViewed(item)}
-              onPointerEnter={() => preloadMovieViewerImage(item)}
-              onFocus={() => preloadMovieViewerImage(item)}
-              aria-label={`${dict.movie.viewerOpen}: ${dict.news.items[item.slug].movieTitle ?? dict.news.items[item.slug].title}`}
-            />
-          </li>
-        ))}
+              {/* タイトル */}
+              <h3 className={styles.title}>{title}</h3>
+
+              {/* 拡大ボタン */}
+              <button
+                className="absolute inset-0 cursor-pointer"
+                type="button"
+                onClick={() => setViewed(item)}
+                onPointerEnter={() => preloadMovieViewerImage(item)}
+                onFocus={() => preloadMovieViewerImage(item)}
+                aria-label={`${dict.movie.viewerOpen}: ${title}`}
+              />
+            </li>
+          );
+        })}
       </ul>
 
       {/* スクロールバー */}

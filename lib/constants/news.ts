@@ -12,8 +12,11 @@ export const newsCategories = [
 
 export type NewsCategory = (typeof newsCategories)[number];
 
-// 絞り込みを外から切り替えるイベントの名前。detail にカテゴリを入れる
-export const newsFilterEvent = "eclipse:news-filter";
+// ニュースページで絞り込むカテゴリを伝える、URLのパラメーターの名前。値はカテゴリの小文字
+export const newsCategoryParam = "category";
+
+// カテゴリで絞り込むURLの、? から後ろ
+export const newsCategoryQuery = (category: NewsCategory) => `?${newsCategoryParam}=${category.toLowerCase()}`;
 
 // 記事の今の状況。ended は期間が終了
 export type NewsState = "ended";

@@ -17,12 +17,6 @@
     margin-top: 1.56vw;
   }
 
-  @media(prefers-reduced-motion:reduce) {
-    & * {
-      transition: none !important;
-    }
-  }
-
   /* 横スクロールするカードの列 */
   .track {
     gap: var(--gap);
@@ -138,14 +132,14 @@
     }
   }
 
-  /* 文字の領域。上の余白は画像、下の余白は VIEW MORE の場所 */
+  /* 文字の領域。上の余白は画像の場所 */
   .content {
     position: relative;
     z-index: 2;
-    padding: 35.24vw 4.41vw 10.75vw;
+    padding: 35.24vw 4.41vw 4.41vw;
 
     @media(min-width:761px) {
-      padding: 9.58vw 1.2vw 2.92vw;
+      padding: 9.58vw 1.2vw 1.2vw;
     }
 
     h3 {
@@ -234,95 +228,6 @@
       min-width: 3.44vw;
       height: .94vw;
       padding: 0 .21vw;
-    }
-  }
-
-  /* VIEW MORE の飾り */
-  .view-more {
-    position: absolute;
-    inset: auto 4.41vw 2.5vw;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 2.69vw;
-    height: 3.65vw;
-    font-size: 2.32vw;
-    font-weight: 700;
-    letter-spacing: .63vw;
-    white-space: nowrap;
-    transition: color .2s;
-
-    @media(min-width:761px) {
-      inset: auto 1.2vw .68vw;
-      gap: .73vw;
-      height: .99vw;
-      font-size: .63vw;
-      letter-spacing: .17vw;
-    }
-
-    .shell:has(:focus-visible) & {
-      color: var(--color-lime-hover);
-    }
-
-    @media(min-width:761px) {
-      .shell:hover & {
-        color: var(--color-lime-hover);
-      }
-    }
-
-    /* 矢印の軸の横線。PCではホバーで色が変わる */
-    .line {
-      position: relative;
-      flex: 0 0 5.18vw;
-      height: 1px;
-      background: color-mix(in srgb, var(--color-white) 75%, transparent);
-      transition: background .2s;
-
-      @media(min-width:761px) {
-        flex-basis: 1.41vw;
-      }
-    }
-
-    .shell:has(:focus-visible) & .line {
-      background: var(--color-lime-hover);
-    }
-
-    @media(min-width:761px) {
-      .shell:hover & .line {
-        background: var(--color-lime-hover);
-      }
-    }
-
-    /* 右の罫線と、端の斜めの刻み */
-    .tail {
-      /* 刻みの色 */
-      --stripe-accent: color-mix(in srgb, var(--color-lime) 80%, var(--color-black));
-      --stripe-white: color-mix(in srgb, var(--color-white) 56%, var(--color-black));
-      position: relative;
-      flex: 1;
-      height: 1px;
-      background: color-mix(in srgb, var(--color-white) 25%, transparent);
-
-      /* 斜めの刻み4本。残りの3本は影で複製する */
-      &:after {
-        content: "";
-        position: absolute;
-        right: 3.97vw;
-        top: -.3vw;
-        width: .77vw;
-        height: .77vw;
-        background: var(--stripe-accent);
-        box-shadow: 1.32vw 0 var(--stripe-white), 2.65vw 0 var(--stripe-accent), 3.97vw 0 var(--stripe-white);
-        transform: skewX(-35deg);
-
-        @media(min-width:761px) {
-          right: 1.08vw;
-          top: -.08vw;
-          width: .21vw;
-          height: .21vw;
-          box-shadow: .36vw 0 var(--stripe-white), .72vw 0 var(--stripe-accent), 1.08vw 0 var(--stripe-white);
-        }
-      }
     }
   }
 }

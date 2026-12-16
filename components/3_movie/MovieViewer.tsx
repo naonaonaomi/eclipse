@@ -31,7 +31,7 @@ export default function MovieViewer({ item, dict, onClose }: {
       label={title}
       className="my-[15.38vw] w-full desktop:my-[4.17vw] desktop:w-[min(70vw,calc((100dvh_-_16vw)_*_16_/_9))]"
     >
-      {item && text && (
+      {item && (
         <>
           {/* 動画の画面 */}
           <div className="relative aspect-video">
@@ -45,11 +45,7 @@ export default function MovieViewer({ item, dict, onClose }: {
             />
 
             {/* 再生できないことの案内 */}
-            <div
-              className="absolute inset-0 flex flex-col items-center justify-center gap-[2.05vw] bg-black/70 px-[6.15vw] text-center font-bold
-                desktop:gap-[.83vw] desktop:px-[4.17vw]"
-            >
-              <p className="text-[8.21vw] leading-none tracking-[.12em] desktop:text-[3.33vw]">SORRY</p>
+            <div className="absolute inset-0 flex items-center justify-center bg-black/70 px-[6.15vw] text-center font-bold desktop:px-[4.17vw]">
               <p className="text-[3.59vw] leading-[1.6] [word-break:auto-phrase] whitespace-pre-line desktop:text-[1.25vw]">{dict.movie.notice}</p>
             </div>
           </div>

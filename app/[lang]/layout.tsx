@@ -66,7 +66,11 @@ export default async function GameLayout({
     >
       <body className="flex min-h-full flex-col bg-black font-eclipse text-black">
         <FixedBackdrop />
-        <Header locale={lang} dict={{ common: dict.common }} />
+        <Header
+          locale={lang}
+          dict={{ common: dict.common }}
+          newsCategoryNames={dict.news.categories}
+        />
         <main className="relative z-[1] flex-1">{children}</main>
       </body>
     </html>

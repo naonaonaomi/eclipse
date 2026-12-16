@@ -19,6 +19,9 @@ const messages = {
   },
   status: "消息 {current} / {total}",
   viewerOpen: "放大文章",
+  pageTitle: "最新消息",
+  moreLink: "查看更多",
+  resultStatus: "{category}：{count} 則",
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2「ECHOES」正式推出",

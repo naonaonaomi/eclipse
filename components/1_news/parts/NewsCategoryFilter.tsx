@@ -17,7 +17,7 @@ export type NewsFilterValue = (typeof filterOptions)[number];
 // スマホの一覧の id
 const listId = "news-filter-list";
 
-export default function NewsFilter({ value, onChange, label, names, controls }: {
+export default function NewsCategoryFilter({ value, onChange, label, names, controls }: {
   value: NewsFilterValue;                      // 選択中のカテゴリ
   onChange: (value: NewsFilterValue) => void;  // 選び直したときに呼ぶ
   label: string;                               // 読み上げ用の名前

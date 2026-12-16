@@ -19,6 +19,9 @@ const messages = {
   },
   status: "Actualité {current} / {total}",
   viewerOpen: "Agrandir l’article",
+  pageTitle: "Actualités",
+  moreLink: "Tout voir",
+  resultStatus: "{category} — articles : {count}",
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2 « ECHOES » disponible",

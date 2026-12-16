@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-/* スマホでは枠線と左上の線、PCでは四隅を斜めに欠いた枠 */
+/* スマホでは枠線と左上の線、PCでは四隅を斜めに欠いた形 */
 .frame {
   outline: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
   transition: outline-color .3s;
@@ -10,12 +10,8 @@
   }
 
   @media(min-width:761px) {
-    --cut: 1.04vw;  /* 欠けの大きさ */
-    --thick: .18vw; /* ライムの線の太さ */
-    /* 斜めのライムの線の色の並び */
-    --band: transparent calc(50% - 1px), var(--color-lime) calc(50% - 1px) calc(50% + var(--thick)), transparent calc(50% + var(--thick));
+    --cut: 1.04vw; /* 欠けの大きさ */
     outline: none;
-    clip-path: polygon(calc(var(--cut) + 1px) -1px, calc(100% - var(--cut) - 1px) -1px, calc(100% + 1px) calc(var(--cut) + 1px), calc(100% + 1px) calc(100% - var(--cut) - 1px), calc(100% - var(--cut) - 1px) calc(100% + 1px), calc(var(--cut) + 1px) calc(100% + 1px), -1px calc(100% - var(--cut) - 1px), -1px calc(var(--cut) + 1px));
   }
 
   :global(.group):hover & {
@@ -37,32 +33,36 @@
     }
   }
 
-  /* 動画の長さ */
-  .duration {
-    right: 2.56vw;
-    bottom: 2.05vw;
-
+  /* PCで四隅を欠く画面 */
+  .screen {
     @media(min-width:761px) {
-      right: 1.25vw;
-      bottom: 1.04vw;
+      clip-path: polygon(calc(var(--cut) + 1px) -1px, calc(100% - var(--cut) - 1px) -1px, calc(100% + 1px) calc(var(--cut) + 1px), calc(100% + 1px) calc(100% - var(--cut) - 1px), calc(100% - var(--cut) - 1px) calc(100% + 1px), calc(var(--cut) + 1px) calc(100% + 1px), -1px calc(100% - var(--cut) - 1px), -1px calc(var(--cut) + 1px));
     }
   }
 
-  /* 枠線と、四隅の斜めのライムの線 */
-  .overlay {
+  /* ホバーで出す、上下左右の線と四隅の四角 */
+  .marks {
     display: none;
 
     @media(min-width:761px) {
+      --ink: linear-gradient(var(--color-lime) 0 0); /* ライムの塗り */
+      --side: calc(100% - var(--cut) * 2);           /* 線の長さ */
+      --dot: .31vw;                                  /* 四角の大きさ */
       display: block;
       position: absolute;
       inset: 0;
-      border: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
       background:
-        linear-gradient(to bottom right, var(--band)) left top / var(--cut) var(--cut) no-repeat border-box,
-        linear-gradient(to bottom left, var(--band)) right top / var(--cut) var(--cut) no-repeat border-box,
-        linear-gradient(to top left, var(--band)) right bottom / var(--cut) var(--cut) no-repeat border-box,
-        linear-gradient(to top right, var(--band)) left bottom / var(--cut) var(--cut) no-repeat border-box;
-      transition: border-color .3s;
+        var(--ink) center top / var(--side) 1px,
+        var(--ink) center bottom / var(--side) 1px,
+        var(--ink) left center / 1px var(--side),
+        var(--ink) right center / 1px var(--side),
+        var(--ink) left top / var(--dot) var(--dot),
+        var(--ink) right top / var(--dot) var(--dot),
+        var(--ink) right bottom / var(--dot) var(--dot),
+        var(--ink) left bottom / var(--dot) var(--dot);
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity .3s;
       pointer-events: none;
     }
 
@@ -71,7 +71,7 @@
     }
 
     :global(.group):hover & {
-      border-color: var(--color-lime);
+      opacity: 1;
     }
   }
 }

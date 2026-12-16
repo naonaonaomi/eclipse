@@ -8,7 +8,8 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
 import { HiBars3BottomRight, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
 import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { gameSite, homePath, navigationItems, productsPath } from "@/lib/constants/site";
+import { newsCategoryQuery, type NewsCategory } from "@/lib/constants/news";
+import { gameSite, homePath, navigationItems, newsPath, productsPath } from "@/lib/constants/site";
 import useDismiss from "@/lib/hooks/useDismiss";
 import { localePath, locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -17,6 +18,9 @@ import { lockPageScroll, pageScrollTop, scrollToTop, unlockPageScroll } from "@/
 // 開閉する一覧の種類
 type Panel = "language" | "menu";
 
+// メニューの上に出す、ニュースの近道のカテゴリ
+const newsShortcuts = ["UPDATE", "DLC"] as const satisfies readonly NewsCategory[];
+
 // スクロール位置の変化を購読する
 function subscribeScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -24,9 +28,10 @@ function subscribeScroll(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-export default function Header({ locale, dict }: {
+export default function Header({ locale, dict, newsCategoryNames }: {
   locale: Locale;
   dict: Pick<Dictionary, "common">;
+  newsCategoryNames: Record<NewsCategory, string>; // ニュースのカテゴリの名前
 }) {
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname(); // 今のパス
@@ -90,12 +95,21 @@ export default function Header({ locale, dict }: {
       return;
     }
 
+    // NEWS は、いつもTOPページのNEWSへ進む
+    if (id === "news" && !onHome) return;
+
     const target = document.getElementById(id);
     if (!target) return;
 
     event.preventDefault();
     if (id === "top") scrollToTop();
     else target.scrollIntoView();
+  };
+
+  // ニュースの近道を押したとき
+  const handleShortcut = () => {
+    close();
+    unlockPageScroll();
   };
 
   // ロゴを押したとき。TOPページでは、ページを読み込み直す
@@ -296,6 +310,43 @@ export default function Header({ locale, dict }: {
               </li>
             ))}
           </ul>
+
+          {/* ニュースの近道。--i は現れる順番 */}
+          <div
+            className="mx-auto mt-[9.23vw] grid w-[63.08vw] gap-[3.59vw] translate-x-[3.08vw] opacity-0
+              transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
+              group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
+              desktop:mt-[calc(var(--header-unit)_*_2.08)] desktop:w-full desktop:gap-[calc(var(--header-unit)_*_.83)] desktop:translate-x-[calc(var(--header-unit)_*_.63)]"
+            style={{ "--i": navigationItems.length } as CSSProperties}
+          >
+            {newsShortcuts.map((category) => (
+              // --cut は左上と右下の角を落とす大きさ、--tile-edge は枠線の色。背景は角の斜めの線と、横の走査線
+              <Link
+                key={category}
+                className="flex min-h-[max(44px,12.31vw)] items-center justify-center gap-[3.08vw] border border-[var(--tile-edge)] bg-origin-border px-[4.1vw] text-white
+                  [--cut:2.56vw] [--tile-edge:color-mix(in_srgb,var(--color-white)_25%,transparent)]
+                  bg-[linear-gradient(135deg,transparent_calc(var(--cut)_*_.707),var(--tile-edge)_0,var(--tile-edge)_calc(var(--cut)_*_.707_+_1px),transparent_0),linear-gradient(315deg,transparent_calc(var(--cut)_*_.707),var(--tile-edge)_0,var(--tile-edge)_calc(var(--cut)_*_.707_+_1px),transparent_0),repeating-linear-gradient(color-mix(in_srgb,var(--color-white)_7%,transparent)_0_1px,transparent_1px_4px)]
+                  [clip-path:polygon(calc(var(--cut)_+_8px)_-8px,calc(100%_+_8px)_-8px,calc(100%_+_8px)_calc(100%_-_var(--cut)_-_8px),calc(100%_-_var(--cut)_-_8px)_calc(100%_+_8px),-8px_calc(100%_+_8px),-8px_calc(var(--cut)_+_8px))]
+                  transition-[background-color,--tile-edge] duration-200 hover:bg-lime/10 hover:[--tile-edge:var(--color-lime)] focus-visible:outline-lime!
+                  motion-reduce:transition-none
+                  desktop:min-h-[calc(44px_+_var(--header-unit)_*_1.04)] desktop:gap-[calc(var(--header-unit)_*_.63)] desktop:px-[calc(var(--header-unit)_*_.63)]
+                  desktop:[--cut:calc(var(--header-unit)_*_.63)]"
+                href={localePath(locale, newsPath) + newsCategoryQuery(category)}
+                onClick={handleShortcut}
+              >
+                {/* 行き先のページの名前 */}
+                <span
+                  className="font-eclipse-menu text-[2.05vw] tracking-[.14em] desktop:text-[length:calc(var(--header-unit)_*_.47)]"
+                  aria-hidden="true"
+                >
+                  NEWS
+                </span>
+
+                {/* カテゴリの名前 */}
+                <span className="text-[3.59vw] leading-[1.3] font-bold text-lime desktop:text-[length:calc(var(--header-unit)_*_.89)]">{newsCategoryNames[category]}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </nav>
 

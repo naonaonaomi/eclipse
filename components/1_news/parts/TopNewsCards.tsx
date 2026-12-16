@@ -1,22 +1,20 @@
-// NEWSセクションの横スクロールするカード一覧
+// TOPページのNEWSセクションの、横スクロールするカード一覧
 
 "use client";
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import ScrollBar from "@/components/common/ui/ScrollBar";
 import { newsImage, type NewsItem } from "@/lib/constants/news";
 import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
-import styles from "./NewsCards.module.css";
-import { allCategories, type NewsFilterValue } from "./NewsFilter";
 import NewsViewer, { preloadNewsViewerImage } from "./NewsViewer";
+import styles from "./TopNewsCards.module.css";
 
-// カードとして並べる記事の上限
-const carouselNewsCount = 45;
+// カードとして並べる記事の数。残りはニュースページで見せる
+const carouselNewsCount = 8;
 
 // 各カードを左端に合わせるスクロール位置
 function cardStarts(track: HTMLElement) {
@@ -30,29 +28,25 @@ function cardStarts(track: HTMLElement) {
   });
 }
 
-export default function NewsCards({ dict, newsItems, category }: {
+export default function TopNewsCards({ dict, newsItems }: {
   dict: Pick<Dictionary, "news">;
   newsItems: readonly NewsItem[]; // 公開日を付けた記事の一覧
-  category: NewsFilterValue;      // 絞り込みで選択中のカテゴリ
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const requested = useRef<number | null>(null); // キー操作で向かう先のスクロール位置
-  const frame = useRef(0);
-  const shownCategory = useRef(category);        // いま並べているカードのカテゴリ
-  const [current, setCurrent] = useState(0);     // 左端にいちばん近いカードの番号（0始まり）
+  const requested = useRef<number | null>(null);    // キー操作で向かう先のスクロール位置
+  const frame = useRef(0);                          // 予約した描画の番号
+  const [current, setCurrent] = useState(0);        // 左端にいちばん近いカードの番号（0始まり）
   const [viewed, setViewed] = useState<NewsItem>(); // 拡大している記事。閉じているときは undefined
 
-  // 選んだカテゴリの記事を、新しい順に上限まで並べる
-  const carouselItems = newsItems
-    .filter((item) => category === allCategories || item.category === category)
-    .slice(0, carouselNewsCount);
+  // 並べる記事。新しい順
+  const carouselItems = newsItems.slice(0, carouselNewsCount);
 
   // 向かっていた位置を忘れる
   const releaseRequested = () => {
     requested.current = null;
   };
 
-  // マウスのドラッグと、離したあとの慣性スクロール
+  // ドラッグと、離したあとの慣性スクロール
   const { stop: stopGlide, props: dragProps } = useDragScroll({ onStart: releaseRequested });
 
   // ほかの操作が始まったら、自動スクロールをやめる
@@ -91,27 +85,6 @@ export default function NewsCards({ dict, newsItems, category }: {
     };
   }, [updateView]);
 
-  // カテゴリを切り替えたら先頭へ戻し、カードを下からふわっと出す
-  useEffect(() => {
-    const track = trackRef.current;
-
-    requested.current = null;
-    stopGlide();
-    track?.scrollTo({ left: 0, behavior: "instant" });
-
-    // 最初の表示では動かさない
-    if (!track || shownCategory.current === category) return;
-    shownCategory.current = category;
-
-    // 動きを減らす設定のときは動かさない
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    track.animate(
-      [{ opacity: 0, transform: "translateY(3%)" }, { opacity: 1, transform: "none" }],
-      { duration: 300, easing: "ease-out" },
-    );
-  }, [category, stopGlide]);
-
   // 矢印キーでカード1枚ぶん、Home と End で端まで送る
   const handleTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const track = event.currentTarget;
@@ -145,7 +118,7 @@ export default function NewsCards({ dict, newsItems, category }: {
     track.scrollTo({ left, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
-  // 読み上げ用の現在位置
+  // 現在位置の文
   const status = dict.news.status
     .replace("{current}", String(current + 1))
     .replace("{total}", String(carouselItems.length));
@@ -202,16 +175,6 @@ export default function NewsCards({ dict, newsItems, category }: {
                     <h3>{text.title}</h3>
                     <p>{text.body}</p>
                   </div>
-                  <span className={styles["view-more"]} aria-hidden="true">
-                    <span className={styles["line"]}>
-                      <MdOutlineKeyboardArrowRight
-                        className="absolute top-1/2 -right-[1.26vw] h-[3.84vw] w-[3.84vw] flex-none -translate-y-1/2
-                          desktop:-right-[.31vw] desktop:h-[.94vw] desktop:w-[.94vw]"
-                      />
-                    </span>
-                    <span>VIEW MORE</span>
-                    <span className={styles["tail"]} />
-                  </span>
                   {/* 拡大ボタン */}
                   <button
                     className="absolute inset-0 z-[4] cursor-pointer outline-none!"
@@ -231,7 +194,6 @@ export default function NewsCards({ dict, newsItems, category }: {
       {/* スクロールバー */}
       <div className="scroll-footer">
         <ScrollBar
-          key={category}
           targetRef={trackRef}
           controls="news-track"
           label={dict.news.scrollbarLabel}
@@ -241,9 +203,10 @@ export default function NewsCards({ dict, newsItems, category }: {
         />
       </div>
 
+      {/* 読み上げ用の現在位置 */}
       <p className="sr-only" role="status" aria-live="polite">{status}</p>
 
-      {/* 拡大表示のビューアー */}
+      {/* 記事の拡大表示 */}
       <NewsViewer
         item={viewed}
         dict={dict}

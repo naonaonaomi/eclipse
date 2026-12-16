@@ -19,6 +19,9 @@ const messages = {
   },
   status: "뉴스 {current} / {total}",
   viewerOpen: "기사 확대",
+  pageTitle: "뉴스",
+  moreLink: "더 보기",
+  resultStatus: "{category}: {count}건",
   items: {
     "ver-1-2-echoes": {
       title: "Ver.1.2 ‘ECHOES’ 배포 시작",

@@ -257,6 +257,7 @@ export default function Hero({ locale, dict, newsItems }: {
         mobileOnly
       >
         <HeroNews
+          locale={locale}
           dict={dict}
           newsItems={newsItems}
         />

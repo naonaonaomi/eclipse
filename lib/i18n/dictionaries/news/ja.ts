@@ -99,6 +99,9 @@ const messages = {
   states,
   status: "ニュース {current} / {total}", // {current} と {total} は数字に置き換わる
   viewerOpen: "記事を拡大する",          // カードを押すボタンの読み上げ。後ろに記事名が付く
+  pageTitle: "ニュース",                 // ニュースページの名前
+  moreLink: "もっと見る",                // TOPページからニュースページへのリンク
+  resultStatus: "{category}：{count}件", // 絞り込んだ結果の読み上げ
   items,
 };
 
