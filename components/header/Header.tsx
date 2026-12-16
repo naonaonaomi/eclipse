@@ -71,6 +71,11 @@ export default function Header({ locale, dict }: {
     };
   }, [openPanel, close]);
 
+  // 別のページから # 付きのURLで着いたら、移動を終えたあとにURLの # を消す
+  useEffect(() => {
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, [pathname]);
+
   // メニューの項目を押したとき。行き先がこのページにあれば、URLを変えずにそこへ移動する
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     close();
