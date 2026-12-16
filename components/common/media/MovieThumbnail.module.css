@@ -1,0 +1,37 @@
+@charset "UTF-8";
+
+/* 四隅を斜めに欠いた枠 */
+.frame {
+  --cut: 3.08vw;  /* 欠けの大きさ */
+  --thick: .77vw; /* ライムの線の太さ */
+  /* 斜めのライムの線の色の並び */
+  --band: transparent calc(50% - 1px), var(--color-lime) calc(50% - 1px) calc(50% + var(--thick)), transparent calc(50% + var(--thick));
+  clip-path: polygon(calc(var(--cut) + 1px) -1px, calc(100% - var(--cut) - 1px) -1px, calc(100% + 1px) calc(var(--cut) + 1px), calc(100% + 1px) calc(100% - var(--cut) - 1px), calc(100% - var(--cut) - 1px) calc(100% + 1px), calc(var(--cut) + 1px) calc(100% + 1px), -1px calc(100% - var(--cut) - 1px), -1px calc(var(--cut) + 1px));
+
+  @media(min-width:761px) {
+    --cut: 1.04vw;
+    --thick: .18vw;
+  }
+
+  /* 枠線と、四隅の斜めのライムの線 */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
+    background:
+      linear-gradient(to bottom right, var(--band)) left top / var(--cut) var(--cut) no-repeat border-box,
+      linear-gradient(to bottom left, var(--band)) right top / var(--cut) var(--cut) no-repeat border-box,
+      linear-gradient(to top left, var(--band)) right bottom / var(--cut) var(--cut) no-repeat border-box,
+      linear-gradient(to top right, var(--band)) left bottom / var(--cut) var(--cut) no-repeat border-box;
+    transition: border-color .3s;
+    pointer-events: none;
+
+    @media(prefers-reduced-motion:reduce) {
+      transition: none;
+    }
+
+    :global(.group):hover & {
+      border-color: var(--color-lime);
+    }
+  }
+}

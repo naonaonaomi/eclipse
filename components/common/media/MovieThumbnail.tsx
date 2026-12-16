@@ -3,21 +3,16 @@
 
 import Image from "next/image";
 import PlayMark from "@/components/common/media/PlayMark";
+import styles from "./MovieThumbnail.module.css";
 
 export default function MovieThumbnail({ src, duration, sizes, framed = true }: {
   src: string;      // サムネイルの画像
   duration: string; // 動画の長さ（分:秒）
   sizes: string;    // 画像の表示幅
-  framed?: boolean; // 枠線と左上の線を出すか
+  framed?: boolean; // 四隅を欠いた枠を出すか
 }) {
   return (
-    <div
-      className={`relative aspect-video bg-black/10
-        ${framed
-          ? "outline outline-white/50 before:absolute before:top-0 before:right-[calc(100%_+_1px)] before:h-[12.31vw] before:w-[.77vw] before:bg-lime desktop:before:h-[4.17vw] desktop:before:w-[.21vw]"
-          : ""}
-        ${framed ? "transition-[outline-color] duration-300 group-hover:outline-lime motion-reduce:transition-none" : ""}`}
-    >
+    <div className={`relative aspect-video bg-black/10 ${framed ? styles.frame : ""}`}>
       <Image
         src={src}
         alt=""
@@ -57,9 +52,17 @@ export default function MovieThumbnail({ src, duration, sizes, framed = true }: 
 
       {/* 動画の長さ */}
       <span
-        className="absolute right-[2.56vw] bottom-[2.05vw] text-[2.82vw] leading-none font-bold tracking-[.12em] text-white
-          desktop:right-[.83vw] desktop:bottom-[.73vw] desktop:text-[.73vw]"
+        className={`absolute text-[2.82vw] leading-none font-bold tracking-[.12em] text-white desktop:text-[.73vw]
+          ${framed ? "right-[3.59vw] bottom-[3.08vw] desktop:right-[1.25vw] desktop:bottom-[1.04vw]" : "right-[2.56vw] bottom-[2.05vw] desktop:right-[.83vw] desktop:bottom-[.73vw]"}`}
       >{duration}</span>
+
+      {/* 枠 */}
+      {framed && (
+        <span
+          className={styles.overlay}
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 }

@@ -10,6 +10,7 @@ import useDragScroll from "@/lib/hooks/useDragScroll";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { clamp } from "@/lib/utils/number";
 import { maxScroll } from "@/lib/utils/scroll";
+import styles from "./MovieCards.module.css";
 import MovieViewer, { preloadMovieViewerImage } from "./MovieViewer";
 
 export default function MovieCards({ dict, newsItems }: {
@@ -61,7 +62,7 @@ export default function MovieCards({ dict, newsItems }: {
       {/* 動画の一覧 */}
       <ul
         ref={trackRef}
-        className="scroll-track gap-[10.26vw] py-[.64vw] desktop:gap-[5vw] desktop:py-[.2vw]"
+        className={`scroll-track gap-[10.26vw] py-[.64vw] desktop:gap-[5vw] desktop:py-[.2vw] ${styles.cards}`}
         id="movie-track"
         tabIndex={0}
         {...dragProps}
@@ -73,7 +74,8 @@ export default function MovieCards({ dict, newsItems }: {
         {newsItems.map((item) => item.movie && (
           <li
             key={item.slug}
-            className="group relative w-[71.79vw] flex-none desktop:w-[31.25vw]"
+            className={`group relative w-[71.79vw] flex-none p-[6.15vw] ${styles.card}
+              transition-colors duration-300 hover:text-lime motion-reduce:transition-none desktop:w-[31.25vw] desktop:p-[2.08vw]`}
           >
             {/* サムネイル */}
             <MovieThumbnail
@@ -84,14 +86,14 @@ export default function MovieCards({ dict, newsItems }: {
 
             {/* 公開日 */}
             <time
-              className="mt-[2.56vw] block text-[3.08vw] tracking-[.08em] text-gray desktop:mt-[.83vw] desktop:text-[.83vw]"
+              className={styles.date}
               dateTime={item.date.replaceAll(".", "-")}
             >
               {item.date}
             </time>
 
             {/* タイトル */}
-            <h3 className="mt-[1.03vw] text-[3.59vw] leading-[1.4] font-bold desktop:mt-[.31vw] desktop:text-[1.04vw]">
+            <h3 className="relative mt-[4.62vw] px-[2.05vw] text-[3.59vw] leading-[1.4] font-bold desktop:mt-[1.56vw] desktop:px-[.83vw] desktop:text-[1.04vw]">
               {dict.news.items[item.slug].movieTitle ?? dict.news.items[item.slug].title}
             </h3>
 
