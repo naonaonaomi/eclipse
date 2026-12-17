@@ -13,7 +13,6 @@
 ## Icons
 
 - Take every icon from `react-icons`. Do not inline an SVG or use a text glyph such as `⟶`.
-- Use `MdOutlineKeyboardArrowRight` for every right arrow, and the matching `MdOutlineKeyboardArrowDown`, `Left`, or `Up` for the other directions. Do not draw one with rotated borders.
 - Size an icon with `h-` and `w-`, not `text-`. Add `flex-none` when it sits beside text inside a flex container.
 
 ## CSS Modules

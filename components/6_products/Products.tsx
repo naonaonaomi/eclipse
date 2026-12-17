@@ -4,7 +4,6 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/parts/NewsViewer";
 import MovieViewer, { preloadMovieViewerImage } from "@/components/3_movie/MovieViewer";
 import GridBackdrop from "@/components/common/decorations/GridBackdrop";
@@ -141,19 +140,18 @@ export default function Products({ dict, products }: {
             {/* 詳細のリンクか購入ボタン */}
             {product.released ? buyButton(product) : (
               <button
-                className="flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center gap-[1.54vw] bg-black text-[3.85vw] font-bold tracking-[.08em] text-white
+                className="group relative flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center bg-black px-[10.26vw] text-[3.85vw] font-bold
+                  tracking-[.08em] text-white [--cut:2.56vw]
+                  [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
                   transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-black)_80%,var(--color-white))] motion-reduce:transition-none
-                  desktop:h-[3.33vw] desktop:gap-[.42vw] desktop:text-[1.11vw]"
+                  desktop:h-[3.33vw] desktop:px-[2.78vw] desktop:text-[1.11vw] desktop:[--cut:.83vw]"
                 type="button"
                 onClick={() => setViewed(product.news)}
                 onPointerEnter={() => product.news && preloadNewsViewerImage(product.news)}
                 onFocus={() => product.news && preloadNewsViewerImage(product.news)}
               >
-                {text.details}
-                <MdOutlineKeyboardArrowRight
-                  className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.39vw] desktop:w-[1.39vw]"
-                  aria-hidden="true"
-                />
+                <span className="group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current">{text.details}</span>
+                <span className="right-triangle absolute right-[4.66vw] h-[3.33vw] desktop:right-[1.26vw] desktop:h-[.9vw]" aria-hidden="true" />
               </button>
             )}
           </div>

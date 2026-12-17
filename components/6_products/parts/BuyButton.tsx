@@ -1,7 +1,6 @@
 // 商品カードの購入ボタン。選択中の機種の色で出す
 
 import type { CSSProperties } from "react";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { platformStores } from "@/lib/constants/products";
 import { platformLogos } from "@/lib/constants/site";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -35,10 +34,7 @@ export default function BuyButton({ name, platform, label, text }: {
       <FadingStripes />
 
       <span className="relative group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current">{caption}</span>
-      <MdOutlineKeyboardArrowRight
-        className="absolute right-[3.59vw] h-[5.13vw] w-[5.13vw] flex-none desktop:right-[.97vw] desktop:h-[1.39vw] desktop:w-[1.39vw]"
-        aria-hidden="true"
-      />
+      <span className="right-triangle absolute right-[4.66vw] h-[3.33vw] desktop:right-[1.26vw] desktop:h-[.9vw]" aria-hidden="true" />
     </button>
   );
 }
