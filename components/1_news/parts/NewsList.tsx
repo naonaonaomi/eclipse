@@ -3,7 +3,6 @@
 "use client";
 
 import Image from "next/image";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { newsImage, type NewsItem } from "@/lib/constants/news";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { preloadNewsViewerImage } from "./NewsViewer";
@@ -49,7 +48,7 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
                 {/* 日付とカテゴリと今の状況 */}
                 <div className="flex flex-wrap items-center gap-x-[2.05vw] gap-y-[1.03vw] leading-none desktop:gap-x-[.63vw]">
                   <time
-                    className="font-eclipse-menu text-[3.08vw] tracking-[.06em] text-purple/50 desktop:text-[.83vw] desktop:text-purple/70"
+                    className="text-[3.08vw] tracking-[.06em] text-gray desktop:text-[.83vw]"
                     dateTime={item.date.replaceAll(".", "-")}
                   >
                     {item.date}
@@ -82,10 +81,11 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
                 <p className="mt-[.31vw] hidden text-[.94vw] leading-[1.7] text-black/65 desktop:line-clamp-1">{text.body.split("\n")[0]}</p>
               </div>
 
-              {/* PCだけに出す矢印 */}
-              <MdOutlineKeyboardArrowRight
-                className="relative hidden h-[1.46vw] w-[1.46vw] justify-self-end
-                  transition-[translate] duration-200 group-hover:translate-x-[.21vw] group-has-[:focus-visible]:translate-x-[.21vw] motion-reduce:transition-none
+              {/* PCだけに出す右向きの三角 */}
+              <span
+                className="right-triangle relative mr-[.21vw] hidden h-[1.15vw] justify-self-end text-purple/25
+                  transition-[translate,color] duration-200 group-hover:translate-x-[.21vw] group-hover:text-purple group-has-[:focus-visible]:translate-x-[.21vw]
+                  group-has-[:focus-visible]:text-purple motion-reduce:transition-none
                   desktop:block"
                 aria-hidden="true"
               />

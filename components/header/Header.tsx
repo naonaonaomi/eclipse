@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
 import { HiBars3BottomRight, HiOutlineGlobeAlt, HiXMark } from "react-icons/hi2";
-import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowRight } from "react-icons/md";
+import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import { newsCategoryQuery, type NewsCategory } from "@/lib/constants/news";
 import { gameSite, homePath, navigationItems, newsPath, productsPath } from "@/lib/constants/site";
 import useDismiss from "@/lib/hooks/useDismiss";
@@ -296,12 +296,12 @@ export default function Header({ locale, dict, newsCategoryNames }: {
                   />
                   {item.label}
 
-                  {/* PRODUCTS だけに添える右矢印 */}
+                  {/* PRODUCTS だけに添える右向きの三角 */}
                   {item.id === "products" && (
-                    <MdOutlineKeyboardArrowRight
-                      className="ml-auto h-[5.13vw] w-[5.13vw] flex-none
+                    <span
+                      className="right-triangle mr-[1.54vw] ml-auto h-[2.82vw]
                         transition-[translate] duration-200 group-hover/item:translate-x-[1.03vw] group-focus-visible/item:translate-x-[1.03vw] motion-reduce:transition-none
-                        desktop:h-[calc(var(--header-unit)_*_1.25)] desktop:w-[calc(var(--header-unit)_*_1.25)] desktop:group-hover/item:translate-x-[calc(var(--header-unit)_*_.21)]
+                        desktop:mr-[calc(var(--header-unit)_*_.36)] desktop:h-[calc(var(--header-unit)_*_.68)] desktop:group-hover/item:translate-x-[calc(var(--header-unit)_*_.21)]
                         desktop:group-focus-visible/item:translate-x-[calc(var(--header-unit)_*_.21)]"
                       aria-hidden="true"
                     />
@@ -342,11 +342,11 @@ export default function Header({ locale, dict, newsCategoryNames }: {
                 {/* カテゴリの名前 */}
                 <span className="text-[3.59vw] leading-[1.3] font-bold desktop:text-[length:calc(var(--header-unit)_*_.89)]">{newsCategoryNames[category]}</span>
 
-                {/* 右矢印 */}
-                <MdOutlineKeyboardArrowRight
-                  className="ml-auto h-[5.13vw] w-[5.13vw] flex-none
+                {/* 右向きの三角 */}
+                <span
+                  className="right-triangle mr-[1.54vw] ml-auto h-[2.82vw]
                     transition-[translate] duration-200 group-hover/item:translate-x-[1.03vw] group-focus-visible/item:translate-x-[1.03vw] motion-reduce:transition-none
-                    desktop:h-[calc(var(--header-unit)_*_1.25)] desktop:w-[calc(var(--header-unit)_*_1.25)] desktop:group-hover/item:translate-x-[calc(var(--header-unit)_*_.21)]
+                    desktop:mr-[calc(var(--header-unit)_*_.36)] desktop:h-[calc(var(--header-unit)_*_.68)] desktop:group-hover/item:translate-x-[calc(var(--header-unit)_*_.21)]
                     desktop:group-focus-visible/item:translate-x-[calc(var(--header-unit)_*_.21)]"
                   aria-hidden="true"
                 />

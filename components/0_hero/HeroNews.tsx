@@ -4,7 +4,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import NewsViewer, { preloadNewsViewerImage } from "@/components/1_news/parts/NewsViewer";
 import { newsCategoryQuery, type NewsCategory, type NewsItem } from "@/lib/constants/news";
 import { newsPath } from "@/lib/constants/site";
@@ -52,10 +51,7 @@ export default function HeroNews({ locale, dict, newsItems }: {
           href={localePath(locale, newsPath) + newsCategoryQuery(category)}
         >
           MORE
-          <MdOutlineKeyboardArrowRight
-            className="h-[5.13vw] w-[5.13vw] flex-none desktop:h-[1.4vw] desktop:w-[1.4vw]"
-            aria-hidden="true"
-          />
+          <span className="right-triangle h-[2.31vw] desktop:h-[.63vw]" aria-hidden="true" />
         </Link>
       </div>
       <ul className="mt-[2.56vw] border-t border-t-white/50 pt-[2.05vw] desktop:mt-[.4vw] desktop:pt-[.7vw]">

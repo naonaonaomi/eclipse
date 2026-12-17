@@ -1,7 +1,6 @@
-// NEWSのもっと見るボタン。四隅にかぎ形を付けた枠で囲み、右端に3連の矢印を置く
+// NEWSのもっと見るボタン。四隅にかぎ形を付けた枠で囲み、右端に三角を置く
 
 import Link from "next/link";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 
 // かぎ形を置く四隅と、線を引く辺
 const corners = [
@@ -10,9 +9,6 @@ const corners = [
   "bottom-0 left-0 border-b border-l",
   "right-0 bottom-0 border-r border-b",
 ];
-
-// 3連の矢印の濃さ
-const chevronFades = ["opacity-30", "opacity-60", "opacity-100"];
 
 export default function MoreLink({ href, label }: {
   href: string;  // 移動先
@@ -50,20 +46,13 @@ export default function MoreLink({ href, label }: {
 
       {label}
 
-      {/* 3連の矢印 */}
+      {/* 右向きの三角 */}
       <span
-        className="absolute inset-y-0 right-[4.1vw] flex items-center text-purple
+        className="right-triangle absolute right-[5.64vw] h-[2.82vw] text-purple
           transition-[translate] duration-200 group-hover:translate-x-[1.03vw] group-focus-visible:translate-x-[1.03vw] motion-reduce:transition-none
-          desktop:right-[1.04vw] desktop:group-hover:translate-x-[.26vw] desktop:group-focus-visible:translate-x-[.26vw]"
+          desktop:right-[1.46vw] desktop:h-[.76vw] desktop:group-hover:translate-x-[.26vw] desktop:group-focus-visible:translate-x-[.26vw]"
         aria-hidden="true"
-      >
-        {chevronFades.map((fade) => (
-          <MdOutlineKeyboardArrowRight
-            key={fade}
-            className={`-ml-[2.82vw] h-[5.13vw] w-[5.13vw] flex-none desktop:-ml-[.78vw] desktop:h-[1.46vw] desktop:w-[1.46vw] ${fade}`}
-          />
-        ))}
-      </span>
+      />
     </Link>
   );
 }

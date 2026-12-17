@@ -65,9 +65,10 @@ export default function TopProducts({ locale, dict }: {
       <div className="relative px-[10.26vw] desktop:px-[var(--gutter-wide)]">
         <SlantButton
           className="px-[14.36vw] tracking-[.12em] whitespace-nowrap desktop:mx-auto desktop:w-[31.25vw] desktop:px-[4.44vw]"
-          arrowClassName="right-[8.21vw] desktop:right-[2.22vw]"
+          arrowClassName="right-[9.42vw] desktop:right-[2.69vw]"
           href={localePath(locale, productsPath)}
           shine
+          triangle
         >
           {dict.products.teaserLink}
         </SlantButton>

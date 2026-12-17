@@ -133,6 +133,14 @@
   }
 }
 
+/* 右向きの三角の印 */
+@utility right-triangle {
+  flex: none;
+  aspect-ratio: 183 / 204;
+  background: currentColor;
+  mask: url(/right.svg) center / contain no-repeat;
+}
+
 /* 押している間だけ少し縮めて、ボタンを押した感触を出す */
 @utility press-shrink {
   transition: scale .2s ease-out;
