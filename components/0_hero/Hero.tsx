@@ -231,7 +231,7 @@ export default function Hero({ locale, dict, newsItems }: {
 
               {/* 再生ボタンと文字 */}
               <span
-                className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_70%,transparent),transparent_60%)] pl-[4.1vw]
+                className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_75%,transparent),color-mix(in_srgb,var(--color-black)_60%,transparent)_35%,transparent_65%)] pl-[4.1vw]
                   text-white
                   desktop:gap-[1.04vw] desktop:pl-[1.04vw]"
               >

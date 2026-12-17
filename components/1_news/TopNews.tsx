@@ -1,7 +1,5 @@
 // TOPページのNEWSセクション。最新ニュースを横スクロールのカードで見せる
 
-import Link from "next/link";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import CornerBrackets from "@/components/common/decorations/CornerBrackets";
 import PanelDivider from "@/components/common/decorations/PanelDivider";
 import RiseIn from "@/components/common/section/RiseIn";
@@ -10,6 +8,7 @@ import type { NewsItem } from "@/lib/constants/news";
 import { newsPath } from "@/lib/constants/site";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import MoreLink from "./parts/MoreLink";
 import TopNewsCards from "./parts/TopNewsCards";
 
 export default function TopNews({ locale, dict, newsItems }: {
@@ -45,21 +44,10 @@ export default function TopNews({ locale, dict, newsItems }: {
           className="hidden desktop:block"
           watchId="news-track"
         >
-          <Link
-            className="group relative flex min-h-[44px] items-center border-b border-black font-bold tracking-[.12em] whitespace-nowrap text-black
-              transition-[background-color] duration-200 ease-out hover:bg-lime/40 hover:duration-0 focus-visible:bg-lime/40 focus-visible:duration-0
-              focus-visible:outline-black! motion-reduce:transition-none
-              desktop:h-[2.71vw] desktop:min-w-[13.54vw] desktop:pr-[3.13vw] desktop:pl-[.83vw] desktop:text-[.94vw]"
+          <MoreLink
             href={localePath(locale, newsPath)}
-          >
-            {dict.news.moreLink}
-            <MdOutlineKeyboardArrowRight
-              className="absolute top-1/2 -translate-y-1/2
-                transition-[translate] duration-200 motion-reduce:transition-none
-                desktop:right-[.83vw] desktop:h-[1.46vw] desktop:w-[1.46vw] desktop:group-hover:translate-x-[.21vw] desktop:group-focus-visible:translate-x-[.21vw]"
-              aria-hidden="true"
-            />
-          </Link>
+            label={dict.news.moreLink}
+          />
         </RiseIn>
       </SectionTitle>
 
@@ -73,22 +61,13 @@ export default function TopNews({ locale, dict, newsItems }: {
 
       {/* スマホのもっと見るボタン */}
       <RiseIn
-        className="relative desktop:hidden"
+        className="relative mt-[6.15vw] desktop:hidden"
         watchId="news-track"
       >
-        <Link
-          className="group relative mx-auto flex h-[12.31vw] min-h-[44px] w-[56.41vw] items-center border-b border-black pl-[4.1vw] text-[3.59vw] font-bold tracking-[.12em] whitespace-nowrap text-black
-            transition-[background-color] duration-200 ease-out focus-visible:bg-lime/40 focus-visible:duration-0 focus-visible:outline-black!
-            active:bg-lime/40 active:duration-0 motion-reduce:transition-none"
+        <MoreLink
           href={localePath(locale, newsPath)}
-        >
-          {dict.news.moreLink}
-          <MdOutlineKeyboardArrowRight
-            className="absolute top-1/2 right-[4.1vw] h-[5.13vw] w-[5.13vw] -translate-y-1/2
-              transition-[translate] duration-200 group-focus-visible:translate-x-[1.03vw] motion-reduce:transition-none"
-            aria-hidden="true"
-          />
-        </Link>
+          label={dict.news.moreLink}
+        />
       </RiseIn>
 
       {/* 下の区切り */}

@@ -72,13 +72,6 @@
   }
 }
 
-/* 枠線の色。色として登録し、変化をなめらかにつなげる */
-@property --tile-edge {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
 /* ライム色の発光 */
 @utility glow-lime {
   filter: drop-shadow(0 0 .6vw color-mix(in srgb, var(--color-lime) 50%, transparent))

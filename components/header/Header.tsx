@@ -313,24 +313,21 @@ export default function Header({ locale, dict, newsCategoryNames }: {
 
           {/* ニュースの近道。--i は現れる順番 */}
           <div
-            className="mx-auto mt-[9.23vw] grid w-[63.08vw] gap-[3.59vw] translate-x-[3.08vw] opacity-0
+            className="mx-auto mt-[9.23vw] w-[63.08vw] translate-x-[3.08vw] opacity-0
               transition-[opacity,translate] delay-[calc(var(--i)_*_40ms)] duration-300 ease-[var(--speed)] group-data-[open=true]/nav:translate-x-0
               group-data-[open=true]/nav:opacity-100 motion-reduce:transition-none
-              desktop:mt-[calc(var(--header-unit)_*_2.08)] desktop:w-full desktop:gap-[calc(var(--header-unit)_*_.83)] desktop:translate-x-[calc(var(--header-unit)_*_.63)]"
+              desktop:mt-[calc(var(--header-unit)_*_2.08)] desktop:w-full desktop:translate-x-[calc(var(--header-unit)_*_.63)]"
             style={{ "--i": navigationItems.length } as CSSProperties}
           >
             {newsShortcuts.map((category) => (
-              // --cut は左上と右下の角を落とす大きさ、--tile-edge は枠線の色。背景は角の斜めの線と、横の走査線
+              // 文字だけのリンク。細い線で区切る
               <Link
                 key={category}
-                className="flex min-h-[max(44px,12.31vw)] items-center justify-center gap-[3.08vw] border border-[var(--tile-edge)] bg-origin-border px-[4.1vw] text-white
-                  [--cut:2.56vw] [--tile-edge:color-mix(in_srgb,var(--color-white)_25%,transparent)]
-                  bg-[linear-gradient(135deg,transparent_calc(var(--cut)_*_.707),var(--tile-edge)_0,var(--tile-edge)_calc(var(--cut)_*_.707_+_1px),transparent_0),linear-gradient(315deg,transparent_calc(var(--cut)_*_.707),var(--tile-edge)_0,var(--tile-edge)_calc(var(--cut)_*_.707_+_1px),transparent_0),repeating-linear-gradient(color-mix(in_srgb,var(--color-white)_7%,transparent)_0_1px,transparent_1px_4px)]
-                  [clip-path:polygon(calc(var(--cut)_+_8px)_-8px,calc(100%_+_8px)_-8px,calc(100%_+_8px)_calc(100%_-_var(--cut)_-_8px),calc(100%_-_var(--cut)_-_8px)_calc(100%_+_8px),-8px_calc(100%_+_8px),-8px_calc(var(--cut)_+_8px))]
-                  transition-[background-color,--tile-edge] duration-200 hover:bg-lime/10 hover:[--tile-edge:var(--color-lime)] focus-visible:outline-lime!
+                className="group/item flex min-h-[max(44px,12.31vw)] items-center gap-[3.08vw] border-t border-lime/20 pr-[4.1vw] pl-[6.15vw] text-white
+                  bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_20%,transparent),transparent)] bg-[length:0%_100%] last:border-b
+                  transition-[color] duration-200 hover:bg-[length:100%_100%] hover:text-lime focus-visible:bg-[length:100%_100%] focus-visible:outline-lime!
                   motion-reduce:transition-none
-                  desktop:min-h-[calc(44px_+_var(--header-unit)_*_1.04)] desktop:gap-[calc(var(--header-unit)_*_.63)] desktop:px-[calc(var(--header-unit)_*_.63)]
-                  desktop:[--cut:calc(var(--header-unit)_*_.63)]"
+                  desktop:min-h-[calc(44px_+_var(--header-unit)_*_1.04)] desktop:gap-[calc(var(--header-unit)_*_.63)] desktop:pr-0 desktop:pl-[calc(var(--header-unit)_*_1.04)]"
                 href={localePath(locale, newsPath) + newsCategoryQuery(category)}
                 onClick={handleShortcut}
               >
@@ -343,7 +340,16 @@ export default function Header({ locale, dict, newsCategoryNames }: {
                 </span>
 
                 {/* カテゴリの名前 */}
-                <span className="text-[3.59vw] leading-[1.3] font-bold text-lime desktop:text-[length:calc(var(--header-unit)_*_.89)]">{newsCategoryNames[category]}</span>
+                <span className="text-[3.59vw] leading-[1.3] font-bold desktop:text-[length:calc(var(--header-unit)_*_.89)]">{newsCategoryNames[category]}</span>
+
+                {/* 右矢印 */}
+                <MdOutlineKeyboardArrowRight
+                  className="ml-auto h-[5.13vw] w-[5.13vw] flex-none
+                    transition-[translate] duration-200 group-hover/item:translate-x-[1.03vw] group-focus-visible/item:translate-x-[1.03vw] motion-reduce:transition-none
+                    desktop:h-[calc(var(--header-unit)_*_1.25)] desktop:w-[calc(var(--header-unit)_*_1.25)] desktop:group-hover/item:translate-x-[calc(var(--header-unit)_*_.21)]
+                    desktop:group-focus-visible/item:translate-x-[calc(var(--header-unit)_*_.21)]"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
           </div>
