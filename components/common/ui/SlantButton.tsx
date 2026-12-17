@@ -17,8 +17,11 @@ export default function SlantButton({ className = "", arrowClassName = "", size 
   triangle?: boolean;          // 矢印の代わりに右向きの三角を出すか
   children: ReactNode;         // ボタンに出す文字
 }) {
-  const classes = `${styles["slant-button"]} ${shine ? styles["shine"] : ""} press-shrink relative flex min-h-[44px] items-center justify-center bg-lime text-[4.1vw] font-bold text-black
-    ${size === "small" ? "h-[11.79vw] [--slant:4.54vw] desktop:h-[3.33vw] desktop:[--slant:1.33vw]" : "h-[13.33vw] [--slant:5.13vw] desktop:h-[4.17vw] desktop:[--slant:1.67vw]"}
+  const classes = `${styles["slant-button"]} ${shine ? styles["shine"] : ""}
+    press-shrink relative flex min-h-[44px] items-center justify-center bg-lime text-[4.1vw] font-bold text-black
+    ${size === "small"
+      ? "h-[11.79vw] [--slant:4.54vw] desktop:h-[3.33vw] desktop:[--slant:1.33vw]"
+      : "h-[13.33vw] [--slant:5.13vw] desktop:h-[4.17vw] desktop:[--slant:1.67vw]"}
     desktop:text-[1.25vw] ${className}`;
 
   // 右向きの矢印。triangle のときは三角を出す

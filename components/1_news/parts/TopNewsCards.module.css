@@ -143,7 +143,7 @@
     }
 
     h3 {
-      margin: 2.69vw 0 0;
+      margin-top: 2.69vw;
       font-size: 3.83vw;
       font-weight: 700;
       line-height: 1.34;
@@ -151,7 +151,7 @@
       overflow-wrap: anywhere;
 
       @media(min-width:761px) {
-        margin: .73vw 0 0;
+        margin-top: .73vw;
         font-size: 1.04vw;
       }
 
@@ -171,7 +171,7 @@
     }
 
     p {
-      margin: 1.74vw 0 0;
+      margin-top: 1.74vw;
       font-size: 2.69vw;
       line-height: 1.56;
       letter-spacing: .08vw;
@@ -179,7 +179,7 @@
       overflow-wrap: anywhere;
 
       @media(min-width:761px) {
-        margin: .47vw 0 0;
+        margin-top: .47vw;
         font-size: .73vw;
         letter-spacing: .02vw;
       }
@@ -212,7 +212,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: fit-content;
     min-width: 12.69vw;
     height: 3.46vw;
     padding: 0 .77vw;

@@ -27,7 +27,10 @@ export default function About({ dict }: {
         onDark
       />
 
-      <div className="px-[var(--gutter-wide)] pt-[1.03vw] desktop:grid desktop:grid-cols-2 desktop:items-center desktop:gap-[4.69vw] desktop:pt-[2.08vw]">
+      <div
+        className="px-[var(--gutter-wide)] pt-[1.03vw]
+          desktop:grid desktop:grid-cols-2 desktop:items-center desktop:gap-[4.69vw] desktop:pt-[2.08vw]"
+      >
         {/* 文章 */}
         <RiseIn>
           {/* 本文 */}

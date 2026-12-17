@@ -34,18 +34,18 @@ export default function SectionTitle({ id, title, width, compact = false, onDark
     >
       {/* 見出しの文字 */}
       <div
-        className={`relative h-[17.44vw] w-[var(--title-width)] flex-none before:absolute before:inset-[1.03vw_0_0_12.82vw] after:absolute after:top-[.77vw] after:-right-[.26vw]
-          after:h-[16.41vw] after:w-[1px] after:rotate-[30deg]
+        className={`relative h-[17.44vw] w-[var(--title-width)] flex-none before:absolute before:inset-[1.03vw_0_0_12.82vw] after:absolute
+          after:top-[.77vw] after:-right-[.26vw] after:h-[16.41vw] after:w-[1px] after:rotate-[30deg]
           ${onDark
             ? "before:bg-purple/85 after:bg-[color-mix(in_srgb,var(--color-purple)_75%,var(--color-black))]"
             : "before:bg-lime/85 after:bg-[color-mix(in_srgb,var(--color-lime)_75%,var(--color-black))]"}
           ${shown
             ? "before:[clip-path:polygon(75%_0,100%_0,0_100%,16%_73%)] after:opacity-100"
             : "before:[clip-path:polygon(75%_0,100%_0,100%_0,75%_0)] after:opacity-0"}
-          before:transition-[clip-path] before:duration-150 before:ease-out after:transition-opacity after:duration-150 motion-reduce:before:transition-none
-          motion-reduce:after:transition-none
-          desktop:h-[5.47vw] desktop:w-[var(--title-width-desktop)] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw] desktop:after:-right-[.57vw]
-          desktop:after:h-[4.95vw]`}
+          before:transition-[clip-path] before:duration-150 before:ease-out after:transition-opacity after:duration-150
+          motion-reduce:before:transition-none motion-reduce:after:transition-none
+          desktop:h-[5.47vw] desktop:w-[var(--title-width-desktop)] desktop:before:inset-[.47vw_0_.05vw_3.85vw] desktop:after:top-[.42vw]
+          desktop:after:-right-[.57vw] desktop:after:h-[4.95vw]`}
         style={titleWidth}
       >
         <h2
@@ -79,7 +79,10 @@ export default function SectionTitle({ id, title, width, compact = false, onDark
 
       {/* 操作部品 */}
       {children && (
-        <div className="w-full desktop:ml-auto desktop:flex desktop:h-[5.47vw] desktop:w-auto desktop:flex-none desktop:items-end desktop:pb-[1.61vw]">
+        <div
+          className="w-full
+            desktop:ml-auto desktop:flex desktop:h-[5.47vw] desktop:w-auto desktop:flex-none desktop:items-end desktop:pb-[1.61vw]"
+        >
           {children}
         </div>
       )}

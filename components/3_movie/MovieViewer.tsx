@@ -45,8 +45,13 @@ export default function MovieViewer({ item, dict, onClose }: {
             />
 
             {/* 再生できないことの案内 */}
-            <div className="absolute inset-0 flex items-center justify-center bg-black/70 px-[6.15vw] text-center font-bold desktop:px-[4.17vw]">
-              <p className="text-[3.59vw] leading-[1.6] [word-break:auto-phrase] whitespace-pre-line desktop:text-[1.25vw]">{dict.movie.notice}</p>
+            <div
+              className="absolute inset-0 flex items-center justify-center bg-black/70 px-[6.15vw] text-center font-bold
+                desktop:px-[4.17vw]"
+            >
+              <p className="text-[3.59vw] leading-[1.6] [word-break:auto-phrase] whitespace-pre-line desktop:text-[1.25vw]">
+                {dict.movie.notice}
+              </p>
             </div>
           </div>
 

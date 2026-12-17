@@ -47,16 +47,22 @@ export default function NewsViewer({ item, dict, onClose }: {
           {/* 文章 */}
           <div className="flex flex-col gap-[3.08vw] bg-white/10 p-[4.1vw] desktop:gap-[.83vw] desktop:p-[1.67vw]">
             {/* 日付とカテゴリと今の状況 */}
-            <div className="flex flex-wrap items-center gap-[2.05vw] text-[3.08vw] tracking-[.06em] desktop:gap-[.63vw] desktop:text-[.73vw]">
+            <div
+              className="flex flex-wrap items-center gap-[2.05vw] text-[3.08vw] tracking-[.06em] desktop:gap-[.63vw] desktop:text-[.73vw]"
+            >
               <time
                 className="text-gray"
                 dateTime={item.date.replaceAll(".", "-")}
               >
                 {item.date}
               </time>
-              <span className="flex h-[5.13vw] items-center bg-lime px-[2.05vw] font-bold text-black desktop:h-[1.25vw] desktop:px-[.42vw]">{item.category}</span>
+              <span className="flex h-[5.13vw] items-center bg-lime px-[2.05vw] font-bold text-black desktop:h-[1.25vw] desktop:px-[.42vw]">
+                {item.category}
+              </span>
               {item.state && (
-                <span className="flex h-[5.13vw] items-center border border-white px-[2.05vw] font-bold desktop:h-[1.25vw] desktop:px-[.42vw]">{dict.news.states[item.state]}</span>
+                <span className="flex h-[5.13vw] items-center border border-white px-[2.05vw] font-bold desktop:h-[1.25vw] desktop:px-[.42vw]">
+                  {dict.news.states[item.state]}
+                </span>
               )}
             </div>
 

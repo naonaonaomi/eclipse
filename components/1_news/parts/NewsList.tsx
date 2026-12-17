@@ -25,12 +25,13 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
             className="border-b border-black/10"
           >
             <article
-              className="group relative grid grid-cols-[30.77vw_1fr] items-start gap-x-[4.1vw] py-[6.15vw] before:absolute before:inset-0 before:opacity-0
-                before:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_45%,transparent),transparent_70%)]
+              className="group relative grid grid-cols-[30.77vw_1fr] items-start gap-x-[4.1vw] py-[6.15vw] before:absolute before:inset-0
+                before:opacity-0 before:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime)_45%,transparent),transparent_70%)]
                 before:transition-opacity before:duration-300 before:ease-out motion-reduce:before:transition-none
-                desktop:grid-cols-[10.42vw_1fr_2.92vw] desktop:items-center desktop:gap-x-[1.88vw] desktop:px-[1.67vw] desktop:py-[1.67vw] desktop:hover:before:opacity-100
-                desktop:hover:before:duration-0 desktop:has-[:active]:before:opacity-100 desktop:has-[:active]:before:duration-0
-                desktop:has-[:focus-visible]:before:opacity-100 desktop:has-[:focus-visible]:before:duration-0"
+                desktop:grid-cols-[10.42vw_1fr_2.92vw] desktop:items-center desktop:gap-x-[1.88vw] desktop:p-[1.67vw]
+                desktop:hover:before:opacity-100 desktop:hover:before:duration-0 desktop:has-[:active]:before:opacity-100
+                desktop:has-[:active]:before:duration-0 desktop:has-[:focus-visible]:before:opacity-100
+                desktop:has-[:focus-visible]:before:duration-0"
             >
               {/* 画像 */}
               <div className="relative aspect-[16/9]">
@@ -55,7 +56,8 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
                   </time>
                   {showCategory && (
                     <span
-                      className="flex h-[4.62vw] flex-none items-center border border-black/15 px-[1.54vw] text-[2.56vw] font-bold tracking-[.1em] text-black/50
+                      className="flex h-[4.62vw] flex-none items-center border border-black/15 px-[1.54vw]
+                        text-[2.56vw] font-bold tracking-[.1em] text-black/50
                         desktop:h-[1.25vw] desktop:px-[.52vw] desktop:text-[.68vw]"
                     >
                       {item.category}
@@ -63,7 +65,8 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
                   )}
                   {item.state && (
                     <span
-                      className="flex h-[4.62vw] flex-none items-center border border-black/60 px-[1.54vw] text-[2.82vw] font-bold tracking-[.06em]
+                      className="flex h-[4.62vw] flex-none items-center border border-black/60 px-[1.54vw]
+                        text-[2.82vw] font-bold tracking-[.06em]
                         desktop:h-[1.25vw] desktop:px-[.52vw] desktop:text-[.73vw]"
                     >
                       {dict.news.states[item.state]}
@@ -78,14 +81,16 @@ export default function NewsList({ id, dict, newsItems, showCategory, onOpen }: 
                   {text.title}
                 </h3>
                 {/* 本文の1行目 */}
-                <p className="mt-[.31vw] hidden text-[.94vw] leading-[1.7] text-black/65 desktop:line-clamp-1">{text.body.split("\n")[0]}</p>
+                <p className="mt-[.31vw] hidden text-[.94vw] leading-[1.7] text-black/65 desktop:line-clamp-1">
+                  {text.body.split("\n")[0]}
+                </p>
               </div>
 
               {/* PCだけに出す右向きの三角 */}
               <span
                 className="right-triangle relative mr-[.21vw] hidden h-[1.15vw] justify-self-end text-purple/25
-                  transition-[translate,color] duration-200 group-hover:translate-x-[.21vw] group-hover:text-purple group-has-[:focus-visible]:translate-x-[.21vw]
-                  group-has-[:focus-visible]:text-purple motion-reduce:transition-none
+                  transition-[translate,color] duration-200 group-hover:translate-x-[.21vw] group-hover:text-purple
+                  group-has-[:focus-visible]:translate-x-[.21vw] group-has-[:focus-visible]:text-purple motion-reduce:transition-none
                   desktop:block"
                 aria-hidden="true"
               />

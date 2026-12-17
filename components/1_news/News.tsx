@@ -41,7 +41,8 @@ export default function News({ dict, newsItems }: {
   return (
     // 地は紙の色。上下の余白は区切りの高さ分
     <section
-      className="relative mt-[5.38vw] mb-[15.64vw] bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[10.26vw] pb-[25.64vw] leading-[normal] text-black
+      className="relative mt-[5.38vw] mb-[15.64vw] bg-[color-mix(in_srgb,var(--color-black)_4%,var(--color-white))] pt-[10.26vw]
+        pb-[25.64vw] leading-[normal] text-black
         desktop:mt-[3.44vw] desktop:mb-[6.77vw] desktop:flex-1 desktop:pt-[4.17vw] desktop:pb-[8.33vw]"
       id="news"
       aria-labelledby="news-heading"
@@ -72,7 +73,8 @@ export default function News({ dict, newsItems }: {
       {/* 記事の一覧。スマホの幅は絞り込みに合わせる */}
       <RiseIn
         key={category}
-        className="relative -mt-[2.05vw] px-[calc(var(--gutter)_+_2.56vw)] desktop:mx-auto desktop:mt-[1.56vw] desktop:w-[72.92vw] desktop:px-[0]"
+        className="relative -mt-[2.05vw] px-[calc(var(--gutter)_+_2.56vw)]
+          desktop:mx-auto desktop:mt-[1.56vw] desktop:w-[72.92vw] desktop:px-0"
       >
         <NewsList
           id={listId}

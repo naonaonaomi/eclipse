@@ -38,7 +38,7 @@
 
   /* 見出しより下の中身 */
   .body {
-    padding: 7.18vw 0 0;
+    padding-top: 7.18vw;
 
     @media(min-width:761px) {
       padding: 3.13vw var(--gutter-wide) 0;
@@ -396,7 +396,6 @@
 
   /* プレイアブルの札 */
   .tag {
-    width: fit-content;
     padding: 1.28vw 2.56vw;
     background: var(--color-lime);
     color: var(--color-black);

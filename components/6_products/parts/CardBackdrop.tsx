@@ -11,15 +11,13 @@ export default function CardBackdrop({ tinted = true }: {
     >
       {/* 影 */}
       <span
-        className={`absolute inset-0 translate-x-[var(--offset)] translate-y-[var(--offset)] opacity-[.12]
-          [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
+        className={`absolute inset-0 translate-x-[var(--offset)] translate-y-[var(--offset)] opacity-[.12] cut-corners
           ${tinted ? "bg-[var(--tint)]" : "bg-black"}`}
       />
 
       {/* 黒い縁と白い面 */}
       <span
-        className="absolute inset-0 bg-black [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))] before:absolute
-          before:inset-[1px] before:bg-white before:[clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]"
+        className="absolute inset-0 bg-black cut-corners before:absolute before:inset-[1px] before:bg-white before:cut-corners"
       />
     </span>
   );

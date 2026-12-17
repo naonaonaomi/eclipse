@@ -64,7 +64,8 @@ export default function StatusScreen({ kind }: {
 
   return (
     <section
-      className={`relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-[var(--gutter)] pt-[30.77vw] pb-[20.51vw] text-center leading-[normal] text-white
+      className={`relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-[var(--gutter)] pt-[30.77vw]
+        pb-[20.51vw] text-center leading-[normal] text-white
         ${styles["status"]}
         desktop:pt-[7.29vw] desktop:pb-[3.13vw]`}
       aria-labelledby="status-heading"
@@ -96,7 +97,8 @@ export default function StatusScreen({ kind }: {
       {/* 番号 */}
       <div className="relative mt-[6.15vw] -mx-[var(--gutter)] w-[calc(100%_+_var(--gutter)_*_2)] desktop:mt-[1.04vw]">
         <p
-          className={`flex items-center justify-center gap-[1.54vw] font-eclipse-title text-[38vw] leading-[.82] font-bold desktop:gap-[.83vw] desktop:text-[21vw] ${styles["code"]}`}
+          className={`flex items-center justify-center gap-[1.54vw] font-eclipse-title text-[38vw] leading-[.82] font-bold ${styles["code"]}
+            desktop:gap-[.83vw] desktop:text-[21vw]`}
           aria-hidden="true"
         >
           {Array.from(code).map((char, index) => (
@@ -129,7 +131,8 @@ export default function StatusScreen({ kind }: {
 
       {/* 案内の文章 */}
       <h1
-        className={`relative mt-[17.44vw] font-eclipse-serif text-[4.62vw] leading-[1.5] font-bold tracking-[.04em] text-balance [word-break:auto-phrase] ${styles["rise"]}
+        className={`relative mt-[17.44vw] font-eclipse-serif text-[4.62vw] leading-[1.5] font-bold tracking-[.04em] text-balance
+          [word-break:auto-phrase] ${styles["rise"]}
           desktop:mt-[1.56vw] desktop:text-[2.08vw] desktop:tracking-[.06em]`}
         id="status-heading"
         style={{ "--i": 4 } as CSSProperties}
@@ -138,7 +141,8 @@ export default function StatusScreen({ kind }: {
         {heading}
       </h1>
       <p
-        className={`relative mt-[4.1vw] text-[3.59vw] leading-[1.9] tracking-[.06em] text-pretty text-white/80 [word-break:auto-phrase] ${styles["rise"]}
+        className={`relative mt-[4.1vw] text-[3.59vw] leading-[1.9] tracking-[.06em] text-pretty text-white/80
+          [word-break:auto-phrase] ${styles["rise"]}
           desktop:mt-[1.04vw] desktop:text-[.94vw] desktop:leading-[2]`}
         style={{ "--i": 5 } as CSSProperties}
       >

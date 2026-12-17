@@ -114,10 +114,15 @@ export default function Products({ dict, products }: {
         </p>
 
         {/* 商品名とひとこと */}
-        <h4 className="mt-[4.1vw] font-eclipse-title text-[8.72vw] leading-[1.15] font-bold tracking-[.02em] desktop:mt-[1.25vw] desktop:text-[2.36vw]">
+        <h4
+          className="mt-[4.1vw] font-eclipse-title text-[8.72vw] leading-[1.15] font-bold tracking-[.02em]
+            desktop:mt-[1.25vw] desktop:text-[2.36vw]"
+        >
           {text.items[product.slug].name}
         </h4>
-        <p className="mt-[2.05vw] text-[4.1vw] leading-[1.7] desktop:mt-[.56vw] desktop:text-[1.18vw]">{text.items[product.slug].description}</p>
+        <p className="mt-[2.05vw] text-[4.1vw] leading-[1.7] desktop:mt-[.56vw] desktop:text-[1.18vw]">
+          {text.items[product.slug].description}
+        </p>
 
         {/* 配信日 */}
         {product.released && (
@@ -140,18 +145,23 @@ export default function Products({ dict, products }: {
             {/* 詳細のリンクか購入ボタン */}
             {product.released ? buyButton(product) : (
               <button
-                className="group relative flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center bg-black px-[10.26vw] text-[3.85vw] font-bold
-                  tracking-[.08em] text-white [--cut:2.56vw]
-                  [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
-                  transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-black)_80%,var(--color-white))] motion-reduce:transition-none
+                className="group relative flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center bg-black
+                  px-[10.26vw] text-[3.85vw] font-bold tracking-[.08em] text-white cut-corners [--cut:2.56vw]
+                  transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-black)_80%,var(--color-white))]
+                  motion-reduce:transition-none
                   desktop:h-[3.33vw] desktop:px-[2.78vw] desktop:text-[1.11vw] desktop:[--cut:.83vw]"
                 type="button"
                 onClick={() => setViewed(product.news)}
                 onPointerEnter={() => product.news && preloadNewsViewerImage(product.news)}
                 onFocus={() => product.news && preloadNewsViewerImage(product.news)}
               >
-                <span className="group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current">{text.details}</span>
-                <span className="right-triangle absolute right-[4.66vw] h-[3.33vw] desktop:right-[1.26vw] desktop:h-[.9vw]" aria-hidden="true" />
+                <span className="group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current">
+                  {text.details}
+                </span>
+                <span
+                  className="right-triangle absolute right-[4.66vw] h-[3.33vw] desktop:right-[1.26vw] desktop:h-[.9vw]"
+                  aria-hidden="true"
+                />
               </button>
             )}
           </div>
@@ -254,7 +264,8 @@ export default function Products({ dict, products }: {
                       {/* 価格と購入ボタン */}
                       <div
                         className="mt-[6.15vw] flex flex-col gap-[4.1vw]
-                          desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-[1.67vw] desktop:pt-[1.67vw]"
+                          desktop:mt-auto desktop:flex-row desktop:items-end desktop:justify-between
+                          desktop:gap-[1.67vw] desktop:pt-[1.67vw]"
                       >
                         <Price
                           price={product.price}
@@ -315,7 +326,9 @@ export default function Products({ dict, products }: {
                         >
                           {text.items[product.slug].name}
                         </h4>
-                        <p className="mt-[1.54vw] text-[3.85vw] leading-[1.6] desktop:mt-[.42vw] desktop:text-[1.04vw]">{text.items[product.slug].description}</p>
+                        <p className="mt-[1.54vw] text-[3.85vw] leading-[1.6] desktop:mt-[.42vw] desktop:text-[1.04vw]">
+                          {text.items[product.slug].description}
+                        </p>
 
                         {/* 価格 */}
                         <div className="mt-[5.13vw] desktop:mt-auto desktop:pt-[1.39vw]">
@@ -359,10 +372,12 @@ export default function Products({ dict, products }: {
                     {upcomingStories.map((product) => (
                       <p
                         key={product.slug}
-                        className="relative mt-[2.05vw] ml-[2.05vw] self-start px-[4.62vw] py-[1.54vw] text-[3.08vw] leading-none font-bold tracking-[.06em] before:absolute before:inset-y-0
-                          before:left-0 before:w-[1.54vw] before:border-y before:border-l before:border-black after:absolute after:inset-y-0 after:right-0 after:w-[1.54vw] after:border-y
-                          after:border-r after:border-black
-                          desktop:mt-0 desktop:ml-0 desktop:self-auto desktop:px-[1.25vw] desktop:py-[.42vw] desktop:text-[1.04vw] desktop:before:w-[.42vw] desktop:after:w-[.42vw]"
+                        className="relative mt-[2.05vw] ml-[2.05vw] self-start px-[4.62vw] py-[1.54vw] text-[3.08vw] leading-none font-bold
+                          tracking-[.06em] before:absolute before:inset-y-0 before:left-0 before:w-[1.54vw] before:border-y
+                          before:border-l before:border-black after:absolute after:inset-y-0 after:right-0 after:w-[1.54vw]
+                          after:border-y after:border-r after:border-black
+                          desktop:mt-0 desktop:ml-0 desktop:self-auto desktop:px-[1.25vw] desktop:py-[.42vw] desktop:text-[1.04vw]
+                          desktop:before:w-[.42vw] desktop:after:w-[.42vw]"
                       >
                         {/* 日付だけ大きく出す */}
                         {text.upcomingOn.split("{date}")[0]}

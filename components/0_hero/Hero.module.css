@@ -2,7 +2,6 @@
 
 .hero {
   position: relative;
-  width: 100%;
   min-height: 297.95vw;
   overflow: hidden;
   color: var(--color-black);
@@ -219,7 +218,7 @@
     }
 
     h2 {
-      margin: 1.03vw 0 0;
+      margin-top: 1.03vw;
       font-size: 9.49vw;
       line-height: 1.2;
       font-weight: 600;
@@ -227,7 +226,7 @@
       white-space: nowrap;
 
       @media(min-width:761px) {
-        margin: .08vw 0 0;
+        margin-top: .08vw;
         font-size: 2.5vw;
         line-height: 1.02;
         letter-spacing: -.08vw;

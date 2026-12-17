@@ -89,7 +89,8 @@ export default function Hero({ locale, dict, newsItems }: {
           aria-labelledby="follow-us"
         >
           <span
-            className="text-[2.82vw] font-semibold tracking-[.4em] desktop:text-[length:calc(var(--unit)_*_.57)] desktop:[writing-mode:vertical-rl]"
+            className="text-[2.82vw] font-semibold tracking-[.4em]
+              desktop:text-[length:calc(var(--unit)_*_.57)] desktop:[writing-mode:vertical-rl]"
             id="follow-us"
           >
             FOLLOW US
@@ -218,9 +219,10 @@ export default function Hero({ locale, dict, newsItems }: {
             <HeroTrailer
               item={trailer}
               dict={dict}
-              className={`relative -ml-[2.82vw] mt-[1.5vw] h-[20.51vw] w-[calc(100%_+_5.6vw)] overflow-hidden ${styles["frame"]} after:pointer-events-none after:absolute after:inset-0
-                after:border after:border-white
-                desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)] desktop:mt-0 desktop:ml-0 desktop:h-[4.4vw] desktop:w-[18vw]`}
+              className={`relative mt-[1.5vw] -ml-[2.82vw] h-[20.51vw] w-[calc(100%_+_5.6vw)] overflow-hidden ${styles["frame"]}
+                after:pointer-events-none after:absolute after:inset-0 after:border after:border-white
+                desktop:absolute desktop:top-[.7vw] desktop:left-[calc(100%_+_2.6vw)]
+                desktop:mt-0 desktop:ml-0 desktop:h-[4.4vw] desktop:w-[18vw]`}
             >
               <Image
                 src={newsImage(trailer.id)}
@@ -232,8 +234,9 @@ export default function Hero({ locale, dict, newsItems }: {
 
               {/* 再生ボタンと文字 */}
               <span
-                className="absolute inset-0 flex items-center gap-[4.1vw] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_75%,transparent),color-mix(in_srgb,var(--color-black)_60%,transparent)_35%,transparent_65%)] pl-[4.1vw]
-                  text-white
+                className="absolute inset-0 flex items-center gap-[4.1vw]
+                  bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-black)_75%,transparent),color-mix(in_srgb,var(--color-black)_60%,transparent)_35%,transparent_65%)]
+                  pl-[4.1vw] text-white
                   desktop:gap-[1.04vw] desktop:pl-[1.04vw]"
               >
                 {/* 再生ボタン */}
@@ -253,8 +256,8 @@ export default function Hero({ locale, dict, newsItems }: {
       {/* DLCの最新ニュース */}
       <RiseIn
         className={`absolute top-[209.74vw] right-[6.15vw] left-[6.15vw] pt-[5.13vw] text-white ${styles["frame"]}
-          desktop:top-[calc(44.45vw_-_var(--shift))] desktop:right-[2.5vw] desktop:left-[67.55vw] desktop:min-h-[8.95vw] desktop:border-l desktop:border-l-white/50
-          desktop:pt-0 desktop:pl-[1.5vw]`}
+          desktop:top-[calc(44.45vw_-_var(--shift))] desktop:right-[2.5vw] desktop:left-[67.55vw] desktop:min-h-[8.95vw] desktop:border-l
+          desktop:border-l-white/50 desktop:pt-0 desktop:pl-[1.5vw]`}
         mobileOnly
       >
         <HeroNews

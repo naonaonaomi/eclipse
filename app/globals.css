@@ -95,7 +95,7 @@
   }
 }
 
-/* 横スクロールする列。標準のスクロールバーは隠す */
+/* 横にスクロールするカード列のための共通クラス */
 @utility scroll-track {
   display: flex;
   overflow-x: auto;
@@ -119,7 +119,7 @@
   }
 }
 
-/* scroll-footer 内のスクロールバーの位置と幅。scroll-bar-place! と書いて使う */
+/* scroll-footer 内のスクロールバーの位置と幅 */
 @utility scroll-bar-place {
   position: absolute;
   top: 4.1vw;
@@ -139,6 +139,11 @@
   aspect-ratio: 183 / 204;
   background: currentColor;
   mask: url(/right.svg) center / contain no-repeat;
+}
+
+/* 左上と右下の角を斜めに落とす。--cut は落とす大きさ */
+@utility cut-corners {
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
 
 /* 押している間だけ少し縮めて、ボタンを押した感触を出す */

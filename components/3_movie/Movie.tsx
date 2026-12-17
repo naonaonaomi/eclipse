@@ -35,8 +35,8 @@ export default function Movie({ dict, newsItems }: {
           aria-hidden="true"
         >
           <span
-            className="absolute -right-[.45em] -bottom-[.3em] font-eclipse-title text-[29.74vw] leading-[.8] tracking-[-.04em] text-transparent
-              [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-purple)_15%,transparent)]
+            className="absolute -right-[.45em] -bottom-[.3em] font-eclipse-title text-[29.74vw] leading-[.8] tracking-[-.04em]
+              text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-purple)_15%,transparent)]
               desktop:-right-[.08em] desktop:text-[20.83vw] desktop:tracking-[.04em]"
           >
             MOVIE

@@ -47,7 +47,8 @@ export default function MovieThumbnail({ src, duration, sizes, framed = true }: 
 
         {/* 動画の長さ */}
         <span
-          className={`absolute right-[2.56vw] bottom-[2.05vw] text-[2.82vw] leading-none font-bold tracking-[.12em] text-white desktop:text-[.73vw]
+          className={`absolute right-[2.56vw] bottom-[2.05vw] text-[2.82vw] leading-none font-bold tracking-[.12em] text-white
+            desktop:text-[.73vw]
             ${framed ? "desktop:right-[1.25vw] desktop:bottom-[1.04vw]" : "desktop:right-[.83vw] desktop:bottom-[.73vw]"}`}
         >{duration}</span>
       </div>

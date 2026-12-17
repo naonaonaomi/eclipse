@@ -30,7 +30,8 @@ export default function SystemImage({ index, className }: {
 
       {/* 拡大できることの案内 */}
       <span
-        className="absolute bottom-full left-[2.05vw] mb-[1.54vw] flex items-center gap-[1.03vw] text-[2.56vw] leading-none tracking-[.06em] text-white/70
+        className="absolute bottom-full left-[2.05vw] mb-[1.54vw] flex items-center gap-[1.03vw]
+          text-[2.56vw] leading-none tracking-[.06em] text-white/70
           desktop:left-[.63vw] desktop:text-white desktop:mb-[.42vw] desktop:gap-[.26vw] desktop:text-[.63vw]"
         aria-hidden="true"
       >

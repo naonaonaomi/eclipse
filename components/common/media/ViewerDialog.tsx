@@ -76,8 +76,9 @@ export default function ViewerDialog({ open, onClose, label, className = "", sty
   return (
     <dialog
       ref={dialogRef}
-      className="fixed inset-0 h-full max-h-none w-full max-w-none cursor-default overflow-y-auto bg-black/95 leading-[normal] text-white outline-none!
-        backdrop-blur-[1.03vw] backdrop:bg-transparent desktop:backdrop-blur-[.21vw]"
+      className="fixed inset-0 h-full max-h-none w-full max-w-none cursor-default overflow-y-auto bg-black/95 leading-[normal] text-white
+        outline-none! backdrop-blur-[1.03vw] backdrop:bg-transparent
+        desktop:backdrop-blur-[.21vw]"
       onClick={handleClick}
       onClose={handleClose}
       aria-label={label}
@@ -92,8 +93,10 @@ export default function ViewerDialog({ open, onClose, label, className = "", sty
 
           {/* 閉じられることを示す×印 */}
           <span
-            className={`absolute right-[2.05vw] flex h-[8.21vw] w-[8.21vw] items-center justify-center ${markInside ? "top-[2.05vw]" : "bottom-full mb-[1.03vw]"}
-              desktop:top-0 desktop:right-auto desktop:bottom-auto desktop:left-full desktop:mb-0 desktop:ml-[.83vw] desktop:h-[2.08vw] desktop:w-[2.08vw]`}
+            className={`absolute right-[2.05vw] flex h-[8.21vw] w-[8.21vw] items-center justify-center
+              ${markInside ? "top-[2.05vw]" : "bottom-full mb-[1.03vw]"}
+              desktop:top-0 desktop:right-auto desktop:bottom-auto desktop:left-full desktop:mb-0
+              desktop:ml-[.83vw] desktop:h-[2.08vw] desktop:w-[2.08vw]`}
             aria-hidden="true"
           >
             <HiXMark className="h-[6.15vw] w-[6.15vw] flex-none desktop:h-[2.08vw] desktop:w-[2.08vw]" />

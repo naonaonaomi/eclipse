@@ -7,6 +7,6 @@ export default function Crescent({ className = "" }: {
     <span
       className={`block rounded-full bg-[radial-gradient(circle_closest-side_at_56.3%_50%,transparent_calc(100.92%_-_.25px),currentColor_calc(100.92%_+_.25px))] ${className}`}
       aria-hidden="true"
-    ></span>
+    />
   );
 }

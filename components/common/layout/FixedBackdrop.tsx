@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function FixedBackdrop() {
   return (
     <div
-      className="pointer-events-none fixed top-0 left-0 h-lvh w-full"
+      className="pointer-events-none fixed inset-x-0 top-0 h-lvh"
       aria-hidden="true"
     >
       {/* 捜査資料の画像 */}
@@ -24,7 +24,7 @@ export default function FixedBackdrop() {
         className="hidden object-cover desktop:block"
       />
       {/* 黒の幕 */}
-      <div className="absolute inset-0 bg-black/90"></div>
+      <div className="absolute inset-0 bg-black/90" />
     </div>
   );
 }

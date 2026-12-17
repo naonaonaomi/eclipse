@@ -20,9 +20,10 @@ export default function GroupHeading({ id, heading, subheading, subheadingDeskto
       >
         {/* 英字の見出し */}
         <span
-          className="self-start bg-[linear-gradient(90deg,var(--color-lime)_66.7%,transparent)] bg-[length:calc(100%_-_2.05vw)_65%] bg-[position:2.05vw_100%] bg-no-repeat
-            pr-[2.05vw] font-eclipse-title text-[7.18vw] leading-none font-bold tracking-[.04em]
-            desktop:self-auto desktop:bg-[length:calc(100%_-_.56vw)_65%] desktop:bg-[position:.56vw_100%] desktop:pr-[.56vw] desktop:text-[1.94vw]"
+          className="self-start bg-[linear-gradient(90deg,var(--color-lime)_66.7%,transparent)] bg-[length:calc(100%_-_2.05vw)_65%]
+            bg-[position:2.05vw_100%] bg-no-repeat pr-[2.05vw] font-eclipse-title text-[7.18vw] leading-none font-bold tracking-[.04em]
+            desktop:self-auto desktop:bg-[length:calc(100%_-_.56vw)_65%]
+            desktop:bg-[position:.56vw_100%] desktop:pr-[.56vw] desktop:text-[1.94vw]"
         >
           {heading}
         </span>

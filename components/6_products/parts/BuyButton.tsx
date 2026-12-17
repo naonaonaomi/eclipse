@@ -22,9 +22,8 @@ export default function BuyButton({ name, platform, label, text }: {
     // --cut は落とす角の大きさ
     <button
       type="button"
-      className="group relative flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center bg-[var(--tint)] px-[10.26vw] text-[3.85vw] font-bold
-        tracking-[.08em] text-white [--cut:2.56vw]
-        [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
+      className="group relative flex h-[12.31vw] min-h-[44px] w-full cursor-pointer items-center justify-center bg-[var(--tint)]
+        px-[10.26vw] text-[3.85vw] font-bold tracking-[.08em] text-white cut-corners [--cut:2.56vw]
         transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] motion-reduce:transition-none
         desktop:h-[3.33vw] desktop:px-[2.78vw] desktop:text-[1.11vw] desktop:[--cut:.83vw]"
       style={{ "--tint": tint } as CSSProperties}
@@ -33,7 +32,9 @@ export default function BuyButton({ name, platform, label, text }: {
       {/* 斜線 */}
       <FadingStripes />
 
-      <span className="relative group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current">{caption}</span>
+      <span className="relative group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-current">
+        {caption}
+      </span>
       <span className="right-triangle absolute right-[4.66vw] h-[3.33vw] desktop:right-[1.26vw] desktop:h-[.9vw]" aria-hidden="true" />
     </button>
   );

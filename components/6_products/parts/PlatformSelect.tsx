@@ -75,21 +75,21 @@ export default function PlatformSelect({ value, onChange, label }: {
               className={value === null
                 ? `grid [filter:drop-shadow(.51vw_.51vw_.51vw_color-mix(in_srgb,var(--color-black)_40%,transparent))]
                   transition-[filter] duration-100 has-[:active]:[filter:none] motion-reduce:transition-none
-                  desktop:[filter:drop-shadow(.28vw_.28vw_.28vw_color-mix(in_srgb,var(--color-black)_65%,transparent))] desktop:has-[:active]:[filter:none]`
+                  desktop:[filter:drop-shadow(.28vw_.28vw_.28vw_color-mix(in_srgb,var(--color-black)_65%,transparent))]
+                  desktop:has-[:active]:[filter:none]`
                 : "flex min-w-0 flex-1"}
             >
               {/* --cut は落とす角の大きさ。選ぶ前は押すと影の位置まで沈む。タブは内側の白い面で枠線を残す */}
               <button
                 type="button"
                 className={value === null
-                  ? `group relative flex h-[25.64vw] min-h-[44px] cursor-pointer items-center justify-center bg-[var(--tint)] text-white [--cut:3.08vw]
-                    [clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]
-                    transition-[background-color,translate] duration-100 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))] active:translate-x-[.51vw]
-                    active:translate-y-[.51vw] motion-reduce:transition-none
+                  ? `group relative flex h-[25.64vw] min-h-[44px] cursor-pointer items-center justify-center bg-[var(--tint)] text-white cut-corners [--cut:3.08vw]
+                    transition-[background-color,translate] duration-100 hover:bg-[color-mix(in_srgb,var(--tint)_80%,var(--color-white))]
+                    active:translate-x-[.51vw] active:translate-y-[.51vw] motion-reduce:transition-none
                     desktop:h-[9.38vw] desktop:[--cut:1.25vw] desktop:active:translate-x-[.28vw] desktop:active:translate-y-[.28vw]`
                   : `group relative flex h-[12.31vw] min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center bg-[var(--tint)] [--cut:2.56vw]
-                    [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))] before:absolute
-                    before:inset-[1px] before:bottom-0 before:bg-white
+                    [clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
+                    before:absolute before:inset-[1px] before:bottom-0 before:bg-white
                     before:[clip-path:polygon(var(--cut)_-1px,calc(100%_+_1px)_-1px,calc(100%_+_1px)_calc(100%_+_1px),-1px_calc(100%_+_1px),-1px_var(--cut))]
                     ${selected ? "text-white before:opacity-0" : "text-black hover:before:opacity-88"}
                     before:transition-opacity before:duration-200 motion-reduce:before:transition-none

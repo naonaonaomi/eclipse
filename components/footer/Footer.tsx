@@ -24,7 +24,8 @@ export default function Footer({ locale, dict }: {
 
   return (
     <footer
-      className="bg-black px-[var(--gutter-wide)] pt-[5.13vw] pb-[15.38vw] leading-[normal] text-white desktop:pt-[3.13vw] desktop:pb-[5.21vw]"
+      className="bg-black px-[var(--gutter-wide)] pt-[5.13vw] pb-[15.38vw] leading-[normal] text-white
+        desktop:pt-[3.13vw] desktop:pb-[5.21vw]"
       dir={localeMeta[locale].dir}
     >
       <div className="relative desktop:grid desktop:grid-cols-[29.17vw_1fr] desktop:items-start desktop:gap-x-[6.25vw]">
@@ -33,7 +34,8 @@ export default function Footer({ locale, dict }: {
           <Link
             className="block
               transition-[filter,translate] duration-200 focus-visible:outline-lime! motion-reduce:transition-none
-              desktop:hover:[filter:drop-shadow(0_.21vw_.21vw_#000)] desktop:active:translate-y-[.16vw] desktop:active:[filter:drop-shadow(0_.05vw_.05vw_#000)]"
+              desktop:hover:[filter:drop-shadow(0_.21vw_.21vw_#000)] desktop:active:translate-y-[.16vw]
+              desktop:active:[filter:drop-shadow(0_.05vw_.05vw_#000)]"
             href={localePath(locale, homePath)}
             onClick={(event) => {
               // TOPページにいるときだけ、移動せずに先頭へ戻る
@@ -104,7 +106,10 @@ export default function Footer({ locale, dict }: {
 
       {/* 注意書き */}
       <div className="mt-[6.15vw] border-t border-white/15 pt-[8.21vw] desktop:mt-[1.88vw] desktop:pt-[2.6vw]">
-        <p className="flex items-center gap-[2.56vw] font-eclipse-menu text-[2.82vw] tracking-[.24em] text-lime desktop:gap-[.73vw] desktop:text-[.78vw]">
+        <p
+          className="flex items-center gap-[2.56vw] font-eclipse-menu text-[2.82vw] tracking-[.24em] text-lime
+            desktop:gap-[.73vw] desktop:text-[.78vw]"
+        >
           <Slashes />
           NOTICE
           {/* 字間の分だけ左へ寄せる */}
@@ -117,7 +122,8 @@ export default function Footer({ locale, dict }: {
           {footer.notices.map((notice) => (
             <li
               key={notice}
-              className="relative ps-[3.59vw] before:absolute before:start-0 before:top-[.9em] before:h-[1.03vw] before:w-[1.03vw] before:-translate-y-1/2 before:bg-lime/70
+              className="relative ps-[3.59vw] before:absolute before:start-0 before:top-[.9em] before:h-[1.03vw] before:w-[1.03vw]
+                before:-translate-y-1/2 before:bg-lime/70
                 desktop:ps-[1.04vw] desktop:before:h-[.31vw] desktop:before:w-[.31vw]"
             >
               {notice}
